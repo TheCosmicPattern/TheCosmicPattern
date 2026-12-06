@@ -18,6 +18,7 @@ Exact-remainder mathematics, verified finite-code geometry, zero-dependency Pyth
 | **6. Horizon, Crossing & Governance** | [`Rubicon`](https://github.com/TheCosmicPattern/Rubicon) | Minimal verified `[7,4,3]` / `[8,4,4]` finite-code core (`38` exact checks + `-O` refusal gate), three-tier horizon & bowled-evert lens, four-level ethics & non-misuse charter, defensive public prior-art notice, and March 2026 errata. |
 
 ### Focused Satellites
+- **[`collatz`](https://github.com/TheCosmicPattern/collatz)** — Pure-order Collatz structural duality restatement, `46/46` claim-typed checks, and pure-vector arXiv figures (global conjecture explicitly open).
 - **[`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens)** — Cyclotomic digit channels (`142857`), LODA program interpreter, `[8,4,4]` $S_8$ remainder actions, and OEIS sequence discovery.
 - **[`notes`](https://github.com/TheCosmicPattern/notes)** — Applied engineering letters and standalone verification notes (`3` LaTeX letters, `4` exact Python verifiers) complementing `dossiers` and `exact-residuals`.
 - **[`riemann-masullo`](https://github.com/TheCosmicPattern/riemann-masullo)** — A fork of an open, multi-contributor Lean 4 formalization of A. M. Masullo's *The Music of the Primes*, tracking gaps and repairs in public. Its history is its contributors'.
