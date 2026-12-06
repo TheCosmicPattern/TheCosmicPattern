@@ -1,16 +1,16 @@
 # TheCosmicPattern
 
-> *"The universe is open source now."*
+> *"The universe is open source now."* — a lighthearted motto for a practical habit: developing mathematical and computational work in the open like software.
 
 Exact-remainder mathematics, verified finite-code geometry, zero-dependency Python/Lean 4 diagnostics, and single-header C99 neural-network kernels. Each repository carries the programs that check it, and keeps the exact remainder beside every estimate.
 
 > **Cross-Repository Map:** [`TheCosmicPattern — Ecosystem & Verification Map`](https://github.com/users/TheCosmicPattern/projects/2)
 
-## Living Open-Source Engineering — Not Traditional Academia
+## How This Work Evolves
 
-This organization is built from a software-development and analytical-engineering perspective, not as a static academic publication pipeline. Every repository is maintained as live, executable, version-controlled engineering and iterated continuously until no findings remain — following the minimal packing relations wherever exact remainders, verifiers, and failing twins lead.
+This organization is built from a software-development and analytical-engineering perspective. Rather than waiting to publish a single finished paper, each repository is maintained as live, executable, version-controlled engineering and refined continuously as new tests, exact remainders, failing twins, and minimal packing relations point to sharper formulations.
 
-Anyone is welcome to fork, run, adapt, or challenge any part of this work. **Please reference back** to the repository (including the commit or tag you used) and **feed findings, counterexamples, benchmarks, or improvements back in** via issues or pull requests so the whole codebase gets sharper.
+You are welcome to use, fork, build on, or challenge anything here. If you do, linking back to the repository (or the commit/tag you used) and feeding findings, counterexamples, benchmarks, or improvements back in through issues or pull requests helps make the shared work better for everyone.
 
 ---
 
