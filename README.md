@@ -1,8 +1,16 @@
 # TheCosmicPattern
 
+> *"The universe is open source now."*
+
 Exact-remainder mathematics, verified finite-code geometry, zero-dependency Python/Lean 4 diagnostics, and single-header C99 neural-network kernels. Each repository carries the programs that check it, and keeps the exact remainder beside every estimate.
 
 > **Cross-Repository Map:** [`TheCosmicPattern — Ecosystem & Verification Map`](https://github.com/users/TheCosmicPattern/projects/2)
+
+## Living Open-Source Engineering — Not Traditional Academia
+
+This organization is built from a software-development and analytical-engineering perspective, not as a static academic publication pipeline. Every repository is maintained as live, executable, version-controlled engineering and iterated continuously until no findings remain — following the minimal packing relations wherever exact remainders, verifiers, and failing twins lead.
+
+Anyone is welcome to fork, run, adapt, or challenge any part of this work. **Please reference back** to the repository (including the commit or tag you used) and **feed findings, counterexamples, benchmarks, or improvements back in** via issues or pull requests so the whole codebase gets sharper.
 
 ---
 
@@ -21,6 +29,7 @@ Exact-remainder mathematics, verified finite-code geometry, zero-dependency Pyth
 - **[`collatz`](https://github.com/TheCosmicPattern/collatz)** — *When Remainders Are Retained: Structure and Descent in the $3x+1$ Process*: the arXiv `amsart` manuscript (Propositions 1–11, Lemmas 1–9, 8 pure-vector figures) and its gate `./verify_all.sh`, whose claim-phrasing check passes `46/46`. The classical conjecture stays `UNRESOLVED` in the repository's theorem graph.
 - **[`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens)** — Cyclotomic digit channels (`142857`), LODA program interpreter, `[8,4,4]` $S_8$ remainder actions, and OEIS sequence discovery.
 - **[`notes`](https://github.com/TheCosmicPattern/notes)** — Applied engineering letters and standalone verification notes (`3` LaTeX letters, `4` exact Python verifiers) complementing `dossiers` and `exact-residuals`.
+- **[`mathlint`](https://github.com/TheCosmicPattern/mathlint)** — Zero-dependency Python and `pre-commit` linter for Unicode homographs, PEP-3131 NFKC identifier collisions, invisible MathML operators, and SI unit ambiguities (`0.0%` false-positive rate across 59 files).
 - **[`riemann-masullo`](https://github.com/TheCosmicPattern/riemann-masullo)** — A fork of an open, multi-contributor Lean 4 formalization of A. M. Masullo's *The Music of the Primes*, tracking gaps and repairs in public. Its history is its contributors'.
 
 ---
