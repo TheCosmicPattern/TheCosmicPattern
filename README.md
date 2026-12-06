@@ -1,16 +1,30 @@
 # TheCosmicPattern
 
-> *"The universe is open source now."* — a lighthearted motto for a practical habit: developing mathematical and computational work in the open like software.
+> *"The universe is open source now."*
 
-Exact-remainder mathematics, verified finite-code geometry, zero-dependency Python/Lean 4 diagnostics, and single-header C99 neural-network kernels. Each repository carries the programs that check it, and keeps the exact remainder beside every estimate.
+A silly motto for a serious habit: treating mathematical discovery the way good software gets built — out in the open, tested on every change, and never pretending a draft is the final word.
+
+Exact-remainder arithmetic, verified finite-code geometry, zero-dependency Python and Lean 4 diagnostics, and single-header C99 neural-network kernels live side by side here. Every repository ships the programs that check its own claims and keeps the exact remainder next to every estimate.
 
 > **Cross-Repository Map:** [`TheCosmicPattern — Ecosystem & Verification Map`](https://github.com/users/TheCosmicPattern/projects/2)
 
-## How This Work Evolves
+## An Ongoing Open-Source Mindset
 
-This organization is built from a software-development and analytical-engineering perspective. Rather than waiting to publish a single finished paper, each repository is maintained as live, executable, version-controlled engineering and refined continuously as new tests, exact remainders, failing twins, and minimal packing relations point to sharper formulations.
+This work is ongoing with a software-developer and analytical-engineer's mindset: follow the minimal packing relations where they actually lead, measure what changes, and keep refining the formulation until there are no more findings left to uncover. Rather than locking results behind a finished-paper curtain, everything stays live and inspectable so improvements can land as soon as a test, counterexample, or sharper equivalence shows up.
 
-You are welcome to use, fork, build on, or challenge anything here. If you do, linking back to the repository (or the commit/tag you used) and feeding findings, counterexamples, benchmarks, or improvements back in through issues or pull requests helps make the shared work better for everyone.
+Take whatever is useful to you — fork it, test it against your own problems, or challenge where it breaks. When you build on it, please link back to the repository (or commit) you used and feed your findings, benchmarks, or corrections back in. That loop is how the whole thing gets sharper.
+
+## Jump In (30 Seconds)
+
+| If you want to... | Start here |
+| :--- | :--- |
+| Run or benchmark single-header C99 neural-network kernels | [`kernels`](https://github.com/TheCosmicPattern/kernels) |
+| Check exact-remainder projection/lift decomposition in Python | [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) |
+| Inspect multi-perspective projections, cocycles, and obstructions | [`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens) |
+| Explore `[7,4,3]` Hamming geometry and its four-layer horizon notes | [`Rubicon`](https://github.com/TheCosmicPattern/Rubicon) |
+| Run the zero-dependency repo-hygiene linter (`1,092` files scanned) | [`mathlint`](https://github.com/TheCosmicPattern/mathlint) |
+| Browse the formal axioms, Lean 4 / Python dossiers, or live Collatz ledger | [`axioms`](https://github.com/TheCosmicPattern/axioms) · [`dossiers`](https://github.com/TheCosmicPattern/dossiers) · [`collatz`](https://github.com/TheCosmicPattern/collatz) |
+| Read short standalone technical notes | [`notes`](https://github.com/TheCosmicPattern/notes) |
 
 ---
 
