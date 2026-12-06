@@ -29,7 +29,7 @@ Anyone is welcome to fork, run, adapt, or challenge any part of this work. **Ple
 - **[`collatz`](https://github.com/TheCosmicPattern/collatz)** — *When Remainders Are Retained: Structure and Descent in the $3x+1$ Process*: the arXiv `amsart` manuscript (Propositions 1–11, Lemmas 1–9, 8 pure-vector figures) and its gate `./verify_all.sh`, whose claim-phrasing check passes `46/46`. The classical conjecture stays `UNRESOLVED` in the repository's theorem graph.
 - **[`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens)** — Cyclotomic digit channels (`142857`), LODA program interpreter, `[8,4,4]` $S_8$ remainder actions, and OEIS sequence discovery.
 - **[`notes`](https://github.com/TheCosmicPattern/notes)** — Applied engineering letters and standalone verification notes (`3` LaTeX letters, `4` exact Python verifiers) complementing `dossiers` and `exact-residuals`.
-- **[`mathlint`](https://github.com/TheCosmicPattern/mathlint)** — Zero-dependency Python and `pre-commit` linter for Unicode homographs, PEP-3131 NFKC identifier collisions, invisible MathML operators, and SI unit ambiguities (`0.0%` false-positive rate across 59 files).
+- **[`mathlint`](https://github.com/TheCosmicPattern/mathlint)** — Zero-dependency Python and `pre-commit` linter for Unicode homographs, PEP-3131 NFKC identifier collisions, invisible MathML operators, the nine Trojan Source bidi controls, and SI unit-case slips; run on 1,092 files across eight of these repositories, it reports one place to look.
 - **[`riemann-masullo`](https://github.com/TheCosmicPattern/riemann-masullo)** — A fork of an open, multi-contributor Lean 4 formalization of A. M. Masullo's *The Music of the Primes*, tracking gaps and repairs in public. Its history is its contributors'.
 
 ---
