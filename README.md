@@ -1,10 +1,12 @@
-# TheCosmicPattern
+# Minimal Packing as Scene are The Cosmic Pattern
 
-Working documents everywhere! Help improve wherever you'd like please.
+Working documents everywhere amongst solid math! Help improve wherever you'd like please; new Open Issues are welcome.
 
-This open workshop treats math/relational discovery the way innovative software gets built: publish reproducible work, test its stated scope, correct drafts when a sharper distinction appears and pollinate new understandings to other initiatives. Accountability is key, but never squashes attempts to discover. 
+This open workshop —-focused on analytical accountable discovery—— treats math/relational work the way innovative creations get built in other disciplines: explore the unexplained, find common language to explain the connections, curate noteworthy and valuable reproducible findings, test its stated scope, correct drafts when a sharper distinction appears and pollinate new understandings to other initiatives. Accountability is key, but it needs to take its ordered place in tandem with attempts to discover. 
 
-**Relational Distinction** is the research spearhead of TheCosmicPattern workshop. Its recurring exploration is regarding what "remainder" leaves out, how that remainder moves when the reading changes, and which other reading retains it. The repositories below run parts of that question on different carriers: integers, codes, decimal periods, graphs, numerical estimates, and C99 model weights. The monograph is presently public but alpha; the additional repositories are usable on their own and expose their own checks while also being alpha. This is a working space, not a vainglorious attempt at claiming all answers.
+**Relational Distinction** is the research spearhead of TheCosmicPattern workshop. Its recurring exploration is regarding what "remainder" leaves out, how that remainder can be empowered relative to the scenes it engages (when the reading changes, and which other reading retains it). 
+
+The other Workshop repositories each work examples of pursuing that question on different carriers: metamathematics, integers, codes, decimal periods, graphs, numerical estimates, and C99 model weights. The monograph is presently public but (like the rest) alpha; the additional repositories are usable on their own and expose their own checks while also being alpha. This is a working space, not a vainglorious attempt at claiming all answers.
 
 ## Where to start
 
@@ -30,7 +32,7 @@ Take whatever is useful to you — fork it, test it against your own problems, o
 
 ---
 
-## One question on several carriers
+## One question
 
 For an integer split, `axioms` keeps the section and the residual: `x = s(q(x)) + r`. `exact-residuals` makes the same accounting visible in estimates and diagnostics. `prismatic-lens` splits a repeating decimal into channels whose contributions recover the period. `Rubicon` reads a codeword through its syndrome and retains the kernel part. `kernels` tracks what a finite precision or evaluation order omits. `dossiers`, `collatz`, `notes`, and `mathlint` test related distinctions on their own carriers. These are connections between specific constructions, not a claim that their proofs or unresolved questions transfer automatically.
 
