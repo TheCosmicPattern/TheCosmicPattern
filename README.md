@@ -1,15 +1,16 @@
 # TheCosmicPattern
 
-> *"The universe is open source now."*
+Working documents everywhere! Help improve wherever you'd like please.
 
-A silly motto for a serious habit: treating mathematical discovery the way good software gets built — publishing reproducible work, testing its stated scope, and correcting drafts when a sharper distinction appears.
+This open workshop treats math/relational discovery the way innovative software gets built: publish reproducible work, test its stated scope, correct drafts when a sharper distinction appears and pollinate new understandings to other initiatives. Accountability is key, but never squashes attempts to discover. 
 
-**Relational Distinction** is the research center of this account. Its recurring question is what a reading leaves out, how that remainder moves when the reading changes, and which other reading retains it. The repositories below run parts of that question on different carriers: integers, codes, decimal periods, graphs, numerical estimates, and C99 model weights. The monograph is presently a **private research prerelease**; the public repositories are usable on their own and expose their own checks. The current private monograph snapshot is `snapshot-2026-12-12-honed` (67 tracked files, 128 audited headline Lean theorems); those counts identify that snapshot, not an evergreen total or a public proof of its wider claims.
+**Relational Distinction** is the research spearhead of TheCosmicPattern workshop. Its recurring exploration is regarding what "remainder" leaves out, how that remainder moves when the reading changes, and which other reading retains it. The repositories below run parts of that question on different carriers: integers, codes, decimal periods, graphs, numerical estimates, and C99 model weights. The monograph is presently public but alpha; the additional repositories are usable on their own and expose their own checks while also being alpha. This is a working space, not a vainglorious attempt at claiming all answers.
 
 ## Where to start
 
 | You came from, or you want to... | Start here |
 | :--- | :--- |
+| Relational Distinction| [`kernels`](https://github.com/TheCosmicPattern/relational-distinction) |
 | **The `riemann-masullo` formalization threads** ([issue 5571](https://github.com/mccorvie/riemann-masullo/issues/5571), [PR 7982](https://github.com/mccorvie/riemann-masullo/pull/7982)) | The Lean files and standard-library checks behind this account's comments are in three gists: [the two-channel bridge (PR 7982)](https://gist.github.com/TheCosmicPattern/1da226058f1344d554e7fa22d38cf8fb), [the differential reading (issue 5571)](https://gist.github.com/TheCosmicPattern/9adfb0207fcab4721b87cea2242e8740), [the criterion note and scans (issue 5571)](https://gist.github.com/TheCosmicPattern/e4b809fdbf592cb4ee8d86dd80730021). Their Python checks and Mathlib files have their own stated scope. The separate `relational-distinction` monograph remains private; public Lean from this account is in [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) (`lake build`, no `sorry`). |
 | Run or benchmark single-header C99 kernels on `bfloat16` weights | [`kernels`](https://github.com/TheCosmicPattern/kernels) |
 | Keep the exact remainder in Python: integer torsion, Simpson reversals, broken graph links, BF16 cliffs | [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) |
