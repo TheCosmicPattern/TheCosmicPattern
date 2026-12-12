@@ -4,7 +4,7 @@
 
 A silly motto for a serious habit: treating mathematical discovery the way good software gets built — publishing reproducible work, testing its stated scope, and correcting drafts when a sharper distinction appears.
 
-**Relational Distinction** is the research center of this account. Its recurring question is what a reading leaves out, how that remainder moves when the reading changes, and which other reading retains it. The repositories below run parts of that question on different carriers: integers, codes, decimal periods, graphs, numerical estimates, and C99 model weights. The monograph is presently a **private research prerelease**; the public repositories are usable on their own and expose their own checks. The current private monograph snapshot is `snapshot-2026-12-11-consolidated` (67 tracked files, 117 headline Lean theorems); those counts identify that snapshot, not an evergreen total or a public proof of its wider claims.
+**Relational Distinction** is the research center of this account. Its recurring question is what a reading leaves out, how that remainder moves when the reading changes, and which other reading retains it. The repositories below run parts of that question on different carriers: integers, codes, decimal periods, graphs, numerical estimates, and C99 model weights. The monograph is presently a **private research prerelease**; the public repositories are usable on their own and expose their own checks. The current private monograph snapshot is `snapshot-2026-12-12-honed` (67 tracked files, 128 audited headline Lean theorems); those counts identify that snapshot, not an evergreen total or a public proof of its wider claims.
 
 ## Where to start
 
@@ -35,7 +35,7 @@ For an integer split, `axioms` keeps the section and the residual: `x = s(q(x)) 
 
 | Carrier | Repository | What a reader can run or inspect |
 | :--- | :--- | :--- |
-| **Research center** | `relational-distinction` *(private research prerelease)* | Monograph, seven companion TeX papers, exact and adversarial programs, and a Lean 4 kernel. The consolidated private snapshot has 117 headline Lean theorems; its classical RH coupling and start-free Collatz trajectory exhaustion remain open in their stated forms. |
+| **Research center** | `relational-distinction` *(private research prerelease)* | Monograph, seven companion TeX papers, exact and adversarial programs, and a Lean 4 kernel. The `2026-12-12` private snapshot has 128 audited headline Lean theorems; its classical RH coupling and start-free Collatz trajectory exhaustion remain open in their stated forms. |
 | **Estimates and diagnostics** | [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) | Python CLI, library and Lean diagnostics for integer torsion, Simpson reversals, broken graph links, BF16 cliffs, and interval traps. Use that repository's current test output for counts. |
 | **Sections and residuals** | [`axioms`](https://github.com/TheCosmicPattern/axioms) | `pure-relations` and its exact split and section-change constructions, with executable examples. |
 | **Finite precision** | [`kernels`](https://github.com/TheCosmicPattern/kernels) | Eight single-header C99 kernels for BF16, dot products, error correction, streaming and weight loading, with benchmarks and explicit failures. |
