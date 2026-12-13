@@ -1,5 +1,3 @@
-# Remainder as Reality
-
 **Remainder as reality** --This is Workshop with alpha working documents (amongst some solid math and demonstrators!).
 Please help improve wherever you'd like; new Open Issues are welcome too.
 
