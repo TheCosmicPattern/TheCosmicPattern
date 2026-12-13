@@ -1,57 +1,57 @@
-**Remainder as reality** --This is a Workshop with a scattering of working mathematics and computer science documents and demonstrators. 
+**Remainder as reality** — This is an open-source Workshop of working mathematics, formal verification, and systems engineering documents and demonstrators. Help improve wherever you'd like; new [Open Issues](https://github.com/TheCosmicPattern/relational-distinction/issues) and counterexamples are always welcome.
 
-Please help improve wherever you'd like; new Open Issues are welcome too.
+TheCosmicPattern workshop — focused on forgiving, analytical, accountable discovery — treats mathematics and relational systems the way real engineering gets built in other disciplines: explore the unexplained, find plain common language for the connections, curate reproducible findings, test stated scopes with failing twins, correct drafts when a sharper distinction appears, and cross-pollinate working insights across domains. Accountability is essential, and it works best in tandem with live discovery rather than as a curtain hiding drafts.
 
-TheCosmicPattern workshop —-focused on forgiving analytical accountable discovery—— treats math/relational work the way innovative creations get built in other disciplines. Namely, explore the unexplained, find common language to explain the connections, curate noteworthy and valuable reproducible findings, test its stated scope, correct drafts when a sharper distinction appears and pollinate new understandings to other initiatives. Accountability is key, but it needs to take its ordered place in tandem with attempts to discover. 
+**Relational Distinction** is the research precipitate of this workshop. Every isolated reading (a floating-point average, a greedy argmax, a lossy weight, a least-squares fit, a truncated Euler product, or an untyped `0 / None`) only works by canceling what surrounds it. Exact conservation never lives inside one isolated summary; it lives in what bridges coupled readings — complements, cocycle transitions, nonsymmetric comparisons, boundary contacts, and decimations — and in how the retained **remainder** informs the whole scene when a reading transitions.
 
-**Relational Distinction** is the research precipitate product of TheCosmicPattern. Its recurring exploration is regarding what "remainder" brings back to informing main activities. It also focuses on how remainder can be empowered relative to the scenes it engages (when the incident transitions, and which other reading retains it). 
-
-The other Workshop repositories each work examples of pursuing those implications in different scenarios: metamathematics, integers, code, geometry, decimal periods, graphs, numerical estimates, and C99 model weights. All repositories stand on their own and expose their own checks while being alpha. This is a working space, not a vainglorious attempt at claiming all answers.
+The other workshop repositories work out those implications across metamathematics, integers, finite codes, decimal periods, graphs, causal tables, numerical bounds, and C99 neural-network weights. Every repository stands on its own, ships its own executable checks under Apache-2.0 (or Unlicense for `Rubicon`), and keeps proved results separated from open problems. This is a living working space, not a claim to have all answers.
 
 ## Where to start
 
 | You came from, or you want to... | Start here |
 | :--- | :--- |
-| Relational Distinction| [`kernels`](https://github.com/TheCosmicPattern/relational-distinction) |
-| **The `riemann-masullo` formalization threads** ([issue 5571](https://github.com/mccorvie/riemann-masullo/issues/5571), [PR 7982](https://github.com/mccorvie/riemann-masullo/pull/7982)) | The Lean files and standard-library checks behind this account's comments are in three gists: [the two-channel bridge (PR 7982)](https://gist.github.com/TheCosmicPattern/1da226058f1344d554e7fa22d38cf8fb), [the differential reading (issue 5571)](https://gist.github.com/TheCosmicPattern/9adfb0207fcab4721b87cea2242e8740), [the criterion note and scans (issue 5571)](https://gist.github.com/TheCosmicPattern/e4b809fdbf592cb4ee8d86dd80730021). Their Python checks and Mathlib files have their own stated scope. The separate `relational-distinction` monograph remains private; public Lean from this account is in [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) (`lake build`, no `sorry`). |
-| Run or benchmark single-header C99 kernels on `bfloat16` weights | [`kernels`](https://github.com/TheCosmicPattern/kernels) |
-| Keep the exact remainder in Python: integer torsion, Simpson reversals, broken graph links, BF16 cliffs | [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) |
-| Split a repeating decimal into cyclotomic digit channels and check them against the OEIS | [`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens) |
-| A verified `[7,4,3]` / `[8,4,4]` code core with its horizon and governance notes | [`Rubicon`](https://github.com/TheCosmicPattern/Rubicon) |
-| Lint code and prose for Unicode homographs, Trojan Source controls and SI unit-case slips | [`mathlint`](https://github.com/TheCosmicPattern/mathlint) |
-| An exact-arithmetic Python library, its demonstrators, or the Collatz manuscript | [`axioms`](https://github.com/TheCosmicPattern/axioms) · [`dossiers`](https://github.com/TheCosmicPattern/dossiers) · [`collatz`](https://github.com/TheCosmicPattern/collatz) |
-| Short standalone technical notes | [`notes`](https://github.com/TheCosmicPattern/notes) |
+| **Read the flagship research monograph** (7 standalone papers, 5-toolchain suite, `139` zero-`sorry` Lean 4 theorems) | [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) |
+| **Keep the exact remainder in Python** (integer torsion, Simpson reversals, broken graph links, BF16 cliffs, `74` Lean 4 theorems) | [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) |
+| **Run single-header C99 kernels on `bfloat16` weights** (lossless `Wind13`, exact dot, argmax prescreen, in-place SECDED) | [`kernels`](https://github.com/TheCosmicPattern/kernels) |
+| **Explore zero-float axioms, 19 standalone demonstrators, or carrier-free `3x + 1` dynamics** | [`axioms`](https://github.com/TheCosmicPattern/axioms) · [`dossiers`](https://github.com/TheCosmicPattern/dossiers) · [`collatz`](https://github.com/TheCosmicPattern/collatz) |
+| **Split repeating decimals (`142857`), inspect `[7,4,3]`/`[8,4,4]` code & governance, read technical letters, or lint Unicode/SI** | [`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens) · [`Rubicon`](https://github.com/TheCosmicPattern/Rubicon) · [`notes`](https://github.com/TheCosmicPattern/notes) · [`mathlint`](https://github.com/TheCosmicPattern/mathlint) |
+| **Follow the `riemann-masullo` threads** ([issue 5571](https://github.com/mccorvie/riemann-masullo/issues/5571), [PR 7982](https://github.com/mccorvie/riemann-masullo/pull/7982)) | Three gists: [two-channel bridge (PR 7982)](https://gist.github.com/TheCosmicPattern/1da226058f1344d554e7fa22d38cf8fb) · [differential reading (issue 5571)](https://gist.github.com/TheCosmicPattern/9adfb0207fcab4721b87cea2242e8740) · [criterion note & scans (issue 5571)](https://gist.github.com/TheCosmicPattern/e4b809fdbf592cb4ee8d86dd80730021). Public Lean 4 kernels live in [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`139` theorems) and [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) (`74` theorems). |
 
 > **Cross-Repository Map:** [`TheCosmicPattern — Ecosystem & Verification Map`](https://github.com/users/TheCosmicPattern/projects/2)
 
-## An Ongoing Open-Source Mindset
+## One Workshop, Three Layers
 
-This work is ongoing with a software-developer and analytical-engineer's mindset: follow the minimal packing relations where they actually lead, measure what changes, and keep refining the formulation until there are no more findings left to uncover. Rather than locking results behind a finished-paper curtain, everything stays live and inspectable so improvements can land as soon as a test, counterexample, or sharper equivalence shows up.
+Each repository carries the same cross-reading conservation discipline into its own carrier and states its own scope, verifiers, and open frontiers independently — proofs and unresolved questions never transfer automatically.
 
-Take whatever is useful to you — fork it, test it against your own problems, or challenge where it breaks. When you build on it, please link back to the repository (or commit) you used and feed your findings, benchmarks, or corrections back in. That loop is how the whole thing gets sharper.
+### 1. Foundations — Why single-chart carriers break
+
+| Repository | What it works out & current footing |
+| :--- | :--- |
+| [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) | **Research center:** monograph (`v7.3.76`), `7` standalone `.tex` papers, 5-toolchain suite (Python, Lean 4, Arb `22/22`, Z3 `21/21`, PARI/GP `8/8`), and `139` zero-`sorry` Lean 4 theorems over `Init` around one packing-distance functional `S_V(r) = ||P_- r||²`. Classical RH fibre evaluation and start-free Collatz exhaustion remain explicitly open (`RESULTS.md`). |
+| [`axioms`](https://github.com/TheCosmicPattern/axioms) | **Base-free relational grammar:** `15` inter-translatable `K₆` faces, `165` types, `200` transitions, `8` typed absences (`False != 0 != () != VOID`), and `pure-relations` (`449/449` zero-float checks, `32/32` probes, `9/9` gates). |
+| [`collatz`](https://github.com/TheCosmicPattern/collatz) | **Carrier-free `3x + 1` dynamics:** pure strict order (`CARRIER_BIAS.md`), unrestricted all-map halving uniqueness (`Gate 6C`), cone-free 5-lens partial-order seam collapse (`Gate 7I`), and uniform `-2` 2-adic complement-carry defect (`Gate 7H`). `THEOREM_DAG.json` keeps the separate standard-verifier certificate `UNRESOLVED`. |
+| [`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens) | **Cyclotomic digit & move spectra:** splits repeating expansions (`1/7 = 0.142857…`) into cyclotomic factors and integer digit channels, keeps rule-difference residuals as sequences, maps `S₈` onto `[8,4,4]` and the `30` Fano planes, and indexes ~400,000 OEIS rows via `mmap`. |
+
+### 2. Bare Metal & Trustworthy Pipelines — How silicon, code, and text stop lying
+
+| Repository | What it works out & current footing |
+| :--- | :--- |
+| [`kernels`](https://github.com/TheCosmicPattern/kernels) | **Eight single-header C99 kernels** separating ordered magnitude (`bf16_wind13.h`, `exact_dot_f40.h`, `argmax_prescreen.h`, `tier_gemv.h`) from unordered finite-field parity (`bf16_secded_inplace.h`, `epoch_stream.h`, `mersenne_tess.h`, `safetensors_locate.h`), paired with the `SmolLM2-135M` postmortem (`docs/POSTMORTEM.md`). |
+| [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) | **Self-auditing Python CLI, library, GitHub Action & Lean 4 kernel (`74` theorems):** exact `estimate + offset + remainder == whole` checks (`101` suites, `41,088` checks) catching mod-2 integer torsion, Simpson reversals (UC Berkeley 1973, Charig 1986), single broken graph links without `L²` smearing, BF16 cliffs, and interval traps. |
+| [`mathlint`](https://github.com/TheCosmicPattern/mathlint) | **Static text & notation integrity:** zero-dependency Python & `pre-commit` linter (`ML000–ML004`) catching PEP-3131 NFKC collisions, Cyrillic homographs, invisible MathML operators, Trojan Source bidi controls, SI unit-case slips (`ms` vs. `Ms`), and unreadable files. |
+| [`Rubicon`](https://github.com/TheCosmicPattern/Rubicon) | **Finite-code chart reconciliation & governance:** `40` verified `[7,4,3]`/`[8,4,4]` assertions and failing twins, explicit bit-chart map (`C4`, `128/128` words), parity-vs.-magnitude boundary (`C3`), four-tier ethics wall, and open March 2026 errata (`CHANGES.md`). |
+
+### 3. Applied Proof & Executable Literature
+
+| Repository | What it works out & current footing |
+| :--- | :--- |
+| [`dossiers`](https://github.com/TheCosmicPattern/dossiers) | **Applied handbook & demonstrator suite:** `19` zero-import standalone Python demonstrators (each verified alone in an empty temp dir), `10` head-to-head benchmarks (Casorati BBP shrinkage, `11.36`-bpw BF16 packing, `128K` `WAY`-RoPE, cographic SLAM, Bose–Fermi QEC, polarized Horn closure, Cauchy–Jacobi poles), and `139` symbol roles (`157` verified dossiers). |
+| [`notes`](https://github.com/TheCosmicPattern/notes) | **Executable engineering letters:** five standalone derivations (`D2`, `E2`, `E3`, `B1`, `B3`) compiled with `tectonic` and paired byte-for-byte with exact zero-float verifiers (`make verify`). |
+
+**Community fork:** [`riemann-masullo`](https://github.com/TheCosmicPattern/riemann-masullo) — open, multi-contributor Lean 4 formalization of A. M. Masullo's *The Music of the Primes*, tracking gaps and repairs in public (its history is its contributors').
 
 ---
 
-## One question
+**Use it and feed back in:** Fork anything useful, test it against your own problems, or open an issue where a claim or check breaks. When you build on it, please link back to the repository or commit you used and send findings, benchmarks, or corrections back in — that loop is how the workshop stays honest and sharp.
 
-For an integer split, `axioms` keeps the section and the residual: `x = s(q(x)) + r`. `exact-residuals` makes the same accounting visible in estimates and diagnostics. `prismatic-lens` splits a repeating decimal into channels whose contributions recover the period. `Rubicon` reads a codeword through its syndrome and retains the kernel part. `kernels` tracks what a finite precision or evaluation order omits. `dossiers`, `collatz`, `notes`, and `mathlint` test related distinctions on their own carriers. These are connections between specific constructions, not a claim that their proofs or unresolved questions transfer automatically.
-
-| Carrier | Repository | What a reader can run or inspect |
-| :--- | :--- | :--- |
-| **Research center** | `relational-distinction` *(private research prerelease)* | Monograph, seven companion TeX papers, exact and adversarial programs, and a Lean 4 kernel. The `2026-12-12` private snapshot has 128 audited headline Lean theorems; its classical RH coupling and start-free Collatz trajectory exhaustion remain open in their stated forms. |
-| **Estimates and diagnostics** | [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) | Python CLI, library and Lean diagnostics for integer torsion, Simpson reversals, broken graph links, BF16 cliffs, and interval traps. Use that repository's current test output for counts. |
-| **Sections and residuals** | [`axioms`](https://github.com/TheCosmicPattern/axioms) | `pure-relations` and its exact split and section-change constructions, with executable examples. |
-| **Finite precision** | [`kernels`](https://github.com/TheCosmicPattern/kernels) | Eight single-header C99 kernels for BF16, dot products, error correction, streaming and weight loading, with benchmarks and explicit failures. |
-| **Applied scenes** | [`dossiers`](https://github.com/TheCosmicPattern/dossiers) | Standalone Python demonstrators and domain dossiers; each carrier has its own assumptions and checks. |
-| **Code packing** | [`Rubicon`](https://github.com/TheCosmicPattern/Rubicon) | Verified `[7,4,3]` / `[8,4,4]` finite-code core and its syndrome charts, horizon notes and corrections. |
-
-### Focused Satellites
-- **[`collatz`](https://github.com/TheCosmicPattern/collatz)** — *When Remainders Are Retained: Structure and Descent in the $3x+1$ Process*: the manuscript and `./verify_all.sh`. Its structural statements have their own scope; the theorem graph marks the classical universal trajectory claim `UNRESOLVED`.
-- **[`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens)** — Cyclotomic digit channels (`142857`), LODA program interpreter, `[8,4,4]` $S_8$ remainder actions, and OEIS sequence discovery.
-- **[`notes`](https://github.com/TheCosmicPattern/notes)** — Applied engineering letters and exact verification notes connected to `dossiers` and `exact-residuals`.
-- **[`mathlint`](https://github.com/TheCosmicPattern/mathlint)** — Python and `pre-commit` linter for Unicode homographs, NFKC identifier collisions, invisible MathML operators, Trojan Source bidi controls, and SI unit-case slips. An undecodable file needs explicit attention, rather than being counted as scanned clean.
-- **[`riemann-masullo`](https://github.com/TheCosmicPattern/riemann-masullo)** — A fork of an open, multi-contributor Lean 4 formalization of A. M. Masullo's *The Music of the Primes*, tracking gaps and repairs in public. Its history is its contributors'.
-
----
-
-*Repository histories, release attachments, and claims have different review scopes. Check the particular commit and verifier named by a result; the private research center is not yet a public source.*
+*Repository histories, release attachments, and claims have different review scopes. Check the particular commit, `OPEN_STATEMENTS.md` / `RESULTS.md`, and verifier named by a result.*
