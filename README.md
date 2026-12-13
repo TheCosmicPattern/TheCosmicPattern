@@ -1,12 +1,13 @@
-# Minimal Packing as Scene are The Cosmic Pattern
+# Remainder as Reality
 
-Working documents everywhere amongst solid math! Help improve wherever you'd like please; new Open Issues are welcome.
+**Remainder as reality** --This is Workshop with alpha working documents (amongst some solid math and demonstrators!).
+Please help improve wherever you'd like; new Open Issues are welcome too.
 
-This open workshop —-focused on analytical accountable discovery—— treats math/relational work the way innovative creations get built in other disciplines: explore the unexplained, find common language to explain the connections, curate noteworthy and valuable reproducible findings, test its stated scope, correct drafts when a sharper distinction appears and pollinate new understandings to other initiatives. Accountability is key, but it needs to take its ordered place in tandem with attempts to discover. 
+TheCosmicPattern workshop —-focused on forgiving analytical accountable discovery—— treats math/relational work the way innovative creations get built in other disciplines. Namely, explore the unexplained, find common language to explain the connections, curate noteworthy and valuable reproducible findings, test its stated scope, correct drafts when a sharper distinction appears and pollinate new understandings to other initiatives. Accountability is key, but it needs to take its ordered place in tandem with attempts to discover. 
 
-**Relational Distinction** is the research spearhead of TheCosmicPattern workshop. Its recurring exploration is regarding what "remainder" leaves out, how that remainder can be empowered relative to the scenes it engages (when the reading changes, and which other reading retains it). 
+**Relational Distinction** is the research precipitate product of TheCosmicPattern. Its recurring exploration is regarding what "remainder" brings back to informing main activities. It also focuses on how remainder can be empowered relative to the scenes it engages (when the incident transitions, and which other reading retains it). 
 
-The other Workshop repositories each work examples of pursuing that question on different carriers: metamathematics, integers, codes, decimal periods, graphs, numerical estimates, and C99 model weights. The monograph is presently public but (like the rest) alpha; the additional repositories are usable on their own and expose their own checks while also being alpha. This is a working space, not a vainglorious attempt at claiming all answers.
+The other Workshop repositories each work examples of pursuing those implications in different scenarios: metamathematics, integers, code, geometry, decimal periods, graphs, numerical estimates, and C99 model weights. All repositories stand on their own and expose their own checks while being alpha. This is a working space, not a vainglorious attempt at claiming all answers.
 
 ## Where to start
 
