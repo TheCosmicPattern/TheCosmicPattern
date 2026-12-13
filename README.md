@@ -1,4 +1,5 @@
-**Remainder as reality** --This is Workshop with alpha working documents (amongst some solid math and demonstrators!).
+**Remainder as reality** --This is a Workshop with a scattering of working mathematics and computer science documents and demonstrators. 
+
 Please help improve wherever you'd like; new Open Issues are welcome too.
 
 TheCosmicPattern workshop —-focused on forgiving analytical accountable discovery—— treats math/relational work the way innovative creations get built in other disciplines. Namely, explore the unexplained, find common language to explain the connections, curate noteworthy and valuable reproducible findings, test its stated scope, correct drafts when a sharper distinction appears and pollinate new understandings to other initiatives. Accountability is key, but it needs to take its ordered place in tandem with attempts to discover. 
