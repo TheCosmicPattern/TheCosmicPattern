@@ -1,5 +1,8 @@
 **Remainder as reality** — An open-source workshop of working mathematics, formal verification, and systems engineering. Fork anything useful, test stated scopes, or open an [Issue](https://github.com/TheCosmicPattern/relational-distinction/issues) wherever a claim or check breaks.
 
+> **New here (no math required)?** Read the 3-minute plain-English guide ([`START_HERE.md`](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md)) or play with the live browser demos at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/)**.  
+> **Researcher or engineer?** Jump straight into the Lean 4 proofs, C99 kernels, papers, and repositories below.
+
 Every isolated reading — a floating-point average, a greedy argmax, a least-squares fit, a truncated Euler product, or an untyped `0 / None` — only works relative to what the canceling that surrounds it allows. This workshop keeps what is dropped (`estimate + offset + remainder == whole`) and test every law with executable verifiers and failing twins. This workshop treats mathematics and code as engineering, building correct drafts openly when a sharper distinction appears.
 
 **[Relational Distinction](https://github.com/TheCosmicPattern/relational-distinction)** (our research precipitate) is cross-pollinated with concrete code, C99 kernels, and applied demonstrators. This is a living working space you are welcome to join, not a claim to have all answers.
