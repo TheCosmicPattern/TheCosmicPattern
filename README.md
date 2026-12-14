@@ -1,6 +1,8 @@
 **Remainder as reality** — An open-source workshop of working mathematics, formal verification, and systems engineering. Fork anything useful, test stated scopes, or open an [Issue](https://github.com/TheCosmicPattern/relational-distinction/issues) wherever a claim or check breaks.
 
-Every isolated reading — a floating-point average, a greedy argmax, a least-squares fit, a truncated Euler product, or an untyped `0 / None` — only works by canceling what surrounds it. This workshop treats mathematics and code the way real engineering gets built: keep what was dropped (`estimate + offset + remainder == whole`), test every law with an executable verifier and a failing twin, correct drafts openly when a sharper distinction appears, and let **[Relational Distinction](https://github.com/TheCosmicPattern/relational-distinction)** (our research precipitate) cross-pollinated with concrete code, C99 kernels, and applied demonstrators. This is a living working space you are welcome to join, not a claim to have all answers.
+Every isolated reading — a floating-point average, a greedy argmax, a least-squares fit, a truncated Euler product, or an untyped `0 / None` — only works relative to what the canceling that surrounds it allows. This workshop keeps what is dropped (`estimate + offset + remainder == whole`) and test every law with executable verifiers and failing twins. This workshop treats mathematics and code as engineering, building correct drafts openly when a sharper distinction appears.
+
+**[Relational Distinction](https://github.com/TheCosmicPattern/relational-distinction)** (our research precipitate) is cross-pollinated with concrete code, C99 kernels, and applied demonstrators. This is a living working space you are welcome to join, not a claim to have all answers.
 
 ## Enter the Workshop
 
