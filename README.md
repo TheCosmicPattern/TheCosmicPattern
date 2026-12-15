@@ -1,4 +1,4 @@
-**Remainder as reality** — An open-source shop of working mathematics, formal verification, and systems engineering. Fork anything useful, test stated scopes, or open an [Issue](https://github.com/TheCosmicPattern/relational-distinction/issues) wherever a claim or check breaks.
+**Remainder as reality** — An open workshop focused on verifiable findings along with included formal verification approaches, with a systems engineering and math accountability mindset. Please get involved; forking, bringing anything useful, test stated scopes, or open an [Issue](https://github.com/TheCosmicPattern/relational-distinction/issues) wherever a claim or check breaks.
 
 > **New here (no math required)?** Read the 3-minute plain-English guide ([`START_HERE.md`](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md)) or play with the live browser demos at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/)**.  
 > **Researcher or engineer?** Jump straight into the Lean 4 proofs, C99 kernels, papers, and repositories below.
