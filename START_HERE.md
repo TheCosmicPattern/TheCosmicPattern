@@ -59,6 +59,16 @@ The instrument can change the order you see. A detector averaging the preceding 
 
 Even exact **power** can miss a contradiction. Compare the signed echoes $1/2-t$ and $|1/2-t|$. At a thermal match at $1/2$, one allows continuous motion while the other demands an instant reversal. [Which initial heats permit the recorded motion?](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-initial-heats-permit-the-recorded-motion)
 
+### Can a later return reveal the direction?
+
+[Three pulses lasting 4, 9 and 1 time units](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-can-move-inside-a-gap-in-the-signed-record) leave the support where it started. The strings still carry waves. Each returns after its own round trip. Reversing the whole release reverses every wave and preserves the heating. Reversing selected contributions can change the heat when they meet.
+
+For strings with impedances $Z_i$, the shared velocity is $\sum Z_i A_i/(D+\sum Z_i)$. At equal heat, reversing any selection preserves the heating rate exactly when the weighted incoming sum on that selection **or on its remainder** vanishes. Indeed the change in the squared numerator is minus four times the product of those sums. With impedances $1,2,3$ and arrivals $2,-1,1$, reversing the first two together leaves the numerator at $3$. Reversing just the first changes it to $-1$ and cuts the heating rate to one ninth.
+
+For any finite superposition of releases, keep the initial heat positive and the same. Temporarily fix the actual damping history. Propagation, force balance and fixed-end returns are then linear. At each instant each release contributes a weighted sum across **all** branches. A chosen reversal preserves the entire heat history exactly when the product above vanishes throughout. Necessity follows by using the common history. For sufficiency the recombined waves satisfy the heating equation with that same history.
+
+Thus **every** independent choice of signs works precisely when at most one release has a nonzero weighted sum at each instant. To see necessity, try each reversal individually. Each nonzero sum must equal the total, which is impossible for several nonzero sums. Many branches can still be active within each cancellation.
+
 ---
 
 ## 4. Invisible Text Tricks & Silent Wrapping
