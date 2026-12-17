@@ -534,9 +534,21 @@
         <div id="loadChoices"></div>
         <div id="loadFacts" aria-live="polite" style="overflow-wrap:anywhere"></div>
         <p>At scale 1 the counts at 0 and 6 are A (0,0), B (2,0), C (1,1) and D (0,2). B and D agree on every individual parity. Their vacancies differ.</p>
-        <button type="button" onclick="document.getElementById('loadK').value=2;drawLoads(2,2)">Show two explanations for the same ten loads</button>
+        <button type="button" id="showEquivalent" onclick="document.getElementById('loadK').value=2;drawLoads(2,2)">Compare B + D with C + C</button>
         <p>At place 0, B + D gives 2 + 0. C + C gives 1 + 1. The total stays at 2. One vacancy disappears and one binary carry appears. At 6 the same exchange occurs. At 3, 7, 8 and 9 the zero totals force every contributor to be vacant.</p>
         <p>Why does the total carry fall? At 1, 2, 4 and 5, adding 3 and 1 produces a carry from the units column. Adding 2 and 2 produces none from that column. Four losses outweigh the two gains. <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#where-a-vacancy-and-a-carry-give-the-same-information">What if we keep carries in every column?</a></p>
+        <div id="carryCompare" hidden>
+          <h4>Which columns changed when the totals agree?</h4>
+          <p>Multiply each load in B, C and D by the same amount. Keep the people in place. Each row counts the carries leaving one digit column across all ten addresses.</p>
+          <label>Base <output id="columnBaseOut"></output>
+            <input id="columnBase" type="range" min="2" max="16" value="2" oninput="drawCarryComparison()">
+          </label>
+          <label>Multiplier <output id="columnUnitOut"></output>
+            <input id="columnUnit" type="range" min="1" max="128" value="53" oninput="drawCarryComparison()">
+          </label>
+          <div id="columnReport" aria-live="polite"></div>
+          <p>Try base 2 with multipliers 1, 3 and 53. Then try base 10 with multiplier 1. <a href="https://github.com/TheCosmicPattern/dossiers/blob/215224621ac1a802fc0cd6321a8616aa2c68ff24/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#when-changing-the-unit-reverses-a-carry">Why the sign can reverse at any base</a></p>
+        </div>
         <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-vacancies-are-forced-together">Derive every possible population</a></p>
         </details>
         <h3>When a schedule is supplied</h3>
@@ -679,10 +691,53 @@
       button.textContent=flip?'Switch to A':'Switch to C';
     }
 
+    function carryComparison(base,unit){
+      const populations=populationFamilies(1);
+      function add(names){
+        const inputs=names.map(name=>populations.find(p=>p.ways.includes(name)).loads.map(n=>n*unit));
+        const out=[];
+        let into=Array(10).fill(0);
+        while(into.some(Boolean)||inputs.some(row=>row.some(Boolean))){
+          into=into.map((c,i)=>Math.floor((c+inputs.reduce((s,row)=>s+row[i]%base,0))/base));
+          out.push(into);
+          for(const row of inputs)row.forEach((v,i)=>row[i]=Math.floor(v/base));
+        }
+        return out;
+      }
+      const bd=add(['B','D']),cc=add(['C','C']);
+      const sum=row=>row.reduce((a,b)=>a+b,0);
+      return bd.map((row,i)=>({width:base**(i+1),bd:sum(row),cc:sum(cc[i]),
+        changes:row.map((n,j)=>n-cc[i][j])}));
+    }
+
+    function drawCarryComparison(){
+      const el=id=>document.getElementById(id);
+      const base=+el('columnBase').value,unit=+el('columnUnit').value;
+      el('columnBaseOut').textContent=base;
+      el('columnUnitOut').textContent=unit;
+      const rows=carryComparison(base,unit), signed=n=>n>0?'+'+n:String(n).replace('-','−');
+      const changed=rows.filter(r=>r.changes.some(Boolean)).length;
+      const total=key=>rows.reduce((s,r)=>s+r[key],0),bd=total('bd'),cc=total('cc');
+      const example=rows.find(r=>r.changes.some(Boolean))||rows[0];
+      const message=bd!==cc?'The total distinguishes these assignments.':
+        changed?'Equal totals. The changes cancel across columns.':'Even the carries at each address agree.';
+      el('columnReport').innerHTML='<p><strong>'+message+'</strong> '+changed+' of '+rows.length+
+        ' columns differ.</p><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums">'+
+        '<thead><tr><th>Width</th><th>B + D</th><th>C + C</th><th>Change</th></tr></thead><tbody>'+
+        rows.map(r=>'<tr><th scope="row">'+r.width+'</th><td>'+r.bd+'</td><td>'+r.cc+
+          '</td><td style="font-weight:'+(r.bd===r.cc?400:700)+'">'+signed(r.bd-r.cc)+'</td></tr>').join('')+
+        '</tbody><tfoot><tr><th scope="row">Total</th><td>'+bd+'</td><td>'+cc+'</td><td>'+
+        signed(bd-cc)+'</td></tr></tfoot></table><p>Change means B + D minus C + C. At width '+
+        example.width+' the changes at places 0 through 9 are<br><code>'+
+        example.changes.map(signed).join(' ')+'</code>.</p>';
+    }
+
     function drawLoads(a=0,b=0){
       const el=id=>document.getElementById(id), k=+el('loadK').value;
       const rows=populationFamilies(k), label=x=>'('+x[0]+', '+x[6]+')';
       const selected=rows.find(({loads:x})=>x[0]===a&&x[6]===b);
+      el('carryCompare').hidden=!(k===2&&a===2&&b===2);
+      if(!el('carryCompare').hidden)drawCarryComparison();
       el('loadScale').textContent=k;
       const choices=el('loadChoices');
       if(choices.dataset.k!==String(k)){
@@ -978,6 +1033,14 @@
     drawReductions();
     drawPolarity();
     drawLoads();
+    function openCarryExample(){
+      if(location.hash!=='#carryCompare')return;
+      document.getElementById('loadProof').open=true;
+      document.getElementById('showEquivalent').click();
+      document.getElementById('carryCompare').scrollIntoView();
+    }
+    window.addEventListener('hashchange',openCarryExample);
+    openCarryExample();
   </script>
 </body>
 </html>
