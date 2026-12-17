@@ -69,6 +69,12 @@ For any finite superposition of releases, keep the initial heat positive and the
 
 Thus **every** independent choice of signs works precisely when at most one release has a nonzero weighted sum at each instant. To see necessity, try each reversal individually. Each nonzero sum must equal the total, which is impossible for several nonzero sums. Many branches can still be active within each cancellation.
 
+**Can the heat agree again?** Write $d=D/\sum Z_i$ and let $A,B$ be the impedance-weighted means of the incoming and outgoing waves. Since $A=(1+d)V$, $B=(1-d)V$ and $\dot d=dV^2$, differentiation gives
+
+$$\frac{d}{dt}\left(\log d+\frac{d^2}{2}\pm2d\right)=(1\pm d)^2 V^2.$$
+
+Both functions of positive $d$ are strictly increasing. With common initial heat and impedances, equal final heat is equivalent to equal integrals of $A^2$, and equally to equal integrals of $B^2$. Take $A=t^2(1-t)$ or $t(1-t)^2$ on the unit interval. Halfway through, the accumulated squares are $29/13440$ and $99/13440$. By the end both reach $1/105$. Both supports finish at rest. The same heat and velocity at that instant leave the intervening motion open.
+
 ---
 
 ## 4. Invisible Text Tricks & Silent Wrapping
