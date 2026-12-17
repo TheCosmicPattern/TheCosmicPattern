@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TheCosmicPattern — What Gets Thrown Away Matters</title>
-  <meta name="description" content="Interactive, plain-English demos of how summaries, local checks, and untyped buckets hide reality — and what happens when you keep the remainder." />
+  <title>TheCosmicPattern · What can change while a measurement stays the same?</title>
+  <meta name="description" content="Explore echoes on a moving string, joint prediction, changing case mixes, arithmetic carries and text distinctions." />
   <style>
     :root {
       --bg: #0d1117;
@@ -340,7 +340,7 @@
 
     <!-- DEMO 1: SIMPSON REVERSAL -->
     <section class="card" id="simpson">
-      <h2>1. The Summary That Reverses Reality</h2>
+      <h2>1. How can both programs come out ahead?</h2>
       <p class="subtitle">
         Program B beats Program A in <strong>Easy Cases</strong> (90% vs. 85%) <em>and</em> beats Program A in <strong>Hard Cases</strong> (55% vs. 50%).
         Drag how many easy vs. hard cases each program handled — and watch the combined average flip upside down.
@@ -355,14 +355,14 @@
         <div class="panel">
           <div class="slider-group">
             <div class="slider-label">
-              <span><strong>Program A</strong> — Easy Cases Share</span>
+              <label for="aEasy">A · Easy cases</label>
               <span id="aShareVal">80% Easy / 20% Hard</span>
             </div>
             <input type="range" id="aEasy" min="5" max="95" value="80" oninput="updateSimpson()" />
           </div>
           <div class="slider-group" style="margin-bottom:0;">
             <div class="slider-label">
-              <span><strong>Program B</strong> — Easy Cases Share</span>
+              <label for="bEasy">B · Easy cases</label>
               <span id="bShareVal">20% Easy / 80% Hard</span>
             </div>
             <input type="range" id="bEasy" min="5" max="95" value="20" oninput="updateSimpson()" />
@@ -391,7 +391,7 @@
         </div>
         <div class="metric">
           <div class="k">Combined Headline</div>
-          <div class="v" id="simpsonWinner">A leads +16.0%</div>
+          <div class="v" id="simpsonWinner">A by 16.00 points</div>
           <span class="badge bad" id="simpsonBadge">REVERSAL ACTIVE</span>
         </div>
       </div>
@@ -559,8 +559,7 @@
     <section class="card" id="twins">
       <h2>3. Invisible Twins &amp; Collapsed Buckets</h2>
       <p class="subtitle">
-        Two ways software silently corrupts meaning: look-alike characters that hide behind identical pixels (<code>mathlint</code>),
-        and untyped buckets that treat <code>False</code> and <code>0</code> as the same thing (<code>axioms</code>).
+        Which characters have the same normalized spelling? Which keys overwrite one another? Compare the original values with the rule used to identify them.
       </p>
 
       <div class="panel" style="margin-bottom:1rem;">
@@ -569,16 +568,17 @@
           <button class="primary" onclick="setHomograph('math', 'm\u0430th')">Cyrillic 'а' Spoof ("math" vs "mаth")</button>
           <button onclick="setHomograph('hello', 'he\u200bllo')">Zero-Width Space ("hello" vs "he&#8203;llo")</button>
           <button onclick="setHomograph('clean', 'clean')">Identical Clean Text</button>
+          <button onclick="setHomograph('K', 'K')">Kelvin sign and K</button>
         </div>
 
         <div class="text-compare">
           <div>
-            <label style="font-size:0.8rem; color:var(--muted);">Text 1</label>
+            <label for="txt1" style="font-size:0.8rem; color:var(--muted);">Text 1</label>
             <input type="text" id="txt1" value="math" oninput="updateHomograph()" />
             <div class="char-strip" id="strip1"></div>
           </div>
           <div>
-            <label style="font-size:0.8rem; color:var(--muted);">Text 2</label>
+            <label for="txt2" style="font-size:0.8rem; color:var(--muted);">Text 2</label>
             <input type="text" id="txt2" value="m&#1072;th" oninput="updateHomograph()" />
             <div class="char-strip" id="strip2"></div>
           </div>
@@ -591,7 +591,7 @@
         <div class="btn-row">
           <button onclick="addBucketItem('bool', 'False', 'flag_off')">+ Insert False ("flag_off")</button>
           <button onclick="addBucketItem('int', '0', 'count_zero')">+ Insert 0 ("count_zero")</button>
-          <button onclick="addBucketItem('str', '\"\"', 'empty_text')">+ Insert "" ("empty_text")</button>
+          <button onclick="addBucketItem('str', '&quot;&quot;', 'empty_text')">+ Insert "" ("empty_text")</button>
           <button onclick="addBucketItem('void', 'MISSING', 'not_collected')">+ Insert MISSING ("not_collected")</button>
           <button onclick="resetBuckets()">Reset</button>
         </div>
@@ -860,42 +860,29 @@
       document.getElementById('aShareVal').textContent = `${aE}% Easy / ${aH}% Hard`;
       document.getElementById('bShareVal').textContent = `${bE}% Easy / ${bH}% Hard`;
 
-      const aEasyHits = aE * 0.85;
-      const aHardHits = aH * 0.50;
+      const aEasyHits = aE * 85;
+      const aHardHits = aH * 50;
       const aTot = aEasyHits + aHardHits;
 
-      const bEasyHits = bE * 0.90;
-      const bHardHits = bH * 0.55;
+      const bEasyHits = bE * 90;
+      const bHardHits = bH * 55;
       const bTot = bEasyHits + bHardHits;
 
-      document.getElementById('aTotal').textContent = aTot.toFixed(1) + '%';
-      document.getElementById('bTotal').textContent = bTot.toFixed(1) + '%';
-      document.getElementById('aBreakdown').textContent = `${aEasyHits.toFixed(1)} easy + ${aHardHits.toFixed(1)} hard`;
-      document.getElementById('bBreakdown').textContent = `${bEasyHits.toFixed(1)} easy + ${bHardHits.toFixed(1)} hard`;
+      document.getElementById('aTotal').textContent = (aTot / 100).toFixed(2) + '%';
+      document.getElementById('bTotal').textContent = (bTot / 100).toFixed(2) + '%';
+      document.getElementById('aBreakdown').textContent = `${(aEasyHits / 100).toFixed(2)} easy + ${(aHardHits / 100).toFixed(2)} hard`;
+      document.getElementById('bBreakdown').textContent = `${(bEasyHits / 100).toFixed(2)} easy + ${(bHardHits / 100).toFixed(2)} hard`;
 
       const diff = aTot - bTot;
-      const winEl = document.getElementById('simpsonWinner');
-      const badgeEl = document.getElementById('simpsonBadge');
-      const expEl = document.getElementById('simpsonExplain');
-
-      if (diff > 0.05) {
-        winEl.textContent = `A leads +${diff.toFixed(1)}%`;
-        badgeEl.className = 'badge bad';
-        badgeEl.textContent = 'REVERSAL ACTIVE';
-        expEl.className = 'banner bad';
-        expEl.innerHTML =
-          `<strong>Reversal detected:</strong> Program B wins <em>both</em> categories (+5% on Easy, +5% on Hard), ` +
-          `yet the rolled-up average hands victory to Program A by <strong>+${diff.toFixed(1)}%</strong> ` +
-          `purely because the summary dropped the case-mix difference (${aE}% vs ${bE}% Easy).`;
-      } else {
-        winEl.textContent = `B leads +${Math.abs(diff).toFixed(1)}%`;
-        badgeEl.className = 'badge ok';
-        badgeEl.textContent = 'ALIGNED';
-        expEl.className = 'banner ok';
-        expEl.innerHTML =
-          `<strong>No reversal:</strong> Here the combined total agrees with every subgroup — Program B leads by ` +
-          `<strong>+${Math.abs(diff).toFixed(1)}%</strong>. Try sliding Program A's Easy share high and Program B's low to watch the headline flip.`;
-      }
+      const gap = (Math.abs(diff) / 100).toFixed(2);
+      const badge = document.getElementById('simpsonBadge');
+      const explain = document.getElementById('simpsonExplain');
+      document.getElementById('simpsonWinner').textContent = diff ?
+        (diff > 0 ? 'A' : 'B') + ' by ' + gap + ' points' : 'Tie';
+      badge.className = 'badge ' + (diff > 0 ? 'bad' : 'ok');
+      badge.textContent = diff > 0 ? 'REVERSAL ACTIVE' : diff ? 'ALIGNED' : 'TIE';
+      explain.className = 'banner ' + (diff > 0 ? 'bad' : 'ok');
+      explain.textContent = 'B leads by five percentage points in each category. The overall rates use each program’s own case mix. Give them the same mix to compare them on equal terms.';
     }
 
     // --- DEMO 2: 3-WAY FRUSTRATION ---
@@ -971,7 +958,7 @@
       for (const ch of Array.from(str)) {
         const cp = ch.codePointAt(0);
         const hex = 'U+' + cp.toString(16).toUpperCase().padStart(4, '0');
-        const isSuspect = cp > 127 || cp < 32;
+        const isSuspect = cp >= 127 || cp < 32;
         if (isSuspect) suspects++;
         const display = (cp === 0x200B || cp === 0x200C || cp === 0x200D || cp === 0xFEFF) ? '[ZW]' : (cp < 32 ? '[CTL]' : ch);
         const box = document.createElement('div');
@@ -996,11 +983,11 @@
         banner.className = 'banner bad';
         banner.innerHTML =
           `<strong>Not equal (<code>Text 1 !== Text 2</code>):</strong> ` +
-          `Red boxes flag non-ASCII or invisible characters (${n1 + n2} flagged). ` +
-          `That is what <code>mathlint</code> catches before hidden characters break code, math, or links.`;
+          `The display highlights characters outside printable ASCII (${n1 + n2} highlighted). ` +
+          `Unicode normalization (NFKC) gives ` + (s1.normalize('NFKC') === s2.normalize('NFKC') ? 'the same spelling.' : 'different spellings.');
       } else {
         banner.className = 'banner bad';
-        banner.innerHTML = `<strong>Hidden characters present:</strong> Both strings match, but contain ${n1} non-ASCII or invisible codepoint(s).`;
+        banner.innerHTML = `<strong>Outside printable ASCII.</strong> Both strings match, with ${n1} highlighted character(s) each.`;
       }
     }
 
