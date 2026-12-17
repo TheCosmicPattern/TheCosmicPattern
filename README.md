@@ -8,6 +8,8 @@ This is an **open workshop focused on verifiable findings and formal verificatio
 
 > **New here?** Start with the [plain-English guide](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md) or the [interactive demos](https://thecosmicpattern.github.io/TheCosmicPattern/). **Working on a specific problem?** Follow the result and its direct evidence below.
 
+[**Can a moving string leave no echo?**](https://thecosmicpattern.github.io/TheCosmicPattern/#string) Change the support. Two dampers return equal power at every instant while their ends finish the crossing displaced in opposite directions. [Recover the initial shape and velocity](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-string-is-already-moving).
+
 ## What you can do with it
 
 | Repository | Consequence and direct route |

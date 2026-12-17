@@ -54,6 +54,8 @@ Local checks only see slices. Keeping the full relational scene shows where the 
 
 ## 3. Why `No`, `Zero`, and `Missing` Are Not the Same Thing
 
+[Send a pulse along a string](https://thecosmicpattern.github.io/TheCosmicPattern/#string). The force at the left end stays zero as the pulse travels away. A fixed far end sends the pulse back. A matched damper absorbs it. In the latter case even a perfect record at the left end agrees with a string at rest. The far end moved. [Which observations distinguish the releases?](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#can-the-return-distinguish-motion)
+
 In many programming languages, databases, and spreadsheets, `False` and `0` are treated as equal — and missing answers are quietly filled in with `0` or blank text.
 
 - Did **0 people** report a problem, or did **nobody collect data**?

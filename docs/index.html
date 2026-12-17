@@ -351,30 +351,20 @@
   <div class="wrap">
     <header class="hero">
       <div class="eyebrow">TheCosmicPattern · Interactive Playground</div>
-      <h1>What Gets Thrown Away Matters</h1>
+      <h1>What can change while a measurement stays the same?</h1>
       <p class="lead">
-        Most numbers in the wild — a budget total, an average, a pairwise check, a yes/no bucket —
-        only look clean because they quietly dropped the context around them.
-        Play with three live examples below. No math background or installs needed.
+        Change a support on a vibrating string, rearrange gaps in a circle or vary the mix of cases behind an average. Follow the effect through each experiment.
       </p>
-      <div class="formula-pill">whole = summary + shift + remainder</div>
-
-      <div class="door-bar">
-        <div class="door">
-          <strong>Door 1 · Plain English (You are here)</strong>
-          <span>Try the 3 live demos below, or read the 3-minute <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">START_HERE.md</a> guide.</span>
-        </div>
-        <div class="door">
-          <strong>Door 2 · Proofs, Code &amp; Kernels</strong>
-          <span>Jump straight to the <a href="https://github.com/TheCosmicPattern">GitHub workshop</a> (Lean 4 theorems, C99 kernels, <code>mathlint</code>, and papers).</span>
-        </div>
-      </div>
+      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">Read the guide</a> ·
+      <a href="https://github.com/TheCosmicPattern">Visit the workshop</a>
     </header>
 
     <nav class="toc">
-      <a href="#simpson">1. The Summary That Lies</a>
-      <a href="#trio">2. Every Pair Passes, Trio Breaks</a>
-      <a href="#twins">3. Fake Twins &amp; False Binaries</a>
+      <a href="#string">A moving string</a>
+      <a href="#allReductions">Gaps and remainders</a>
+      <a href="#simpson">When averages reverse</a>
+      <a href="#trio">Joint signals</a>
+      <a href="#twins">Text and labels</a>
     </nav>
 
     <!-- DEMO 1: SIMPSON REVERSAL -->
@@ -561,6 +551,29 @@
       <p>Each of three residues modulo five has two possible lifts to the ten places. One is odd and the other even. The parity totals leave three ways to distribute those choices. The row without neighbouring gaps is the one from division. Moving the starting place changes neither that fact nor the agreement of the coarser counts.</p>
       <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#all-the-starts-at-once">How the exclusions locate each digit</a> ·
         <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#what-survives-every-proper-subdivision">The proof for any width</a></p>
+    </section>
+
+    <section class="card" id="string">
+      <h2>Can a moving string leave no echo?</h2>
+      <p>A pulse travels to the right. The fixed left end feels no force for the entire first crossing. Change what the pulse meets on the right.</p>
+      <label for="waveEnd">Right support</label>
+      <select id="waveEnd" onchange="drawString()" style="font:inherit;max-width:100%;padding:.35rem;background:var(--surface-2);color:var(--text);border:1px solid var(--muted);border-radius:6px">
+        <option value="fixed">Fixed</option>
+        <option value="matched" selected>Matched damper</option>
+        <option value="free">Free</option>
+        <option value="rise">Increasing damping</option>
+        <option value="fall">Decreasing damping</option>
+      </select>
+      <div style="max-width:36rem;margin:1rem auto">
+        <svg id="wavePlot" viewBox="0 0 360 269" role="img" aria-label="Signed traces on a common scale. Up is positive." aria-describedby="waveFacts" style="display:block;width:100%"></svg>
+        <div id="waveFacts" aria-live="polite"></div>
+      </div>
+      <details>
+        <summary>How can opposite motions return equal power?</summary>
+        <p>Use unit length, wave speed and impedance. The release has shape h(p) = p²(1 − p)³ and velocity −h′(p). At fraction s of the crossing the incoming wave is A = −2h′(1 − s). The right end moves at (A + B)/2 and sends B back to the left, where the force one crossing later equals B.</p>
+        <p>For damping D, B = kA with k = (1 − D)/(1 + D). Increasing D from ⅓ to 3 along the law k = ½ − s gives the opposite echo to k = s − ½. Both return power B²/4 at every instant. Integrating velocity gives opposite shifts because A changes sign at ⅗, after the damper passes through a match at ½.</p>
+      </details>
+      <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-string-is-already-moving">Recover the release from measurements</a> · <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#can-the-return-distinguish-motion">What information must survive?</a></p>
     </section>
 
     <!-- DEMO 3: FAKE TWINS & FALSE BINARIES -->
@@ -773,6 +786,40 @@
           way+' · vacant at 0 in '+selected.vacancies[i]+' of '+k+
           ' · units carries across all places '+selected.carries[i]).join('<br>')+'</p>';
     }
+
+    function stringSample(mode,s){
+      const k = {fixed:-1, matched:0, free:1, rise:0.5-s, fall:s-0.5}[mode];
+      const a = 2*s*s*(1-s)*(3-5*s);
+      return [a, (1+k)*a/2, k*a];
+    }
+
+    function drawString(){
+      const mode = document.getElementById('waveEnd').value;
+      const colors = ['#79c0ff','#7ee2bd','#ffc177'];
+      const labels = ['Incoming wave at right · first crossing','Right end velocity · first crossing','Force at left · next crossing'];
+      let plot = '';
+      labels.forEach((label,i)=>{
+        const y = 48+82*i;
+        const points = Array.from({length:161},(_,j)=>{
+          const s = j/160;
+          return (20+320*s)+','+(y-96*stringSample(mode,s)[i]).toFixed(3);
+        });
+        plot += '<text x="16" y="'+(y-32)+'" font-size="13" fill="'+colors[i]+'">'+label+'</text>'+
+          '<path d="M20 '+y+'h320 M180 '+(y-25)+'v50 M212 '+(y-25)+'v50" stroke="#657589" stroke-dasharray="3 4"/>'+
+          '<polyline points="'+points.join(' ')+'" fill="none" stroke="'+colors[i]+'" stroke-width="2.4"/>';
+      });
+      document.getElementById('wavePlot').innerHTML = plot+
+        '<g text-anchor="middle" font-size="13" fill="currentColor"><text x="20" y="256">0</text><text x="180" y="256">½</text><text x="212" y="256">⅗</text><text x="340" y="256">1</text></g>';
+      const facts = {
+        fixed:'The support stays still. The force reverses the incoming sign and all the energy returns.',
+        free:'The end moves with the incoming wave. The force keeps its sign and all the energy returns.',
+        matched:'The end moves at half the incoming amplitude. All the energy goes into the damper. The left end feels no echo, just as if nothing had moved.',
+        rise:'The right end finishes 1/60 above its start. The echo changes sign at ½ and ⅗. It returns 7/88 of the incident energy.',
+        fall:'The right end finishes 1/60 below its start. Every echo value reverses compared with increasing damping. The same 7/88 of the energy returns.'
+      };
+      document.getElementById('waveFacts').textContent = facts[mode];
+    }
+    if(document.getElementById('waveEnd')?.value) drawString();
 
     function drawReductions(){
       const start=+document.getElementById('gapStart').value;
