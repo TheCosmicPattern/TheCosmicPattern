@@ -53,7 +53,11 @@ $$D(t)=\exp\left(\int_0^t V(s)^2\,ds\right),\qquad A=(1+D)V,\qquad B=(1-D)V.$$
 
 This supplies the incoming wave $A$ and echo $B$ together. The heating rate is $DV^2$. Every derivative of $V$ vanishes at zero because the exponential decays faster than every power of $t$. The product rule gives the same result for both waves. At **every positive time** the damping $D$ exceeds one, so the echo is negative. Even all derivatives at one instant agree with rest. No positive interval of the exact echo does.
 
-The polynomial calculation can stop at its degree. Smoothness alone gives no such stopping rule. A detector with finite sensitivity also needs an error bound and a duration.
+The polynomial calculation can stop at its degree. Smoothness alone gives no such stopping rule. What can a detector distinguish over $[0,T]$? Here $|B|$ increases. If errors can vary freely within $\pm\epsilon$, motion and rest have disjoint records exactly when $|B(T)|>2\epsilon$. Otherwise the record $B/2$ fits both. With only an unknown constant offset, subtracting the initial reading exposes motion at every positive time.
+
+The instrument can change the order you see. A detector averaging the preceding $w$ seconds, quiet before release, reports $\int_0^t B(s)\,ds/w$ for $0<t<w$. In the pulse experiment $B(t)\sim-27t^7/5$, so the detector starts at $-27t^8/(40w)$. For the smooth example it still starts flat to every order. Apply the error test to the actual detector output.
+
+Even exact **power** can miss a contradiction. Compare the signed echoes $1/2-t$ and $|1/2-t|$. At a thermal match at $1/2$, one allows continuous motion while the other demands an instant reversal. [Which initial heats permit the recorded motion?](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-initial-heats-permit-the-recorded-motion)
 
 ---
 
