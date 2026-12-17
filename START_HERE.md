@@ -75,6 +75,10 @@ $$\frac{d}{dt}\left(\log d+\frac{d^2}{2}\pm2d\right)=(1\pm d)^2 V^2.$$
 
 Both functions of positive $d$ are strictly increasing. With common initial heat and impedances, equal final heat is equivalent to equal integrals of $A^2$, and equally to equal integrals of $B^2$. Take $A=t^2(1-t)$ or $t(1-t)^2$ on the unit interval. Halfway through, the accumulated squares are $29/13440$ and $99/13440$. By the end both reach $1/105$. Both supports finish at rest. The same heat and velocity at that instant leave the intervening motion open.
 
+**The final positions differ.** Start together at $d=1$. Write $z=d-1$ and $w(t)=\frac14\int_0^t A^2$. The incoming identity gives $4(w-z)=\int_0^z s^2/(1+s)\,ds$, so $0\le w-z\le w^3/12$ and $w\le1/420$. Replacing $1/(2+z)$ by $1/2-w/4+w^2/8$ costs at most $w^3/48$ for changing $z$ to $w$ and $w^3/16$ for truncation.
+
+Integrating $A(1/2-w/4+w^2/8)$ for the first wave minus the second gives $839/279417600$. Each wave has integral $1/12$, so the error in the difference is at most $1/(72\cdot420^3)$. The first support travels over three millionths of a length unit farther. The time at which the energy arrives matters even after the heat agrees.
+
 ---
 
 ## 4. Invisible Text Tricks & Silent Wrapping
