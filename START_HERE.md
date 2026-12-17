@@ -1,26 +1,14 @@
-# Start Here — What Gets Thrown Away Matters
-
-*A 3-minute plain-English guide to TheCosmicPattern. No calculus, no coding, and no jargon required.*
+# What can change while a measurement stays the same?
 
 > **Prefer to click around instead of reading?** Try the live browser demos at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/)**.
 
 ---
 
-## The One Core Idea
-
-Almost every number you see in daily life — a budget total, a class average, an approval rating, a search ranking, a medical headline — looks neat and decisive for one reason: **it quietly threw away the context around it to fit into a single number.**
-
-Sometimes what gets thrown away is harmless noise. Often, it is the whole story.
-
-This workshop is built around one habit: **keep what gets dropped.** Whenever you summarize, round, compress, or group something, keep the exact receipt:
-
-$$\text{whole} \;=\; \text{summary} \;+\; \text{shift} \;+\; \text{remainder}$$
-
-When you keep the remainder instead of erasing it, a surprising number of paradoxes, silent bugs, and false arguments fall apart immediately. Here are four everyday examples.
+Zero unexplained variance means perfect prediction. Zero force at one end of a string can accompany motion across its whole length. In each experiment, ask what else could give the same observation and what would distinguish those possibilities.
 
 ---
 
-## 1. The Summary That Reverses Reality
+## 1. How can both programs come out ahead?
 
 Imagine comparing two programs — **Program A** and **Program B** — across two groups: *Easy Cases* and *Hard Cases*.
 
@@ -29,24 +17,17 @@ Imagine comparing two programs — **Program A** and **Program B** — across tw
 
 So Program B is better in **every single category**. Yet if Program A mostly handled Easy Cases and Program B mostly handled Hard Cases, the **combined overall average** can show Program A winning (**78%** vs. **62%**).
 
-Nothing was miscalculated. The combined average silently threw away *how the cases were split* (known in statistics as **Simpson's paradox**). Once you keep the itemized breakdown alongside the total — the same way an itemized tax receipt shows where money actually went instead of one flat lump sum — the illusion vanishes.
+For 100 cases each, A handles 80 easy and 20 hard cases, recording 68 + 10 successes. B handles 20 easy and 80 hard cases, recording 18 + 44. Give both programs the same mix and B leads by five percentage points for every mix. This reversal is called **Simpson’s paradox**.
 
 **Try it live:** Slide the group sizes in Demo 1 at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/#simpson)**.
 
 ---
 
-## 2. Every Pair Works, Yet the Whole Breaks
+## 2. Can all four signals coexist?
 
-Picture playing chess while standing *inside* a life-size chessboard with no bird's-eye view. Every move around you looks reasonable from where you are standing — yet the board as a whole is already lost.
+Three standardized signals have mutual correlation −0.20. A proposed target T has the same positive correlation with each. If its square is 0.256, any two signals leave 9/25 of T’s variance unexplained. Together the three would leave −7/25. A squared error cannot be negative. The three signals themselves are compatible.
 
-The same thing happens with data, schedules, and social dynamics:
-- Pair **(A, B)** is completely compatible.
-- Pair **(B, C)** is completely compatible.
-- Pair **(A, C)** is completely compatible.
-
-You might assume that checking every pair is enough to guarantee the trio **(A, B, C)** works together. **It isn't.** In exact math, there are simple 3-way systems where every 2-way check passes with room to spare (`+9/25 > 0`), while the full 3-way system is strictly impossible (`-7/25 < 0`).
-
-Local checks only see slices. Keeping the full relational scene shows where the 3-way tension actually lives.
+Choose **Exact prediction** to change the square to 0.200. Any two now leave half the variance. All three leave exactly zero. T is a scaled sum of the signals.
 
 **Try it live:** Drag the correlation slider in Demo 2 at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/#trio)**.
 
@@ -62,7 +43,7 @@ In many programming languages, databases, and spreadsheets, `False` and `0` are 
 - Did someone answer **No (`False`)**, or did they leave the question **blank**?
 - In Python, `{False: "flag_off", 0: "count_zero"}` silently erases one of the two entries and leaves you with a 1-item table.
 
-Collapsing distinct kinds of absence into one generic `0` creates false binaries everywhere — in surveys, software, and math. Keeping the **type** attached to every value keeps `False`, `0`, `empty`, and `not applicable` strictly separate.
+Keep the question, the conditions and whether a measurement took place. A type label alone cannot distinguish two genuine readings of zero. On the string, [allow the damper to heat up](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-motion-itself-changes-the-damping) and that same motion can break the silence.
 
 ---
 

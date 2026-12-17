@@ -74,35 +74,6 @@
       margin: 0 0 1.25rem;
     }
 
-    .formula-pill {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 0.92rem;
-      padding: 0.4rem 0.75rem;
-      background: var(--accent-soft);
-      border: 1px solid rgba(88, 166, 255, 0.35);
-      border-radius: 999px;
-      color: var(--text);
-      margin-bottom: 1.25rem;
-    }
-
-    .door-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 0.85rem;
-      margin-top: 1rem;
-    }
-
-    .door {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.95rem 1.1rem;
-    }
-
-    .door strong { display: block; margin-bottom: 0.2rem; }
-    .door span { font-size: 0.9rem; color: var(--muted); }
-
     nav.toc {
       display: flex;
       flex-wrap: wrap;
@@ -430,14 +401,15 @@
 
     <!-- DEMO 2: 3-WAY FRUSTRATION -->
     <section class="card" id="trio">
-      <h2>2. Every Pair Works, Yet the Whole Breaks</h2>
+      <h2>2. Can the same target fit all three signals?</h2>
       <p class="subtitle">
-        Checking every pair <code>(A,B)</code>, <code>(B,C)</code>, and <code>(A,C)</code> is like standing inside a giant chessboard with no bird's-eye view.
-        At the exact witness <code>&rho; = -0.20</code>, <code>v₀² = 0.256</code> (from <code>F1_16_LIES.md</code>), every 2-way check passes while the 3-way system is strictly impossible.
+        Standardized signals A, B and C have common correlation ρ. A proposed signal T has the same positive correlation with each. Its square is v₀².
+        Each edge tests T with the two signals it joins. The middle tests T with all three. The numbers give the fraction of variance left unexplained. Zero means exact prediction. A negative value is impossible.
       </p>
 
       <div class="btn-row">
-        <button class="primary" onclick="setTrioPreset(-0.20, 0.256)">Exact Frustration Witness (&rho; = -1/5)</button>
+        <button class="primary" onclick="setTrioPreset(-0.20, 0.256)">Impossible together</button>
+        <button onclick="setTrioPreset(-0.20, 0.200)">Exact prediction</button>
         <button onclick="setTrioPreset(0.10, 0.256)">Globally Consistent (&rho; = +0.10)</button>
       </div>
 
@@ -445,7 +417,7 @@
         <div class="panel">
           <div class="slider-group">
             <div class="slider-label">
-              <span>Pairwise Correlation (<code>&rho;</code>)</span>
+              <label for="rhoSlider">Sensor correlation (<code>&rho;</code>)</label>
               <span id="rhoVal">-0.20</span>
             </div>
             <input type="range" id="rhoSlider" min="-0.45" max="0.50" step="0.01" value="-0.20" oninput="updateTrio()" />
@@ -453,15 +425,15 @@
 
           <div class="slider-group">
             <div class="slider-label">
-              <span>Target Coupling (<code>v₀²</code>)</span>
+              <label for="v0Slider">Squared target correlation (<code>v₀²</code>)</label>
               <span id="v0Val">0.256</span>
             </div>
             <input type="range" id="v0Slider" min="0.05" max="0.45" step="0.002" value="0.256" oninput="updateTrio()" />
           </div>
 
           <div style="font-family:var(--mono); font-size:0.86rem; margin-top:0.75rem;">
-            2-way Schur residual: <strong id="schur2Text">+0.360</strong> <span id="schur2Badge" class="badge ok">PASS</span><br />
-            3-way Schur residual: <strong id="schur3Text">-0.280</strong> <span id="schur3Badge" class="badge bad">FAIL</span>
+            T with any two: <strong id="schur2Text">+0.360</strong> <span id="schur2Badge" class="badge ok">PASS</span><br />
+            T with all three: <strong id="schur3Text">-0.280</strong> <span id="schur3Badge" class="badge bad">FAIL</span>
           </div>
         </div>
 
@@ -573,6 +545,7 @@
         <p>Use unit length, wave speed and impedance. The release has shape h(p) = p²(1 − p)³ and velocity −h′(p). At fraction s of the crossing the incoming wave is A = −2h′(1 − s). The right end moves at (A + B)/2 and sends B back to the left, where the force one crossing later equals B.</p>
         <p>For damping D, B = kA with k = (1 − D)/(1 + D). Increasing D from ⅓ to 3 along the law k = ½ − s gives the opposite echo to k = s − ½. Both return power B²/4 at every instant. Integrating velocity gives opposite shifts because A changes sign at ⅗, after the damper passes through a match at ½.</p>
       </details>
+      <p>The matched setting holds damping constant. <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-motion-itself-changes-the-damping">Let the heat change the damping</a> and this same motion produces an echo.</p>
       <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-string-is-already-moving">Recover the release from measurements</a> · <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#can-the-return-distinguish-motion">What information must survive?</a></p>
     </section>
 
@@ -919,8 +892,12 @@
       document.getElementById('rhoVal').textContent = (rho >= 0 ? '+' : '') + rho.toFixed(2);
       document.getElementById('v0Val').textContent = v0.toFixed(3);
 
-      const s2 = 1 - (2 * v0) / (1 + rho);
-      const s3 = 1 - (3 * v0) / (1 + 2 * rho);
+      // Use exact integer slider ticks for the sign. Both denominators are positive.
+      const r = Math.round(100 * rho), v = Math.round(1000 * v0);
+      const d2 = 1000 + 10 * r, d3 = 1000 + 20 * r;
+      const n2 = d2 - 2 * v, n3 = d3 - 3 * v;
+      const s2 = n2 / d2, s3 = n3 / d3;
+      const status = n => n === 0 ? 'BOUNDARY' : n > 0 ? 'PASS' : 'FAIL';
 
       const s2El = document.getElementById('schur2Text');
       const s3El = document.getElementById('schur3Text');
@@ -930,42 +907,34 @@
       s2El.textContent = (s2 >= 0 ? '+' : '') + s2.toFixed(3);
       s3El.textContent = (s3 >= 0 ? '+' : '') + s3.toFixed(3);
 
-      const ok2 = s2 > 0;
-      const ok3 = s3 > 0;
+      const ok2 = n2 >= 0;
+      const ok3 = n3 >= 0;
 
       b2.className = 'badge ' + (ok2 ? 'ok' : 'bad');
-      b2.textContent = ok2 ? 'PASS' : 'FAIL';
+      b2.textContent = status(n2);
       b3.className = 'badge ' + (ok3 ? 'ok' : 'bad');
-      b3.textContent = ok3 ? 'PASS' : 'FAIL';
+      b3.textContent = status(n3);
 
       const edgeColor = ok2 ? '#3fb950' : '#f85149';
       ['edgeAB', 'edgeBC', 'edgeAC'].forEach(id => document.getElementById(id).setAttribute('stroke', edgeColor));
       const edgeLbl = document.getElementById('edgeLabel');
       edgeLbl.setAttribute('fill', edgeColor);
-      edgeLbl.textContent = `Every pair: ${(s2 >= 0 ? '+' : '') + s2.toFixed(2)} (${ok2 ? 'PASS' : 'FAIL'})`;
+      edgeLbl.textContent = `T with two: ${(s2 >= 0 ? '+' : '') + s2.toFixed(3)} (${status(n2)})`;
 
       const cz = document.getElementById('centerZone');
       const cv = document.getElementById('centerVal');
       cz.setAttribute('stroke', ok3 ? '#3fb950' : '#f85149');
       cz.setAttribute('fill', ok3 ? 'rgba(63,185,80,0.16)' : 'rgba(248,81,73,0.18)');
       cv.setAttribute('fill', ok3 ? '#3fb950' : '#f85149');
-      cv.textContent = (s3 >= 0 ? '+' : '') + s3.toFixed(2);
+      cv.textContent = (s3 >= 0 ? '+' : '') + s3.toFixed(3);
 
       const exp = document.getElementById('trioExplain');
-      if (ok2 && !ok3) {
-        exp.className = 'banner bad';
-        exp.innerHTML =
-          `<strong>Local-vs-Global Trap:</strong> Every 2-way pair looks completely healthy (<code>${s2.toFixed(3)} &gt; 0</code>), ` +
-          `yet the joint 3-way system is strictly impossible (<code>${s3.toFixed(3)} &lt; 0</code>). Pairwise checks alone miss 3-way frustration.`;
-      } else if (ok2 && ok3) {
-        exp.className = 'banner ok';
-        exp.innerHTML =
-          `<strong>Globally consistent:</strong> Both every pair (<code>+${s2.toFixed(3)}</code>) and the full trio (<code>+${s3.toFixed(3)}</code>) hold together.`;
-      } else {
-        exp.className = 'banner bad';
-        exp.innerHTML =
-          `<strong>Already broken pairwise:</strong> Even the 2-way pairs fail here (<code>${s2.toFixed(3)} &lt; 0</code>).`;
-      }
+      exp.className = 'banner ' + (ok3 ? 'ok' : 'bad');
+      exp.textContent = !ok2 ? 'Even T with any two signals is impossible.'
+        : n2 === 0 ? 'Each choice of two would predict T exactly. The three predictions cannot coexist.'
+        : !ok3 ? 'Any two signals admit T. Combining all three would leave negative variance, so the four signals cannot coexist.'
+        : n3 === 0 ? 'The four signals are compatible. All three together predict T exactly. Any two leave positive variance.'
+        : 'The four signals are compatible. Even all three predictors together leave positive variance in T.';
     }
 
     // --- DEMO 3A: HOMOGRAPH / UNICODE INSPECTOR ---
