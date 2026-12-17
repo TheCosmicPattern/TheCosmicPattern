@@ -519,7 +519,13 @@
         </label>
         <div id="signedGaps" aria-live="polite"></div>
         <p>Try starting at 8 with width 5. The gap at 3 is a full period behind. At start 3 it is exactly here. Both remainders vanish.</p>
-        <h3 id="jointVacancies">Which places can be vacant together?</h3>
+        <h3 id="jointVacancies">What changes when every bit flips?</h3>
+        <p>These ten places hold two different populations with the same eight reports. The shaded places have odd counts. Switch populations and watch which places still agree with one another.</p>
+        <div id="carryPlaces" aria-live="polite"></div>
+        <button type="button" id="flipPopulation" onclick="drawPolarity(this.dataset.row!=='C')">Switch to C</button>
+        <p>Every odd count becomes even and every even count becomes odd. The same eight places still agree, and the other two still agree. Both populations have an even number of odd counts. The next binary place distinguishes them.</p>
+        <p><a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#which-carry-distinguishes-the-common-flip">Which carry works for any class sizes?</a></p>
+        <details id="loadProof"><summary>Where the counts come from and which vacancies survive addition</summary>
         <p>At each of the printed addresses 9, 2, 7, 4, 3, 5, 1, 8, add that address to every occupant’s position. Count those whose sums end in 3, 6 or 9 and subtract everyone else. One person at each printed address gives the reports −4, −2, −4, −2, −6, −2, −2, −2. Keep just these reports, multiplied by the scale below.</p>
         <label>Scale <output id="loadScale"></output>
           <input id="loadK" type="range" min="1" max="6" value="1" oninput="drawLoads()">
@@ -527,10 +533,11 @@
         <p>Each button gives the counts at 0 and 6 for one possible population. Choose any to compare all ten places. A filled square in the vacancy row means nobody is there.</p>
         <div id="loadChoices"></div>
         <div id="loadFacts" aria-live="polite" style="overflow-wrap:anywhere"></div>
-        <p>At scale 1 the four populations A, B, C and D have counts (0,0), (2,0), (1,1) and (0,2). Compare A and C. Every parity changes. For any even number of places the parity of their sum stays fixed. Compare B and D. Even the individual parities agree.</p>
+        <p>At scale 1 the counts at 0 and 6 are A (0,0), B (2,0), C (1,1) and D (0,2). B and D agree on every individual parity. Their vacancies differ.</p>
         <button type="button" onclick="document.getElementById('loadK').value=2;drawLoads(2,2)">Show two explanations for the same ten loads</button>
         <p>In B + D each contributor has a vacancy at 0 or 6. In C + C neither does. The combined counts conceal that distinction. At 3, 7, 8 and 9 a combined zero forces a vacancy in every contributor.</p>
-        <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-vacancies-are-forced-together">Where the boundaries come from</a> · <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#which-vacancies-survive-superposition">What every relative parity determines</a></p>
+        <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-vacancies-are-forced-together">Derive every possible population</a></p>
+        </details>
         <h3>When a schedule is supplied</h3>
         <p>The populations above carry no clock. The following experiment gives arrivals and a recurrence separately.</p>
         <p>Keep the arrivals fixed at −0.5, 2.5, 4.5 and 9.5. Each next expectation is the last arrival plus the period. The first expectation is zero. The figures below are in the selected units.</p>
@@ -649,6 +656,22 @@
       }
       include(0,Array(10).fill(0),[]);
       return [...groups.values()];
+    }
+
+    function drawPolarity(flip=false){
+      const name=flip?'C':'A',button=document.getElementById('flipPopulation');
+      const {loads}=populationFamilies(1).find(row=>row.ways.includes(name));
+      const odds=loads.filter(n=>n%2).length;
+      const cells=loads.map((n,i)=>'<div style="text-align:center;border-radius:5px;background:'+
+        (n%2?'var(--accent-soft)':'transparent')+'"><small>'+i+'</small><br><strong>'+n+
+        '</strong><br>'+(n%2?'1':'0')+'</div>').join('');
+      const bits=odds.toString(2).padStart(4,'0');
+      document.getElementById('carryPlaces').innerHTML='<strong>Population '+name+
+        '</strong><p>Place / count / odd bit</p><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:2px;font-family:var(--mono)">'+cells+
+        '</div><p>'+odds+' odd counts = <code>'+bits.slice(0,2)+'<mark>'+bits[2]+'</mark>'+bits[3]+
+        '</code> in binary. The highlighted bit counts twos modulo two.</p>';
+      button.dataset.row=name;
+      button.textContent=flip?'Switch to A':'Switch to C';
     }
 
     function drawLoads(a=0,b=0){
@@ -946,6 +969,7 @@
     addBucketItem('bool', 'False', 'flag_off');
     addBucketItem('int', '0', 'count_zero');
     drawReductions();
+    drawPolarity();
     drawLoads();
   </script>
 </body>
