@@ -9,7 +9,7 @@
 
 **Try switching the two entries in C.** Every column of addresses still contains the same numbers. The sums become 77 and 79. The differences become 3 and 5. What had kept them fixed was the exclusion of **mixed assignments**. Where does that exclusion come from? [Inspect the reports](#which-addresses-can-change-together).
 
-[**Change who meets**](#who-never-plays-together) · [**Change the relationships**](#what-can-persist-through-a-change-of-participants) · [**Listen for a missing echo**](#where-can-a-zero-hide-motion) · [**Explore the work**](#where-can-i-check-a-claim) · [**Open problems**](#where-does-the-argument-still-have-to-cross-scales)
+[**Change who meets**](#who-never-plays-together) · [**Follow the zero**](#can-an-unchanged-address-make-a-difference) · [**Change the relationships**](#what-can-persist-through-a-change-of-participants) · [**Listen for a missing echo**](#where-can-a-zero-hide-motion) · [**Explore the work**](#where-can-i-check-a-claim) · [**Open problems**](#where-does-the-argument-still-have-to-cross-scales)
 
 ## Who never plays together?
 
@@ -69,6 +69,92 @@ The same argument covers any number of slips of these types and any links requir
 **How many distinct reports can leave the divisor undecided?** Precisely eleven are compatible with either divisor. Eight correspond to addresses 0 through 7 under both, and the other three are above. Thus twelve distinct reports from a common convention identify it, while all eleven together can still leave every address in the opening table unresolved. Repeating a slip arbitrarily often supplies no such guarantee.
 
 [All 133 reports and the three ambiguities](https://github.com/TheCosmicPattern/dossiers/blob/main/PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#what-changes-when-the-modulus-is-unnamed) · [Reconstruct the choices](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/presentation_deck_hamming_instrument.py) · [Challenge a wrong assignment](https://github.com/TheCosmicPattern/dossiers/blob/main/tests/README.md)
+
+## Can an unchanged address make a difference?
+
+**The address stays zero. Whether the same slip appears twice changes what the other three can be.** Keep A, B and C. Replace the shared divisor rule with the following experiment. D and E are two more reports, for addresses 0 and 1. Each keeps its address under either divisor. Mark a slip 1 for division by nine and 0 for division by eight. The marks are hidden.
+
+| Actual participation | Required number of marks equal to 1 |
+|---|---|
+| A, D, E | Even |
+| B, C, D, E | Even |
+
+These are proposed conditions on the reports. Nothing about the deck alone requires them. **The same D and E participate in both.** In the total count each contributes twice. Consequently A, B and C together have even parity. Conversely every such choice works. Choose D freely, then E to satisfy the first condition. The second holds automatically. Each visible assignment has two distinct explanations.
+
+| Possible addresses A, B, C | Sum |
+|---|---:|
+| 8, 66, 70 | 144 |
+| 8, 65, 69 | 142 |
+| 9, 66, 69 | 144 |
+| 9, 65, 70 | 144 |
+
+The sum stays **even**. Why? Each of A, B and C has an even address for mark 0 and an odd address for mark 1. Require an odd count in the second condition instead. Now the other four assignments occur and every sum is odd. **Look at any two addresses alone. Their joint counts agree exactly in the two experiments.** Any two choices allow exactly one completion for either required parity.
+
+**Change who participates.** Replace D in the second condition by a separate slip with the very same readings as D, free to use its own divisor. All eight assignments now fit. For any A, B and C choose E freely. The two conditions fix the two D marks separately. Address 0 still appears wherever expected.
+
+**Change the relationships again.** Use A, B and E in one even condition and C and E in the other. D can leave altogether. E occurs twice, so the same four even assignments survive. Now each has only one explanation on the participating slips. The visible alternatives survive a change in the number of ways they can occur.
+
+<details>
+<summary><strong>Which changes of participants preserve this conclusion at any finite size?</strong></summary>
+
+Use any consistent finite system of parity conditions on freely variable binary marks. A specified collection has fixed parity exactly when it is the set of participants appearing an odd number of times in some selection of conditions. Add the required parities of those conditions to get its value. Thus completely different participants and conditions may support the same distinction.
+
+For the converse, represent each condition by its incidence row over the field of two elements. If the requested row lies outside their span, extend a basis of the span by that row, then complete the basis. A linear functional zero on the span and one on the requested row exists by assigning values on this basis. Its values on the coordinate vectors specify a change of marks. This change preserves every condition and reverses the requested parity. Applying it to any solution exhibits the missing alternative.
+
+Across different admissible systems the answer persists exactly when every system with a solution enforces the same value and at least one has a solution. The selection of conditions proving it may change each time. With additional restrictions on the marks the span argument still certifies a fixed parity, but its converse needs a fresh check.
+
+[Compare invisible changes in every proper subdivision](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#what-survives-every-proper-subdivision)
+
+</details>
+
+<details>
+<summary><strong>Run the comparison on the published deck</strong></summary>
+
+From the root of [Dossiers](https://github.com/TheCosmicPattern/dossiers/tree/3496de52b44d4faaf30e81d8d7b21e8ae2241a59), run this with Python 3. It reconstructs the alternatives from the named observations, then compares every deletion and a repeated zero with independent participation.
+
+```python
+from collections import Counter
+from itertools import product
+from demonstrators.presentation_deck_hamming_instrument import (
+    deck_observations, possible_sources,
+)
+
+deck = deck_observations(expanded=True)
+fields = ("WHO", "HOW", "WHICH")
+sources = ("mod8", "mod9")
+index = possible_sources(deck, fields, sources)
+
+def choices(i, remainder):
+    report = tuple(deck[k][i] for k in fields) + (remainder,)
+    return [(bit, address) for bit, key in enumerate(sources)
+            for address in index[report][key]]
+
+A, B, C, D, E = [choices(*r) for r in [(8, 0), (66, 2), (70, 6), (0, 0), (1, 1)]]
+
+def assignments(parity, separate=False):
+    for a, b, c, d, e in product(A, B, C, D, E):
+        if (a[0] + d[0] + e[0]) % 2:
+            continue
+        for other in (D if separate else [d]):
+            if (b[0] + c[0] + other[0] + e[0]) % 2 == parity:
+                yield a[1], b[1], c[1]
+
+even, odd = [list(assignments(p)) for p in (0, 1)]
+assert Counter(map(sum, even)) == {142: 2, 144: 6}
+assert {sum(row) % 2 for row in odd} == {1}
+for i in range(3):
+    def omit(rows):
+        return Counter(row[:i] + row[i+1:] for row in rows)
+    assert omit(even) == omit(odd)
+assert set(assignments(0, True)) == set(even + odd)
+assert len(set(even + odd)) == 8
+changed = [(a[1], b[1], c[1]) for a, b, c, e in product(A, B, C, E)
+           if (a[0] + b[0] + e[0]) % 2 == (c[0] + e[0]) % 2 == 0]
+assert Counter(even) == Counter(changed + changed)
+print("Even sums", Counter(even), "Odd sums", Counter(odd))
+```
+
+</details>
 
 ## What can persist through a change of participants?
 
