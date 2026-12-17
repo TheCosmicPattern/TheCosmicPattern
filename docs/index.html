@@ -535,7 +535,8 @@
         <div id="loadFacts" aria-live="polite" style="overflow-wrap:anywhere"></div>
         <p>At scale 1 the counts at 0 and 6 are A (0,0), B (2,0), C (1,1) and D (0,2). B and D agree on every individual parity. Their vacancies differ.</p>
         <button type="button" onclick="document.getElementById('loadK').value=2;drawLoads(2,2)">Show two explanations for the same ten loads</button>
-        <p>In B + D each contributor has a vacancy at 0 or 6. In C + C neither does. The combined counts conceal that distinction. At 3, 7, 8 and 9 a combined zero forces a vacancy in every contributor.</p>
+        <p>At place 0, B + D gives 2 + 0. C + C gives 1 + 1. The total stays at 2. One vacancy disappears and one binary carry appears. At 6 the same exchange occurs. At 3, 7, 8 and 9 the zero totals force every contributor to be vacant.</p>
+        <p>Why does the total carry fall? At 1, 2, 4 and 5, adding 3 and 1 produces a carry from the units column. Adding 2 and 2 produces none from that column. Four losses outweigh the two gains. <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#where-a-vacancy-and-a-carry-give-the-same-information">What if we keep carries in every column?</a></p>
         <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-vacancies-are-forced-together">Derive every possible population</a></p>
         </details>
         <h3>When a schedule is supplied</h3>
@@ -647,8 +648,12 @@
       function include(first,loads,names){
         if(names.length===k){
           const key=loads.join(',');
-          if(!groups.has(key))groups.set(key,{loads,ways:[]});
-          groups.get(key).ways.push(names.join(' + '));
+          if(!groups.has(key))groups.set(key,{loads,ways:[],carries:[],vacancies:[]});
+          const group=groups.get(key);
+          group.ways.push(names.join(' + '));
+          group.vacancies.push(names.filter(n=>rows['ABCD'.indexOf(n)][0]===0).length);
+          const columns=loads.map((_,i)=>names.reduce((s,n)=>s+rows['ABCD'.indexOf(n)][i]%2,0));
+          group.carries.push(columns.reduce((s,n)=>s+Math.floor(n/2),0));
           return;
         }
         for(let r=first;r<rows.length;r++)
@@ -709,7 +714,9 @@
         '<br>Same individual parities and vacancies · '+same.map(r=>label(r.loads)).join(' ')+'</p>'+
         '<p>Each of 3, 7, 8 and 9 holds '+(k-j)+'. Keeping those loads gives '+layer.length+
         ' populations from '+layer.reduce((s,r)=>s+r.ways.length,0)+' unordered combinations.</p>'+
-        '<p>Contributors to this exact population<br>'+selected.ways.join('<br>')+'</p>';
+        '<p>Contributors to this exact population<br>'+selected.ways.map((way,i)=>
+          way+' · vacant at 0 in '+selected.vacancies[i]+' of '+k+
+          ' · units carries across all places '+selected.carries[i]).join('<br>')+'</p>';
     }
 
     function drawReductions(){
