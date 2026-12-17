@@ -532,12 +532,13 @@
       <select id="waveEnd" onchange="drawString()" style="font:inherit;max-width:100%;padding:.35rem;background:var(--surface-2);color:var(--text);border:1px solid var(--muted);border-radius:6px">
         <option value="fixed">Fixed</option>
         <option value="matched" selected>Matched damper</option>
+        <option value="heat">Matched, then heating</option>
         <option value="free">Free</option>
         <option value="rise">Increasing damping</option>
         <option value="fall">Decreasing damping</option>
       </select>
       <div style="max-width:36rem;margin:1rem auto">
-        <svg id="wavePlot" viewBox="0 0 360 269" role="img" aria-label="Signed traces on a common scale. Up is positive." aria-describedby="waveFacts" style="display:block;width:100%"></svg>
+        <svg id="wavePlot" viewBox="0 0 360 269" role="img" aria-label="Signed traces. Up is positive. The heating echo alone is magnified 250 times." aria-describedby="waveFacts" style="display:block;width:100%"></svg>
         <div id="waveFacts" aria-live="polite"></div>
       </div>
       <details>
@@ -545,7 +546,11 @@
         <p>Use unit length, wave speed and impedance. The release has shape h(p) = p²(1 − p)³ and velocity −h′(p). At fraction s of the crossing the incoming wave is A = −2h′(1 − s). The right end moves at (A + B)/2 and sends B back to the left, where the force one crossing later equals B.</p>
         <p>For damping D, B = kA with k = (1 − D)/(1 + D). Increasing D from ⅓ to 3 along the law k = ½ − s gives the opposite echo to k = s − ½. Both return power B²/4 at every instant. Integrating velocity gives opposite shifts because A changes sign at ⅗, after the damper passes through a match at ½.</p>
       </details>
-      <p>The matched setting holds damping constant. <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-motion-itself-changes-the-damping">Let the heat change the damping</a> and this same motion produces an echo.</p>
+      <details>
+        <summary>Why does heating break the silence?</summary>
+        <p>Assume the damper stores all the heat and its damping equals its stored energy in these units. It starts at D = 1. With velocity V, its heating rate is DV². Here V starts like 3s². D therefore rises by about 9s⁵/5, so B = (1 − D)V starts like −27s⁷/5. The first six derivatives of the echo vanish at the start.</p>
+        <p>The plot solves log D + 2(D − 1) + (D² − 1)/2 = ∫₀ˢ A² for D. <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-motion-itself-changes-the-damping">Recover velocity from the echo at a shared support</a>.</p>
+      </details>
       <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-string-is-already-moving">Recover the release from measurements</a> · <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#can-the-return-distinguish-motion">What information must survive?</a></p>
     </section>
 
@@ -760,8 +765,19 @@
           ' · units carries across all places '+selected.carries[i]).join('<br>')+'</p>';
     }
 
+    function heatGain(s){
+      // Integral of A² from 0 to s. Solve for the increment x = D - 1
+      // directly, so very small early echoes survive subtraction.
+      const dose = s**5*(36/5+s*(-32+s*(376/7+s*(-40+s*100/9))));
+      let x = dose/4;
+      for(let i=0;i<4;i++)
+        x -= (Math.log1p(x)+3*x+x*x/2-dose)/(1/(1+x)+3+x);
+      return x;
+    }
+
     function stringSample(mode,s){
-      const k = {fixed:-1, matched:0, free:1, rise:0.5-s, fall:s-0.5}[mode];
+      const x = mode==='heat' ? heatGain(s) : 0;
+      const k = {fixed:-1, matched:0, free:1, rise:0.5-s, fall:s-0.5, heat:-x/(2+x)}[mode];
       const a = 2*s*s*(1-s)*(3-5*s);
       return [a, (1+k)*a/2, k*a];
     }
@@ -770,12 +786,14 @@
       const mode = document.getElementById('waveEnd').value;
       const colors = ['#79c0ff','#7ee2bd','#ffc177'];
       const labels = ['Incoming wave at right · first crossing','Right end velocity · first crossing','Force at left · next crossing'];
+      if(mode==='heat') labels[2]+=' · ×250';
       let plot = '';
       labels.forEach((label,i)=>{
         const y = 48+82*i;
         const points = Array.from({length:161},(_,j)=>{
           const s = j/160;
-          return (20+320*s)+','+(y-96*stringSample(mode,s)[i]).toFixed(3);
+          const scale = i===2 && mode==='heat' ? 250 : 1;
+          return (20+320*s)+','+(y-96*scale*stringSample(mode,s)[i]).toFixed(3);
         });
         plot += '<text x="16" y="'+(y-32)+'" font-size="13" fill="'+colors[i]+'">'+label+'</text>'+
           '<path d="M20 '+y+'h320 M180 '+(y-25)+'v50 M212 '+(y-25)+'v50" stroke="#657589" stroke-dasharray="3 4"/>'+
@@ -787,6 +805,7 @@
         fixed:'The support stays still. The force reverses the incoming sign and all the energy returns.',
         free:'The end moves with the incoming wave. The force keeps its sign and all the energy returns.',
         matched:'The end moves at half the incoming amplitude. All the energy goes into the damper. The left end feels no echo, just as if nothing had moved.',
+        heat:'The motion heats the damper and spoils the match. The force below zero turns positive at ⅗. Only the force is magnified ×250. About '+((1-315*heatGain(1)/2)*100).toFixed(6)+'% of the incident energy returns.',
         rise:'The right end finishes 1/60 above its start. The echo changes sign at ½ and ⅗. It returns 7/88 of the incident energy.',
         fall:'The right end finishes 1/60 below its start. Every echo value reverses compared with increasing damping. The same 7/88 of the energy returns.'
       };
