@@ -45,6 +45,16 @@ In many programming languages, databases, and spreadsheets, `False` and `0` are 
 
 Keep the question, the conditions and whether a measurement took place. A type label alone cannot distinguish two genuine readings of zero. On the string, [allow the damper to heat up](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-motion-itself-changes-the-damping) and that same motion can break the silence.
 
+### Can every derivative vanish and the support still move?
+
+In the [heating experiment](https://thecosmicpattern.github.io/TheCosmicPattern/#string) the echo first appears at order seven. Here is a different incoming wave under the same contact law. In scaled units take the support velocity $V(t)=0$ through time zero and $V(t)=\exp(-1/t^2)$ for $t>0$. Set
+
+$$D(t)=\exp\left(\int_0^t V(s)^2\,ds\right),\qquad A=(1+D)V,\qquad B=(1-D)V.$$
+
+This supplies the incoming wave $A$ and echo $B$ together. The heating rate is $DV^2$. Every derivative of $V$ vanishes at zero because the exponential decays faster than every power of $t$. The product rule gives the same result for both waves. At **every positive time** the damping $D$ exceeds one, so the echo is negative. Even all derivatives at one instant agree with rest. No positive interval of the exact echo does.
+
+The polynomial calculation can stop at its degree. Smoothness alone gives no such stopping rule. A detector with finite sensitivity also needs an error bound and a duration.
+
 ---
 
 ## 4. Invisible Text Tricks & Silent Wrapping
@@ -53,7 +63,7 @@ Two words can look pixel-for-pixel identical on your screen while being complete
 - `math` (all Latin letters) vs. `mаth` (uses Cyrillic `а`, Unicode `U+0430`)
 - Hidden zero-width spaces or directional control marks tucked inside pasted text
 
-And inside computer hardware, fixed-size numbers quietly wrap around at the edges (in standard 8-bit arithmetic, taking the negative of `-128` wraps right back to `-128` unless you keep the carry bit).
+In signed eight-bit arithmetic with modular wraparound, negating `−128` returns `−128`. The mathematical answer `+128` exceeds the largest signed value, `+127`. Widen before negating to keep the value, or record signed overflow to detect the exception.
 
 Our tools — like [`mathlint`](https://github.com/TheCosmicPattern/mathlint) for text and [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) / [`kernels`](https://github.com/TheCosmicPattern/kernels) for numbers — simply refuse to let those silent drops go unnoticed.
 
