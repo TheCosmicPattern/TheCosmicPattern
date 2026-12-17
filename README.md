@@ -1,8 +1,14 @@
+# TheCosmicPattern · The mathematics of relationships
+
+[**Atlas of relational distinction**](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md) · Every address changes from `(8, 66, 70)` to `(9, 65, 69)`. Why do the outer entries still add to **78**? One missing convention connects all three. [Try a single exchange](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#who-never-plays-together) or [follow the evidence across the workshop](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-can-i-check-a-claim).
+
+## What changes in a calculation?
+
 **Remainder as reality.** The same four terms give `0`, `1`, or `2` under float32 loop reordering—and `2` in every order when the remainder is retained. On `SmolLM2-135M-Instruct`, certified output-head screening skips **`47.29%` of weight–input products**, while lossless storage keeps every weight bit at **`13.0122` bits per weight**. In the graph and rule-learning examples, retaining the omitted relation yields **`0` fault smearing** and **`0` extra parity words**.
 
 Reproduce the arithmetic with [`kernels`](https://github.com/TheCosmicPattern/kernels) (`make verify`, `make examples`) and the graph/rule contrasts with [`dossiers`](https://github.com/TheCosmicPattern/dossiers) (`python3 -B benchmarks/run_benchmarks.py`). The screening figure covers `256` hidden states and counts products, not end-to-end speed; compression was measured over `204,672` checkpoint rows. Graph recovery requires the stated redundancy and fault model. “Extra parity words” means false outputs of a finite Horn-rule closure, not language-model hallucinations.
 
-This is an **open workshop focused on verifiable findings and formal verification approaches**, with a systems engineering and mathematical accountability mindset. Its common question is practical: **what becomes possible when a reading carries what it leaves out?** Sometimes the remainder restores an exact value; sometimes it supplies a bound that proves work can be skipped; sometimes it reveals that an answer is ambiguous or impossible. In additive settings the accounting is `estimate + offset + remainder == whole`; other settings carry their own maps and return laws.
+**What can still vary when the result stays fixed?** In this open workshop we compare proofs, counterexamples and working code. A remainder can recover an exact value, certify that work can be skipped or expose an ambiguity. In additive settings the accounting is `estimate + offset + remainder == whole`. In a concert programme, the decisive fact can be [who never appears together](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#who-never-plays-together).
 
 [**Relational Distinction**](https://github.com/TheCosmicPattern/relational-distinction) develops those laws across coupled readings, with code and applied demonstrators feeding findings back into the research. The formal proofs have explicit hypotheses; the Riemann native-fibre decision and universal Collatz termination remain open in its [result ledger](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md). We treat mathematics and code as engineering: test the claim, retain the counterexample, and improve the working draft.
 
@@ -29,6 +35,18 @@ This is an **open workshop focused on verifiable findings and formal verificatio
 | **[prismatic-lens](https://github.com/TheCosmicPattern/prismatic-lens)** | **Distinguish rules that agree for `53` terms but split at term `54`, and retain the difference.** Exact channels separate digit-polynomial structure from radix carrying and connect remainder walks to code/permutation geometry. [Proofs](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md) · [Checks and catalogue-search limits](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/CHECKED.md) |
 | **[Rubicon](https://github.com/TheCosmicPattern/Rubicon)** | **Turn agreement on `16/128` words into agreement on `128/128` by transporting the bit positions between two charts of the same code.** That explicit map connects the sibling implementations. [Finite-code verifier](https://github.com/TheCosmicPattern/Rubicon/blob/main/verify_rubicon.py) · [Physical interpretation](https://github.com/TheCosmicPattern/Rubicon/blob/main/HORIZON_AND_EVERSION.md) · [Ethical scope](https://github.com/TheCosmicPattern/Rubicon/blob/main/ETHICAL_USE.md) · [Corrections](https://github.com/TheCosmicPattern/Rubicon/blob/main/CHANGES.md) |
 | **[notes](https://github.com/TheCosmicPattern/notes)** | **Take a focused derivation with its executable witness.** Graph fault correction, thermal Bose–Fermi equivalence, rectangular SVD shrinkage, coalescing poles, and pure-order dynamics each keep their hypotheses beside their checks. [Letters](https://github.com/TheCosmicPattern/notes/tree/main/tex) · [Verifiers](https://github.com/TheCosmicPattern/notes/tree/main/verify) |
+
+## Five open investigations
+
+[Where must the argument still cross scales?](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-does-the-argument-still-have-to-cross-scales) The atlas connects each example to the outstanding claim.
+
+| What changes? | What still needs proof? |
+|---|---|
+| [BSD · integer matrices with equal determinant](https://github.com/TheCosmicPattern/bsd/blob/main/examples/worked_run.py) | [Integral comparison at every place](https://github.com/TheCosmicPattern/bsd/blob/main/OPEN_STATEMENTS.md) |
+| [Hodge · cycles in a family](https://github.com/TheCosmicPattern/hodge/blob/main/examples/worked_run.py) | [Uniform control of degrees and denominators](https://github.com/TheCosmicPattern/hodge/blob/main/OPEN_STATEMENTS.md) |
+| [Navier–Stokes · helicity in a triad](https://github.com/TheCosmicPattern/navier-stokes/blob/main/examples/worked_run.py) | [Control along a flow as the cutoff grows](https://github.com/TheCosmicPattern/navier-stokes/blob/main/OPEN_STATEMENTS.md) |
+| [P versus NP · shared witnesses](https://github.com/TheCosmicPattern/p-vs-np/blob/main/examples/worked_run.py) | [Uniform complexity bounds](https://github.com/TheCosmicPattern/p-vs-np/blob/main/OPEN_STATEMENTS.md) |
+| [Yang–Mills · interactions across scales](https://github.com/TheCosmicPattern/yang-mills/blob/main/examples/worked_run.py) | [A gap in physical units in the continuum limit](https://github.com/TheCosmicPattern/yang-mills/blob/main/OPEN_STATEMENTS.md) |
 
 **“The universe is open source now.”** Please get involved: fork anything useful, bring new findings, test the stated scopes, link the commit, and feed findings or breaks back in. Each repository carries its own scope, verifier, and open frontiers. [Ecosystem & Verification Map](https://github.com/users/TheCosmicPattern/projects/2) · [Report a finding](https://github.com/TheCosmicPattern/relational-distinction/issues).
 

@@ -1,10 +1,12 @@
 # What can change while a measurement stays the same?
 
+[**Explore the atlas**](ATLAS.md) · Can one swap make a festival possible while every attendance count stays the same? [Try the six trios.](ATLAS.md#who-never-plays-together)
+
 > **Prefer to click around instead of reading?** Try the live browser demos at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/)**.
 
 ---
 
-Zero unexplained variance means perfect prediction. Zero force at one end of a string can accompany motion across its whole length. In each experiment, ask what else could give the same observation and what would distinguish those possibilities.
+In the signal model below, zero unexplained variance means an exact linear prediction within that model. Zero force at one end of a string can accompany motion across its whole length. Which other situations fit the same observation?
 
 ---
 
@@ -28,6 +30,8 @@ For 100 cases each, A handles 80 easy and 20 hard cases, recording 68 + 10 succe
 Three standardized signals have mutual correlation −0.20. A proposed target T has the same positive correlation with each. If its square is 0.256, any two signals leave 9/25 of T’s variance unexplained. Together the three would leave −7/25. A squared error cannot be negative. The three signals themselves are compatible.
 
 Choose **Exact prediction** to change the square to 0.200. Any two now leave half the variance. All three leave exactly zero. T is a scaled sum of the signals.
+
+In the [three reports from the deck](ATLAS.md#which-addresses-can-change-together), every address can change. The exact predictions there are a sum and a difference. See which exclusions keep them fixed.
 
 **Try it live:** Drag the correlation slider in Demo 2 at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/#trio)**.
 
@@ -89,13 +93,15 @@ Two words can look pixel-for-pixel identical on your screen while being complete
 
 In signed eight-bit arithmetic with modular wraparound, negating `−128` returns `−128`. The mathematical answer `+128` exceeds the largest signed value, `+127`. Widen before negating to keep the value, or record signed overflow to detect the exception.
 
-Our tools — like [`mathlint`](https://github.com/TheCosmicPattern/mathlint) for text and [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) / [`kernels`](https://github.com/TheCosmicPattern/kernels) for numbers — simply refuse to let those silent drops go unnoticed.
+Compare the [source checks in mathlint](https://github.com/TheCosmicPattern/mathlint/blob/main/mathlint.py) with the arithmetic checks in [Exact Residuals](https://github.com/TheCosmicPattern/exact-residuals) and [Kernels](https://github.com/TheCosmicPattern/kernels). Each covers particular operations. Even a complete list of spellings can leave [two occurrences of the same letter indistinguishable](https://github.com/TheCosmicPattern/dossiers/blob/main/CONCEPTS/SCENE_DOSSIER.md#when-can-a-redundant-observation-become-essential).
 
 **Try it live:** Paste or click the look-alike words in Demo 3 at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/#twins)**.
 
 ---
 
 ## Where to Go Next
+
+[Follow the shared question through the workshop](ATLAS.md#where-can-i-check-a-claim) · [See what remains open](ATLAS.md#where-does-the-argument-still-have-to-cross-scales)
 
 - **Play with the interactive demos (no installs):** [thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/)
 - **Want 16 short, runnable "things code quietly lies about" examples?** Read [`F1_16_LIES.md`](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md)

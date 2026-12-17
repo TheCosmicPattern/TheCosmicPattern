@@ -1,0 +1,147 @@
+# TheCosmicPattern · Atlas of relational distinction
+
+**Every address can change while an exact relationship survives.** Three reports from a deck of 72 cards admit these entire assignments under one shared convention.
+
+| Convention | A | B | C | A + C | C − B |
+|---|---:|---:|---:|---:|---:|
+| Remainders after division by 8 | 8 | 66 | 70 | **78** | **4** |
+| Remainders after division by 9 | 9 | 65 | 69 | **78** | **4** |
+
+**Try switching the two entries in C.** Every column of addresses still contains the same numbers. The sums become 77 and 79. The differences become 3 and 5. What had kept them fixed was the exclusion of **mixed assignments**. Where does that exclusion come from? [Inspect the reports](#which-addresses-can-change-together).
+
+[**Change who meets**](#who-never-plays-together) · [**Change the relationships**](#what-can-persist-through-a-change-of-participants) · [**Listen for a missing echo**](#where-can-a-zero-hide-motion) · [**Explore the work**](#where-can-i-check-a-claim) · [**Open problems**](#where-does-the-argument-still-have-to-cross-scales)
+
+## Who never plays together?
+
+Six musicians play six trios. Everyone plays three times. Each trio needs exactly one singer. Anyone designated a singer sings at **every** appearance. Can the festival work?
+
+| Programme | Concert 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Original | **ABD** | **BCE** | CDF | DEA | EFB | FAC |
+| One exchange | **ABC** | **BDE** | CDF | DEA | EFB | FAC |
+
+<details>
+<summary><strong>Find the singers by looking at who is absent</strong></summary>
+
+Six singing appearances require exactly two singers because each appears three times. Their concert lists must be disjoint. Two disjoint lists of length three already cover all six concerts.
+
+In the original programme everyone meets everyone. For instance, A meets B and D, D and E, F and C. Check the other names in the same way. No assignment works.
+
+Exchange C and D in the first two concerts. Now C appears at 1, 3, 6 and E at 2, 4, 5. They never meet. Every other combination still meets. **C and E are the unique solution.** No headcount has changed.
+
+</details>
+
+**Change the cast again.** In the revised programme a substitute can take every one of C’s appearances. Or three different substitutes can each take one. In the latter case, E and all three substitutes can sing. The performance requirement persists, the number of singers changes and the old counting argument no longer applies.
+
+For *any* roster with fixed singing roles, a solution is exactly a selection of musicians whose appearance sets cover all concerts without overlap. Necessity follows from exactly one singer at each concert. For sufficiency, appoint the selected musicians. This correspondence keeps every solution, including different people with identical schedules. If roles can vary freely at each appearance, either six-trio programme admits $3^6=729$ assignments.
+
+[Compare four signals whose smaller collections all work](START_HERE.md#2-can-all-four-signals-coexist) · [Inspect a joint contradiction in Axioms](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md)
+
+## Which addresses can change together?
+
+In the [presentation deck](https://github.com/TheCosmicPattern/dossiers/blob/main/PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#which-distinctions-persist-while-the-description-changes), WHO, HOW and WHICH are three named observations. Think of looking up every card that matches all three marks on a slip. Each slip here also carries a remainder. The divisor is missing.
+
+| Slip | Addresses with those marks | Remainder | What the other marks rule out |
+|---|---|---:|---|
+| A | 8, 9 | 0 | The zero is a real observation. Address 0 is outside this class. |
+| B | 65, 66, 68, 71 | 2 | Neither 68 nor 71 has remainder 2 under either convention. |
+| C | 64, 67, 69, 70 | 6 | Neither 64 nor 67 has remainder 6 under either convention. |
+
+Try 69. It leaves 5 after division by eight and 6 after division by nine. Under the same convention as 69 on C, only 9 fits A and only 65 fits B. With 70 on C the alternatives reverse. The class membership and the remainder matter together.
+
+**Why do the equalities persist?** The change across the opening table is $(1,-1,-1)$. A weighted total $uA+vB+wC$ survives precisely when $u=v+w$. In fact every such total is $v(A+B)+w(A+C)$, with $A+B=74$ and $A+C=78$. This describes **all** invariant linear totals here, including $C-B$. No one address stays fixed.
+
+**Which parts have to share a convention?** A and C alone must agree on the divisor to keep 78. B and C alone must agree to keep 4. Requiring both connects all three through C. Independent choices admit eight assignments. Their differences include changing any one address alone, so only the zero linear form stays fixed throughout. Distinguishing the assignments takes one bit in the shared case and three in the independent case, given these slips and the corresponding rule. Each bound counts distinct assignments and is attained by recording the permitted divisor choices.
+
+**A report from elsewhere can settle the choice.** Remainder 8 in B’s class excludes division by eight. It singles out 71 on the new slip and selects the entire second row for the original slips. Remainder 1 in A’s class requires division by eight. With both new slips, the common convention is impossible. Each individual report still has an explanation.
+
+<details>
+<summary><strong>Can the relationships change too? Try connecting the slips differently.</strong></summary>
+
+Suppose any link between slips requires the same divisor at its ends. The actual links may be unknown. With A linked to B and B to C, removing the direct A–C link costs nothing. Even if every link can disappear in some permissible arrangement, the sum 78 persists whenever A and C remain connected in each arrangement.
+
+For these three slips with no further information the converse holds. If some allowed arrangement disconnects A from C, choose eight throughout A’s component and nine throughout C’s. The sum is 77. Switching those choices makes 79. Thus a path in every arrangement suffices even when **no single link is indispensable**. A path in the union of all possible arrangements need never occur in any one of them.
+
+The same argument covers any number of slips of these types and any links requiring equality. On each connected component, changing from eight to nine shifts every A by +1 and every B or C by −1. A weighted total persists precisely when the weights on A slips balance those on B and C **in each component of every allowed arrangement**. Each component can switch alone, proving necessity. Adding the zero changes proves sufficiency. A further slip that forces a divisor removes that freedom in its component. Then check the forced values across arrangements too.
+
+</details>
+
+**How many distinct reports can leave the divisor undecided?** Precisely eleven are compatible with either divisor. Eight correspond to addresses 0 through 7 under both, and the other three are above. Thus twelve distinct reports from a common convention identify it, while all eleven together can still leave every address in the opening table unresolved. Repeating a slip arbitrarily often supplies no such guarantee.
+
+[All 133 reports and the three ambiguities](https://github.com/TheCosmicPattern/dossiers/blob/main/PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#what-changes-when-the-modulus-is-unnamed) · [Reconstruct the choices](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/presentation_deck_hamming_instrument.py) · [Challenge a wrong assignment](https://github.com/TheCosmicPattern/dossiers/blob/main/tests/README.md)
+
+## What can persist through a change of participants?
+
+A consistent answer within each setting can still change across settings. Even the meaning of a repeated mark may change. Specify what makes reports comparable and what would count as the same distinction. For the concerts we can compare **feasibility** across different rosters. Comparing **who sings** also requires evidence of identity.
+
+For a report $r$, let $W_s(r)$ contain every compatible arrangement in situation $s$. A situation can have its own participants, relationships and ways of reporting. Write $q_s(w)$ for the aspect of an arrangement we want to compare, expressed on a common scale or in a common language.
+
+$$
+Q(r)=\bigcup_s \{q_s(w)\mid w\in W_s(r)\}.
+$$
+
+| What survives across the allowed situations? | How to tell |
+|---|---|
+| A definite answer | Exactly one value occurs in $Q(r)$. Keep at least one witness and rule out every different answer. Different situations may supply different reasons. |
+| A definite exclusion | The excluded value occurs in none of the compatible arrangements. To infer anything about an actual event also establish that some arrangement is possible. |
+| An unresolved distinction | Exhibit compatible arrangements with different answers. They may belong to different situations, even when every individual situation has a unique answer. |
+| An inconsistency | No arrangement fits. A missing report ordinarily leaves choices open. An observed zero can instead rule choices out. |
+
+**Why this works.** Each possible arrangement contributes its answer. A single answer is possible exactly when there is a witness and no competing answer anywhere in the union. For several simultaneous reports, the arrangement must satisfy them *together* before taking the union. Otherwise the mixed rows reappear. No universal list of participants, sequence of observations or preferred direction is required.
+
+<details>
+<summary><strong>How much of a relation can survive with no agreement about individual names?</strong></summary>
+
+For the concert question, replace each musician by their complete set of appearances. Keep repeated sets with their multiplicities. The possible covers, with the number of ways to realize each, survive arbitrary renaming. For a nonempty appearance set used in a cover, choose one of its musicians. Multiply these counts across the cover. If there are musicians who never appear, each can independently be designated or left out. Forgetting multiplicity would lose those choices.
+
+The converse fails. An affirmative answer alone cannot recover that collection of sets. Splitting C among three substitutes preserved feasibility while changing the collection itself. A description can be exact for one distinction and incomplete for another.
+
+</details>
+
+[How losses can coexist](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#which-losses-can-leave-the-same-occurrences-together) · [The formal statement `shared_loss_iff`](https://github.com/TheCosmicPattern/exact-residuals/blob/main/lean/PRCTOne/UnboundedTessellation.lean) · [Which alignments survive subdivision?](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#which-alignments-survive-a-change-of-subdivision)
+
+## Where can a zero hide motion?
+
+[Send a pulse down a string.](https://thecosmicpattern.github.io/TheCosmicPattern/#string) A quiet end can mean rest, a wave still travelling away, or absorption at the far support. With a matched damper the support moves while the echo vanishes. With a heating damper the motion changes the conditions for its own return.
+
+The shared observation can hide change *throughout* an interval. Let three strings meet at a moving support. Their impedances are 1, 2 and 3. Incoming amplitudes of 2, −1 and 1 contribute **2, −2 and 3** to the force balance. The first two contributions cancel. Reverse both and the weighted total stays 3. Reverse the first alone and the total becomes −1. At the same positive damping the heating rate falls to one ninth.
+
+Why? Write $x$ for the total from the contributions being reversed and $y$ for all the rest. At the same damping the change in heating rate is proportional to
+
+$$
+(y-x)^2-(y+x)^2=-4xy.
+$$
+
+Either part can sustain the cancellation. **Which part vanishes can itself change during the motion.** To preserve a whole heating history from the same initial heat, the product must vanish throughout, with the contributions evaluated at that shared history. Equal heat at the end allows much more. [Two pulses finish at the same heat and velocity but leave the support in different places.](START_HERE.md#can-a-later-return-reveal-the-direction)
+
+[Unknown initial motion](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-string-is-already-moving) · [The support that never moves](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-is-measurable-at-the-support-that-never-moves) · [All derivatives vanish at the contact](START_HERE.md#can-every-derivative-vanish-and-the-support-still-move)
+
+## Where can I check a claim?
+
+Follow the question across the workshop. Each link opens the example, its evidence or the condition limiting the comparison.
+
+| Question | A place to try it | A change worth following |
+|---|---|---|
+| What counts as the same observation? | [Dossiers · final sigma](https://github.com/TheCosmicPattern/dossiers/blob/main/CONCEPTS/SCENE_DOSSIER.md#when-can-a-redundant-observation-become-essential) | A separately available check changes which observations are essential. [mathlint](https://github.com/TheCosmicPattern/mathlint/blob/main/mathlint.py) distinguishes source spelling from the identifier in a program. |
+| When can we carry a claim across descriptions? | [Relational Distinction · results and scope](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md) | Try the [Rubicon permutation](https://github.com/TheCosmicPattern/Rubicon/blob/main/verify_rubicon.py). Agreement on 16 of 128 words extends to all 128 under an explicit change of bit positions. |
+| What happens when the mix changes? | [Two programmes trade places in the total](START_HERE.md#1-how-can-both-programs-come-out-ahead) | [Exact Residuals · historical table](https://github.com/TheCosmicPattern/exact-residuals/blob/main/benchmarks/real_world_audit.py) keeps the counts behind a change of weights. Compare [joint feasibility](#who-never-plays-together) when even the counts stay fixed. |
+| Where did the missing contribution go? | [Kernels · arithmetic and storage](https://github.com/TheCosmicPattern/kernels/blob/main/docs/README.md) | [Prismatic Lens · proof](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md) separates the digit calculation from carrying. [Collatz · start at 7](https://github.com/TheCosmicPattern/collatz/blob/main/examples/worked_run_7.py) keeps a concrete descent distinct from [universal termination](https://github.com/TheCosmicPattern/collatz/blob/main/OPEN_STATEMENTS.md). |
+| How can every local answer fit while the whole fails? | [Axioms · worked failures](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md) | [Notes · derivations](https://github.com/TheCosmicPattern/notes/tree/main/tex) and [executable checks](https://github.com/TheCosmicPattern/notes/tree/main/verify) let you compare the conditions for correction on graphs with the [shared losses](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#which-losses-can-leave-the-same-occurrences-together). |
+
+The [technical atlas of notation and interrogatives](https://github.com/TheCosmicPattern/dossiers/blob/main/PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md) connects 21 files. For a concrete distinction, compare [a mark above or below a line](https://github.com/TheCosmicPattern/dossiers/blob/main/VINCULUM/VINCULUM_DOSSIER.md) with [a choice of how to name an occurrence](https://github.com/TheCosmicPattern/dossiers/blob/main/NOMINAL/NOMINAL_DOSSIER.md). The deck’s NOT is a particular column. Mathematical exclusion, an operation that cannot proceed and a record that was never collected have different consequences. [Try zero, false and missing.](START_HERE.md#3-why-no-zero-and-missing-are-not-the-same-thing)
+
+## Where does the argument still have to cross scales?
+
+These investigations are open. Each example illustrates a specific obstacle. Follow its question to the statement that would have to hold beyond the example.
+
+| Investigation | Concrete entry | Outstanding question |
+|---|---|---|
+| Birch and Swinnerton-Dyer | [Two integer matrices with determinant four](https://github.com/TheCosmicPattern/bsd/blob/main/examples/worked_run.py) | [What integral information must agree across all places, including at higher rank?](https://github.com/TheCosmicPattern/bsd/blob/main/OPEN_STATEMENTS.md) |
+| Hodge | [Recovering cycles from intersection data](https://github.com/TheCosmicPattern/hodge/blob/main/examples/worked_run.py) | [Where would uniform bounds on degrees and denominators come from across a family?](https://github.com/TheCosmicPattern/hodge/blob/main/OPEN_STATEMENTS.md) |
+| Navier–Stokes | [Changing the helicity signs of a 3, 4, 5 triad](https://github.com/TheCosmicPattern/navier-stokes/blob/main/examples/worked_run.py) | [What controls the accumulated contribution along the actual flow as the frequency cutoff increases?](https://github.com/TheCosmicPattern/navier-stokes/blob/main/OPEN_STATEMENTS.md) |
+| P versus NP | [Shared assignments at a Boolean gate](https://github.com/TheCosmicPattern/p-vs-np/blob/main/examples/worked_run.py) | [What is the total bit cost of preserving consistency as the input grows?](https://github.com/TheCosmicPattern/p-vs-np/blob/main/OPEN_STATEMENTS.md) |
+| Yang–Mills | [Commuting and noncommuting directions](https://github.com/TheCosmicPattern/yang-mills/blob/main/examples/worked_run.py) | [What gap persists in physical units as spacing shrinks and volume grows?](https://github.com/TheCosmicPattern/yang-mills/blob/main/OPEN_STATEMENTS.md) |
+
+For the Riemann investigation, compare the [workshop’s result ledger](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md) with the [fork of an external formalization](https://github.com/TheCosmicPattern/riemann-masullo). The fork has its own authorship and proof obligations.
+
+[Workshop and measurements](README.md) · [Worked guide](START_HERE.md) · [Interactive experiments](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Return to the opening comparison](#which-addresses-can-change-together)
