@@ -519,7 +519,20 @@
         </label>
         <div id="signedGaps" aria-live="polite"></div>
         <p>Try starting at 8 with width 5. The gap at 3 is a full period behind. At start 3 it is exactly here. Both remainders vanish.</p>
-        <h3>Follow a change of timing</h3>
+        <h3 id="jointVacancies">Which places can be vacant together?</h3>
+        <p>At each of the printed addresses 9, 2, 7, 4, 3, 5, 1, 8, add that address to every occupant’s position. Count those whose sums end in 3, 6 or 9 and subtract everyone else. One person at each printed address gives the reports −4, −2, −4, −2, −6, −2, −2, −2. Keep just these reports, multiplied by the scale below.</p>
+        <label>Scale <output id="loadScale"></output>
+          <input id="loadK" type="range" min="1" max="6" value="1" oninput="drawLoads()">
+        </label>
+        <p>Each button gives the counts at 0 and 6 for one possible population. Choose any to compare all ten places. A filled square in the vacancy row means nobody is there.</p>
+        <div id="loadChoices"></div>
+        <div id="loadFacts" aria-live="polite" style="overflow-wrap:anywhere"></div>
+        <p>At scale 1 the four populations A, B, C and D have counts (0,0), (2,0), (1,1) and (0,2). Compare A and C. Every parity changes. For any even number of places the parity of their sum stays fixed. Compare B and D. Even the individual parities agree.</p>
+        <button type="button" onclick="document.getElementById('loadK').value=2;drawLoads(2,2)">Show two explanations for the same ten loads</button>
+        <p>In B + D each contributor has a vacancy at 0 or 6. In C + C neither does. The combined counts conceal that distinction. At 3, 7, 8 and 9 a combined zero forces a vacancy in every contributor.</p>
+        <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-vacancies-are-forced-together">Where the boundaries come from</a> · <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#which-vacancies-survive-superposition">What every relative parity determines</a></p>
+        <h3>When a schedule is supplied</h3>
+        <p>The populations above carry no clock. The following experiment gives arrivals and a recurrence separately.</p>
         <p>Keep the arrivals fixed at −0.5, 2.5, 4.5 and 9.5. Each next expectation is the last arrival plus the period. The first expectation is zero. The figures below are in the selected units.</p>
         <label><input type="checkbox" id="gapUnit" onchange="drawReductions()"> Express all times in half ticks</label>
         <div id="gapTiming" aria-live="polite"></div>
@@ -619,6 +632,63 @@
       }
       return {original,widths,margins,rows};
     }
+    function populationFamilies(k){
+      // Enumerate contributions directly. Merge equal loads, keeping every explanation.
+      const rows=[[0,1,1,1,1,1,0,1,1,1],[2,3,3,0,1,1,0,0,0,0],
+                  [1,2,2,0,2,2,1,0,0,0],[0,1,1,0,3,3,2,0,0,0]];
+      const groups=new Map();
+      function include(first,loads,names){
+        if(names.length===k){
+          const key=loads.join(',');
+          if(!groups.has(key))groups.set(key,{loads,ways:[]});
+          groups.get(key).ways.push(names.join(' + '));
+          return;
+        }
+        for(let r=first;r<rows.length;r++)
+          include(r,loads.map((n,i)=>n+rows[r][i]),names.concat('ABCD'[r]));
+      }
+      include(0,Array(10).fill(0),[]);
+      return [...groups.values()];
+    }
+
+    function drawLoads(a=0,b=0){
+      const el=id=>document.getElementById(id), k=+el('loadK').value;
+      const rows=populationFamilies(k), label=x=>'('+x[0]+', '+x[6]+')';
+      const selected=rows.find(({loads:x})=>x[0]===a&&x[6]===b);
+      el('loadScale').textContent=k;
+      const choices=el('loadChoices');
+      if(choices.dataset.k!==String(k)){
+        choices.dataset.k=k;
+        choices.replaceChildren();
+        for(const {loads:x} of rows){
+          const button=document.createElement('button');
+          button.type='button';
+          button.textContent=label(x);
+          button.style.margin='0.15rem';
+          button.onclick=()=>drawLoads(x[0],x[6]);
+          choices.appendChild(button);
+        }
+      }
+      rows.forEach((row,i)=>{
+        const active=row===selected, button=choices.children[i];
+        button.setAttribute('aria-pressed',String(active));
+        button.style.outline=active?'2px solid currentColor':'';
+      });
+      const x=selected.loads;
+      const matches=rows.filter(({loads:y})=>y.every((n,i)=>n%2===x[i]%2)||y.every((n,i)=>n%2!==x[i]%2));
+      const same=rows.filter(({loads:y})=>y.every((n,i)=>n%2===x[i]%2 && (n===0)===(x[i]===0)));
+      const j=k-x[3], layer=rows.filter(({loads:y})=>y[3]===x[3]);
+      el('loadFacts').innerHTML='<p><strong>'+label(x)+' · '+rows.length+' possible populations at this scale</strong></p>'+
+        '<p>Addresses 0 through 9<br>Loads · '+x.join(' ')+'<br>Odd · '+x.map(n=>n%2).join(' ')+
+        '<br>Vacant · <code>'+x.map(n=>n?'·':'■').join(' ')+'</code><br>Vacant addresses · '+
+        (x.flatMap((n,i)=>n?[]:[i]).join(', ')||'none')+'</p>'+
+        '<p>Same parity sums on every even-sized selection · '+matches.map(r=>label(r.loads)).join(' ')+
+        '<br>Same individual parities and vacancies · '+same.map(r=>label(r.loads)).join(' ')+'</p>'+
+        '<p>Each of 3, 7, 8 and 9 holds '+(k-j)+'. Keeping those loads gives '+layer.length+
+        ' populations from '+layer.reduce((s,r)=>s+r.ways.length,0)+' unordered combinations.</p>'+
+        '<p>Contributors to this exact population<br>'+selected.ways.join('<br>')+'</p>';
+    }
+
     function drawReductions(){
       const start=+document.getElementById('gapStart').value;
       const sign=document.getElementById('gapTurn').checked?-1:1;
@@ -876,6 +946,7 @@
     addBucketItem('bool', 'False', 'flag_off');
     addBucketItem('int', '0', 'count_zero');
     drawReductions();
+    drawLoads();
   </script>
 </body>
 </html>
