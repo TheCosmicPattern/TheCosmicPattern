@@ -502,6 +502,22 @@
       <div class="banner bad" id="trioExplain"></div>
     </section>
 
+    <section class="card" id="allReductions">
+      <h2>Which places are missing?</h2>
+      <p>Divide 0, 10, 20, 30, 40, 50 and 60 by seven. Their whole parts leave three gaps among the digits. Keep the gap counts for every proper divisor of ten. Can you still tell which three places they were?</p>
+      <div class="panel">
+        <label>Starting place <output id="gapLabel">0</output>
+          <input type="range" min="0" max="9" value="0" id="gapStart" oninput="drawReductions()">
+        </label>
+        <p><label><input type="checkbox" id="gapTurn" onchange="drawReductions()"> Reverse direction</label></p>
+        <p>Every row below has the same counts. A filled square marks a gap. The columns are the ten places after the chosen change of coordinates.</p>
+        <div id="gapRows" aria-live="polite"></div>
+      </div>
+      <p>Each of three residues modulo five has two possible lifts to the ten places. One is odd and the other even. The parity totals leave three ways to distribute those choices. The row without neighbouring gaps is the one from division. Moving the starting place changes neither that fact nor the agreement of the coarser counts.</p>
+      <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#all-the-starts-at-once">How the exclusions locate each digit</a> ·
+        <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#what-survives-every-proper-subdivision">The proof for any width</a></p>
+    </section>
+
     <!-- DEMO 3: FAKE TWINS & FALSE BINARIES -->
     <section class="card" id="twins">
       <h2>3. Invisible Twins &amp; Collapsed Buckets</h2>
@@ -574,6 +590,35 @@
       document.getElementById('aEasy').value = aE;
       document.getElementById('bEasy').value = bE;
       updateSimpson();
+    }
+
+    function decimalAlternatives(start, sign) {
+      const digits=Array.from({length:10},(_,i)=>i);
+      const seen=Array.from({length:7},(_,r)=>(10+start+sign*Math.floor(10*r/7))%10);
+      const original=digits.filter(i=>!seen.includes(i));
+      const bins=(g,d)=>digits.slice(0,d).map(j=>g.filter(i=>i%d===j).length);
+      const widths=digits.filter(d=>d>0 && 10%d===0);
+      const margins=widths.map(d=>bins(original,d));
+      const rows=[];
+      for(let i=0;i<8;i++)for(let j=i+1;j<9;j++)for(let k=j+1;k<10;k++){
+        const gaps=[i,j,k];
+        if(widths.every((d,index)=>bins(gaps,d).join()===margins[index].join()))
+          rows.push({gaps, contacts:gaps.filter(x=>gaps.includes((x+1)%10)).length});
+      }
+      return {original,widths,margins,rows};
+    }
+    function drawReductions(){
+      const start=+document.getElementById('gapStart').value;
+      const sign=document.getElementById('gapTurn').checked?-1:1;
+      const {widths,margins,rows}=decimalAlternatives(start,sign);
+      document.getElementById('gapLabel').textContent=start;
+      const counts=widths.map((d,i)=>'Modulo '+d+' · '+margins[i].join('  ')).join('<br>');
+      const grid=rows.map(({gaps,contacts})=>{
+        const strip=Array.from({length:10},(_,i)=>gaps.includes(i)?'■':'·').join(' ');
+        return '<div style="margin:.8rem 0"><code aria-hidden="true" style="white-space:pre">'+strip+'</code><br>Gaps '+gaps.join(', ')+
+          ' · '+(contacts?'neighbours':'no neighbours')+'</div>';
+      }).join('');
+      document.getElementById('gapRows').innerHTML='<p>'+counts+'</p><code>0 1 2 3 4 5 6 7 8 9</code>'+grid;
     }
 
     function updateSimpson() {
@@ -795,6 +840,7 @@
     updateHomograph();
     addBucketItem('bool', 'False', 'flag_off');
     addBucketItem('int', '0', 'count_zero');
+    drawReductions();
   </script>
 </body>
 </html>
