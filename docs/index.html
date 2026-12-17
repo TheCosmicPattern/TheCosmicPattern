@@ -512,6 +512,18 @@
         <p><label><input type="checkbox" id="gapTurn" onchange="drawReductions()"> Reverse direction</label></p>
         <p>Every row below has the same counts. A filled square marks a gap. The columns are the ten places after the chosen change of coordinates.</p>
         <div id="gapRows" aria-live="polite"></div>
+        <h3>What changes at a zero remainder?</h3>
+        <p>Keep the three original digits as integers. Measure from the starting place above, in the selected direction. The signed difference equals the number of whole periods times the width, plus the remainder. Reverse direction with and without a zero remainder.</p>
+        <label>Width <output id="gapWidthLabel">5</output>
+          <input type="range" min="2" max="12" value="5" id="gapWidth" oninput="drawReductions()">
+        </label>
+        <div id="signedGaps" aria-live="polite"></div>
+        <p>Try starting at 8 with width 5. The gap at 3 is a full period behind. At start 3 it is exactly here. Both remainders vanish.</p>
+        <h3>Follow a change of timing</h3>
+        <p>Keep the arrivals fixed at −0.5, 2.5, 4.5 and 9.5. Each next expectation is the last arrival plus the period. The first expectation is zero. The figures below are in the selected units.</p>
+        <label><input type="checkbox" id="gapUnit" onchange="drawReductions()"> Express all times in half ticks</label>
+        <div id="gapTiming" aria-live="polite"></div>
+        <p>At the second arrival both remainders vanish. At the third, one schedule is early and the other late. Changing units preserves that distinction. <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-exclusions-move-together">Check the signed calculation</a>.</p>
       </div>
       <p>Each of three residues modulo five has two possible lifts to the ten places. One is odd and the other even. The parity totals leave three ways to distribute those choices. The row without neighbouring gaps is the one from division. Moving the starting place changes neither that fact nor the agreement of the coarser counts.</p>
       <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#all-the-starts-at-once">How the exclusions locate each digit</a> ·
@@ -619,6 +631,29 @@
           ' · '+(contacts?'neighbours':'no neighbours')+'</div>';
       }).join('');
       document.getElementById('gapRows').innerHTML='<p>'+counts+'</p><code>0 1 2 3 4 5 6 7 8 9</code>'+grid;
+      const width=+document.getElementById('gapWidth').value;
+      document.getElementById('gapWidthLabel').textContent=width;
+      const parity=x=>x%2?'odd':'even';
+      document.getElementById('signedGaps').innerHTML=[3,6,9].map(x=>{
+        const d=sign*(x-start), q=Math.floor(d/width), u=d-width*q;
+        const reverse=Math.floor(-d/width);
+        return '<p><strong>Digit '+x+'</strong> · '+d+' = '+width+' × ('+q+') + '+u+
+          '<br>Difference '+parity(d)+' · remainder '+parity(u)+'<br>Whole periods '+parity(q)+
+          ' · reversed '+reverse+' ('+parity(reverse)+')</p>';
+      }).join('');
+      const unit=document.getElementById('gapUnit').checked?2:1;
+      document.getElementById('gapTiming').innerHTML=[1.5,3].map(p=>{
+        let expected=0;
+        const period=p*unit, deltas=[], phases=[];
+        for(const t of [-0.5,2.5,4.5,9.5]){
+          const d=t*unit-expected;
+          deltas.push(d);
+          phases.push(d-period*Math.floor(d/period));
+          expected=t*unit+period;
+        }
+        return '<p><strong>Period '+period+'</strong><br>Differences '+deltas.join(' · ')+
+          '<br>Remainders '+phases.join(' · ')+'</p>';
+      }).join('');
     }
 
     function updateSimpson() {
