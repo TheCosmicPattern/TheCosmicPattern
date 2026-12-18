@@ -527,6 +527,8 @@ The last two words read `9...` and the difference throughout is 8. For these rep
 
 Cut 6 alone in a window with its own offset admits both rows. Include cut 5 in that window too. A rise of one requires background 1. No rise requires background 2. Any other change contradicts the entire report.
 
+**Could both rises be one?** Release the rise of two. The lower observations also admit 4400 on background 2, with deviations 2288 and cuts 6, 7, 7. Only this start admits a rise of one from cut 4 to 5. Only 3393 admits a rise of one from 5 to 6. Each rise is possible. Together they exclude every start. The two windows can use different offsets, but they still refer to the same occurrence of cut 5.
+
 [Why three connected upper cuts recover the full upper record](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#how-much-of-the-upper-record-has-to-be-known) · This is all the upper evidence needed for the minimum below.
 
 Across every admitted addition, 22 forbidden combinations of two names leave nine candidate triples and no larger possibility. Eight triples have their own conflicts. **Only 2, 5, 8 can remain unnamed together.** The extra distinction belongs to the joint omission. Counting the visible digits, or even comparing every two omissions, misses it.
@@ -589,15 +591,19 @@ for d, names, zero, group, left, right in [
         mark = omit({3,6})
         assert compatible(right, {}) == {(9,word("3616")), (9,word("6313"))}
 
-def with_six(last):
+def upper(*windows):
     return sorted(tail_witnesses(10, 4, 123456789991, readings={0:6},
-        windows=({1:1,2:2}, {2:2,3:0}, {4:5,5:7}, last),
+        windows=({1:1,2:2}, {2:2,3:0}) + windows,
         original_mark=(omit({2,5,8}), (None,)*4)))
 starts = [(1, word("2282")), (2, word("8885"))]
-assert with_six({6:0}) == starts
-assert with_six({5:0,6:1}) == starts[:1]
-assert with_six({5:0,6:0}) == starts[1:]
-assert with_six({5:0,6:2}) == []
+rise_two = {4:5,5:7}
+assert upper(rise_two, {6:0}) == starts
+assert upper(rise_two, {5:0,6:1}) == starts[:1]
+assert upper(rise_two, {5:0,6:0}) == starts[1:]
+assert upper(rise_two, {5:0,6:2}) == []
+assert upper({4:0,5:1}) == [(2, word("2288"))]
+assert upper({5:0,6:1}) == starts[:1]
+assert upper({4:0,5:1}, {5:0,6:1}) == []
 
 shared = ((1,2), (2,3))
 needs = recognition_conflicts(10,4,windows=shared)
