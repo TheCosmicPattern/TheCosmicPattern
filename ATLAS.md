@@ -104,6 +104,8 @@ The sum stays **even**. Why? Each of A, B and C has an even address for mark 0 a
 
 What the list omits is **which differences occur together at the same triple**. Look for $(0,-1,-1)$ and $(1,0,-1)$ measured from any one triple. The first requires B to be 66 and C to be 70. The second also requires A to be 8. Both occur at (8,66,70) in the even experiment. Each occurs separately in the odd experiment, where no triple admits both. No starting triple was chosen in advance. Their common incidence identifies it.
 
+There is a way to check the association itself. Add each reported difference back to its stated start. At every start the result must reproduce the entire list of triples with their repetitions. Swap two lists belonging to different starts and every pooled count still agrees. Reconstruction exposes the exchange. [The same question recurs when a digit belongs to more than one window.](#why-would-recognizing-1-or-8-help)
+
 **What is the price of dropping that association?** Of the 64 comparisons in each experiment, 16 show zero. Eight compare an explanation with itself. The other eight exchange both hidden marks. How can those changes be visible anywhere? Record the signed changes at D and E. They have the same sign precisely when the marks agreed. Reversing the comparison reverses both signs and keeps that answer.
 
 **How far does shared incidence reach?** In any abelian group, let $m(x)$ count the occurrences at each position of a finite arrangement. The counts at **all** displacements from any one occurrence at $x$ are $h(v)=m(x+v)$. Put that occurrence anywhere at $y$. The reconstruction $m'(z)=h(z-y)$ is the original arrangement translated by $y-x$. Every translation has the same relative description. Pooling all starts keeps only $\sum_x m(x)m(x+v)$ at each displacement. The triples above show exactly what that pooling can cost. Even a complete reconstruction of positions with counts leaves the names and relationships of coincident occurrences to be accounted for.
@@ -227,10 +229,19 @@ assert counts(even)[0,0,0] == 16
 def profiles(rows):
     return {tuple(sorted(differences(rows, x))) for x in rows}
 assert profiles(even).isdisjoint(profiles(odd))
+def recovers(rows, reports):
+    return len(reports) == len(rows) and all(
+        all(len(v) == len(x) for v in report) and
+        Counter(tuple(a+b for a,b in zip(x,v)) for v in report) == Counter(rows)
+        for x,report in zip(rows,reports))
+
 for rows in (even, odd):
-    for x in rows:
-        rebuilt = [tuple(a+b for a,b in zip(x,v)) for v in differences(rows,x)]
-        assert Counter(rebuilt) == Counter(rows)
+    reports = [differences(rows,x) for x in rows]
+    assert recovers(rows,reports)
+    j = next(i for i,x in enumerate(rows) if x != rows[0])
+    reports[0], reports[j] = reports[j], reports[0]
+    assert Counter(v for report in reports for v in report) == counts(rows)
+    assert not recovers(rows,reports)
 assert common(even) == {(8, 66, 70)} and not common(odd)
 assert Counter(map(sum, even)) == {142: 2, 144: 6}
 assert {sum(row) % 2 for row in odd} == {1}
@@ -460,9 +471,87 @@ Each neighboring contact on this circuit requires at least one of its digits to 
 0 — 1 — 4 — 7 — 2 — 5 — 8 — 3 — 6 — 9 — 0
 ```
 
-Five choices can cover ten contacts only if each covers two without overlap. The possibilities are all evens or all odds. One further contact, between 7 and 9, rules out the evens. The [actual starts and proof of sufficiency](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#what-returns-when-the-odd-digits-keep-their-names) explain why this circuit belongs to the missing observation. Keeping each odd digit distinct also suffices in every even radix from six up with any number of unrestricted places from two up, over its corresponding range of additions.
+Five choices can cover ten contacts only if each covers two without overlap. That leaves all evens or all odds. The [actual starts](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#what-returns-when-the-odd-digits-keep-their-names) include one more conflict, between 7 and 9. Naming the evens hides both. Anyone missing an odd name can instead keep all the evens plus either 7 or 9.
 
-**Why keep their names?** At 12,345,678,889 the original deviations 010 and 092 both read even, odd, even. The resulting cuts begin 9, **7**, 4 and 9, **6**, 4. Every later cut agrees. With the middle reading hidden, `.1.` and `.9.` still distinguish these explanations.
+**When does parity leave the background undecided?** Across the 112 additions only these ambiguities remain, both at 12,345,678,889. The bold cuts are hidden. All subsequent cuts agree.
+
+| Original parity | Background 0 | Resulting cuts | Background 1 | Resulting cuts |
+|---|---|---|---|---|
+| even, even, odd | 007 | 6, **7**, 4 | 009 | 6, **6**, 4 |
+| even, odd, even | 010 | 9, **7**, 4 | 092 | 9, **6**, 4 |
+
+One question settles both. **Did 9 occur anywhere in the original deviations?** The position of the 9 changes. Its presence distinguishes the same background in both rows.
+
+**What can an untouched place tell us?** Multiply the addition by ten and hide cut 2 instead. Give each input an extra units digit equal to its background. The first row now reads `5, 6, ?, 4` and `6, 6, ?, 4`. Why did the new cut separate them when the new original deviation was zero in both?
+
+The weights at consecutive cuts imply that a difference of −1 at the hidden cut alone requires differences of −1, +2, −1 in the three surrounding deviations. At the original edge only +2 and −1 fit. With room for the whole pattern, the untouched place would have to differ by an odd amount. Even allowing every possible units digit, equal original parities exclude that difference.
+
+In every even base from four up and at every width from two up in this experiment, parity with the single extra bit suffices at units. At every higher start parity alone suffices with the lower observations retained. [Why the borrows force exactly these alternatives](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#why-does-an-untouched-place-change-the-answer)
+
+**Which window still includes cut 2?** Return to units with four unrestricted decimal places. Each window has its own unknown offset. All other cuts are known. [The same cuts remain in view throughout. Which differences can still coexist?](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#which-exclusions-survive-overlapping-windows)
+
+| First window | Second window | Fewest individually recognizable digits |
+|---|---|---:|
+| 1, 2 | 2, 3 | 7 |
+| 1 | 2, 3 | 8 |
+| 1, 2 | 3 | 9 |
+
+**Which three digits can share one mark in the first row?** Try 1, 4, 7 or 2, 5, 8 or 3, 6, 9. In each triple, any two can safely share a mark when all other digits keep their names.
+
+Now let all three share it. Here the units are on the right of each word. The cuts begin at units. Every cut from 4 onward agrees.
+
+| Unnamed | Addition | Background and low digits | Original deviations | Cut 0 | Cuts 1, 2, 3 |
+|---|---:|---|---|---:|---|
+| 3, 6, 9 | 123,456,789,979 | …1111 0020 | 9919 | 4 | 6, 6, 4 |
+| 3, 6, 9 | 123,456,789,979 | …9999 2505 | 3616 | 4 | 0, 0, 8 |
+| 1, 4, 7 | 123,456,788,987 | …1111 0822 | 9711 | 3 | 5, 5, 4 |
+| 1, 4, 7 | 123,456,788,987 | …9999 8003 | 9114 | 3 | 3, 3, 2 |
+
+In the first comparison both words read `..1.`. The cuts in the windows differ throughout by 4 modulo ten, invisible under a shared offset. In the second both words read `9...` and the difference throughout is 8. Restore **any** of the three names in its row and the corresponding words separate.
+
+Across every admitted addition, 22 forbidden combinations of two names leave nine candidate triples and no larger possibility. Eight triples have their own conflicts. **Only 2, 5, 8 can remain unnamed together.** The extra distinction belongs to the joint omission. Counting the visible digits, or even comparing every two omissions, misses it.
+
+**What changes at five places?** The very same infinite inputs can fit both widths. Try …9999 94009 and …0000 02110. Their original deviations are 05110 and 02110. The fifth deviation is zero in both. With addition 1,234,567,896,899, cuts 1 to 3 read 8, 4, 0 and 7, 3, 9. One shared shift hides the difference. All other cuts agree. Leaving even 2 and 5 unnamed now fails.
+
+Why? The deficit of 3,101 fits the five-place allowance of 11,111. At four places the allowance was 1,111. [The corresponding arithmetic already has the ambiguity at four places](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#which-exclusions-survive-overlapping-windows). The promise changes when that operation enters the family. From five places onward the minimum with this overlap is eight.
+
+Run this from the [Dossiers](https://github.com/TheCosmicPattern/dossiers) root to check the inputs and alternatives.
+
+```python
+from itertools import combinations
+from methodologies.general_mathematics_continuum import (
+    recognition_conflicts, recognition_selections, tail_witnesses,
+)
+
+for d, names, zero, group, left, right in [
+        (21, {3,6,9}, 4, (6,6,4), "9919", "3616"),
+        (1013, {1,4,7}, 3, (5,5,4), "9711", "9114")]:
+    def word(text):
+        return tuple(map(int, text[::-1]))
+    def mark(w):
+        return tuple(None if x in names else x for x in w)
+    a,b,c = group
+    starts = set(tail_witnesses(10, 4, 123456790000-d,
+        readings=dict(enumerate([0,4,6,5,0,0,4,1,0], 4)) | {0:zero},
+        terminal=12, windows=({1:a,2:b}, {2:b,3:c}),
+        original_mark=(mark, mark(word(left)))))
+    assert {(1,word(left)), (9,word(right))} <= starts
+
+shared = ((1,2), (2,3))
+needs = recognition_conflicts(10,4,windows=shared)
+small = [s for s in needs if len(s) <= 2]
+def possible(n):
+    return [t for t in combinations(range(10),n) if not any(s.issubset(t) for s in small)]
+assert len(small) == 22 and len(possible(3)) == 9 and not possible(4)
+assert [t for t in possible(3) if not any(s.issubset(t) for s in needs)] == [(2,5,8)]
+five = recognition_conflicts(10,5,windows=shared)
+assert all(frozenset(t) in five for t in combinations((2,5,8),2))
+
+for windows in [shared, ((1,), (2,3)), ((1,2), (3,))]:
+    needs = recognition_conflicts(10, 4, windows=windows)
+    choices = recognition_selections(needs)
+    print(windows, min(map(len, choices)), "names required")
+```
 
 </details>
 
