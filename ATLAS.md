@@ -334,6 +334,20 @@ Compare …11110 and …99999. After the addition their deviations agree at ever
 
 The last addition is ten times the first experiment's 12,345,679. The units place can no longer affect the carry into it. Equal readings at 1 and 2 identify 3 again. With two unrestricted places the price of forgetting the original observation is **11**. [Each unit of that increase removes exactly one ambiguous record.](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#when-is-the-original-observation-unnecessary)
 
+**Who knows the addition?** Write the original deviations tens first. In each row the two starts have different backgrounds but agree at every resulting cut. The last column shows the resulting deviations with leading zeros suppressed.
+
+| Addition | Starts | Original deviations | Common result relative to its tail |
+|---|---|---|---|
+| 1,234,567,890 | …11100 and …99999 | 99 and 00 | 1234567889 |
+| 1,234,567,889 | …11101 and …00000 | 90 and 00 | 1234567889 |
+| 1,234,567,889 | …11100 and …99989 | 99 and 90 | 1234567878 |
+
+For either known addition [one bit about the original deviations suffices](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#can-the-same-bit-serve-every-addition). If the decoder alone knows the addition, one common code needs **three symbols**. Each of 99, 90 and 00 must differ from both others. If even the decoder lacks the addition, compare the first two rows at 00. Every original and resulting deviation agrees. The backgrounds are 9 and 0. In ordinary integers the whole obstruction fits on one line.
+
+$$-1 + 1{,}234{,}567{,}890 = 0 + 1{,}234{,}567{,}889.$$
+
+This last ambiguity holds in every radix for any two consecutive nonnegative additions. The constant maximal string represents $-1$, the constant zero string represents 0, and both have zero deviation at every place. The larger addition on the former and the smaller on the latter coincide exactly. Even every overlapping window of the deviations leaves the operation unresolved. **Where do these explanations differ?** At the lowest nonzero digit of the larger addition the maximal string produces a carry, which continues indefinitely. The zero string has no carry anywhere.
+
 The finite check below counts places from zero at the units digit. The addend 123,456,789 occupies places 0 through 8. A carry can still change place 9. There a repeating 8 can become 9 and stop the carry. Through repeating nines the carry continues forever. From place 10 onward the resulting digits are constant in every case, so cut 10 represents all later readings. Subtracting the first selected value preserves every difference under a common offset.
 
 ```python
@@ -390,6 +404,18 @@ assert starts(*windows,mark=(lambda w:w[0]%2,1)) == {(1,(9,))}
 assert not starts(*windows,{0:0,3:0})
 assert set(tail_witnesses(10,1,123456790,windows=({1:0,2:0},))) == {
     (3,(w,)) for w in range(10)}
+
+from methodologies.general_mathematics_continuum import digit_cuts
+def matches(addition, relative):
+    digits = tuple(map(int,str(relative)[::-1]))
+    cuts = digit_cuts(10,digits,0)
+    return set(tail_witnesses(10,2,addition,readings=dict(enumerate(cuts)),
+                              terminal=len(digits)))
+
+# In code the units come first. Include the original background in each witness.
+assert matches(1234567890,1234567889) == {(1,(9,9)),(9,(0,0))}
+assert matches(1234567889,1234567889) == {(1,(0,9)),(0,(0,0))}
+assert matches(1234567889,1234567878) == {(1,(9,9)),(9,(0,9))}
 ```
 
 </details>
