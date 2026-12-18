@@ -7,7 +7,9 @@
 | Remainders after division by 8 | 8 | 66 | 70 | **78** | **4** |
 | Remainders after division by 9 | 9 | 65 | 69 | **78** | **4** |
 
-**With the shared convention**, 8 at A requires 66 at B. **With just the outer sum**, 8 at A permits 65 or 66 at B. Both go with 70 at C. Switching the two C entries instead preserves every column inventory but changes the sums to 77 and 79. [Recover the exact choices](#which-addresses-can-change-together), then [keep every address fixed and change what zero can mean](#can-an-unchanged-address-make-a-difference).
+**With the shared convention**, 8 at A requires 66 at B. **With just the outer sum**, 8 at A permits 65 or 66 at B. Both go with 70 at C. Switching the two C entries instead preserves every column inventory but changes the sums to 77 and 79.
+
+Which differences can coexist? [Recover the exact choices](#which-addresses-can-change-together), then [keep every address fixed and reverse which hidden choices agree](#can-an-unchanged-address-make-a-difference). Try the same question with digits. [When can two zeros identify a 3?](#can-zero-identify-a-digit)
 
 [**Change who meets**](#who-never-plays-together) · [**Follow the zero**](#can-an-unchanged-address-make-a-difference) · [**Try all ten digits**](#what-changes-when-every-digit-can-participate) · [**Change the relationships**](#what-can-persist-through-a-change-of-participants) · [**Find what survives a fault**](#what-can-be-certified-when-the-source-remains-unknown) · [**Listen for a missing echo**](#where-can-a-zero-hide-motion) · [**Explore the work**](#where-can-i-check-a-claim) · [**Open problems**](#where-does-the-argument-still-have-to-cross-scales)
 
@@ -294,6 +296,10 @@ For repeating digits 0 through 8 the nine places show rotations of 012345679. Ea
 For repeating nines the carry continues through the entire background. The block becomes 012345678 against zeros. Its sum is 36, again $7+c$ modulo ten. **Equality of the readings identifies 3.** Even an unknown common offset cancels. Unrelated offsets would leave all ten digits possible.
 
 Why is 8 missing from every rotation and present precisely when the background changes? [Derive the least addition for every radix and check the ten columns](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#which-background-leaves-two-zeros). The arithmetic uses digit strings extended indefinitely toward higher places. Only the zero and nine backgrounds represent ordinary signed decimal integers.
+
+**Move the addition one place toward the units.** Compare …00001 and …11112. Their first digits differ from their respective backgrounds by one. All other deviations vanish. Even after adding 12,345,679 their deviations agree everywhere. The first is now …012345680 and the second …11123456791. Where can the missing distinction appear?
+
+Try **123,456,789**. Its final 9 forces a carry unless the units digit is zero. A missing carry therefore identifies that digit, and its known deviation identifies the background. With a carry the higher places receive exactly 12,345,679. The original and resulting cuts together disclose which happened. [See why every smaller addition fails somewhere, even with every cut available](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#what-if-the-addition-starts-too-early).
 
 </details>
 
