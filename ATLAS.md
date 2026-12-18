@@ -9,7 +9,7 @@
 
 **With the shared convention**, 8 at A requires 66 at B. **With just the outer sum**, 8 at A permits 65 or 66 at B. Both go with 70 at C. Switching the two C entries instead preserves every column inventory but changes the sums to 77 and 79.
 
-Which differences can coexist? [Recover the exact choices](#which-addresses-can-change-together), then [keep every address fixed and reverse which hidden choices agree](#can-an-unchanged-address-make-a-difference). Try the same question with digits. [When can two zeros identify a 3?](#can-zero-identify-a-digit)
+Which differences can coexist? [Recover the exact choices](#which-addresses-can-change-together), then [keep every address fixed and reverse which hidden choices agree](#can-an-unchanged-address-make-a-difference). Try the same question with digits. [When can two zeros identify a 3?](#can-zero-identify-a-digit) [Why would recognizing 1 or 8 help?](#why-would-recognizing-1-or-8-help)
 
 [**Change who meets**](#who-never-plays-together) · [**Follow the zero**](#can-an-unchanged-address-make-a-difference) · [**Try all ten digits**](#what-changes-when-every-digit-can-participate) · [**Change the relationships**](#what-can-persist-through-a-change-of-participants) · [**Find what survives a fault**](#what-can-be-certified-when-the-source-remains-unknown) · [**Listen for a missing echo**](#where-can-a-zero-hide-motion) · [**Explore the work**](#where-can-i-check-a-claim) · [**Open problems**](#where-does-the-argument-still-have-to-cross-scales)
 
@@ -417,6 +417,36 @@ assert matches(1234567890,1234567889) == {(1,(9,9)),(9,(0,0))}
 assert matches(1234567889,1234567889) == {(1,(0,9)),(0,(0,0))}
 assert matches(1234567889,1234567878) == {(1,(9,9)),(9,(0,9))}
 ```
+
+</details>
+
+### Why would recognizing 1 or 8 help?
+
+Suppose you can recognize 0 and 9 wherever they occur. All other digits look alike. For instance, 001 looks like `00.` and 998 looks like `99.`. **Which one extra digit would you choose to recognize?**
+
+Try three unrestricted places in the addition above. A message describes the three original deviations using just the marks you recognize. The same code must work for all 112 additions from 12,345,678,889 through 12,345,679,000. To recover the original background you have the message, the actual addition and all resulting cuts.
+
+<details>
+<summary><strong>How many different messages are necessary?</strong></summary>
+
+| Digits you can recognize | Smallest number of symbols |
+|---|---:|
+| 9 alone | 5 |
+| 0 and 9 | 4 |
+| 0, 9 and any one of 2 through 7 | 4 |
+| 0, 9 and either 1 or 8 | **3** |
+| All ten digits | **3** |
+
+Why can three symbols fail? In each row take the two shared patterns with **either** third pattern. The three must use different symbols. For every required difference there are actual starts whose backgrounds differ while their complete resulting cuts agree under the same addition.
+
+| Shared patterns | Third pattern | Another third pattern |
+|---|---|---|
+| `00.` and `90.` | `99.` | `990` |
+| `009` and `909` | `99.` | `000` |
+
+In each row the shared patterns consume two symbols. With three available, both third patterns must use the remaining symbol. That would put `990`, `99.` and `000` together. Yet `990` and `000` need different symbols.
+
+The conflict between `00.` and `990` involves **001**. The conflict between `99.` and `009` involves **998**. Recognizing 1 or 8 changes which occurrences share a mark. To prove sufficiency we still need a working code across **all 6,216 ambiguous records**. [Check the codes and the witnesses in every radix from six up.](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#why-do-1-and-8-matter-together) The corresponding choices are one above zero and one below the maximum. In base five the middle digit also works.
 
 </details>
 
