@@ -448,6 +448,10 @@ In each row the shared patterns consume two symbols. With three available, both 
 
 The conflict between `00.` and `990` involves **001**. The conflict between `99.` and `009` involves **998**. Recognizing 1 or 8 changes which occurrences share a mark. To prove sufficiency we still need a working code across **all 6,216 ambiguous records**. [Check the codes and the witnesses in every radix from six up.](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#why-do-1-and-8-matter-together) The corresponding choices are one above zero and one below the maximum. In base five the middle digit also works.
 
+**Cover cut 1.** At 12,345,678,889 the code recognizing 0, 9 and 1 assigns the same symbol to 002 and 910. The starts …00002 and …11021 have these original deviations. Their cuts begin 1, **7**, 4 and 1, **8**, 4. Every later cut agrees.
+
+Could a different code fix this? Try …11003 and …99884. Their original deviations are 992 and 995. Recognizing even 0, 1, 8 and 9 together leaves `99.` in both. The cuts begin 6, **4**, 3 and 6, **3**, 3. Every later cut agrees. No code using those marks can distinguish them without cut 1. With all original deviations in bases from six up, missing positive cuts spaced at least three places apart are recoverable when the remaining cuts are known. [Why the carry makes this possible, and how it fails in base five](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#what-if-an-interior-cut-is-unread).
+
 </details>
 
 ### What can six exclusions tell us?
