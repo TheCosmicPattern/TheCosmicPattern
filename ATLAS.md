@@ -9,7 +9,7 @@
 
 **Try switching the two entries in C.** Every column of addresses still contains the same numbers. The sums become 77 and 79. The differences become 3 and 5. What had kept them fixed was the exclusion of **mixed assignments**. Where does that exclusion come from? [Inspect the reports](#which-addresses-can-change-together).
 
-[**Change who meets**](#who-never-plays-together) · [**Follow the zero**](#can-an-unchanged-address-make-a-difference) · [**Change the relationships**](#what-can-persist-through-a-change-of-participants) · [**Listen for a missing echo**](#where-can-a-zero-hide-motion) · [**Explore the work**](#where-can-i-check-a-claim) · [**Open problems**](#where-does-the-argument-still-have-to-cross-scales)
+[**Change who meets**](#who-never-plays-together) · [**Follow the zero**](#can-an-unchanged-address-make-a-difference) · [**Change the relationships**](#what-can-persist-through-a-change-of-participants) · [**Find what survives a fault**](#what-can-be-certified-when-the-source-remains-unknown) · [**Listen for a missing echo**](#where-can-a-zero-hide-motion) · [**Explore the work**](#where-can-i-check-a-claim) · [**Open problems**](#where-does-the-argument-still-have-to-cross-scales)
 
 ## Who never plays together?
 
@@ -185,6 +185,58 @@ The converse fails. An affirmative answer alone cannot recover that collection o
 </details>
 
 [How losses can coexist](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#which-losses-can-leave-the-same-occurrences-together) · [The formal statement `shared_loss_iff`](https://github.com/TheCosmicPattern/exact-residuals/blob/main/lean/PRCTOne/UnboundedTessellation.lean) · [Which alignments survive subdivision?](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#which-alignments-survive-a-change-of-subdivision)
+
+## What can be certified when the source remains unknown?
+
+**The rise is 4. Neither height is certain.** In a network of four stations with height zero at station 0, at most one link reports a wrong rise. Can you tell which one?
+
+| Reading along the arrow | 0 → 1 | 1 → 3 | 0 → 2 | 2 → 3 | 1 → 2 |
+|---|---:|---:|---:|---:|---:|
+| Reported | 8 | 7 | 7 | 3 | 4 |
+| Heights (0, 3, 7, 10) | **3** | 7 | 7 | 3 | 4 |
+| Heights (0, 8, 12, 15) | 8 | 7 | **12** | 3 | 4 |
+
+The routes from 1 to 2 through 0, through 3 and directly report −1, 4 and 4. They share no link. A single wrong reading can spoil only one route, so the fault is on the route through 0. Either link there could account for it. The table shows both possibilities. A clearance rule requiring a rise above 3 is already satisfied. A rule requiring station 2 to stand above 10 still needs evidence.
+
+[Move the fault back to the far side](https://github.com/TheCosmicPattern/notes/blob/main/notes/E3_SLAM_HOLONOMY_BRIEF.md#what-remains-certain-when-both-heights-change) and the individual heights become certain. The rise is guaranteed for **every** report fitting the fault model. The individual heights depend on which report arrived.
+
+### How far does that distinction extend?
+
+Take every possible underlying arrangement. Join two whenever they could produce a common report, even when different participants or different faults are involved. These links express ambiguity. They have no time order.
+
+**The connected components describe exactly what is recoverable in every case.** Anything always recoverable must agree across each link, hence along every chain. Conversely, every explanation of a given possible report belongs to one component because they all share that report. Any quantity constant on each component can therefore be recovered. An impossible report has no such witness. A particular report may settle much more.
+
+This is the [observability question in Theorem 2C(4)](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RH_UNIFIED_MANUSCRIPT.md#L329) with alternatives for the observation itself. Compare the [changing links among slips](#which-addresses-can-change-together). There, links require a **shared choice in one arrangement**. Here, neighbouring explanations can share *different reports at different links*. Requiring one report along an entire chain would miss necessary agreements.
+
+<details>
+<summary><strong>How do missing and wrong measurements differ?</strong></summary>
+
+Remove the known missing positions. Suppose at most $t$ remaining coordinates can be replaced arbitrarily. Two clean records can share a report exactly when they differ in at most $2t$ positions. Each explanation accounts for at most $t$ differences. Conversely split the disagreements into two parts of at most $t$ each and take the values of opposite records on those parts.
+
+A quantity is uniformly recoverable exactly when records with different values of that quantity differ in more than $2t$ surviving places. For the rise between stations this distance is the smallest number of links whose removal separates them. [Proof for rotations, correlated failures and arbitrary groups](https://github.com/TheCosmicPattern/dossiers/blob/main/shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md#what-remains-certain-when-both-heights-change).
+
+</details>
+
+<details>
+<summary><strong>How can losing one bit leave a whole smaller code intact?</strong></summary>
+
+In the seven-position code, the labels of positions containing a 1 have bitwise XOR zero. Mark position 1 missing and allow one further bit error. Group the six visible labels by what remains of them when changes by label 1 are ignored. The groups are {2,3}, {4,5} and {6,7}. Each reports the parity of its ones.
+
+| Received positions 1 through 7 | Parities | Corrected parities |
+|---|---|---|
+| missing, 1, 0, 0, 0, 1, 0 | 1, 0, 1 | **1, 1, 1** |
+
+In the clean word these parities must all agree. The two high bits of the label XOR require the first and last parities to agree and the middle and last to agree. One visible error changes just one parity. The corrected result also certifies an odd number of visible ones. No individual position has a uniform guarantee. Flipping the missing bit and both bits of one group preserves the code and changes just two visible places.
+
+**Any pattern of missing labels.** In a binary Hamming code of length $2^r-1$, let $S$ contain zero and all XORs of erased labels. Treat labels differing by an element of $S$ as equivalent. Ignore the class $S$ itself and take the parity in every other class. The clean parity vector satisfies the same check on the nonzero labels of the quotient space. Every vector passing that check is possible. Place one bit per class to realize its parity and cancel the remaining XOR in $S$ with erased labels. With a single visible error the class of the observed XOR identifies the parity to reverse, unless that XOR belongs to $S$, in which case no correction is needed.
+
+**Why nothing uniformly recoverable is missing.** For two words with identical class parities, change the differing visible bits two at a time within each nonzero class, and individually inside $S$. At each change, the label XOR lies in $S$, so erased bits can compensate. Each step joins clean words at visible distance at most two. Any remaining difference confined to erased bits takes one last step. The words therefore lie in one ambiguity component. Together with recovery, this proves that these parities distinguish exactly the components, even when no nonzero class remains.
+
+**Try three erasures in the fifteen-position code.** Erase 1 and 2. Since their XOR is 3, erasing 3 as well leaves the same three class parities, on 4–7, 8–11 and 12–15. They agree and carry one bit together. Erase 4 instead of 3 and only one nonzero class remains, 8–15. Its parity is forced to zero. The number of missing readings is identical. Their relationships decide whether anything variable is still certain.
+
+[Decoder](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/presentation_deck_hamming_instrument.py) · [Exhaust all 128 erasure patterns](https://github.com/TheCosmicPattern/dossiers/blob/main/tests/README.md#what-remains-certain-when-the-source-is-ambiguous) · [Compare position labels across Rubicon](https://github.com/TheCosmicPattern/Rubicon/blob/main/verify_rubicon.py)
+
+</details>
 
 ## Where can a zero hide motion?
 
