@@ -238,6 +238,37 @@ In the clean word these parities must all agree. The two high bits of the label 
 
 </details>
 
+### Where did the missing contribution go?
+
+**No fresh contribution at 8. A nonzero contribution at 8 in the result.** Write $r_a(n)$ for the remainder of $n$ modulo $a$. Reading $r_4$ at the integer part of $n/2$ retains a contribution at 8 because
+
+$$
+r_4(\lfloor n/2\rfloor)=(r_8(n)-r_2(n))/2.
+$$
+
+At 6 and 7 the value is 3. At 8 it falls to zero. Ignoring the 8 column on the grounds that nothing new was added there would erase the entire rise at 6. A second doubling with no fresh additions leaves $(r_{16}-r_4)/4$. Which columns are available for a change and which are present in the result are different questions.
+
+<details>
+<summary><strong>What survives if the scale itself changes at every step?</strong></summary>
+
+Use the squared norm with weight $1/[n(n+1)]$ on positive integers. Write $C_q f(n)=f(\lfloor n/q\rfloor)$ with the value at 0 set to zero. A whole block from $qk$ through $q(k+1)-1$ has weight $1/[qk(k+1)]$ by telescoping. Thus $\|C_q f\|=\|f\|/\sqrt q$. Sampling only the multiples would lose that identity.
+
+For any integer scales $q_j\ge2$, suppose $v_j=C_{q_j}v_{j-1}+W_j$. The constant 1 has a specific missing part under this change of scale, the indicator $e_q$ of $1\le n<q$. Consequently
+
+$$
+1-v_j=C_{q_j}(1-v_{j-1})+(e_{q_j}-W_j).
+$$
+
+**The results approach 1 exactly when the additions approach their changing missing parts in norm.** In one direction subtract the carried error. In the other, each step leaves at most $1/\sqrt2$ of the preceding error in norm, so the initial error and any fixed finite prefix vanish in the limit. If all subsequent addition errors are at most $\epsilon$, their combined norm is at most $\epsilon/(1-1/\sqrt2)$.
+
+**What if the scale can stay unchanged?** During $2h$ unchanged steps, add $r_2/h$ a total of $h$ times and subtract it just as often. The net change is zero. Alternating signs keeps the excursion to $r_2/h$ in magnitude. With all positive signs together at the start it reaches $r_2$, however large $h$ becomes. Even knowing every step size and the exact return misses this difference.
+
+A block starts with a dilation and includes the unchanged steps until the next dilation. Within it, keep a running sum of the differences $e_{q_j}-W_j$, starting afresh at each dilation. If dilations continue indefinitely, the results approach 1 **exactly when the largest norm of a running sum in each block tends to zero**. [D3-T(4) derives this for changing targets as well](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RH_UNIFIED_MANUSCRIPT.md#L904). Whether restricted columns can realize the necessary additions remains a separate question.
+
+</details>
+
+Two other uses of the distinction are easy to try. In [the remainder table](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#which-rows-keep-the-whole-norm-in-view), exchanging row 8 for row 10 preserves the row count and makes a bound possible. In [a model’s output scores](https://github.com/TheCosmicPattern/kernels/blob/main/docs/argmax_prescreen.md#what-it-does), discarding a term of size $2^{-80}$ makes the winning row look tied even to a scan of every row.
+
 ## Where can a zero hide motion?
 
 [Send a pulse down a string.](https://thecosmicpattern.github.io/TheCosmicPattern/#string) A quiet end can mean rest, a wave still travelling away, or absorption at the far support. With a matched damper the support moves while the echo vanishes. With a heating damper the motion changes the conditions for its own return.
@@ -263,7 +294,7 @@ Follow the question across the workshop. Each link opens the example, its eviden
 | What counts as the same observation? | [Dossiers · final sigma](https://github.com/TheCosmicPattern/dossiers/blob/main/CONCEPTS/SCENE_DOSSIER.md#when-can-a-redundant-observation-become-essential) | A separately available check changes which observations are essential. [mathlint](https://github.com/TheCosmicPattern/mathlint/blob/main/mathlint.py) distinguishes source spelling from the identifier in a program. |
 | When can we carry a claim across descriptions? | [Relational Distinction · results and scope](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md) | Try the [Rubicon permutation](https://github.com/TheCosmicPattern/Rubicon/blob/main/verify_rubicon.py). Agreement on 16 of 128 words extends to all 128 under an explicit change of bit positions. |
 | What happens when the mix changes? | [Two programmes trade places in the total](START_HERE.md#1-how-can-both-programs-come-out-ahead) | [Exact Residuals · historical table](https://github.com/TheCosmicPattern/exact-residuals/blob/main/benchmarks/real_world_audit.py) keeps the counts behind a change of weights. Compare [joint feasibility](#who-never-plays-together) when even the counts stay fixed. |
-| Where did the missing contribution go? | [Kernels · arithmetic and storage](https://github.com/TheCosmicPattern/kernels/blob/main/docs/README.md) | [Prismatic Lens · proof](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md) separates the digit calculation from carrying. [Collatz · start at 7](https://github.com/TheCosmicPattern/collatz/blob/main/examples/worked_run_7.py) keeps a concrete descent distinct from [universal termination](https://github.com/TheCosmicPattern/collatz/blob/main/OPEN_STATEMENTS.md). |
+| [Where did the missing contribution go?](#where-did-the-missing-contribution-go) | [Kernels · arithmetic and storage](https://github.com/TheCosmicPattern/kernels/blob/main/docs/README.md) | [Prismatic Lens · proof](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md) separates the digit calculation from carrying. [Collatz · start at 7](https://github.com/TheCosmicPattern/collatz/blob/main/examples/worked_run_7.py) keeps a concrete descent distinct from [universal termination](https://github.com/TheCosmicPattern/collatz/blob/main/OPEN_STATEMENTS.md). |
 | How can every local answer fit while the whole fails? | [Axioms · worked failures](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md) | [Notes · derivations](https://github.com/TheCosmicPattern/notes/tree/main/tex) and [executable checks](https://github.com/TheCosmicPattern/notes/tree/main/verify) let you compare the conditions for correction on graphs with the [shared losses](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#which-losses-can-leave-the-same-occurrences-together). |
 
 The [technical atlas of notation and interrogatives](https://github.com/TheCosmicPattern/dossiers/blob/main/PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md) connects 21 files. For a concrete distinction, compare [a mark above or below a line](https://github.com/TheCosmicPattern/dossiers/blob/main/VINCULUM/VINCULUM_DOSSIER.md) with [a choice of how to name an occurrence](https://github.com/TheCosmicPattern/dossiers/blob/main/NOMINAL/NOMINAL_DOSSIER.md). The deck’s NOT is a particular column. Mathematical exclusion, an operation that cannot proceed and a record that was never collected have different consequences. [Try zero, false and missing.](START_HERE.md#3-why-no-zero-and-missing-are-not-the-same-thing)
