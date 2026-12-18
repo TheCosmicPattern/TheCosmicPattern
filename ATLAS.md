@@ -492,7 +492,9 @@ In every even base from four up and at every width from two up in this experimen
 
 **Could all the original deviations be even?** In base seven compare 002400 on background 6 with 000046 on background 0. The cuts begin `2, 2, 1, 6, 6` and `2, 2, 1, 4, 6`. All later cuts agree. Hide cut 3 and even naming every odd digit tells us nothing here. Adding a whole base preserves parity in decimal and reverses it in base seven. [The construction works in every odd base, at every start, with two or more active places. Binary has a separate boundary.](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#can-every-original-deviation-be-even)
 
-**Which window still includes cut 2?** Return to units with four unrestricted decimal places. Each window has its own unknown offset. All other cuts are known. [The same cuts remain in view throughout. Which differences can still coexist?](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#which-exclusions-survive-overlapping-windows)
+**Which window still includes cut 2?** Return to units with four unrestricted decimal places. Start with 12,345,679 followed by four zeros. The **deficit** is the amount subtracted from that number to form the known addition. Allow every deficit from zero through 1,111. At five places append five zeros and allow zero through 11,111, and so on.
+
+Each window has its own unknown offset. All other cuts are known. [The same cuts remain in view throughout. Which differences can still coexist?](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#which-exclusions-survive-overlapping-windows)
 
 | First window | Second window | Fewest individually recognizable digits |
 |---|---|---:|
@@ -518,6 +520,10 @@ Across every admitted addition, 22 forbidden combinations of two names leave nin
 **What changes at five places?** The very same infinite inputs can fit both widths. Try …9999 94009 and …0000 02110. Their original deviations are 05110 and 02110. The fifth deviation is zero in both. With addition 1,234,567,896,899, cuts 1 to 3 read 8, 4, 0 and 7, 3, 9. One shared shift hides the difference. All other cuts agree. Leaving even 2 and 5 unnamed now fails.
 
 Why? The deficit of 3,101 fits the five-place allowance of 11,111. At four places the allowance was 1,111. [The corresponding arithmetic already has the ambiguity at four places](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#which-exclusions-survive-overlapping-windows). The promise changes when that operation enters the family. From five places onward the minimum with this overlap is eight.
+
+**The first failure comes even earlier.** At deficit **1,114**, compare …9999 88104 with …1111 00923. Their original deviations `99215` and `99812` both read `99.1.` when 2, 5, 8 share a mark. Cuts 1 to 3 are `1, 3, 4` and `3, 5, 6`. The common offset absorbs the entire difference. Every other cut agrees.
+
+The first failure with only 2 and 8 unnamed occurs at 2,713. For 2 and 5 it occurs at 3,011. For 5 and 8 it occurs at 6,011. **From 1,114 through 2,712 the whole omission matters while every smaller omission still works.** These thresholds persist at every width from five up.
 
 Run this from the [Dossiers](https://github.com/TheCosmicPattern/dossiers) root to check the inputs and alternatives.
 
@@ -568,6 +574,9 @@ assert len(small) == 22 and len(possible(3)) == 9 and not possible(4)
 assert [t for t in possible(3) if not any(s.issubset(t) for s in needs)] == [(2,5,8)]
 five = recognition_conflicts(10,5,windows=shared)
 assert all(frozenset(t) in five for t in combinations((2,5,8),2))
+for d, expected in [(1113, []), (1114, [(2,5,8)]), (2712, [(2,5,8)]), (2713, [(2,8)])]:
+    conflicts = recognition_conflicts(10,5,windows=shared,max_deficit=d)
+    assert {s for s in conflicts if s <= {2,5,8}} == set(map(frozenset,expected))
 
 for windows in [shared, ((1,), (2,3)), ((1,2), (3,))]:
     needs = recognition_conflicts(10, 4, windows=windows)
