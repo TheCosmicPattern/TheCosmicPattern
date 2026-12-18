@@ -278,7 +278,28 @@ Try the same inference with **no shared zero of measurement**. Three windows AB,
 
 </details>
 
-**Try it without the cards.** Start anywhere on seven positions, stepping by the same nonzero stride. At each width from one through six, add the positions modulo seven. Multiply each sum by any power of ten of its own. Cover every result except whether it is zero. **All six are nonzero. Where did you start relative to the stride?**
+### Can zero identify a digit?
+
+Imagine a string of digits constant from some known place toward higher places. Subtract its eventual digit from each digit, modulo ten. Every constant string now looks the same. At any cut, weight the deviations from there onward by 1, 2, 3, … and keep the last digit of the sum. Every cut in the constant part reads zero.
+
+Now add **12,345,679** starting at that known place, with ordinary carries. Use the resulting background for the new deviations. The same cut and the next one both read zero. **Which digit was repeating?**
+
+<details>
+<summary><strong>Find the digit that zero identifies</strong></summary>
+
+Subtract the neighboring readings. Each deviation occurs with one more unit of weight in the first sum. So their difference is the sum of the deviations, modulo ten.
+
+For repeating digits 0 through 8 the nine places show rotations of 012345679. Each increase in the repeating digit adds 111111111, exactly nine times 12345679. So each block is ten times the preceding block modulo 999999999, a rotation. Their digit sum is 37. For original digit $c$ the difference is $37-9c$, or $7+c$ modulo ten.
+
+For repeating nines the carry continues through the entire background. The block becomes 012345678 against zeros. Its sum is 36, again $7+c$ modulo ten. **Equality of the readings identifies 3.** Even an unknown common offset cancels. Unrelated offsets would leave all ten digits possible.
+
+Why is 8 missing from every rotation and present precisely when the background changes? [Derive the least addition for every radix and check the ten columns](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#which-background-leaves-two-zeros). The arithmetic uses digit strings extended indefinitely toward higher places. Only the zero and nine backgrounds represent ordinary signed decimal integers.
+
+</details>
+
+### What can six exclusions tell us?
+
+Start anywhere on seven positions, stepping by the same nonzero stride. At each width from one through six, add the positions modulo seven. Multiply each sum by any power of ten of its own. Cover every result except whether it is zero. **All six are nonzero. Where did you start relative to the stride?**
 
 <details>
 <summary><strong>What did the six exclusions leave?</strong></summary>
