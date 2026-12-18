@@ -516,7 +516,18 @@ Now let all three share it. Here the units are on the right of each word. The cu
 
 The first three words all read `..1.`. Relative to the first row, the other window readings differ throughout by 4 or 7 modulo ten. The formal observations admit **two backgrounds and three starts**. Restore the name 9. Now `9919` reads `9919` while `3616` and `6313` both still read `..1.`. The background is settled even where the start remains ambiguous.
 
-The last two words read `9...` and the difference throughout is 8. For each of these particular reports the table still lists every compatible start even with all cuts from 4 up withheld. The general minimum below uses those cuts across the entire family.
+The last two words read `9...` and the difference throughout is 8. For these reports the table still lists every compatible start even with all cuts from 4 up withheld.
+
+**When does a cut already in view become decisive?** At deficit 9 let 2, 5 and 8 share a mark. That mark appears at all four places. Cut 0 reads 6 and the lower windows read 1, 2, 0 across cuts 1 to 3. A rise of two from cut 4 to cut 5 leaves two possible starts.
+
+| Background | Low digits | Original deviations | Cuts 4, 5, 6 |
+|---|---|---|---|
+| 1 | 3393 | 2282 | 3, 5, 6 |
+| 2 | 0007 | 8885 | 5, 7, 7 |
+
+Cut 6 alone in a window with its own offset admits both rows. Include cut 5 in that window too. A rise of one requires background 1. No rise requires background 2. Any other change contradicts the entire report.
+
+[Why three connected upper cuts recover the full upper record](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#how-much-of-the-upper-record-has-to-be-known) · This is all the upper evidence needed for the minimum below.
 
 Across every admitted addition, 22 forbidden combinations of two names leave nine candidate triples and no larger possibility. Eight triples have their own conflicts. **Only 2, 5, 8 can remain unnamed together.** The extra distinction belongs to the joint omission. Counting the visible digits, or even comparing every two omissions, misses it.
 
@@ -554,13 +565,16 @@ assert {role:values[role] for role in roles} == {"OP-SLASH": (3,5), "OP-NORM-SCE
 by_code = {47:values[role] for role in roles}
 assert set(by_code.values()) != set(values.values())
 
+def word(text):
+    return tuple(map(int, text[::-1]))
+
+def omit(hidden):
+    return lambda w: tuple(None if x in hidden else x for x in w)
+
 for d, names, zero, group, left, right in [
         (21, {3,6,9}, 4, (6,6,4), "9919", "3616"),
         (1013, {1,4,7}, 3, (5,5,4), "9711", "9114")]:
-    def word(text):
-        return tuple(map(int, text[::-1]))
-    def mark(w):
-        return tuple(None if x in names else x for x in w)
+    mark = omit(names)
     a,b,c = group
     def compatible(text, upper):
         return set(tail_witnesses(10, 4, 123456790000-d,
@@ -572,8 +586,18 @@ for d, names, zero, group, left, right in [
     for upper in ({}, dict(enumerate([0,4,6,5,0,0,4,1,0],4))):
         assert compatible(left, upper) == expected
     if d == 21:
-        names = {3,6}
+        mark = omit({3,6})
         assert compatible(right, {}) == {(9,word("3616")), (9,word("6313"))}
+
+def with_six(last):
+    return sorted(tail_witnesses(10, 4, 123456789991, readings={0:6},
+        windows=({1:1,2:2}, {2:2,3:0}, {4:5,5:7}, last),
+        original_mark=(omit({2,5,8}), (None,)*4)))
+starts = [(1, word("2282")), (2, word("8885"))]
+assert with_six({6:0}) == starts
+assert with_six({5:0,6:1}) == starts[:1]
+assert with_six({5:0,6:0}) == starts[1:]
+assert with_six({5:0,6:2}) == []
 
 shared = ((1,2), (2,3))
 needs = recognition_conflicts(10,4,windows=shared)
