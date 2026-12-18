@@ -510,10 +510,13 @@ Now let all three share it. Here the units are on the right of each word. The cu
 |---|---:|---|---|---:|---|
 | 3, 6, 9 | 123,456,789,979 | …1111 0020 | 9919 | 4 | 6, 6, 4 |
 | 3, 6, 9 | 123,456,789,979 | …9999 2505 | 3616 | 4 | 0, 0, 8 |
+| 3, 6, 9 | 123,456,789,979 | …9999 5202 | 6313 | 4 | 3, 3, 1 |
 | 1, 4, 7 | 123,456,788,987 | …1111 0822 | 9711 | 3 | 5, 5, 4 |
 | 1, 4, 7 | 123,456,788,987 | …9999 8003 | 9114 | 3 | 3, 3, 2 |
 
-In the first comparison both words read `..1.`. The cuts in the windows differ throughout by 4 modulo ten, invisible under a shared offset. In the second both words read `9...` and the difference throughout is 8. Restore **any** of the three names in its row and the corresponding words separate.
+The first three words all read `..1.`. Relative to the first row, the other window readings differ throughout by 4 or 7 modulo ten. The formal observations admit **two backgrounds and three starts**. Restore the name 9. Now `9919` reads `9919` while `3616` and `6313` both still read `..1.`. The background is settled even where the start remains ambiguous.
+
+The last two words read `9...` and the difference throughout is 8. For each of these particular reports the table still lists every compatible start even with all cuts from 4 up withheld. The general minimum below uses those cuts across the entire family.
 
 Across every admitted addition, 22 forbidden combinations of two names leave nine candidate triples and no larger possibility. Eight triples have their own conflicts. **Only 2, 5, 8 can remain unnamed together.** The extra distinction belongs to the joint omission. Counting the visible digits, or even comparing every two omissions, misses it.
 
@@ -559,11 +562,18 @@ for d, names, zero, group, left, right in [
     def mark(w):
         return tuple(None if x in names else x for x in w)
     a,b,c = group
-    starts = set(tail_witnesses(10, 4, 123456790000-d,
-        readings=dict(enumerate([0,4,6,5,0,0,4,1,0], 4)) | {0:zero},
-        terminal=12, windows=({1:a,2:b}, {2:b,3:c}),
-        original_mark=(mark, mark(word(left)))))
-    assert {(1,word(left)), (9,word(right))} <= starts
+    def compatible(text, upper):
+        return set(tail_witnesses(10, 4, 123456790000-d,
+            readings=upper | {0:zero}, windows=({1:a,2:b}, {2:b,3:c}),
+            original_mark=(mark, mark(word(text)))))
+    expected = {(1,word(left)), (9,word(right))}
+    if d == 21:
+        expected.add((9,word("6313")))
+    for upper in ({}, dict(enumerate([0,4,6,5,0,0,4,1,0],4))):
+        assert compatible(left, upper) == expected
+    if d == 21:
+        names = {3,6}
+        assert compatible(right, {}) == {(9,word("3616")), (9,word("6313"))}
 
 shared = ((1,2), (2,3))
 needs = recognition_conflicts(10,4,windows=shared)
