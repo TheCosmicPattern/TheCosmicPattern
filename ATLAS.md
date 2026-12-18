@@ -1,15 +1,15 @@
 # TheCosmicPattern · Atlas of relational distinction
 
-**The same relationships describe what stays fixed and how every address can differ.** Three reports from a deck of 72 cards admit the following assignments when the convention is shared. Each row is a possible reading of the reports. Neither has to come first.
+**What does 78 rule out?** Three reports from a deck of 72 cards admit the following assignments under a shared convention. Every address differs. The outer sum stays fixed. Cover the middle column. Can you reconstruct it from 78 alone?
 
 | Convention | A | B | C | A + C | C − B |
 |---|---:|---:|---:|---:|---:|
 | Remainders after division by 8 | 8 | 66 | 70 | **78** | **4** |
 | Remainders after division by 9 | 9 | 65 | 69 | **78** | **4** |
 
-**Try switching the two entries in C.** Every column of addresses still contains the same numbers. The sums become 77 and 79. The differences become 3 and 5. What had kept them fixed was the exclusion of **mixed assignments**. Where does that exclusion come from? [Inspect the reports](#which-addresses-can-change-together).
+**With the shared convention**, 8 at A requires 66 at B. **With just the outer sum**, 8 at A permits 65 or 66 at B. Both go with 70 at C. Switching the two C entries instead preserves every column inventory but changes the sums to 77 and 79. [Recover the exact choices](#which-addresses-can-change-together), then [keep every address fixed and change what zero can mean](#can-an-unchanged-address-make-a-difference).
 
-[**Change who meets**](#who-never-plays-together) · [**Follow the zero**](#can-an-unchanged-address-make-a-difference) · [**Change the relationships**](#what-can-persist-through-a-change-of-participants) · [**Find what survives a fault**](#what-can-be-certified-when-the-source-remains-unknown) · [**Listen for a missing echo**](#where-can-a-zero-hide-motion) · [**Explore the work**](#where-can-i-check-a-claim) · [**Open problems**](#where-does-the-argument-still-have-to-cross-scales)
+[**Change who meets**](#who-never-plays-together) · [**Follow the zero**](#can-an-unchanged-address-make-a-difference) · [**Try all ten digits**](#what-changes-when-every-digit-can-participate) · [**Change the relationships**](#what-can-persist-through-a-change-of-participants) · [**Find what survives a fault**](#what-can-be-certified-when-the-source-remains-unknown) · [**Listen for a missing echo**](#where-can-a-zero-hide-motion) · [**Explore the work**](#where-can-i-check-a-claim) · [**Open problems**](#where-does-the-argument-still-have-to-cross-scales)
 
 ## Who never plays together?
 
@@ -102,7 +102,20 @@ The sum stays **even**. Why? Each of A, B and C has an even address for mark 0 a
 
 What the list omits is **which differences occur together at the same triple**. Look for $(0,-1,-1)$ and $(1,0,-1)$ measured from any one triple. The first requires B to be 66 and C to be 70. The second also requires A to be 8. Both occur at (8,66,70) in the even experiment. Each occurs separately in the odd experiment, where no triple admits both. No starting triple was chosen in advance. Their common incidence identifies it.
 
-**Change who participates.** Replace D in the second condition by a separate slip with the very same readings as D, free to use its own divisor. All eight assignments now fit. For any A, B and C choose E freely. The two conditions fix the two D marks separately. Address 0 still appears wherever expected.
+**What is the price of dropping that association?** Of the 64 comparisons in each experiment, 16 show zero. Eight compare an explanation with itself. The other eight exchange both hidden marks. How can those changes be visible anywhere? Record the signed changes at D and E. They have the same sign precisely when the marks agreed. Reversing the comparison reverses both signs and keeps that answer.
+
+**How far does shared incidence reach?** In any abelian group, let $m(x)$ count the occurrences at each position of a finite arrangement. The counts at **all** displacements from any one occurrence at $x$ are $h(v)=m(x+v)$. Put that occurrence anywhere at $y$. The reconstruction $m'(z)=h(z-y)$ is the original arrangement translated by $y-x$. Every translation has the same relative description. Pooling all starts keeps only $\sum_x m(x)m(x+v)$ at each displacement. The triples above show exactly what that pooling can cost. Even a complete reconstruction of positions with counts leaves the names and relationships of coincident occurrences to be accounted for.
+
+**Keep 78 and cover the divisors.** A and C have equal marks. In the combined count those marks cancel modulo two, as do D and E because each occurs twice. Matching parities require 66 at B and differing parities require 65. Either outer choice still works. Now keep B at 66. Can D and E use the same divisor?
+
+| Five printed addresses | Both counts even | Both counts odd |
+|---|---|---|
+| 8, 66, 70, 0, 1 | 8 and 8 or 9 and 9 | 8 and 9 or 9 and 8 |
+| 9, 66, 69, 0, 1 | 8 and 9 or 9 and 8 | 8 and 8 or 9 and 9 |
+
+Each cell lists the possible divisors at D and E. Each hidden slip separately admits both divisors exactly once. Across either row what changes is **which choices can coexist**. Try 8 and 8 in the upper right. Both checks fail by one. Subtracting the errors would certify zero. The addresses admit an explanation, yet this particular explanation fails. [Inspect the actual five reports and count the exclusions.](https://github.com/TheCosmicPattern/dossiers/blob/main/PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#what-can-the-total-78-tell-us-about-a-hidden-choice)
+
+**Change who participates.** Return to both counts even and release the sum 78. Replace D in the second condition by a separate slip with the very same readings as D, free to use its own divisor. All eight assignments now fit. Now replace both D and E and require both replacement marks to be the opposite of the originals. The original four triples return. The precise condition for the original visible parity is agreement of the two hidden sums modulo two. Different occurrences can meet it.
 
 **Change the relationships again.** Use A, B and E in one even condition and C and E in the other. D can leave altogether. E occurs twice, so the same four even assignments survive. Now each has only one explanation on the participating slips. The visible alternatives survive a change in the number of ways they can occur.
 
@@ -122,13 +135,13 @@ Across different admissible systems the answer persists exactly when every syste
 <details>
 <summary><strong>Run the comparison on the published deck</strong></summary>
 
-From the root of [Dossiers](https://github.com/TheCosmicPattern/dossiers/tree/3496de52b44d4faaf30e81d8d7b21e8ae2241a59), run this with Python 3. It reconstructs the alternatives from the named observations, then compares every deletion and a repeated zero with independent participation.
+From the root of [Dossiers](https://github.com/TheCosmicPattern/dossiers/tree/9091c4c633c7b89510c84f06715bb372a2c317b7), run this with Python 3. It reconstructs the alternatives from the named observations, then compares every deletion and a repeated zero with independent participation.
 
 ```python
 from collections import Counter
 from itertools import product
 from demonstrators.presentation_deck_hamming_instrument import (
-    deck_observations, possible_sources,
+    deck_observations, possible_sources, five_reports, hidden_totals,
 )
 
 deck = deck_observations(expanded=True)
@@ -150,6 +163,44 @@ assert len(all_rows) == 8 and len(outer) == 4
 assert shared == {(8, 66, 70), (9, 65, 69)}
 assert shared == {(a, b, c) for a, b, c in outer if a + b == 74}
 
+hidden = {}
+for a,b,c,d,e in product(A,B,C,D,E):
+    if a[1]+c[1] != 78:
+        continue
+    p = (a[0]+d[0]+e[0]) % 2
+    q = (b[0]+c[0]+d[0]+e[0]) % 2
+    assert b[1] == (66 if p == q else 65)
+    if p == q:
+        hidden.setdefault((a[1],p),set()).add((d[0],e[0]))
+same, different = {(0,0),(1,1)}, {(0,1),(1,0)}
+assert hidden == {(8,0):same, (8,1):different, (9,0):different, (9,1):same}
+proofs = Counter((addr[0], p, marks[3:]) for addr, marks, (p,q) in five_reports()
+                 if addr[0]+addr[2] == 78 and p == q and addr[1:] in
+                 ((66,70,0,1), (66,69,0,1)))
+assert proofs == Counter((a,p,de) for (a,p),options in hidden.items() for de in options)
+assert hidden_totals(10, [(0,1),(5,4)]) == {0,8}
+assert hidden_totals(10, [(0,1),(1,0)]) == {0}
+assert hidden_totals(10, [(0,2)], places=3) == {0,7}
+
+# Compare the new assignments after both required endings change from 0 to 1.
+left = [(a,d,e) for a,d,e in product(range(10), repeat=3) if (a+d+e)%10 == 1]
+right = [(b,c,d,e) for b,c,d,e in product(range(10), repeat=4) if (b+c+d+e)%10 == 1]
+assert (len(left),len(right)) == (100,1000)
+assert sum(x[1:] == y[2:] for x,y in product(left,right)) == 1000
+assert sum((sum(x[1:])-sum(y[2:]))%10 == 0 for x,y in product(left,right)) == 10000
+
+# Count admissible starts directly, including a measured count of zero.
+for m in range(2, 17):
+    j = m // 2
+    counts = {}
+    for step in ((j, m-j), (1-m, j, m-1-j)):
+        counts[len(step)] = Counter(sum(x) % m for x in product(range(m), repeat=len(step))
+                                    if all(0 <= a+b < m for a,b in zip(x, step)))
+    for h,t in product(range(m), repeat=2):
+        short = hidden_totals(m, [(0, counts[2][h])])
+        long = hidden_totals(m, [(t, counts[3][(h-t) % m])], places=3)
+        assert short & long == ({h, (-2-h) % m} if (2*t-1) % m == 0 else {h})
+
 def assignments(parity, separate=False):
     for a, b, c, d, e in product(A, B, C, D, E):
         if (a[0] + d[0] + e[0]) % 2:
@@ -170,6 +221,14 @@ def common(rows):
     return {x for x in rows if required.issubset(differences(rows, x))}
 
 assert counts(even) == counts(odd)
+assert counts(even)[0,0,0] == 16
+def profiles(rows):
+    return {tuple(sorted(differences(rows, x))) for x in rows}
+assert profiles(even).isdisjoint(profiles(odd))
+for rows in (even, odd):
+    for x in rows:
+        rebuilt = [tuple(a+b for a,b in zip(x,v)) for v in differences(rows,x)]
+        assert Counter(rebuilt) == Counter(rows)
 assert common(even) == {(8, 66, 70)} and not common(odd)
 assert Counter(map(sum, even)) == {142: 2, 144: 6}
 assert {sum(row) % 2 for row in odd} == {1}
@@ -184,6 +243,53 @@ changed = [(a[1], b[1], c[1]) for a, b, c, e in product(A, B, C, E)
 assert Counter(even) == Counter(changed + changed)
 print("Even sums", Counter(even), "Odd sums", Counter(odd))
 ```
+
+</details>
+
+### What changes when every digit can participate?
+
+Keep the pattern of shared places and allow each mark to be any decimal digit. Require $a+d+e$ to end in $p$ and $b+c+d+e$ in $q$. Add one to both required endings. **Exactly the same visible triples A,B,C remain possible.** Adding one to D modulo ten matches each old explanation with a new one. Subtracting one reverses the match. Yet [1,100 minimal exclusions disappear and 1,100 others appear](https://github.com/TheCosmicPattern/dossiers/blob/main/PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#what-changes-when-the-marks-range-over-every-digit).
+
+Where do these changes meet? Each newly allowed choice at A,D,E fits exactly ten newly allowed choices at B,C,D,E. They must share the actual D and E, and any B leaves just one C. In reverse each B,C,D,E has only one A. The 100 changes on one set of places and 1,000 on the other describe **1,000 whole assignments**. Matching just the *last digit* of the sum of D and E admits ten times as many combinations. For example, $(0,0)$ and $(1,9)$ agree on that digit and disagree in both places.
+
+**Try all ten digits.** Write every way two digits can sum to a number ending in 0. Do the same for 8. The entire lists of signed differences between explanations agree. Now subtract one from each required ending and form the lists again. In which list can both digits increase by five together?
+
+<details>
+<summary><strong>Find the distinction at a neighboring total</strong></summary>
+
+Replacing each digit by its complement to nine exchanges the original lists and reverses every difference. Both directions already occur. At the new endings, 9 and 7, a simultaneous increase by five requires starting digits at most four. Nine is impossible. Seven works at $(3,4)$ and $(4,3)$. The count has changed from one in each list to **zero and two**.
+
+**What if the same unknown ending applies to both lengths?** Include leading zeros. Count every ordered string once. Each entry below counts starts from which the indicated change stays within the digits. The sum changes by a whole multiple of ten.
+
+| Ending of the sum | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Two places, change $(5,5)$ | 1 | 2 | 3 | 4 | 5 | 4 | 3 | 2 | 1 | 0 |
+| Three places, change $(-9,5,4)$ | 2 | 3 | 4 | 5 | 5 | 4 | 3 | 2 | 1 | 1 |
+
+The first count of one admits 0 and 8. The second count of two admits 0 and 7. **Only 0 fits both.** For the second row the starts have form $(9,x,y)$ with $0\le x\le4$ and $0\le y\le5$. At ending 0 they are $(9,0,1)$ and $(9,1,0)$. At ending 8 only $(9,4,5)$ works. Subtract one from 0 and 7 and the counts become one and three.
+
+Simply appending a fixed zero to every two-place string leaves the original tie intact. Every old difference now ends in zero. Allowing all three places to vary changes which comparisons can coexist.
+
+For every length $n\ge2$ and radix $m\ge2$, using all strings of that length once, the complete signed counts leave precisely $h$ and $-n-h$ modulo $m$, possibly coincident. Complementing each digit and reversing each comparison explains the agreement. [One displacement count rules out every other ending.](https://github.com/TheCosmicPattern/dossiers/blob/main/PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#how-many-places-can-share-the-ambiguity) A distinct rival survives a joint shift $t$ exactly when $2t=0$ modulo $m$. In decimal, five preserves every tie and one breaks every tie.
+
+**Why does this work across lengths?** Each observation concerns an ending $h-t$ at length $n$ with a known shift $t$. Restoring the shift leaves just $h$ and $2t-n-h$ modulo $m$. So a different ending survives all the observations exactly when every $2t-n$ agrees modulo $m$ and differs from $2h$. Consecutive lengths at a common shift always separate the endings. In even bases they do so for *any* known shifts, since the rivals have opposite parity. In base seven, length two at shift zero and length three at shift four both leave 0 and 5 when the true ending is 0. If a common shift is unknown, consecutive lengths identify the shifted ending alone.
+
+Try the same inference with **no shared zero of measurement**. Three windows AB, BC and CA each use their own unknown decimal offset. Their readings are $(0,1),(0,1),(0,9)$. Any two fit. All three would place A one unit away from itself. Replace 9 by 8 and ten whole arrangements fit. Leave CA unread and those same ten digit assignments still fit. An agreement can be redundant for reconstruction and decisive for detecting a contradiction. [Follow the offsets through every overlap, including an infinite inscription.](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#does-the-argument-need-a-last-digit)
+
+</details>
+
+**Try it without the cards.** Start anywhere on seven positions, stepping by the same nonzero stride. At each width from one through six, add the positions modulo seven. Multiply each sum by any power of ten of its own. Cover every result except whether it is zero. **All six are nonzero. Where did you start relative to the stride?**
+
+<details>
+<summary><strong>What did the six exclusions leave?</strong></summary>
+
+Write $u$ for start divided by stride modulo seven. At width $k$ the sum is $k$ times the stride times $u+(k-1)/2$. Each nonzero report rules out exactly one value of $u$. In order of width they exclude 0, 3, 6, 2, 5 and 1. The start is **four strides from zero**. Leave width two unread and three strides also works. A turn of any tier preserves the exclusion because ten is invertible modulo seven. The numeral [pyramid](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md) shows exactly when the other digits could tell us more.
+
+If arbitrarily many successive even steps are possible, is an infinite run possible from one admissible integer? In the variant with odd step $(3x+7)/2$ and even step $x/2$, starts $5+16t$ have four successive states $11+24t,20+36t,10+18t,5+9t$ for every integer $t$. Start minus exit is $7t$. Division by seven leaves fractional part zero at every turn, including negative turns. At turns $-1,0,1$ the exits are $-4,5,14$. The next steps differ even though the fractions agree.
+
+The next $k$ steps are even exactly when $2^k$ divides $5+9t$. Nine is invertible modulo every such power, so each finite demand works. **One integer serving every length** would require $5+9t=0$, impossible for integral $t$. For an odd run the corresponding condition is divisibility of $12+9t$, since adding seven to the state multiplies that shifted coordinate by $3/2$ on each odd step. Its infinite run would require the exit to be $-7$, also impossible here.
+
+**Which infinite prescriptions do fit?** Every prescribed continuation of length $k$ selects one least turn $t_k$ modulo $2^k$. Start with $t_0=0$. The two lifts $t_k$ and $t_k+2^k$ retain those $k$ parities. Their states after those steps differ by $9$ times a power of three, so exactly one lift has the required next parity. An ordinary integer realizes the entire prescription exactly when either $t_k$ or $2^k-t_k$ is eventually constant. A nonnegative integer eventually equals its least residue. For a negative one the distance to the upper boundary eventually equals its magnitude. Conversely either constant specifies a signed integer satisfying every earlier requirement by reduction. At the deck, ask whether the same slips meet both conditions. Here, ask whether the same start meets every length.
 
 </details>
 
@@ -204,10 +310,14 @@ $$
 | An unresolved distinction | Exhibit compatible arrangements with different answers. They may belong to different situations, even when every individual situation has a unique answer. |
 | An inconsistency | No arrangement fits. A missing report ordinarily leaves choices open. An observed zero can instead rule choices out. |
 
-**Why this works.** Each possible arrangement contributes its answer. A single answer is possible exactly when there is a witness and no competing answer anywhere in the union. For several simultaneous reports, the arrangement must satisfy them *together* before taking the union. Otherwise the mixed rows reappear. No universal list of participants, sequence of observations or preferred direction is required.
+**Why this works.** For several simultaneous reports, the arrangement must satisfy them *together* before taking the union. Otherwise the mixed rows reappear. A simplification can preserve the possibility of a completion while admitting a wrong explanation. For instance, two specified checks must each have zero error. Subtract them and the errors need only agree. In the five-mark example that doubles the accepted complete assignments. The subtraction is exact when asking which visible triples have some completion.
+
+**Which distinctions survive a description?** Consider all the arrangements that share each report. A relationship is recoverable exactly when each such collection falls entirely inside it or entirely outside. Necessity follows because one report cannot certify different answers. For sufficiency take the reports attained by members. More generally, each family of relationships specifies which identifications respect them all. Those identifications in turn specify every relationship that survives. Repeating this expansion adds nothing further. The original relationships remain among the survivors, and every permitted identification already respects the expanded family. This concerns recoverable membership. Counting realizations and expressing membership in a particular language require further evidence.
 
 <details>
 <summary><strong>How much of a relation can survive with no agreement about individual names?</strong></summary>
+
+[Recover the proof after Corollary 8.1](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RH_UNIFIED_MANUSCRIPT.md#which-distinctions-survive-identification). Two populations there agree at every proper selection of five places. Even their full lists of occupied positions coincide. One position occurs once in one population and five times in the other.
 
 For the concert question, replace each musician by their complete set of appearances. Keep repeated sets with their multiplicities. The possible covers, with the number of ways to realize each, survive arbitrary renaming. For a nonempty appearance set used in a cover, choose one of its musicians. Multiply these counts across the cover. If there are musicians who never appear, each can independently be designated or left out. Forgetting multiplicity would lose those choices.
 

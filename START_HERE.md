@@ -33,6 +33,10 @@ Choose **Exact prediction** to change the square to 0.200. Any two now leave hal
 
 In the [three reports from the deck](ATLAS.md#which-addresses-can-change-together), every address can change. The exact predictions there are a sum and a difference. See which exclusions keep them fixed.
 
+**Can the residuals reveal how many signals were tested?** With two uncorrelated predictors, propose a correlation of 0.8 between each and T. One leaves $1-0.8^2=9/25$ of the variance. Both would leave $1-2(0.8)^2=-7/25$. The same results now come from smaller sets.
+
+Take any $k+1$ predictors with common correlation $r=(1-k)/(k^2+1)$ and equal positive target correlations with square $v=32/[25(k^2+1)]$. For $m$ of them the proposed linear prediction uses equal weights by permutation symmetry. The predictor matrix is positive definite since $1-r$ and $1+(m-1)r$ are positive. The squared covariance with their sum divided by its variance is $mv/(1+(m-1)r)$. Subtract this from one. At $m=k$ and $m=k+1$ we get the same two residuals for every positive integer $k$. One predictor alone leaves $1-v$, strictly increasing with $k$. [Try changing the count](https://thecosmicpattern.github.io/TheCosmicPattern/#countSlider).
+
 **Try it live:** Drag the correlation slider in Demo 2 at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/#trio)**.
 
 ---
@@ -41,11 +45,13 @@ In the [three reports from the deck](ATLAS.md#which-addresses-can-change-togethe
 
 [Send a pulse along a string](https://thecosmicpattern.github.io/TheCosmicPattern/#string). The force at the left end stays zero as the pulse travels away. A fixed far end sends the pulse back. A matched damper absorbs it. In the latter case even a perfect record at the left end agrees with a string at rest. The far end moved. [Which observations distinguish the releases?](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#can-the-return-distinguish-motion)
 
-In many programming languages, databases, and spreadsheets, `False` and `0` are treated as equal — and missing answers are quietly filled in with `0` or blank text.
+In some programming languages and data workflows, `False` and `0` are treated as equal — and missing answers are quietly filled in with `0` or blank text.
 
 - Did **0 people** report a problem, or did **nobody collect data**?
 - Did someone answer **No (`False`)**, or did they leave the question **blank**?
 - In Python, `{False: "flag_off", 0: "count_zero"}` silently erases one of the two entries and leaves you with a 1-item table.
+
+**Try following the labels.** One rule exchanges `False` and the integer `0`. Another leaves both in place. List the destinations from each start. Each start has one missing destination and one extra, four differences in all. Compare the swaps again with both positions labelled zero. The destinations now agree. Remove just one departure and the distinction returns, even though the only label is still zero. [See the proof and the corrected comparison](https://github.com/TheCosmicPattern/exact-residuals/blob/f45f9a143762d13cc7849c3ef17473fadb14a85d/docs/PROOFS_AND_PLAYBOOKS.md#L83-L93).
 
 Keep the question, the conditions and whether a measurement took place. A type label alone cannot distinguish two genuine readings of zero. On the string, [allow the damper to heat up](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-motion-itself-changes-the-damping) and that same motion can break the silence.
 

@@ -462,6 +462,19 @@
       </div>
 
       <div class="banner bad" id="trioExplain"></div>
+
+      <div class="panel" style="margin-top:1rem">
+        <strong>Can you tell how many signals were tested?</strong>
+        <p>In this separate experiment, change the number of predictors. Watch the proposed correlations. Why do the first two results stay fixed while the third changes?</p>
+        <div class="slider-label">
+          <label for="countSlider">Total predictors</label>
+          <output id="countVal" for="countSlider">3</output>
+        </div>
+        <input type="range" min="2" max="13" step="1" value="3" id="countSlider" oninput="updateFamily()">
+        <p id="familyInputs"></p>
+        <div id="familyReadings" role="status"></div>
+        <p>A negative residual rules out the full proposal. Every smaller test works. <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md#2-can-all-four-signals-coexist">Check the formula at any size</a>.</p>
+      </div>
     </section>
 
     <section class="card" id="allReductions">
@@ -886,6 +899,20 @@
     }
 
     // --- DEMO 2: 3-WAY FRUSTRATION ---
+    function updateFamily() {
+      const total = Number(document.getElementById('countSlider').value);
+      const k = total - 1, d = k * k + 1;
+      const rho = (1 - k) / d, v = 32 / (25 * d);
+      const residual = m => (1 - m * v / (1 + (m - 1) * rho)).toFixed(4);
+      document.getElementById('countVal').textContent = total;
+      document.getElementById('familyInputs').textContent =
+        `Predictor correlation ${rho.toFixed(4)} · Squared target correlation ${v.toFixed(4)}`;
+      document.getElementById('familyReadings').innerHTML =
+        `With any ${k} of ${total} &nbsp; <strong>+${residual(k)}</strong><br>` +
+        `With all ${total} &nbsp; <strong>${residual(total)}</strong><br>` +
+        `With one &nbsp; <strong>+${residual(1)}</strong>`;
+    }
+
     function setTrioPreset(rho, v0) {
       document.getElementById('rhoSlider').value = rho;
       document.getElementById('v0Slider').value = v0;
@@ -1050,6 +1077,7 @@
     // Initialize all demos
     updateSimpson();
     updateTrio();
+    updateFamily();
     updateHomograph();
     addBucketItem('bool', 'False', 'flag_off');
     addBucketItem('int', '0', 'count_zero');
