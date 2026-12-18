@@ -1,6 +1,6 @@
 # TheCosmicPattern · Atlas of relational distinction
 
-**Every address can change while an exact relationship survives.** Three reports from a deck of 72 cards admit these entire assignments under one shared convention.
+**The same relationships describe what stays fixed and how every address can differ.** Three reports from a deck of 72 cards admit the following assignments when the convention is shared. Each row is a possible reading of the reports. Neither has to come first.
 
 | Convention | A | B | C | A + C | C − B |
 |---|---:|---:|---:|---:|---:|
@@ -49,7 +49,15 @@ In the [presentation deck](https://github.com/TheCosmicPattern/dossiers/blob/mai
 
 Try 69. It leaves 5 after division by eight and 6 after division by nine. Under the same convention as 69 on C, only 9 fits A and only 65 fits B. With 70 on C the alternatives reverse. The class membership and the remainder matter together.
 
-**Why do the equalities persist?** The change across the opening table is $(1,-1,-1)$. A weighted total $uA+vB+wC$ survives precisely when $u=v+w$. In fact every such total is $v(A+B)+w(A+C)$, with $A+B=74$ and $A+C=78$. This describes **all** invariant linear totals here, including $C-B$. No one address stays fixed.
+**What actually varies?** In the opening table $A+B=74$ and $A+C=78$. Read those equalities in reverse. Among the addresses admitted by the slips, they describe *exactly* the two whole rows. With 78 alone, B can still be 65 or 66 in either row. Including 74 excludes both mixed assignments. The reports leave the convention open. They do not establish that any card moved.
+
+For any two assignments, agreement of both sums is equivalent to
+
+$$
+\Delta A+\Delta B=\Delta A+\Delta C=0.
+$$
+
+The possible differences therefore have the form $(t,-t,-t)$. Here $t$ can be 0, 1 or −1. The signs describe the same relation from either direction. Nothing in the equations makes A responsible for B or C. In the other direction a weighted total $uA+vB+wC$ agrees throughout exactly when $u=v+w$, since the difference is $(u-v-w)t$ and a nonzero $t$ occurs. Every such total is $v(A+B)+w(A+C)$, including $C-B=4$.
 
 **Which parts have to share a convention?** A and C alone must agree on the divisor to keep 78. B and C alone must agree to keep 4. Requiring both connects all three through C. Independent choices admit eight assignments. Their differences include changing any one address alone, so only the zero linear form stays fixed throughout. Distinguishing the assignments takes one bit in the shared case and three in the independent case, given these slips and the corresponding rule. Each bound counts distinct assignments and is attained by recording the permitted divisor choices.
 
@@ -89,6 +97,10 @@ These are proposed conditions on the reports. Nothing about the deck alone requi
 | 9, 65, 70 | 144 |
 
 The sum stays **even**. Why? Each of A, B and C has an even address for mark 0 and an odd address for mark 1. Require an odd count in the second condition instead. Now the other four assignments occur and every sum is odd. **Look at any two addresses alone. Their joint counts agree exactly in the two experiments.** Any two choices allow exactly one completion for either required parity.
+
+**Even all the differences can agree.** Take every ordered difference of whole triples, including repetitions. The even and odd experiments have the same differences with the same counts. Exchanging the available addresses on A, B and C sends a triple $x$ to $(17,131,139)-x$. This exchanges even with odd, with two explanations per triple in either case. It reverses every difference. Both directions already occur equally often.
+
+What the list omits is **which differences occur together at the same triple**. Look for $(0,-1,-1)$ and $(1,0,-1)$ measured from any one triple. The first requires B to be 66 and C to be 70. The second also requires A to be 8. Both occur at (8,66,70) in the even experiment. Each occurs separately in the odd experiment, where no triple admits both. No starting triple was chosen in advance. Their common incidence identifies it.
 
 **Change who participates.** Replace D in the second condition by a separate slip with the very same readings as D, free to use its own divisor. All eight assignments now fit. For any A, B and C choose E freely. The two conditions fix the two D marks separately. Address 0 still appears wherever expected.
 
@@ -131,6 +143,13 @@ def choices(i, remainder):
 
 A, B, C, D, E = [choices(*r) for r in [(8, 0), (66, 2), (70, 6), (0, 0), (1, 1)]]
 
+all_rows = {(a, b, c) for (_, a), (_, b), (_, c) in product(A, B, C)}
+shared = {(a, b, c) for (i, a), (j, b), (k, c) in product(A, B, C) if i == j == k}
+outer = {(a, b, c) for a, b, c in all_rows if a + c == 78}
+assert len(all_rows) == 8 and len(outer) == 4
+assert shared == {(8, 66, 70), (9, 65, 69)}
+assert shared == {(a, b, c) for a, b, c in outer if a + b == 74}
+
 def assignments(parity, separate=False):
     for a, b, c, d, e in product(A, B, C, D, E):
         if (a[0] + d[0] + e[0]) % 2:
@@ -140,6 +159,18 @@ def assignments(parity, separate=False):
                 yield a[1], b[1], c[1]
 
 even, odd = [list(assignments(p)) for p in (0, 1)]
+def differences(rows, x):
+    return [tuple(b-a for a, b in zip(x, y)) for y in rows]
+
+def counts(rows):
+    return Counter(d for x in rows for d in differences(rows, x))
+
+def common(rows):
+    required = {(0, -1, -1), (1, 0, -1)}
+    return {x for x in rows if required.issubset(differences(rows, x))}
+
+assert counts(even) == counts(odd)
+assert common(even) == {(8, 66, 70)} and not common(odd)
 assert Counter(map(sum, even)) == {142: 2, 144: 6}
 assert {sum(row) % 2 for row in odd} == {1}
 for i in range(3):
@@ -281,7 +312,7 @@ $$
 (y-x)^2-(y+x)^2=-4xy.
 $$
 
-Either part can sustain the cancellation. **Which part vanishes can itself change during the motion.** To preserve a whole heating history from the same initial heat, the product must vanish throughout, with the contributions evaluated at that shared history. Equal heat at the end allows much more. [Two pulses finish at the same heat and velocity but leave the support in different places.](START_HERE.md#can-a-later-return-reveal-the-direction)
+At positive damping, equal heating rates at the same heat mean $xy=0$. **Which sum vanishes can itself change during the motion.** For equal heat histories the condition holds throughout, with both sums evaluated at that shared history. Equal heat at the end allows much more. [Two pulses finish at the same heat and velocity but leave the support in different places.](START_HERE.md#can-a-later-return-reveal-the-direction)
 
 [Unknown initial motion](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-string-is-already-moving) · [The support that never moves](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-is-measurable-at-the-support-that-never-moves) · [All derivatives vanish at the contact](START_HERE.md#can-every-derivative-vanish-and-the-support-still-move)
 
