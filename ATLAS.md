@@ -529,9 +529,19 @@ Cut 6 alone in a window with its own offset admits both rows. Include cut 5 in t
 
 **Could both rises be one?** Release the rise of two. The lower observations also admit 4400 on background 2, with deviations 2288 and cuts 6, 7, 7. Only this start admits a rise of one from cut 4 to 5. Only 3393 admits a rise of one from 5 to 6. Each rise is possible. Together they exclude every start. The two windows can use different offsets, but they still refer to the same occurrence of cut 5.
 
-[Why three connected upper cuts recover the full upper record](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#how-much-of-the-upper-record-has-to-be-known) · This is all the upper evidence needed for the minimum below.
+**What if nobody knows the deficit?** Even across all 1,112 choices the two unit rises cannot coexist. At the first three upper cuts write the rises as $x,y$. For any start and width in this family and base $B\ge3$,
 
-Across every admitted addition, 22 forbidden combinations of two names leave nine candidate triples and no larger possibility. Eight triples have their own conflicts. **Only 2, 5, 8 can remain unnamed together.** The extra distinction belongs to the joint omission. Counting the visible digits, or even comparing every two omissions, misses it.
+$$y-x\equiv -1-[\text{low block borrows}]-[\text{background is maximal}]\pmod B.$$
+
+The first upper deviation is exactly the difference of the rises. Equal rises are impossible from base four up. In ternary, a borrow on background 2 makes them equal. Binary permits equal rises on the zero upper pattern.
+
+In an even base from four up, **the rises have the same parity exactly when one of the two conditions holds and the other does not**. Neither and both look alike through parity. In decimal, rises of 5 then 4 require background 8 without a borrow. Rises of 5 then 2 require background 9 with a borrow. Both second rises are even.
+
+For an attainable report, keep $x$ and just one bit of the comparison. **Is $y$ one less than $x$ modulo the base?** This retains the full upper pattern, including every explanation when several coincide. [Proof, sharp minimum and inverse](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#how-much-of-the-upper-record-has-to-be-known)
+
+**Could the same bit certify a proposed report?** In decimal, 5 then 5 has the same first rise and bit as 5 then 2. The former is impossible. To verify a supplied report, check its actual second rise against the explanations and the borrow against the low digits. The same distinction arose at 78 when equal errors survived elimination.
+
+**Return to four decimal places and the original overlap at cut 2.** Across every admitted addition, 22 forbidden combinations of two names leave nine candidate triples and no larger possibility. Eight triples have their own conflicts. **Only 2, 5, 8 can remain unnamed together.** The extra distinction belongs to the joint omission. Counting the visible digits, or even comparing every two omissions, misses it.
 
 **What changes at five places?** The very same infinite inputs can fit both widths. Try …9999 94009 and …0000 02110. Their original deviations are 05110 and 02110. The fifth deviation is zero in both. With addition 1,234,567,896,899, cuts 1 to 3 read 8, 4, 0 and 7, 3, 9. One shared shift hides the difference. All other cuts agree. Leaving even 2 and 5 unnamed now fails.
 
@@ -546,7 +556,7 @@ Run this from the [Dossiers](https://github.com/TheCosmicPattern/dossiers) root 
 ```python
 from itertools import combinations
 from methodologies.general_mathematics_continuum import (
-    recognition_conflicts, recognition_selections, tail_witnesses,
+    recognition_conflicts, recognition_selections, tail_witnesses, upper_explanations,
 )
 from methodologies.internal_relations_and_registry import scene_completion_balance
 from methodologies.operator_and_scene_data import OPERATOR_DOSSIER_SPECS
@@ -604,6 +614,19 @@ assert upper(rise_two, {5:0,6:2}) == []
 assert upper({4:0,5:1}) == [(2, word("2288"))]
 assert upper({5:0,6:1}) == starts[:1]
 assert upper({4:0,5:1}, {5:0,6:1}) == []
+
+# The compressed observation classifies attained patterns. Check a proposed
+# second rise against the actual arithmetic before accepting it as evidence.
+assert upper_explanations(10,5,True) == ((8,0),)
+assert upper_explanations(10,5,False) == ((9,1),)
+assert upper_explanations(10,4,False) == ((9,0),(0,1),(1,1))
+
+def check_rises(x, y):
+    rows = upper_explanations(10, x, (y-x)%10 == 9)
+    return [(c,p) for c,p in rows if (y-x+1+p+(c==9))%10 == 0]
+assert check_rises(5,2) == [(9,1)]
+assert check_rises(5,5) == []
+assert check_rises(4,2) == [(9,0),(0,1),(1,1)]
 
 shared = ((1,2), (2,3))
 needs = recognition_conflicts(10,4,windows=shared)
