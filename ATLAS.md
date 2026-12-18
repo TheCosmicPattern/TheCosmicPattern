@@ -272,6 +272,8 @@ The first count of one admits 0 and 8. The second count of two admits 0 and 7. *
 
 Simply appending a fixed zero to every two-place string leaves the original tie intact. Every old difference now ends in zero. Allowing all three places to vary changes which comparisons can coexist.
 
+**What if one start is unavailable?** Remove 00 from ending 0 and 17 from ending 8. Nine starts remain on each side. A change of $(5,5)$ now occurs only on the second side, from 44 to 99. Removing 99 instead of 17 preserves the entire tie, since 99 is the complement of 00. With multiplicities $m(x)$ the count is $\sum_x m(x)m(x+v)$ for change $v$, taking missing weights as zero. Complementary weights still suffice for agreement by reversing each comparison. Equal headcounts alone leave the question open.
+
 For every length $n\ge2$ and radix $m\ge2$, using all strings of that length once, the complete signed counts leave precisely $h$ and $-n-h$ modulo $m$, possibly coincident. Complementing each digit and reversing each comparison explains the agreement. [One displacement count rules out every other ending.](https://github.com/TheCosmicPattern/dossiers/blob/main/PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#how-many-places-can-share-the-ambiguity) A distinct rival survives a joint shift $t$ exactly when $2t=0$ modulo $m$. In decimal, five preserves every tie and one breaks every tie.
 
 **Why does this work across lengths?** Each observation concerns an ending $h-t$ at length $n$ with a known shift $t$. Restoring the shift leaves just $h$ and $2t-n-h$ modulo $m$. So a different ending survives all the observations exactly when every $2t-n$ agrees modulo $m$ and differs from $2h$. Consecutive lengths at a common shift always separate the endings. In even bases they do so for *any* known shifts, since the rivals have opposite parity. In base seven, length two at shift zero and length three at shift four both leave 0 and 5 when the true ending is 0. If a common shift is unknown, consecutive lengths identify the shifted ending alone.
@@ -295,7 +297,24 @@ For repeating digits 0 through 8 the nine places show rotations of 012345679. Ea
 
 For repeating nines the carry continues through the entire background. The block becomes 012345678 against zeros. Its sum is 36, again $7+c$ modulo ten. **Equality of the readings identifies 3.** Even an unknown common offset cancels. Unrelated offsets would leave all ten digits possible.
 
-Why is 8 missing from every rotation and present precisely when the background changes? [Derive the least addition for every radix and check the ten columns](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#which-background-leaves-two-zeros). The arithmetic uses digit strings extended indefinitely toward higher places. Only the zero and nine backgrounds represent ordinary signed decimal integers.
+**Where is 8?** Read each place relative to the resulting background, including the leading zero. Compare each row with the last.
+
+| Original background | Printed block | Relative digits | Missing from relative digits |
+|---|---|---|---|
+| 0 | 012345679 | 012345679 | 8 |
+| 1 | 123456790 | 012345689 | 7 |
+| 2 | 234567901 | 012345789 | 6 |
+| 3 | 345679012 | 012346789 | 5 |
+| 4 | 456790123 | 012356789 | 4 |
+| 5 | 567901234 | 012456789 | 3 |
+| 6 | 679012345 | 013456789 | 2 |
+| 7 | 790123456 | 023456789 | 1 |
+| 8 | 901234567 | 123456789 | 0 |
+| 9 | 012345678 | 012345678 | 9 |
+
+Every relative row is **012345678 with one added to each digit in a suffix**. Its length is $c+1$ modulo ten. Each length from zero to nine occurs once, so **every digit is missing exactly once**. Restoring the background translates every omission to 8 until the carry through nines changes the background itself. At that point the missing digit is 9. Subtract every digit of the first and last blocks from nine. The exchange of 9 for 8 becomes an exchange of 0 for 1.
+
+Cover any one relative digit. Two consecutive lengths now agree everywhere visible. Yet the sum of all the digits separates every length. [See why the carries have this shape and which weighted windows still distinguish them in every radix.](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#where-does-a-missing-place-matter) The strings extend indefinitely toward higher places. Only the zero and nine backgrounds represent ordinary signed decimal integers.
 
 **Move the addition one place toward the units.** Compare …00001 and …11112. Their first digits differ from their respective backgrounds by one. All other deviations vanish. Even after adding 12,345,679 their deviations agree everywhere. The first is now …012345680 and the second …11123456791. Where can the missing distinction appear?
 
@@ -303,9 +322,19 @@ Try **123,456,789**. Its final 9 forces a carry unless the units digit is zero. 
 
 **How much of that evidence matters?** Keep just the original units deviation. The new readings at cuts 0 and 1 suffice for all 100 choices of digit and background. Two new zeros now mean background 3 if the original deviation was 1, or background 9 if it was 6. With an unknown common offset on the new readings, even the best two cuts can fail. Cuts 0, 1 and 3 form one of twelve sufficient triples among cuts 0 through 10.
 
-Lose the original deviation altogether. Compare …11110 and …99999. After the addition their deviations agree at every place. The first result ends in 1234567899 against repeating ones. The other is 123456788 against zeros. Subtract each background digit by digit, modulo ten, to see what remains. **The choice of addition that works for every start still needs evidence about the start.**
+Compare …11110 and …99999. After the addition their deviations agree at every place. The first result ends in 1234567899 against repeating ones. The other is 123456788 against zeros. Their original units deviations were 9 and 0. Could just the parity of that deviation suffice for *every* start?
 
-The finite check below counts places from zero at the units digit. The addend occupies places 0 through 8. A carry can still change place 9. There a repeating 8 can become 9 and stop the carry. Through repeating nines the carry continues forever. From place 10 onward the resulting digits are constant in every case, so cut 10 represents all later readings. Subtracting the first selected value preserves every difference under a common offset.
+| Addition | Original evidence | Resulting cuts with a common unknown offset | What remains possible |
+|---|---|---|---|
+| 123,456,789 | None | All | One record still admits backgrounds 1 and 9 |
+| 123,456,789 | Parity of the units deviation | 0, 1, 3 | One background in every case |
+| 123,456,790 | None | 1, 2 | One background for all ten choices of units digit |
+
+[All seven conflicts in the middle row involve opposite parities.](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#which-bit-can-be-kept) In base eight, 0 and 4 defeat the same choice of bit. [Which information may the bit use?](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RH_UNIFIED_MANUSCRIPT.md#what-information-can-an-auxiliary-observation-use)
+
+The last addition is ten times the first experiment's 12,345,679. The units place can no longer affect the carry into it. Equal readings at 1 and 2 identify 3 again. With two unrestricted places the price of forgetting the original observation is **11**. [Each unit of that increase removes exactly one ambiguous record.](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#when-is-the-original-observation-unnecessary)
+
+The finite check below counts places from zero at the units digit. The addend 123,456,789 occupies places 0 through 8. A carry can still change place 9. There a repeating 8 can become 9 and stop the carry. Through repeating nines the carry continues forever. From place 10 onward the resulting digits are constant in every case, so cut 10 represents all later readings. Subtracting the first selected value preserves every difference under a common offset.
 
 ```python
 from itertools import combinations, product
@@ -338,11 +367,38 @@ assert not enough(range(11),original=False)
 records = {(c,w):h for c,w,h in cases}
 assert records[1,9] == records[9,0]
 assert records[8,0][9] == 1  # the incoming carry still matters here
+
+def conflicts(indices):
+    return {(w,z) for c,w,h in cases for d,z,g in cases if c!=d and w<=z
+            and len({(h[j]-g[j])%10 for j in indices})==1}
+
+assert conflicts((0,1,3)) == {(i,i+5) for i in range(5)} | {(0,9),(1,4)}
+assert conflicts((0,1,2,3)) == {(0,9)}
+```
+
+Try independent offsets in overlapping windows with the [Dossiers implementation](https://github.com/TheCosmicPattern/dossiers/blob/main/methodologies/general_mathematics_continuum.py). The two readings at cut 1 differ by six. The two within-window differences are both four. An additional window claiming equal readings at 0 and 3 contradicts them.
+
+```python
+from methodologies.general_mathematics_continuum import tail_witnesses
+
+windows = ({0:4,1:0}, {1:6,3:2})
+def starts(*reports, mark=None):
+    return set(tail_witnesses(10,1,123456789,windows=reports,original_mark=mark))
+
+assert starts(*windows) == {(1,(9,)),(9,(0,))}
+assert starts(*windows,mark=(lambda w:w[0]%2,1)) == {(1,(9,))}
+assert not starts(*windows,{0:0,3:0})
+assert set(tail_witnesses(10,1,123456790,windows=({1:0,2:0},))) == {
+    (3,(w,)) for w in range(10)}
 ```
 
 </details>
 
 ### What can six exclusions tell us?
+
+On **142857**, advancing three places and subtracting each digit from nine both yield **857142**. Look outside the repeating block. The continuation by sevenths and complementary thirds fixes 0, 3, 6 and 9. Complementation moves all four. In base twelve with extents five and seven, every interior digit admits a turn matching complementation, yet no shared turn works. [Find the conflicting turns](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#when-is-a-turn-indistinguishable-from-a-complement) or [try the same question on two uses of a slash](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/00_OPERATOR_SYMBOLOGY_ATLAS.md#1-which-operation-does-the-inscription-permit).
+
+The opposite surprise occurs at $0.25000\ldots=0.24999\ldots$. Relative to their own tails the digits are $2,5,0,\ldots$ and $3,5,0,\ldots$. **Only the unchanged place distinguishes the relative descriptions.**
 
 Start anywhere on seven positions, stepping by the same nonzero stride. At each width from one through six, add the positions modulo seven. Multiply each sum by any power of ten of its own. Cover every result except whether it is zero. **All six are nonzero. Where did you start relative to the stride?**
 
