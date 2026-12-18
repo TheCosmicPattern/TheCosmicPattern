@@ -482,11 +482,15 @@ Five choices can cover ten contacts only if each covers two without overlap. Tha
 
 One question settles both. **Did 9 occur anywhere in the original deviations?** The position of the 9 changes. Its presence distinguishes the same background in both rows.
 
+**Count 007 twice.** Among the four words above, two share its parity pattern. With a second occurrence of 007, three out of five do. But how much of the available distinction does parity leave unresolved? With the extra bit, 007 can be distinguished from three other occurrences. Parity alone still confuses it with exactly one of those three, 009. That fraction stays at **1/3**. The repeated 007 changes the population fraction from **2/4 to 3/5** while both observations leave the repeats together. [Why the two uses of the slash need different denominators](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_13_DOUBLE_SLASH_SCENE_NORM_DOSSIER.md).
+
 **What can an untouched place tell us?** Multiply the addition by ten and hide cut 2 instead. Give each input an extra units digit equal to its background. The first row now reads `5, 6, ?, 4` and `6, 6, ?, 4`. Why did the new cut separate them when the new original deviation was zero in both?
 
 The weights at consecutive cuts imply that a difference of −1 at the hidden cut alone requires differences of −1, +2, −1 in the three surrounding deviations. At the original edge only +2 and −1 fit. With room for the whole pattern, the untouched place would have to differ by an odd amount. Even allowing every possible units digit, equal original parities exclude that difference.
 
 In every even base from four up and at every width from two up in this experiment, parity with the single extra bit suffices at units. At every higher start parity alone suffices with the lower observations retained. [Why the borrows force exactly these alternatives](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#why-does-an-untouched-place-change-the-answer)
+
+**Could all the original deviations be even?** In base seven compare 002400 on background 6 with 000046 on background 0. The cuts begin `2, 2, 1, 6, 6` and `2, 2, 1, 4, 6`. All later cuts agree. Hide cut 3 and even naming every odd digit tells us nothing here. Adding a whole base preserves parity in decimal and reverses it in base seven. [The construction works in every odd base, at every start, with two or more active places. Binary has a separate boundary.](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#can-every-original-deviation-be-even)
 
 **Which window still includes cut 2?** Return to units with four unrestricted decimal places. Each window has its own unknown offset. All other cuts are known. [The same cuts remain in view throughout. Which differences can still coexist?](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#which-exclusions-survive-overlapping-windows)
 
@@ -522,6 +526,24 @@ from itertools import combinations
 from methodologies.general_mathematics_continuum import (
     recognition_conflicts, recognition_selections, tail_witnesses,
 )
+from methodologies.internal_relations_and_registry import scene_completion_balance
+from methodologies.operator_and_scene_data import OPERATOR_DOSSIER_SPECS
+
+def fractions(words):
+    rows = [(i, (tuple(int(x)%2 for x in w), 9 in tuple(map(int,w))))
+            for i,w in enumerate(words)]
+    raw = sum(v[0] == rows[0][1][0] for _,v in rows), len(rows)
+    return {"OP-SLASH": raw,
+            "OP-NORM-SCENE": scene_completion_balance(rows, 0, (0,1), (0,))}
+
+roles = [s["id"] for s in OPERATOR_DOSSIER_SPECS if ord(s["glyphs"][0]) == 47]
+words = ["007","009","010","092"]
+assert fractions(words) == {"OP-SLASH": (2,4), "OP-NORM-SCENE": (1,3)}
+values = fractions(words + ["007"])
+assert {role:values[role] for role in roles} == {"OP-SLASH": (3,5), "OP-NORM-SCENE": (1,3)}
+# Index by the shared code alone. One of the required fractions disappears.
+by_code = {47:values[role] for role in roles}
+assert set(by_code.values()) != set(values.values())
 
 for d, names, zero, group, left, right in [
         (21, {3,6,9}, 4, (6,6,4), "9919", "3616"),
