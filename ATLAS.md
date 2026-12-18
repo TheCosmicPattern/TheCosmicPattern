@@ -452,6 +452,18 @@ The conflict between `00.` and `990` involves **001**. The conflict between `99.
 
 Could a different code fix this? Try …11003 and …99884. Their original deviations are 992 and 995. Recognizing even 0, 1, 8 and 9 together leaves `99.` in both. The cuts begin 6, **4**, 3 and 6, **3**, 3. Every later cut agrees. No code using those marks can distinguish them without cut 1. With all original deviations in bases from six up, missing positive cuts spaced at least three places apart are recoverable when the remaining cuts are known. [Why the carry makes this possible, and how it fails in base five](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#what-if-an-interior-cut-is-unread).
 
+**With cut 1 still covered, which digits need their own marks?** Across all 112 additions the unique smallest selection is **1, 3, 5, 7, 9**. Keep each odd digit distinct and let all even digits share a mark. This minimum counts recognized digits. The earlier minimum counted message symbols.
+
+Each neighboring contact on this circuit requires at least one of its digits to be recognizable.
+
+```text
+0 — 1 — 4 — 7 — 2 — 5 — 8 — 3 — 6 — 9 — 0
+```
+
+Five choices can cover ten contacts only if each covers two without overlap. The possibilities are all evens or all odds. One further contact, between 7 and 9, rules out the evens. The [actual starts and proof of sufficiency](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#what-returns-when-the-odd-digits-keep-their-names) explain why this circuit belongs to the missing observation. Keeping each odd digit distinct also suffices in every even radix from six up with any number of unrestricted places from two up, over its corresponding range of additions.
+
+**Why keep their names?** At 12,345,678,889 the original deviations 010 and 092 both read even, odd, even. The resulting cuts begin 9, **7**, 4 and 9, **6**, 4. Every later cut agrees. With the middle reading hidden, `.1.` and `.9.` still distinguish these explanations.
+
 </details>
 
 ### What can six exclusions tell us?
