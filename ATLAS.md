@@ -301,6 +301,45 @@ Why is 8 missing from every rotation and present precisely when the background c
 
 Try **123,456,789**. Its final 9 forces a carry unless the units digit is zero. A missing carry therefore identifies that digit, and its known deviation identifies the background. With a carry the higher places receive exactly 12,345,679. The original and resulting cuts together disclose which happened. [See why every smaller addition fails somewhere, even with every cut available](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#what-if-the-addition-starts-too-early).
 
+**How much of that evidence matters?** Keep just the original units deviation. The new readings at cuts 0 and 1 suffice for all 100 choices of digit and background. Two new zeros now mean background 3 if the original deviation was 1, or background 9 if it was 6. With an unknown common offset on the new readings, even the best two cuts can fail. Cuts 0, 1 and 3 form one of twelve sufficient triples among cuts 0 through 10.
+
+Lose the original deviation altogether. Compare …11110 and …99999. After the addition their deviations agree at every place. The first result ends in 1234567899 against repeating ones. The other is 123456788 against zeros. Subtract each background digit by digit, modulo ten, to see what remains. **The choice of addition that works for every start still needs evidence about the start.**
+
+The finite check below counts places from zero at the units digit. The addend occupies places 0 through 8. A carry can still change place 9. There a repeating 8 can become 9 and stop the carry. Through repeating nines the carry continues forever. From place 10 onward the resulting digits are constant in every case, so cut 10 represents all later readings. Subtracting the first selected value preserves every difference under a common offset.
+
+```python
+from itertools import combinations, product
+
+cases = []
+for c, w in product(range(10), repeat=2):
+    value = c*11111111110 + (c+w)%10 + 123456789
+    digits = [value//10**i % 10 for i in range(11)]
+    assert digits[10] == (c if c < 9 else 0)
+    h = tuple(sum((i+1)*(x-digits[10]) for i,x in enumerate(digits[j:])) % 10
+              for j in range(11))
+    cases.append((c,w,h))
+
+def enough(cuts, offset=False, original=True):
+    possible = {}
+    for c,w,h in cases:
+        shift = h[cuts[0]] if offset else 0
+        key = (w if original else None, tuple((h[i]-shift)%10 for i in cuts))
+        if possible.setdefault(key,c) != c:
+            return False
+    return True
+
+assert [(c,w) for c,w,h in cases if h[:2] == (0,0)] == [(3,1),(9,6)]
+assert not any(enough((j,)) for j in range(11))
+assert [s for s in combinations(range(11),2) if enough(s)] == [(0,1)]
+assert not any(enough(s,True) for s in combinations(range(11),2))
+triples = [s for s in combinations(range(11),3) if enough(s,True)]
+assert (0,1,3) in triples and len(triples) == 12
+assert not enough(range(11),original=False)
+records = {(c,w):h for c,w,h in cases}
+assert records[1,9] == records[9,0]
+assert records[8,0][9] == 1  # the incoming carry still matters here
+```
+
 </details>
 
 ### What can six exclusions tell us?
