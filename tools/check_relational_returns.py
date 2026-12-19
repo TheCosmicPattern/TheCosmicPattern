@@ -707,6 +707,204 @@ def phases(terms):
 
 
 vacant = phases([])
+
+# No distinguished cut. Test the three operators first on every
+# column basis vector, then on the six actual seventh rotations.
+def phase_columns(word, polynomial):
+    return tuple(sum(c*word[(j+k)%len(word)] for k,c in enumerate(polynomial))
+                 for j in range(len(word)))
+
+
+def place_value(word, base):
+    return sum(x*base**i for i,x in enumerate(reversed(word)))
+
+
+opposite, alternate, common = (1,0,0,1), (1,0,1,0,1), tuple(phis[6])
+check(common == (1,-1,1))
+seventh = (1,4,2,8,5,7)
+# Work from all inscriptions with the given inventory, without supplying
+# the order. Compare integer fractions with the forced adjacencies.
+opp_words, alt_words = set(), set()
+for word in permutations(sorted(seventh)):
+    cuts = [place_value(word[j:]+word[:j],10) for j in range(6)]
+    if all((cuts[i]+cuts[i+3])%999999 == 0 for i in range(3)):
+        opp_words.add(word)
+    if all(sum(cuts[i::2])%999999 == 0 for i in (0,1)):
+        alt_words.add(word)
+joint = opp_words & alt_words
+check((len(opp_words),len(alt_words),len(joint)) == (48,72,12))
+check(tuple(map(int,"147852")) in opp_words-alt_words)
+for x in seventh:
+    neighbours = {w[1] for w in joint if w[0] == x}
+    other = {4,7,8} if x in (1,2,5) else {1,2,5}
+    check(neighbours == other-{9-x})
+for word in joint:
+    oriented = word[word.index(1):]+word[:word.index(1)]
+    check(oriented in (seventh,(1,7,5,8,2,4)))
+    check(F(place_value(word,10),999999).denominator == (7 if oriented == seventh else 91))
+
+for j in range(6):
+    for word in (tuple(int(i==j) for i in range(6)),seventh[j:]+seventh[:j]):
+        a,b,f = [phase_columns(word,p) for p in (opposite,alternate,common)]
+        check(phase_columns(f,(1,1)) == a and phase_columns(f,(1,1,1)) == b)
+        check(tuple(b[i]-a[(i+1)%6] for i in range(6)) == f)
+    check(a == (9,)*6)
+    check(b == tuple((8,19)[(i+j)%2] for i in range(6)))
+    carries = tuple((i+j)%2 for i in range(6))
+    check(phase_columns(carries,(10,-1)) == f)
+    check(tuple(place_value(row,10) for row in (a,b,f)) ==
+          (999999,999999*(1+j%2),999999*(j%2)))
+    check(all(place_value(v,10)%999999 == 0 and any(v) for v in (a,b,f)))
+    # F=B-TA differs from B-A on some columns although a constant
+    # opposite sum makes this error invisible on the seventh.
+    unit = tuple(int(i==j) for i in range(6))
+    check(phase_columns(unit,common) != tuple(y-x for x,y in zip(
+        phase_columns(unit,opposite),phase_columns(unit,alternate))))
+
+# Check closure from the actual recurrence, with and without shifting
+# the local place multipliers. Try every generator at every width.
+def carry_allowed(bases, diff):
+    residual = 0
+    for radix, digit in zip(bases,diff):
+        residual = radix*residual+digit
+    return residual % (prod(bases)-1) == 0
+
+
+for width in range(2,7):
+    for bases in product((2,3,5),repeat=width):
+        allowed = []
+        for place in range(width):
+            v = tuple(bases[place]*int(j==place)-int((j+1)%width==place)
+                      for j in range(width))
+            shifted = v[1:]+v[:1]
+            check(carry_allowed(bases,v))
+            check(carry_allowed(bases[1:]+bases[:1],shifted))
+            allowed.append(carry_allowed(bases,shifted))
+        check(all(allowed) == (len(set(bases)) == 1))
+
+# Compare all subsets of the six starts, including the empty choice.
+# The two kinds of minimal vanishing selections have different raw sums.
+blocks = [place_value(seventh[i:]+seventh[:i],10) for i in range(6)]
+whole = {frozenset(s) for k in range(7) for s in combinations(range(6),k)
+         if sum(blocks[i] for i in s)%999999 == 0}
+minimal = {s for s in whole if s and not any(t and t < s for t in whole)}
+check(len(whole) == 10 and minimal == {
+    frozenset((0,3)),frozenset((1,4)),frozenset((2,5)),
+    frozenset((0,2,4)),frozenset((1,3,5))})
+
+# Unordered fractions. Infer contact from omissions, before using the
+# decimal expansions to compare with the table recovered above.
+bag = {F(i,7) for i in range(1,7)}
+selections = {frozenset(s) for k in range(1,7) for s in combinations(bag,k)
+              if sum(s).denominator == 1}
+smallest = {s for s in selections if not any(t < s for t in selections)}
+for x in bag:
+    missing = bag.difference(*(s for s in smallest if x in s))
+    check({int(10*y) for y in missing} == {w[1] for w in joint if w[0] == int(10*x)})
+    check(not bag.difference(*(s for s in selections if x in s)))
+
+
+def average_through(row, d):
+    step = len(row)//d
+    return tuple(F(sum(row[j%step::step]), d) for j in range(len(row)))
+
+
+def simultaneous(row, primes):
+    for p in primes:
+        row = tuple(u-v for u,v in zip(row,average_through(row,p)))
+    return row
+
+
+# Test every column. Compare the Euler expansion, the projection in
+# reverse order and the independently derived cyclotomic relation.
+for n in range(2,31):
+    primes = [p for p in range(2,n+1) if n%p == 0 and len(phis[p]) == p]
+    for i in range(n):
+        unit = tuple(int(i==j) for j in range(n))
+        image = simultaneous(unit,primes)
+        terms = [((-1)**k,average_through(unit,prod(subset)))
+                 for k in range(len(primes)+1) for subset in combinations(primes,k)]
+        check(image == tuple(sum(sign*v[j] for sign,v in terms) for j in range(n)))
+        check(image[i]*n == len(phis[n])-1)
+        check(simultaneous(image,reversed(primes)) == image)
+        check(not any(phase_columns(image,phis[n])))
+        check(all(not any(average_through(image,p)) for p in primes))
+
+# Generate by positional divisibility and independently from the
+# alternate columns. Keep both integer presentations of residue zero.
+for base in range(2,33):
+    period = base**6-1
+    modulus = period//gcd(period,1+base**3,1+base**2+base**4)
+    attained = set()
+    for x in range(base):
+        for y in range(base-1-x):
+            z = base-2-x-y
+            row = (x,base-1-z,y,base-1-x,z,base-1-y)
+            for d in (row,row[1:]+row[:1]):
+                attained.add(place_value(d,base))
+    check(attained == set(range(modulus,period,modulus)))
+    check(len(attained) == base*(base-1))
+    frequencies = [[[0,0] for digit in range(base)] for place in range(6)]
+    by_residual = {}
+    for value in range(0,period+1,modulus):
+        digits = tuple(value//base**i%base for i in range(5,-1,-1))
+        a,b,f = [phase_columns(digits,p) for p in (opposite,alternate,common)]
+        check(all(place_value(v,base)%period == 0 for v in (a,b,f)))
+        if value in (0,period):
+            check(len(set(digits)) == 1)
+            continue
+        check(a == (base-1,)*6 and set(b) == {base-2,2*base-1})
+        residual = tuple(3*x-s for x,s in zip(digits,b))
+        by_residual.setdefault(residual,set()).add(digits)
+        check(not any(phase_columns(residual,opposite)))
+        check(not any(phase_columns(residual,alternate)))
+        if base in (2,8,10):
+            check(residual == tuple(3*v for v in simultaneous(digits,(2,3))))
+        for slot,digit,total in zip(frequencies,digits,b):
+            slot[digit][int(total == 2*base-1)] += 1
+        check(set(f) == {-1,base})
+        check(sum(b) == 9*(base-1))
+        check(sum(x>0 for x in b) == (3 if base == 2 else 6))
+        for h in (1,2):
+            check(phases((5*h*j,x) for j,x in enumerate(b)) == vacant)
+        third = phases((15*j,x) for j,x in enumerate(b))
+        check(abs(third[0]) == 3*(base+1) and third[1:] == vacant[1:])
+    for slot in frequencies:
+        check(slot == [[base-1-d,d] for d in range(base)])
+    for residual, family in by_residual.items():
+        for digits in family:
+            alternatives = {digits}
+            k, rem = divmod(base+1,3)
+            if not rem:
+                other = tuple(x+k if 3*x-r == base-2 else x-k
+                              for x,r in zip(digits,residual))
+                if all(0 <= x < base for x in other):
+                    alternatives.add(other)
+            else:
+                for x,r in zip(digits,residual):
+                    check([v//3 for v in (r+base-2,r+2*base-1) if v%3 == 0] == [x])
+            check(family == alternatives)
+    if base == 8:
+        check(by_residual[-6,-6,0,6,6,0] == {(0,3,2,7,4,5),(3,0,5,4,7,2)})
+        check({len(family) for family in by_residual.values()} == {1,2})
+    if base == 10:
+        check(by_residual[-5,-7,-2,5,7,2] == {seventh})
+    # Sum of all squared four-row minors at the six sixth roots.
+    # Squared chord lengths at steps 0 through 5 are integers.
+    masses = (base-2,2*base-1)*3
+    volume = sum(prod(masses[i] for i in J) *
+                 prod((0,1,3,4,3,1)[j-i] for i,j in combinations(J,2))
+                 for J in combinations(range(6),4))
+    check(F(volume,sum(masses)**4) == 1-F(base+1,3*(base-1))**2)
+
+# Compare shared kernels at all differences, without selecting a start.
+for n in range(2,31):
+    for base in range(2,13):
+        M = base**n-1
+        sums = [sum(base**(i*(n//p)) for i in range(p))
+                for p in range(2,n+1) if n%p==0 and len(phis[p]) == p]
+        check(gcd(M,*sums) == place_value(phis[n][::-1],base))
+
 for h in range(1,31):
     terms = []
     for d,mark in zip(divisors,marks):

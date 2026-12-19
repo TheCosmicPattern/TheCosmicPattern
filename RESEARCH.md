@@ -246,21 +246,126 @@ Now let the measurements leave several such directions possible. Each admissible
 
 ### Which relations leave just zero?
 
-Draw any four different straight lines through the same point. Make the gaps as unequal as you like. Treat the common point as zero displacement. For each line, exclude the open sector between its neighbours that contains it, on both sides of the crossing. Keep the boundaries.
+Take four marks in cyclic order, including the gaps. Each condition excludes one mark and its two incident gaps. All four together leave **no place**. Omit one condition and its mark is available. Two omissions also permit a gap exactly when they border it. The same rule covers every selection from any number of marks above two.
 
-**Which displacements remain?**
+Now realize the marks as directions of lines in a plane. Each excludes the open sector between its neighbours containing that direction, on both sides of the crossing. Keep the boundaries. What changes when we ask for **vectors**?
 
 * At the crossing every boundary condition is met.
 * Anywhere else on a line exactly one exclusion applies, its own. The neighbouring exclusions have their boundaries there.
 * In a gap exactly the exclusions at its two sides apply.
 
-Together the exclusions leave zero alone. Leave out one and its entire line becomes possible. Leaving out two adjacent exclusions also opens the whole gap between them. Two separated omissions admit no gap. Reinstating an omitted condition and merely changing how the diagram is drawn have different consequences.
+Zero is the extra possibility. It has no direction. The empty set of allowed directions and the single allowed vector describe the very same restrictions. Conversely each permitted mark admits its whole line of nonzero displacements, at every magnitude.
 
 This works for arbitrarily many distinct lines, starting at three. Stretch or shear the entire drawing. Every stated incidence survives. A radius, equal angular spacing and a measurement error play no part. The choice to keep the boundaries matters. Excluding them too would lose the line promised by a single omission. [Exact determinant test and converse](https://github.com/TheCosmicPattern/relational-distinction/blob/main/shipping_pack/obstruction_persistence_and_gram_phase.tex#L279)
 
+### Where does the bar over 142857 cut the arithmetic?
+
+Cover the printed order. Keep the digits **1, 2, 4, 5, 7, 8** once each. Which of the 720 arrangements can meet both requirements below? A rotation means reading the same six places from a different cut, with a bar over the repeating digits.
+
+* Opposite rotations sum to a whole number.
+* Three rotations taken at alternate places sum to a whole number.
+
+**The requirements recover the neighbours.** The first requires complementary digits across from one another. There are $3!\,2^3=48$ arrangements. For the second, let $s$ be the sum at alternate places. The remaining sum is $27-s$, so the three repeating fractions together equal $(10s+27-s)/99$. This requires $s=8$ or $19$. Only $\{1,2,5\}$ and $\{4,7,8\}$ work. Their two orders of placement and all internal permutations give $2(3!)^2=72$ arrangements.
+
+Each digit must have its two neighbours in the other set. Its complement is already opposite. **Exactly two candidates remain.** The full adjacency fits in one table.
+
+| Digit | 1 | 2 | 4 | 5 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| Neighbours | 4, 7 | 4, 8 | 1, 2 | 7, 8 | 1, 5 | 2, 5 |
+
+Exactly twelve arrangements remain, six cuts in each direction. The six-place repeat and the two whole-sum requirements were supplied. The neighbours follow. No angle, distance, initial digit or orientation was needed.
+
+**What distinguishes the directions?** At 1 the two inscriptions represent $0.\overline{142857}=13/91$ and $0.\overline{175824}=16/91$. Changing the cut multiplies the numerator by ten modulo 91. The reduced denominators therefore remain 7 and 91 respectively. Division by seven distinguishes an orientation without choosing a cut. Specifying the particular fraction $1/7$ also selects the cut.
+
+Write $T$ for the cyclic left shift. Here are all the columns for the orientation of $1/7$.
+
+| Columns taken together | Raw column sums, in one display order | Values of the sums of whole rotated blocks over all cuts |
+|---|---|---|
+| Three places apart | 9, 9, 9, 9, 9, 9 | 999999 everywhere |
+| Every second place | 8, 19, 8, 19, 8, 19 | 999999 or 1999998 |
+| Current minus next plus following | −1, 10, −1, 10, −1, 10 | 0 or 999999 |
+
+The same six places admit three sums of two and two sums of three. [The existing carry example](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/NUM_11_REPTEND_CARRY_AND_RADIX_DILATION_DOSSIER.md#4-which-carries-can-be-recovered-from-a-closed-sequence) already contains the last row. Compare the raw columns of $142857+285714$ with the digits of $428571$. Why does that very difference occur in both subdivisions? For **any** six columns let
+
+$$A=1+T^3,\qquad B=1+T^2+T^4,\qquad F=1-T+T^2.$$
+
+Then $A=(1+T)F$, $B=(1+T+T^2)F$ and **$F=B-TA$**. The relative shift matters. These are simultaneous identities. No row has to come first.
+
+For the digits above the last row is exactly $10c-Tc$, where $c$ alternates 0 and 1. A unit leaving one decimal place has value ten in the next smaller place. At any cut all internal transfers cancel, leaving the carry across that cut times $10^6-1$. Thus all three rows are zero in the arithmetic of cyclic carries. None of the three raw rows is the zero row.
+
+**Can the carried zero locate the cut?** All six cuts agree on that zero. Retaining the integer in the last row distinguishes two sets of three cuts. The remainders in division by seven, $1,3,2,6,4,5$, distinguish all six. At 0, 3, 6 and 9 the [continuation by sevenths and complementary thirds](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#when-is-a-turn-indistinguishable-from-a-complement) fixes the digits while complementation moves them.
+
+**Could different sums have done the same work?** Select any of the six rotations at most once. Their numerators over seven run through 1 to 6. For a nonempty selection minimal under inclusion with whole sum, the only possibilities are the three complements and the triples $1+2+4$ and $3+5+6$. Indeed four choices must include a complement. A triple with no complement takes one from each of $\{1,6\},\{2,5\},\{3,4\}$. Of those eight choices only the two displayed total seven or fourteen. Allow repetitions and seven copies of any one rotation give another minimal whole sum.
+
+**Now cover even the cycle.** Give someone the six fractions in a bag. Record only which selections make a whole sum with no smaller nonempty whole sum inside. Erase the fractions, keeping track of which marks occur together. Each mark occurs with three others, one in its complement and two in its triple. Join it to the two it **never** meets in these selections. The two triples are disjoint and the complements match across them. The unused contacts therefore form a single six-cycle. Read by first digits, this is exactly the neighbour table above. Even the relation of being consecutive is available from exclusions. Including every whole sum in the same construction would lose it, since the full selection contains everyone.
+
+For example, the only minimal sums containing $1/7$ are $(1+6)/7$ and $(1+2+4)/7$. The untouched fractions are $3/7$ and $5/7$. Their first digits are **4 and 7**. The same two places that neighbour 1 in the inscription are exactly the ones excluded from sharing a minimal whole sum with it.
+
+For any repeat width $n>1$, every prime $p$ dividing $n$ supplies a sum over $p$ equally stepped places. A single polynomial, the cyclotomic factor $\Phi_n$, expresses their joint vanishing. This holds even for operators on abelian groups. The [integer proof](https://github.com/TheCosmicPattern/relational-distinction/blob/f207317d211414b842d2a1e17f7af6c6b21a71fa/RH_UNIFIED_MANUSCRIPT.md#L1068-L1082) explains why the converse survives carrying. Try $1/13$ and $1/21$. Both have period six. In decimal $\Phi_6(10)=91$, divisible by 13 and by 7. For 21 only the sums of three cancel. Repositioning the bar cannot remove that difference.
+
+**Moving the cut and moving the digits can differ.** With place multipliers $b_j\ge2$, the transferable differences are $v_j=b_j c_j-c_{j+1}$ cyclically. Relabelling every column together preserves this relation. Shifting just the digits preserves the entire set of transferable differences exactly when all multipliers agree. In the quotient the unit columns obey $e_{j-1}=b_j e_j$. Each has order $\prod b_i-1$ by the carry calculation above. A shift preserving these relations would require $(b_j-b_{j-1})e_{j-1}=0$. For two or more places the modulus exceeds every such difference in magnitude, so adjacent multipliers must agree. The converse follows by shifting the carries too.
+
+### Why must 8 and 19 occur together?
+
+Keep the two simultaneous sums and let **every digit vary**. In radix $b\ge2$ use all blocks of width six, including leading zeros and shorter repeats. Require the sums of opposite rotations and of alternate rotations to be whole numbers when the blocks are read as repeating fractions.
+
+Apart from the constant zero and maximal blocks, each fraction lies strictly between zero and one. Opposite rotations must therefore add to one. Their six-digit integers sum to $b^6-1$, so opposite digits complement each other. The alternate column totals now alternate between $s$ and $3(b-1)-s$. The corresponding sum of repeating fractions is
+
+$$\frac{bs+3(b-1)-s}{b^2-1}=\frac{s+3}{b+1}.$$
+
+It must be one or two. Hence the totals are **$b-2$ and $2b-1$**. Relative to the constant opposite sum $b-1$, the discrepancies are **$-1$ and $b$**. The same single unit is visible at the two scales of a carry. Conversely those column totals and the complementary digits suffice at every cut.
+
+| Base | Opposite total | Alternate totals | Absolute difference |
+|---|---:|---:|---:|
+| 2 | 1 | 0 and 3 | 3 |
+| 7 | 6 | 5 and 13 | 8 |
+| 10 | 9 | 8 and 19 | 11 |
+| 12 | 11 | 10 and 23 | 13 |
+
+The three alternate digits totaling $b-2$ can be chosen in $\binom b2$ ways by splitting that sum into three nonnegative parts. The other digits are their complements. Either set of alternate places may have the smaller total. This accounts for all $b(b-1)$ nonconstant blocks, exactly the fractions $k/(b^2-b+1)$ for $1\le k\le b(b-1)$ by the operator identity. In decimal $142857$ is the block for $13/91$.
+
+**Where are 0, 3, 6 and 9?** Keep one place, any of the six, across all 90 decimal blocks. Count the blocks in which that place belongs to each alternate total.
+
+| Digit there | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Total 8 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| Total 19 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| Either | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+
+Every digit is equally frequent. **Its value is exactly the number of times it belongs to the larger total.** In any base, fixing digit $d$ in the smaller total leaves $b-2-d$ for the other two places, hence $b-1-d$ completions, including none for the largest digit. Complementation gives $d$ completions in the larger total. Even if the digit names are erased, the incidence with the two totals recovers every value. Erase which total is which and simultaneous complementation remains possible.
+
+What if we keep the columns with their multiplicities? Give each place its alternate total divided by $9(b-1)$ as weight. These six weights sum to one. The two sets of three places each have equal weights internally. Their relative imbalance has magnitude
+
+$$\frac{b+1}{3(b-1)}.$$
+
+This fraction already makes sense without a drawing. Place the six marks at successive sixth roots of unity. Within each set the first and second powers sum to zero. At the third power one set contributes with sign plus and the other with sign minus. Thus the same fraction is $|D_3|$ in the [winding calculation](#must-the-places-be-equally-spaced). The opposite totals on these very places give equal weights instead. In binary the smaller alternate total vanishes, so all mass occupies three places and $|D_3|=1$. In decimal all six places participate and $|D_3|=11/27$. The arithmetic explains which case occurs. The angle was introduced only to compare with the winding calculation.
+
+### Can all the sums vanish and the digits still be legible?
+
+On the very same six places keep the difference between each digit and the mean of its three alternate digits. Work in ordinary rational numbers here. At every place write $s$ for its triple's sum and $r=3d-s$ for three times that difference.
+
+| Digit $d$ | 1 | 4 | 2 | 8 | 5 | 7 |
+|---|---:|---:|---:|---:|---:|---:|
+| $s$ | 8 | 19 | 8 | 19 | 8 | 19 |
+| $r$ | −5 | −7 | −2 | 5 | 7 | 2 |
+
+**Every opposite sum and every alternate sum of the last row is exactly zero.** The triples cancel by construction. Opposite digits sum to $b-1$ and their triple totals sum to $3(b-1)$. Yet each entry alone identifies its own digit in this decimal family. Of $r+8$ and $r+19$ exactly one is divisible by three. Divide that one by three. Even the cut and direction can be forgotten in this calculation.
+
+In every base the two candidate numerators differ by $b+1$. If three does not divide it, the recovery works throughout. Otherwise put $k=(b+1)/3$. At fixed placements the only possible rival has the totals exchanged, adding $k$ to every low-total digit and subtracting $k$ from every high-total digit. This works exactly when every new digit lies in range. The new totals and opposite complements then hold automatically.
+
+In base eight **032745** and **305472** both leave $(-6,-6,0,6,6,0)$. At the two zeros the actual digits 2 and 5 exchange places. By contrast a low triple of $6,0,0$ rules out the rival, since $6+3$ exceeds seven. The same base allows either outcome. In binary the entire row vanishes for both alternating blocks.
+
+**Why these same prime subdivisions?** On rational arrays of any period $n>1$, let $E_d$ average the $d$ equally stepped places through each place for $d\mid n$. For distinct prime factors the averages commute, with $E_p E_q=E_{pq}$ since each of the $pq$ places occurs once. Thus
+
+$$P=\prod_{p\mid n}(I-E_p)=\sum_{d\mid n}\mu(d) E_d.$$
+
+The coefficient is zero for repeated prime factors and otherwise alternates with their number. Every prime average of $Px$ vanishes, since $E_p^2=E_p$. Conversely $Px=x$ whenever every prime average vanishes. The diagonal at **every** place is $\prod_{p\mid n}(1-1/p)$, so the dimension of this space is the trace $n\prod_{p\mid n}(1-1/p)$. Indeed a projection is the identity on its image and zero on its kernel.
+
+At six places $P=I-E_2-E_3+E_6$. On the digit family $E_2$ and $E_6$ agree, both equal to $(b-1)/2$. So $3Pd$ is exactly the last row above. At thirty places the very same expansion has the eight signs below and dimension eight. Here each sign applies to an average across actual occurrences. No circle is required. Division in this argument is over the rationals. The earlier carry argument works even where these divisions are unavailable.
+
 ### Where do the prime offsets appear?
 
-Take the divisors of 30. Assign the sign of each term in $(1-2^{-s})(1-3^{-s})(1-5^{-s})$. Each divisor $d$ has a place at $\log d$, and a line $x+y\log d=0$ in the preceding drawing. All eight lines meet at zero. The signs below belong to the Euler expansion. The exclusions above concern where its lines meet and border one another.
+Take the divisors of 30. Assign the sign of each term in $(1-2^{-s})(1-3^{-s})(1-5^{-s})$. Each divisor $d$ has a place at $\log d$, and a line $x+y\log d=0$ in the [sector comparison](#which-relations-leave-just-zero). All eight lines meet at zero. The signs belong to the Euler expansion. The sector exclusions concern where the lines meet and border one another.
 
 | Positive terms | Negative terms |
 |---|---|
@@ -307,7 +412,15 @@ Indeed the sum of all $N$ phases at $a-b$ is $N$ for a coincidence and zero othe
 
 ### Must the places be equally spaced?
 
-**Try moving just one point of a regular polygon along its circle.** Can some choice of unequal real changes still escape every winding from 1 through $N-1$? With $N$ distinct positions the answer is no. In fact, any nonzero solution requires a regular polygon and equal changes. With repetition the test sees only the total at each position.
+Before putting the positions on a circle, take any finite list of complex positions $r_j$ with positive weights $w_j$ totaling one. For $N$ powers starting at degree zero the determinant of their weighted Gram matrix is
+
+$$\sum_{|J|=N}\left(\prod_{j\in J}w_j\right)\prod_{i<j\text{ in }J}|r_i-r_j|^2.$$
+
+This expression uses every selection at once. It survives translating the entire arrangement. It vanishes exactly when fewer than $N$ distinct positions occur. One repeated position can nullify some terms while leaving others positive. [Derivation for arbitrary observations and for powers](https://github.com/TheCosmicPattern/relational-distinction/blob/main/shipping_pack/theta_cell_flux_and_euler_mellin.tex#L337)
+
+**Where does the circle enter?** Only for unit positions can we automatically replace conjugation by inversion. The Gram entries then depend on the differences of the powers. If the sums $D_1,\ldots,D_{N-2}$ vanish for $N\ge3$, just two off-diagonal corners can remain. The entire expression above becomes $1-|D_{N-1}|^2$.
+
+Try moving one point of a regular polygon along its circle. Can unequal real changes still escape every winding from 1 through $N-1$? For $N$ distinct positions a nonzero solution requires a regular polygon and equal changes. This implication allows signed changes. The preceding interpretation by a sum of nonnegative terms requires nonnegative weights.
 
 Why? On the unit circle, real changes that cancel at those windings also cancel at the negative windings. Thus the columns of powers $0,\ldots,N-1$ are mutually orthogonal under those weights. Each weighted sum of squared magnitudes equals the total change. Inverting the square array forces equal weights and orthogonality of the rows. The geometric sum between any two different rows vanishes precisely when their positions differ by a whole number of $N$ths of a turn. [Proof, including signed weights and a complex counterexample](https://github.com/TheCosmicPattern/relational-distinction/blob/7347239e7c25e524f8a58414af9627a2eb379e35/shipping_pack/theta_cell_flux_and_euler_mellin.tex#L291-L320)
 
@@ -321,15 +434,19 @@ The coefficient of $e_0$ in $U^h e_0$ vanishes for $1\le h\le N-2$ and equals $a
 
 At $a=0$ this is a regular polygon. At any other allowed $a$ it cannot be regular. On a rotated regular polygon the $(N-1)$st sum is a common phase times the conjugate of the first sum, hence zero. The same earlier zeros permit all these alternatives.
 
-In fact the possible next sums fill the **open unit disk** for positive weights of total one. Rotating all positions through angle $\theta$ multiplies the next sum by $e^{i(N-1)\theta}$ and preserves all the zeros. A sum on the boundary would require every $(N-1)$st power to coincide. There are at most $N-1$ such positions, one too few.
+For **exactly $N$ distinct occupied positions** the possible next sums fill the **open unit disk**. Rotating every position through angle $\theta$ multiplies the next sum by $e^{i(N-1)\theta}$ and preserves all the zeros. The determinant above is positive. The boundary would require every $(N-1)$st power to coincide, allowing at most $N-1$ positions.
 
-**What changes off the circle?** Use the same eight divisors of 30 as ordinary positions $d$ on a line. This time choose real weights, with total one, and observe the powers of $d-q$ about a reference $q$. Which weights make all seven sums of powers 1 through 7 zero?
+**Keep all $N$ occurrences but allow coincidences.** The boundary returns. Take a regular $(N-1)$-gon with equal total weight at each place and split one weight into two positive parts at that same place. Every earlier zero persists. Rotation realizes the entire circumference. Conversely the boundary forces exactly this distribution of total weights, since the first $N-1$ columns remain orthonormal. Thus the change from open to closed disk occurs through the permitted incidence of the very same number of occurrences.
+
+**Can we omit the choice of reference?** On any nine distinct real positions $t$, give each the coefficient $1/\prod_{u\ne t}(t-u)$. The resulting weighted sum of values of any polynomial through degree seven vanishes. For degree eight it is the leading coefficient. This follows by [polynomial interpolation](https://github.com/TheCosmicPattern/relational-distinction/blob/f207317d211414b842d2a1e17f7af6c6b21a71fa/shipping_pack/theta_cell_flux_and_euler_mellin.tex#L291-L305). Every place participates and any one may be isolated.
+
+Use the eight divisors of 30 and the additional position 8. Isolating 8 expresses its evaluation through the other eight. To compare with evaluation at an occupied place, keep the divisor list and let the requested position $q$ vary. Which weights of total one make the sums of powers 1 through 7 of $d-q$ vanish?
 
 $$w_d(q)=\prod_{e\ne d}\frac{q-e}{d-e}.$$
 
 Indeed this is the polynomial equal to one at $d$ and zero at the other seven places, evaluated at $q$. Together the eight polynomials reproduce the value at $q$ of **every** polynomial of degree at most seven. At $q=6$ the sole nonzero weight sits at 6. At $q=8$ all eight weights are necessary. Both choices have the same seven zeros. The eighth sum is $-\prod_d(q-d)$, respectively **0 and 388,080**. Subtract the monic product $\prod_d(t-d)$ from $(t-q)^8$ to see why.
 
-At the logarithmic positions the prescribed Euler signs permitted cancellation through degree two. Here the seven zeros fix exactly how each place participates relative to the reference, even when the reference has no place of its own. Allow only nonnegative weights and 8 is already excluded at degree two. Every squared distance from 8 is positive. At 6 the original solution still works.
+At the logarithmic positions the prescribed Euler signs permitted cancellation through degree two. Here the seven zeros fix exactly how each distinct place participates relative to the reference. At 6 two occurrences coincide. Their separate weights can vary at fixed sum without changing any polynomial observation. Allow only nonnegative weights on the divisor list and 8 is already excluded at degree two. Every squared distance from 8 is positive. At 6 the original solution still works.
 
 ### Can every calibration but one agree?
 
