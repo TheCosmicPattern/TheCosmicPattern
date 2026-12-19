@@ -1518,3 +1518,72 @@ for x2 in (F(0),F(1,2),F(1)):
     if x2==F(1,2):
         check((projected,nearest)==(F(1,3),F(3,5)))
 print("Fixed length, two axes and the mixed direction checked")
+
+# Compare exact carry lifting with congruence-only admissibility.
+for seam in range(-12,31):
+    if seam == 0:
+        continue
+    for m in range(2,10):
+        for result in range(-30,31):
+            residues = [x for x in range(m) if (seam*x-result) % (m*abs(seam))==0]
+            check(residues == ([result//seam % m] if result % seam==0 else []))
+            modular = [x for x in range(m) if (seam*x-result)%m==0]
+            check(len(modular)==(gcd(m,seam) if result%gcd(m,seam)==0 else 0))
+
+# The same actual offset must fit every supplied finite parity report.
+def offset_word_coeff(word):
+    M,C=1,0
+    for j, bit in enumerate(word):
+        if bit:
+            M,C=3*M,3*C+(1<<j)
+    return M,C
+
+def offset_observed(start,q,length):
+    bits=[]
+    for _ in range(length):
+        bits.append(start%2)
+        start=(3*start+q)//2 if start%2 else start//2
+    return tuple(bits),start%2
+
+def offset_requirement(start,word,terminal):
+    M,C=offset_word_coeff(word)
+    W=1<<len(word)
+    h=2*W if terminal is not None else W
+    D=(W*terminal if terminal is not None else 0)-M*start
+    d=gcd(C,h)
+    if D%d:
+        return None
+    h//=d
+    return ((D//d)*pow(C//d,-1,h)%h,h) if h>1 else (0,1)
+
+def common_offset(reports):
+    v,m=1,2
+    for start,word,terminal in reports:
+        requirement=offset_requirement(start,word,terminal)
+        if requirement is None:
+            return None
+        u,h=requirement
+        if (u-v)%min(h,m):
+            return None
+        if h>m:
+            v,m=u,h
+    return v,m
+
+for L in range(1,6):
+    for word in product(range(2),repeat=L):
+        for start in range(1,9):
+            for terminal in (None,0,1):
+                req=common_offset(((start,word,terminal),))
+                for q in range(1,2**(L+1),2):
+                    truth,final=offset_observed(start,q,L)
+                    check((req is not None and (q-req[0])%req[1]==0)
+                          ==(truth==word and (terminal is None or final==terminal)))
+reports=[(u,(1,),b) for u in (1,3,5,7) for b in (None,0,1)]
+for group in product(reports,repeat=3):
+    req=common_offset(group)
+    for q in range(1,8,2):
+        check((req is not None and (q-req[0])%req[1]==0)
+              ==all(offset_observed(u,q,len(w))[0]==w and
+                     (b is None or offset_observed(u,q,len(w))[1]==b) for u,w,b in group))
+check(common_offset(((1,(1,),0),(3,(1,),0))) is None)
+print(f"{checks} cumulative checks; exact carry residue and common-offset parity reports")
