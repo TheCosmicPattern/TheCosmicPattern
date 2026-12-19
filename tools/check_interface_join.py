@@ -2,6 +2,22 @@
 """Exact finite checks for shared-interface compression. No dependencies."""
 from itertools import product
 from math import prod
+from fractions import Fraction
+
+
+def check_ports():
+    records = [{(e*f,Fraction(e,s),s*f) for e,f in product(range(-2,3),repeat=2)}
+               for s in (1,2,3)]
+    for n in range(1,4):
+        exact, relaxed = counts([[len(a) for a in records]]*n,(1,0,1))
+        allowed = set().union(*(product(a,repeat=n) for a in records))
+        same_parity = set(product(records[0]|records[2],repeat=n)) | set(product(records[1],repeat=n))
+        extra = same_parity-allowed
+        if not (allowed<=same_parity and relaxed-exact==(2**n-2)*25**n
+                and len(allowed)==3*25**n-9**n-1 and len(extra)==49**n-2*25**n+1):
+            raise AssertionError((n,exact,relaxed,len(allowed),len(extra)))
+        if n==2 and ((1,1,1),(1,Fraction(1,3),3)) not in extra:
+            raise AssertionError("incompatible odd scales")
 
 def counts(rows, code):
     k, n = len(rows), len(code)
@@ -12,13 +28,14 @@ def counts(rows, code):
                 for xs in product(range(n), repeat=k)
                 if len({code[x] for x in xs})==1 and len(set(xs))>1)
     active = [y for y in set(code) if all(any(a[x] for x in range(n) if code[x]==y) for a in rows)]
-    equal_criterion = all(len({x for a in rows for x in range(n)
+    equal_criterion = k==1 or all(len({x for a in rows for x in range(n)
                                if code[x]==y and a[x]})==1 for y in active)
     if relaxed-exact != mixed or (relaxed==exact) != equal_criterion:
         raise AssertionError((rows,code,exact,relaxed,mixed))
     return exact,relaxed
 
 def main():
+    check_ports()
     checked = 0
     for k in (2,3):
         for rows in product(list(product(range(3), repeat=3)), repeat=k):

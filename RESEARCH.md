@@ -81,6 +81,20 @@ The mathematical point is not merely that these examples resemble each other: th
 
 The exact source passages are anchored in each issue. These are not imposed proof methods, nor claims that the stated question exhausts its field. The Collatz inquiry explicitly asks how the claims of structural resolution and an unresolved all-integer machine certificate relate, rather than equating the two.
 
+## Which reports can share a scale?
+
+In [the port experiment](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_04_STAR_MULT_CONVOLVE_DOSSIER.md#4-which-scales-fit-the-same-report), each scale $s=1,2,3$ permits 25 inputs with records $(ef,e/s,sf)$. Within a single record, scale parity suffices to recover the factors. Can several reports share the same scale if their scale parities agree?
+
+For $n\ge1$ labelled reports with freely repeated inputs, exact agreement admits $3\cdot25^n$ explanations. Agreement on parity admits $50^n+25^n$. With two reports that is **1,250 extra explanations**. The number of newly possible **displayed arrangements** is different.
+
+Write $A_s$ for the set of records at scale $s$. A displayed arrangement works exactly when some $A_s$ contains all its entries. Scales 1 and 2 share nine records. Scale 3 meets either only in the all-zero record. Inclusion and exclusion therefore count
+
+$$\left|\bigcup_s A_s^n\right|=3\cdot25^n-9^n-1.$$
+
+If the scale may vary within a parity, the set becomes $(A_1\cup A_3)^n\cup A_2^n$, of size $49^n+25^n-9^n$. The difference $49^n-2\cdot25^n+1$ counts **1,152 extra displays** for two reports. Each contains a nonzero record from each odd scale and no record outside their union. At the all-zero display every exact scale remains available, yet parity permits extra assignments even there. For one report both counts are unchanged for any code, even when several scales share a mark.
+
+This distinction travels back to the [atlas](ATLAS.md#why-would-recognizing-1-or-8-help). Ask which whole arrangements disappear under a shared requirement, then count how many explanations remain inside each one. The [check](tools/check_interface_join.py) constructs the actual records and compares both counts.
+
 ## Project use
 
 Project fields describe **work**, not proof status of propositions. [Open Inquiries](https://github.com/users/TheCosmicPattern/projects/2/views/2) is a live saved view of open issues labelled help wanted; the original Scenes & Evidence view was retained. All 18 open research issues (nine broad, six native, three pre-existing precise frontiers) were verified on the saved inquiry view on 2026-12-19. The same canonical Issue can appear in multiple views:

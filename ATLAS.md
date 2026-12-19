@@ -515,6 +515,10 @@ One question settles both. **Did 9 occur anywhere in the original deviations?** 
 
 **Count 007 twice.** Among the four words above, two share its parity pattern. With a second occurrence of 007, three out of five do. But how much of the available distinction does parity leave unresolved? With the extra bit, 007 can be distinguished from three other occurrences. Parity alone still confuses it with exactly one of those three, 009. That fraction stays at **1/3**. The repeated 007 changes the population fraction from **2/4 to 3/5** while both observations leave the repeats together. [Why the two uses of the slash need different denominators](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_13_DOUBLE_SLASH_SCENE_NORM_DOSSIER.md).
 
+**Repeat 009 instead.** Still three out of five. Now both occurrences of 009 could be distinguished from 007, giving **2/4** unresolved. With only copies of 007 the remaining counts are 0 and 0 and their ratio is undefined.
+
+In [multiplication](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_04_STAR_MULT_CONVOLVE_DOSSIER.md#4-which-scales-fit-the-same-report), the same power and both scaled measurements can fit different factors. One bit about the scale recovers the factors. Reuse that bit to decide which reports can share a scale and [1,152 impossible displays enter the comparison](RESEARCH.md#which-reports-can-share-a-scale). Which other uses of a short message change what it must distinguish?
+
 **What can an untouched place tell us?** Multiply the addition by ten and hide cut 2 instead. Give each input an extra units digit equal to its background. The first row now reads `5, 6, ?, 4` and `6, 6, ?, 4`. Why did the new cut separate them when the new original deviation was zero in both?
 
 The weights at consecutive cuts imply that a difference of −1 at the hidden cut alone requires differences of −1, +2, −1 in the three surrounding deviations. At the original edge only +2 and −1 fit. With room for the whole pattern, the untouched place would have to differ by an odd amount. Even allowing every possible units digit, equal original parities exclude that difference.
@@ -527,11 +531,13 @@ In every even base from four up and at every width from two up in this experimen
 
 Each window has its own unknown offset. All other cuts are known. [The same cuts remain in view throughout. Which differences can still coexist?](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#which-exclusions-survive-overlapping-windows)
 
-| First window | Second window | Fewest individually recognizable digits |
-|---|---|---:|
-| 1, 2 | 2, 3 | 7 |
-| 1 | 2, 3 | 8 |
-| 1, 2 | 3 | 9 |
+| First window | Second window | Individual names plus one mark for the rest | Fewest symbols with freely shared marks |
+|---|---|---:|---:|
+| 1, 2 | 2, 3 | 7 + 1 | 5 |
+| 1 | 2, 3 | 8 + 1 | 6 |
+| 1, 2 | 3 | 9 + 1 | 10 |
+
+In the first row, keep the remainder modulo five at every place. Now allow only cuts 5 and 6 above the block to share an unknown offset, with no other upper evidence. Five symbols still suffice. Move that window to 4 and 5, or to 4 and 6, and all ten become necessary. [At deficit 102 the same lower cuts and the same rise of eight admit different backgrounds.](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#which-exclusions-survive-overlapping-windows)
 
 **Which three digits can share one mark in the first row?** Try 1, 4, 7 or 2, 5, 8 or 3, 6, 9. In each triple, any two can safely share a mark when all other digits keep their names.
 
@@ -570,7 +576,20 @@ In an even base from four up, **the rises have the same parity exactly when one 
 
 For an attainable report, keep $x$ and just one bit of the comparison. **Is $y$ one less than $x$ modulo the base?** This retains the full upper pattern, including every explanation when several coincide. [Proof, sharp minimum and inverse](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#how-much-of-the-upper-record-has-to-be-known)
 
+**Where can the message be formed?** Even with access to $y$ alone, one bit suffices alongside $x$ in decimal. Is $y$ one of 0, 4, 6, 8? Reverse access and $y=2$ admits $x=3,4,5$. These three patterns have five explanations. [Why the minima are two symbols one way, three the other, and the full radix for checking arbitrary proposals](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#can-the-other-rise-speak-for-itself).
+
 **Could the same bit certify a proposed report?** In decimal, 5 then 5 has the same first rise and bit as 5 then 2. The former is impossible. To verify a supplied report, check its actual second rise against the explanations and the borrow against the low digits. The same distinction arose at 78 when equal errors survived elimination.
+
+**Put 1 back. Where?** Keep cut zero at 6 and lower rises 1 and 8, with original deviations among 2, 5, 8. Of 975 compatible occurrences none has rises 5 then 2. Ordinary parity now works both ways. Allow deviation 1 in the units, tens or hundreds alone and that pattern stays excluded. Allow it in the thousands place and **27** occurrences return. The lower observations require the deficit to exceed the original low block by exactly 127 or 1,026. [Recover the operation from its placements](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#where-can-a-lower-digit-exclude-an-upper-pattern).
+
+**Can the operation itself replace a missing rise?** Return to those 975 occurrences, with 1 excluded. Keep the second rise $y$. Except at $y=2$, every row of the [attained table](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#where-can-a-lower-digit-exclude-an-upper-pattern) has background $2-y$ modulo ten. At 2, backgrounds 0 and 9 compete. The possible last two digits of the deficit form disjoint sets of 30 endings each. Even one bit computed there suffices. Does the ending belong to the set for 9?
+
+| Which digit is unread? | Deficit on background 0 | Deficit on background 9 | Original deviation words |
+|---|---:|---:|---|
+| Units | 0146 | 0141 | 2522 and 5528 |
+| Tens | 0112 | 0132 | 8882 and 2822 |
+
+Every other deficit digit agrees in each row. Thus any selection of raw digits must include both positions. With the first rise $x$ instead, **even the whole deficit** leaves three ambiguities. They occur at $(d,x)=(9,2),(481,6),(511,6)$. Knowing the background also leaves a further question. At deficit 149, both 2525 and 5222 on background 0 have rises 3 and 2.
 
 **Return to four decimal places and the original overlap at cut 2.** Across every admitted addition, 22 forbidden combinations of two names leave nine candidate triples and no larger possibility. Eight triples have their own conflicts. **Only 2, 5, 8 can remain unnamed together.** The extra distinction belongs to the joint omission. Counting the visible digits, or even comparing every two omissions, misses it.
 
@@ -580,7 +599,7 @@ Why? The deficit of 3,101 fits the five-place allowance of 11,111. At four place
 
 **The first failure comes even earlier.** At deficit **1,114**, compare …9999 88104 with …1111 00923. Their original deviations `99215` and `99812` both read `99.1.` when 2, 5, 8 share a mark. Cuts 1 to 3 are `1, 3, 4` and `3, 5, 6`. The common offset absorbs the entire difference. Every other cut agrees.
 
-The first failure with only 2 and 8 unnamed occurs at 2,713. For 2 and 5 it occurs at 3,011. For 5 and 8 it occurs at 6,011. **From 1,114 through 2,712 the whole omission matters while every smaller omission still works.** These thresholds persist at every width from five up.
+The first failure with only 2 and 8 unnamed occurs at 2,713. For 2 and 5 it occurs at 3,011. For 5 and 8 it occurs at 6,011. Every range from zero to a ceiling between 1,114 and 2,712 contains a failure for the triple and none for a proper subset. **Only 240 of those 1,599 additions individually fail.** At 1,114 the triple fails, at 1,115 it works and at 1,117 it fails again. These patterns persist at every width from five up under the stated overlap with calibrated outside cuts.
 
 Run this from the [Dossiers](https://github.com/TheCosmicPattern/dossiers) root to check the inputs and alternatives.
 
@@ -588,21 +607,47 @@ Run this from the [Dossiers](https://github.com/TheCosmicPattern/dossiers) root 
 from itertools import combinations
 from methodologies.general_mathematics_continuum import (
     recognition_conflicts, recognition_selections, tail_witnesses, upper_explanations,
+    upper_patterns, deficit_witnesses,
 )
 from methodologies.internal_relations_and_registry import scene_completion_balance
 from methodologies.operator_and_scene_data import OPERATOR_DOSSIER_SPECS
 
-def fractions(words):
+def fractions(words, reference=0):
     rows = [(i, (tuple(int(x)%2 for x in w), 9 in tuple(map(int,w))))
             for i,w in enumerate(words)]
-    raw = sum(v[0] == rows[0][1][0] for _,v in rows), len(rows)
+    raw = sum(v[0] == rows[reference][1][0] for _,v in rows), len(rows)
     return {"OP-SLASH": raw,
-            "OP-NORM-SCENE": scene_completion_balance(rows, 0, (0,1), (0,))}
+            "OP-NORM-SCENE": scene_completion_balance(rows, reference, (0,1), (0,))}
 
 roles = [s["id"] for s in OPERATOR_DOSSIER_SPECS if ord(s["glyphs"][0]) == 47]
 words = ["007","009","010","092"]
 assert fractions(words) == {"OP-SLASH": (2,4), "OP-NORM-SCENE": (1,3)}
 values = fractions(words + ["007"])
+assert fractions(words+["009"]) == fractions(words+["007"],1) == {
+    "OP-SLASH": (3,5), "OP-NORM-SCENE": (2,4)}
+assert fractions(["007"]*3)["OP-NORM-SCENE"] == (0,0)
+assert len(upper_patterns(10,second=2)) == 3
+assert upper_patterns(10,first=5,second=5) == {}
+from itertools import product
+from collections import defaultdict
+def retained(words):
+    for w,c,d,h in deficit_witnesses(10,words,readings={0:6},windows=({1:0,2:1},{2:1,3:9})):
+        yield c,d,(h[5]-h[4])%10,(h[6]-h[5])%10,"".join(map(str,w[::-1]))
+
+events = list(retained(product((2,5,8),repeat=4)))
+assert len(events)==975
+ends = {b:{d%100 for c,d,x,y,w in events if y==2 and c==b} for b in (0,9)}
+assert len(ends[0])==len(ends[9])==30 and ends[0].isdisjoint(ends[9])
+first = defaultdict(set)
+for c,d,x,y,w in events:
+    assert c==(2-y-int(y==2 and d%100 in ends[9]))%10
+    first[d,x].add(c)
+assert {k for k,v in first.items() if len(v)>1} == {(9,2),(481,6),(511,6)}
+assert {(0,146,3,2,"2522"),(9,141,4,2,"5528"),(0,112,3,2,"8882"),
+        (9,132,4,2,"2822"),(0,149,3,2,"2525"),(0,149,3,2,"5222")} <= set(events)
+for place in range(4):
+    starts = product(*[(1,) if j==place else (2,5,8) for j in range(4)])
+    assert sum((x,y)==(5,2) for _,_,x,y,_ in retained(starts))==(27 if place==3 else 0)
 assert {role:values[role] for role in roles} == {"OP-SLASH": (3,5), "OP-NORM-SCENE": (1,3)}
 # Index by the shared code alone. One of the required fractions disappears.
 by_code = {47:values[role] for role in roles}
