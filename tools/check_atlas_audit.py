@@ -25,6 +25,8 @@ RELATIONS = "d2fef08b65d5756240d460e6dc29fedc790c0573"
 RELATIONS_BLOB = "f6b256ba64e6cadb5d6ab4018b82720f7b568a11"
 WINDINGS = "44edaa45ecdbc701b37b3c898c935000c9421c5b"
 WINDINGS_BLOB = "804f6d39946b4f4752807aab9c90367478207669"
+SEVENTHS_BASE = "4466f18544dc4edd877da2644fca4bb53b7a187d"
+SEVENTHS_BLOB = "fef16957a150e2d17eda03baca57c307bf9335b0"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 def require(ok, message):
     if not ok:
@@ -55,6 +57,7 @@ if __name__ == "__main__":
     parser.add_argument("--scope", type=pathlib.Path, help="exact scope revision for offline checking")
     parser.add_argument("--decisions", type=pathlib.Path, help="exact decision revision for offline checking")
     parser.add_argument("--relations", type=pathlib.Path, help="exact common-answer revision for offline checking")
+    parser.add_argument("--windings", type=pathlib.Path, help="exact winding revision for offline checking")
     args = parser.parse_args()
     source = args.source.read_bytes() if args.source else subprocess.check_output(["git","show",REV+":ATLAS.md"],cwd=ROOT)
     ledger = (ROOT/"ATLAS_AUDIT.md").read_text(encoding="utf-8")
@@ -81,7 +84,7 @@ if __name__ == "__main__":
     require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
     digest = hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
-    require(digest == WINDINGS_BLOB, "STALE: current Atlas differs from the audited version; reassess changed passages.")
+    require(digest == SEVENTHS_BLOB, "STALE: current Atlas differs from the audited version; reassess changed passages.")
     scope = args.scope.read_bytes() if args.scope else subprocess.check_output(
         ["git","show",SCOPE+":ATLAS.md"],cwd=ROOT)
     require(hashlib.sha1(b"blob " + str(len(scope)).encode() + b"\0" + scope).hexdigest()
@@ -119,8 +122,17 @@ if __name__ == "__main__":
             "change outside reassessed common-answer passage")
     require("blob/"+RELATIONS+"/ATLAS.md#L32-L32" in ledger, "missing common-answer source anchor")
     print("Common-answer passage 32 verified; every other line unchanged")
-    old, new = new, updated.splitlines(keepends=True)
+    windings = args.windings.read_bytes() if args.windings else subprocess.check_output(
+        ["git","show",SEVENTHS_BASE+":ATLAS.md"],cwd=ROOT)
+    require(hashlib.sha1(b"blob " + str(len(windings)).encode() + b"\0" + windings).hexdigest()
+            == WINDINGS_BLOB, "wrong prior winding revision")
+    old, new = new, windings.splitlines(keepends=True)
     require(len(old)==len(new)==928 and old[:925]==new[:925] and old[926:]==new[926:]
             and old[925]!=new[925], "expected the winding comparison at 926 alone")
     require("blob/"+WINDINGS+"/ATLAS.md#L926-L926" in ledger, "missing winding source anchor")
     print("Winding comparison at 926 verified against the prior Atlas")
+    old, new = new, updated.splitlines(keepends=True)
+    require(len(old)==len(new) and old[:735]==new[:735] and old[736:]==new[736:]
+            and old[735]!=new[735], "expected only the seventh comparison at 736")
+    require("blob/"+SEVENTHS_BASE+"/ATLAS.md#L736-L736" in ledger, "missing seventh source anchor")
+    print("Sevenths at 736 verified against the previous Atlas")

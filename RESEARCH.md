@@ -305,6 +305,22 @@ For any repeat width $n>1$, every prime $p$ dividing $n$ supplies a sum over $p$
 
 **Moving the cut and moving the digits can differ.** With place multipliers $b_j\ge2$, the transferable differences are $v_j=b_j c_j-c_{j+1}$ cyclically. Relabelling every column together preserves this relation. Shifting just the digits preserves the entire set of transferable differences exactly when all multipliers agree. In the quotient the unit columns obey $e_{j-1}=b_j e_j$. Each has order $\prod b_i-1$ by the carry calculation above. A shift preserving these relations would require $(b_j-b_{j-1})e_{j-1}=0$. For two or more places the modulus exceeds every such difference in magnitude, so adjacent multipliers must agree. The converse follows by shifting the carries too.
 
+### What changes when a seventh can occur twice?
+
+With one copy of each proper seventh, the [missing contacts](#where-does-the-bar-over-142857-cut-the-arithmetic) recover the neighbours but leave the direction open. Add another $1/7$. The new whole sum $(1+1+5)/7$ contains no smaller whole sum. The digit 7, from $5/7$, was one of the two missing neighbours of 1. **Why does this particular neighbour return?**
+
+For two copies of $x/7$ the required third numerator is $y\equiv-2x\pmod7$. Since $10(-2)\equiv1\pmod7$, the decimal continuation from $y$ is exactly $x$. So the returning contact identifies the predecessor. The direction of one edge orients the recovered cycle. With two copies of every fraction, every former missing contact occurs. The pattern of repetitions still distinguishes the direction and leaves all six cuts available.
+
+**How can the copies be recognized with every label erased?** Keep only the actual occurrences in whole sums of size two and three. Allow arbitrary positive multiplicities of all six types.
+
+* The possible partners of a mark in sums of size two are exactly the copies of its complement. Equal partner sets identify equal fractions because these sets are nonempty and disjoint for different fractions.
+* For triples with three different types, forgetting the copies now recovers the original two triples. Together with the complements these recover the undirected cycle.
+* For a triple with two copies of one type, the single type precedes the repeated one in decimal. Reversing this assertion would require $x=4x$ modulo seven, impossible for a proper seventh.
+
+Every individual copy retains its place in each selection. Permuting copies of the same type leaves these relations unchanged. Missing an entire type can make the first comparison inconclusive. If both $5/7$ and $6/7$ are unavailable, $1/7$ and $2/7$ have identical empty partner sets.
+
+The same repeated selection fixes $y=5x$ modulo seven in **every** radix. At radix five this is the successor, at ten the predecessor, and at two neither. In general take $k$ copies of $x/m$ and one further fraction $y/m$ in a whole sum, with $0<x,y<m$. Write $q=m/\gcd(x,m)$. Then $y\equiv-kx\pmod m$. A single radix-$b$ step from $y$ reaches $x$ exactly when $q\mid bk+1$. A step from $x$ reaches $y$ exactly when $q\mid b+k$. Both tests include the starting position through $q$. For $1\le k<q$ the sum is also minimal. Any proper nonempty selection or its complement consists of $j$ copies of $x/m$ alone with $1\le j\le k$. A whole sum would require $q\mid j$.
+
 ### Why must 8 and 19 occur together?
 
 Keep the two simultaneous sums and let **every digit vary**. In radix $b\ge2$ use all blocks of width six, including leading zeros and shorter repeats. Require the sums of opposite rotations and of alternate rotations to be whole numbers when the blocks are read as repeating fractions.

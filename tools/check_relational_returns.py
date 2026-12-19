@@ -804,6 +804,60 @@ for x in bag:
     check(not bag.difference(*(s for s in selections if x in s)))
 
 
+# Construct the observations on occurrences, including repeated fractions.
+# Reconstruction uses only which occurrence indices shared a whole sum.
+def seventh_contacts(values):
+    partners = [set() for _ in values]
+    triples = []
+    for i,j in combinations(range(len(values)),2):
+        if (values[i]+values[j])%7 == 0:
+            partners[i].add(j)
+            partners[j].add(i)
+    for t in combinations(range(len(values)),3):
+        if sum(values[i] for i in t)%7 == 0:
+            triples.append(t)
+    return list(map(frozenset,partners)), triples
+
+
+for counts in product((1,2),repeat=6):
+    values = [x for x in (6,1,4,3,2,5) for _ in range(counts[x-1])]
+    peers, triples = seventh_contacts(values)
+    names = dict(zip(peers,values))
+    check(len(names)==6 and all(names[u]==x for u,x in zip(peers,values)))
+    edges = {frozenset((u,peers[j])) for u in peers for j in u}
+    oriented = set()
+    for t in triples:
+        types = [peers[i] for i in t]
+        if len(set(types)) == 3:
+            edges.add(frozenset(types))
+        else:
+            single = next(u for u in types if types.count(u)==1)
+            repeated = next(u for u in types if types.count(u)==2)
+            oriented.add((names[single],names[repeated]))
+    check(len(edges)==5)
+    for u,x in names.items():
+        unused = set(names).difference(*(e for e in edges if u in e))
+        check({names[v] for v in unused} == {3*x%7,5*x%7})
+    check(oriented == {(y,10*y%7) for y in values if counts[10*y%7-1]>1})
+    if all(c==2 for c in counts):
+        check(all(any({i,j} <= set(t) for t in triples) or j in peers[i]
+                  for i,j in combinations(range(len(values)),2)))
+peers, _ = seventh_contacts([1,2,3,4])
+check(peers[0] == peers[1] == frozenset())
+
+# Compare actual steps with both divisibility tests, including nonunits.
+for m in range(2,25):
+    for x in range(1,m):
+        q = m//gcd(x,m)
+        for k in range(1,2*q):
+            y = (-k*x)%m
+            if not y:
+                continue
+            for b in range(2,17):
+                check((b*y%m == x) == ((b*k+1)%q == 0))
+                check((b*x%m == y) == ((b+k)%q == 0))
+
+
 def average_through(row, d):
     step = len(row)//d
     return tuple(F(sum(row[j%step::step]), d) for j in range(len(row)))

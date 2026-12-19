@@ -1,5 +1,7 @@
 # Atlas — first inquiry pass
 
+At [736 in the previous Atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/4466f18544dc4edd877da2644fca4bb53b7a187d/ATLAS.md#L736-L736), the order came printed. [One repeated seventh](RESEARCH.md#what-changes-when-a-seventh-can-occur-twice) changes which minimal selections coexist. Check every mix of one and two copies, then remove two entire types. Empty partner sets can coincide. For the [role of zero](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/4), distinguish a missing whole sum from a missing occurrence. The complement and base-twelve comparisons remain.
+
 **What if even the cycle is missing?** Compute the minimal whole sums of an unordered set of sevenths. The absent contacts must agree with the neighbours recovered from the inscriptions. Pool every whole selection and no such absence survives. [Recovering the digits](RESEARCH.md#can-all-the-sums-vanish-and-the-digits-still-be-legible) compares all compatible blocks at each exact residual through base 32. At eight the same zero admits 2 and 5. The prime averages, divisor expansion and cyclotomic equation are checked independently on every unit column through period 30.
 
 At [every place across the full digit family](RESEARCH.md#why-must-8-and-19-occur-together), the high-total completion count recovers each digit. The check enumerates by divisibility independently of the argument by splitting a total. Verify both frequencies separately at every place. Pooling leaves all digits equally frequent.
