@@ -502,3 +502,21 @@ for b in range(2,13):
                 seam_cases+=1
 check(lcm(9,11,111,91)==333333 and 333333%999999!=0)
 print(f"{checks} cumulative checks; {cut_cases} triangular readings, {carry_cases} carry fibres, {anchor_cases} affine target comparisons, {seam_cases} seam residue classes")
+
+# Simultaneous modular equations: no orientation or invertible pair assumed.
+matrix_cases=target_cases=0
+for m in range(2,9):
+    V=list(product(range(m),repeat=2))
+    for a,b,c,d in product(range(m),repeat=4):
+        counts=Counter(((a*x+b*y)%m,(c*x+d*y)%m) for x,y in V)
+        g=gcd(a,b,c,d); det=a*d-b*c
+        diagonal=[] if not g else [g] if not det else [g,abs(det)//g]
+        size=m**(2-len(diagonal))*prod(gcd(m,v) for v in diagonal)
+        check(set(counts.values())=={size})
+        K=[(x,y) for x,y in V if (a*x+b*y)%m==0 and (c*x+d*y)%m==0]
+        row_span={((a*i+c*j)%m,(b*i+d*j)%m) for i,j in V}
+        determined={(s,t) for s,t in V if all((s*x+t*y)%m==0 for x,y in K)}
+        check(determined==row_span and len(K)==size and len(row_span)*len(K)==m*m)
+        matrix_cases+=1
+        target_cases+=m*m
+print(f"{checks} cumulative checks; {matrix_cases} simultaneous-equation matrices, {target_cases} linear targets")
