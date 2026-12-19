@@ -4,7 +4,7 @@ Proofs are in Axioms Face IV/XIV; no finite replay constitutes universal proof.
 """
 from fractions import Fraction as F
 from itertools import product, combinations
-from math import gcd
+from math import comb, gcd
 from pathlib import Path
 
 # The same finite words can be checked on Python 3.9.
@@ -635,6 +635,12 @@ def staffing(schedules):
             return False
         if any(ns.count(0) != ns.count(2) for ns in counts):
             return False
+        if any(sum((n-1)**2 for n in ns) != 2*ns.count(0) for ns in counts):
+            return False
+    ce = [next(ns for group, ns in alternatives(roster) if group == "CE")
+          for roster in schedules]
+    if ce != [[0,2,1,1,1,1], [1]*6]:
+        return False
     if [(i+1) for i,row in enumerate(original) if "C" in row] != [2,3,6]:
         return False
     if changed != [original[0].replace("D","C"), original[1].replace("C","D"), *original[2:]]:
@@ -685,7 +691,36 @@ def dispatch():
     print("Both schedules, split shifts, 576 dispatch sheets and shared routes checked")
 
 
+def coverage():
+    """Every allocation, including those outside the two-person rule."""
+    by_score = {}
+    for ns in product(range(7), repeat=6):
+        if sum(ns) != 6:
+            continue
+        score = sum((n-1)**2 for n in ns)
+        extra = sum(comb(n-1, 2) for n in ns if n)
+        check(score == 2 * (ns.count(0) + extra))
+        by_score.setdefault(score, Counter())[ns.count(0)] += 1
+    check(sum(sum(hist.values()) for hist in by_score.values()) == 462)
+    check(by_score[0] == {0: 1})
+    check(by_score[6] == {2: 60, 3: 20})
+    paper = (Path(__file__).resolve().parents[1] / "RESEARCH.md").read_text(encoding="utf-8")
+    printed = {}
+    for line in paper.split("Trained people per shift | Total |", 1)[-1].split("\n\n", 1)[0].splitlines():
+        if not line.startswith("| 0,"):
+            continue
+        counts, total, score, missing = line.strip("|").split("|")
+        ns = tuple(map(int, counts.split(",")))
+        check(len(ns) == 6 and sum(ns) == int(total) == 6)
+        check(sum((n-1)**2 for n in ns) == int(score) == 6)
+        check(ns.count(0) == int(missing))
+        printed[ns] = int(missing)
+    check(set(printed.values()) == set(by_score[6]))
+    print("462 allocations checked, including both gap counts at score six")
+
+
 dispatch()
+coverage()
 
 # Shortened code: compare all retained subsets in four syndrome dimensions.
 for mask in range(1<<15):

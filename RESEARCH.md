@@ -143,7 +143,28 @@ Follow [which assignments coexist](https://github.com/TheCosmicPattern/TheCosmic
 
 ## Attained relations at work across scenes
 
-Follow **what changes in the calculation**, not merely which topics have similar language. This return pass starts with actual Atlas routes, recomputes the native questions, and leaves the proof or repair in the source that can use it. The links below are entry points, not a replacement for the mathematics. See [the source-pass trace](ATLAS_AUDIT.md#continued-source-pass--attained-relations) for exact coverage and evidence.
+### When does a zero settle the question?
+
+The [kitchen](ATLAS.md#who-should-get-the-two-training-places) has six shifts and six trained appearances. Train C and E. The numbers of trained people on each shift are $0,2,1,1,1,1$. After the exchange they are $1,1,1,1,1,1$. Subtract one per shift and add. **Both totals are zero. Only the second schedule can close every night.**
+
+For counts $n_i$ on the shifts, try $Q=\sum_i(n_i-1)^2$. The two schedules score 2 and 0. Each gap must be balanced by one extra appearance. With at most two trained people per shift, $Q/2$ counts the gaps exactly. With more people, what survives?
+
+| Trained people per shift | Total | $Q$ | Uncovered shifts |
+|---|---:|---:|---:|
+| 0, 0, 0, 2, 2, 2 | 6 | 6 | 3 |
+| 0, 0, 1, 1, 1, 3 | 6 | 6 | 2 |
+
+The extra appearances now include two on one shift. With as many appearances as shifts, expanding the square gives
+
+$$Q/2=\#\{i:n_i=0\}+\sum_{i:n_i>0}\binom{n_i-1}{2}.$$
+
+So $Q=0$ still certifies exactly one per shift. A positive score can hide **how many** shifts need help. With spare appearances even complete coverage can have a positive score. [Check every allocation of six appearances](tools/check_relational_returns.py).
+
+**What if the list itself may be incomplete?** For any finite list of real displacements, a zero sum of squares means every listed displacement vanishes. An empty list and three zeros agree even on every positive integer power sum. We need separate evidence of who or what is present. In the [delivery dispute](START_HERE.md#which-parcel-went-where), even complete counts leave the assignment open.
+
+For the Riemann hypothesis the displacement of a zero is its real part minus $1/2$. In [one disk](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RH_UNIFIED_MANUSCRIPT.md#when-does-symmetry-fix-an-individual-zero), a count of one **and** reflection symmetry force the zero onto the line. With two zeros, reflection can exchange them. The proof compares two functions with the same count, mean and symmetry. Their squared displacements sum to 0 and $2\cdot10^{-18}$. The displaced zeros belong to a shifted product. The [interval calculation](https://github.com/TheCosmicPattern/relational-distinction/blob/main/scripts/verify_arb_certified.py#L570-L610) certifies the single disk for $\xi$. The global question remains open.
+
+Try the [eight vignettes](https://github.com/TheCosmicPattern/relational-distinction/blob/main/FOR_REVIEWERS.md#how-the-eight-vignettes-connect). A proposed variance of $-3/7$ rules out a common recording. Why can a negative value for a truncated model of zeta leave the original question open? [Which square was tested?](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#which-zeros-survive-a-change-of-scale) · [Source coverage](ATLAS_AUDIT.md#continued-source-pass--attained-relations)
 
 | Enter the scene | What the work does | What is now available |
 |---|---|---|
@@ -175,4 +196,4 @@ Try the same change of placement in three settings.
 - **Measurements.** [Keep the individual shifts](https://github.com/TheCosmicPattern/dossiers/blob/main/CONCEPTS/H_INCIDENCE_PAIR_RECONSTRUCTION_MIXED_DEFECT_AND_AMBIGUITY_BOUNDARY_DOSSIER.md#where-does-the-difference-occur) instead of just their sum. When the residues differ, the complete signed pattern locates both. When all shifts read zero, every equal assignment remains. A missing shift can leave a translated assignment that an observed zero rules out.
 - **Symbols.** [Look up a slash](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/00_OPERATOR_SYMBOLOGY_ATLAS.md). One normalization role contains two slashes. Counting that role twice and removing one slash are different errors. The incidence of each symbol within a role preserves both answers.
 
-The [Python replay](tools/check_relational_returns.py) passed 1,637,217 cumulative checks, including independent comparisons of the joint-difference formula and sharp finite-field obstruction, typed negation scope, and every rank-three linear label in the eight-place code, the [support overlap and joint multiplicity derivations](https://github.com/TheCosmicPattern/dossiers/blob/main/PRESENTATION/PRES_15_RELATION_AND_COINCIDENCE_WITH_AND_DOSSIER.md#how-this-arises-within-the-joint-system), alongside the earlier triangular readings, mixed carries, affine targets and cyclic residues. The [source record](ATLAS_AUDIT.md#presentation-participates--continued-source-pass) distinguishes these runs from the proofs, the native C99 decoder test and the mathlint regression. The subsequent independent JavaScript replay checked 2,356,392 finite comparisons across shortened codes, damping, thermal comparison cycles, and answer-set hyperedges; its arguments are in the cited native passages. See [current runs by revision](https://github.com/TheCosmicPattern/TheCosmicPattern/actions/workflows/atlas.yml).
+Compare the [finite examples](tools/check_relational_returns.py) with the [proof about overlapping assignments](https://github.com/TheCosmicPattern/dossiers/blob/main/PRESENTATION/PRES_15_RELATION_AND_COINCIDENCE_WITH_AND_DOSSIER.md#how-this-arises-within-the-joint-system). Which conclusions require every place to be occupied? [Evidence by source](ATLAS_AUDIT.md#presentation-participates--continued-source-pass) · [Checks by revision](https://github.com/TheCosmicPattern/TheCosmicPattern/actions/workflows/atlas.yml).
