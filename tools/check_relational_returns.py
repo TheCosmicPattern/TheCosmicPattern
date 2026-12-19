@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Exact finite replays for anchored shifts, fault ambiguity and information loss.
+Proofs are in Axioms Face IV/XIV; no finite replay constitutes universal proof.
+"""
+from fractions import Fraction as F
+from itertools import product, combinations
+from math import gcd
+
+checks=0
+def check(ok):
+    global checks
+    if not ok:
+        raise RuntimeError(f"check {checks+1} failed")
+    checks+=1
+
+# Enumerate component shifts, all anchors, and all linear targets.
+for m in range(2,9):
+    for c in range(1,4):
+        xs=list(product(range(m), repeat=c))
+        # full cases through modulus 5; above, deterministic subset of weight rows
+        rows=xs if m<=5 or c<=2 else xs[::m+1]
+        for s in rows:
+            fibres={}
+            for x in xs:
+                a=sum(i*j for i,j in zip(s,x))%m
+                fibres.setdefault(a,[]).append(x)
+            g=gcd(m,*s)
+            check(set(fibres)==set(range(0,m,g)))
+            check(all(len(v)==m**(c-1)*g for v in fibres.values()))
+            multiples={tuple(k*i%m for i in s) for k in range(m)}
+            for t in rows:
+                zero_fibre=fibres[0]
+                unique=all(sum(i*j for i,j in zip(t,x))%m==0 for x in zero_fibre)
+                check(unique==(t in multiples))
+check([(a,b) for a,b in product(range(10),repeat=2) if (a+b)%10==0 and a-b==0]==[(0,0),(5,5)])
+
+def components(vs, adjacent):
+    unseen=set(vs); cc=[]
+    while unseen:
+        todo=[unseen.pop()]; comp=set(todo)
+        while todo:
+            v=todo.pop()
+            nxt={w for w in unseen if adjacent(v,w)}
+            unseen-=nxt; comp|=nxt;todo.extend(nxt)
+        cc.append(frozenset(comp))
+    return set(cc)
+
+def span(vs):
+    w={0}
+    for v in vs:
+        w|={t^v for t in w}
+    return w
+
+# Direct common-report enumeration independent of the distance lemma.
+for n in range(1,6):
+    words=range(1<<n)
+    # several actual subspaces and all single-bit linear side readings
+    codes={frozenset(span(gs)) for gs in combinations(range(1,1<<n), min(2,n))}
+    codes.add(frozenset(words))
+    for C in codes:
+        for visible in (2**n-1, (2**n-1)^1):
+            for budget in (0,1,2):
+                reports={x:{r&visible for r in words if ((r^x)&visible).bit_count()<=budget} for x in C}
+                for L in (0,1,2**n-1):
+                    val=lambda x:(x&L).bit_count()%2
+                    cc=components(C,lambda a,b:val(a)==val(b) and bool(reports[a]&reports[b]))
+                    W=span(h for h in C if val(h)==0 and (h&visible).bit_count()<=2*budget)
+                    check(cc=={frozenset(x^h for h in W) for x in C})
+
+# Hamming codes: parity-check columns are 1,...,2**r-1.
+for r in (2,3,4):
+    n=2**r-1
+    def syn(x):
+        s=0
+        for j in range(n):
+            if x>>j&1:s^=j+1
+        return s
+    C={x for x in range(1<<n) if syn(x)==0}
+    check(span(x for x in C if x.bit_count()==3)==C)
+C={0,3,12,15}
+check(span(x for x in C if x.bit_count()<=2)==C)
+check(span(x for x in C if (x&5).bit_count()%2==0 and x.bit_count()<=2)=={0})
+
+# Exact chi-square conditional variance using tables of joint probabilities.
+def chi(P):
+    px=[sum(row) for row in P]
+    py=[sum(row[j] for row in P) for j in range(len(P[0]))]
+    return sum((P[i][j]-a*b)**2/(a*b) for i,a in enumerate(px) for j,b in enumerate(py) if a*b)
+for vals in product(range(3),repeat=4):
+    tot=sum(vals)
+    if not tot:continue
+    P=[[F(vals[2*i+j],tot) for j in range(2)] for i in range(2)]
+    px=list(map(sum,P));py=[sum(row[j] for row in P) for j in range(2)]
+    for a,b in product(range(4),repeat=2):
+        K=[[F(a,3),F(3-a,3)],[F(b,3),F(3-b,3)]]
+        Z=[[sum(P[i][j]*K[j][k] for j in range(2)) for k in range(2)] for i in range(2)]
+        pz=[sum(row[k] for row in Z) for k in range(2)]
+        residual=sum(px[i]*py[j]*K[j][k]*(P[i][j]/(px[i]*py[j])-Z[i][k]/(px[i]*pz[k]))**2
+                     for i,j,k in product(range(2),repeat=3) if px[i]*py[j]*K[j][k])
+        check(chi(P)-chi(Z)==residual)
+r=(F(1,4),F(1,2),F(3,4));m=(F(1,4),F(3,4),F(1,4))
+mean=lambda a:sum(a)/len(a)
+check(mean(r)==F(1,2) and mean(m)==F(5,12) and mean(tuple(a*b for a,b in zip(r,m)))==F(5,24))
+print(f"{checks} exact checks passed (anchors, target fibres, fault graph, Hamming span, information residual)")
+
+# Reduction-track classification: compare actual transitions to the full
+# residue-orbit partition, digit sums, and every bounded starting basin.
+from math import gcd
+def canon(n,x): return (n-1)%x+1
+def reduce_track(y,b,x):
+    y+=x
+    while y%b==0:y//=b
+    return y
+tracks=0
+for b in range(2,13):
+    for x in range(2,81):
+        if gcd(b,x)!=1:continue
+        unseen=set(range(1,x+1)); orbit_of={}; expected={}
+        while unseen:
+            a=min(unseen); r=a; orbit=[]; leng=0
+            while True:
+                rn=canon(b*r,x)
+                leng+=(b*r-rn)//x
+                orbit.append(r)
+                r=rn
+                if r==a:break
+            unseen.difference_update(orbit)
+            seed=next(r for r in orbit if r%b)
+            cyc=[seed]; y=reduce_track(seed,b,x)
+            while y!=seed and y not in cyc:
+                cyc.append(y);y=reduce_track(y,b,x)
+            check(y==seed and len(cyc)==leng)
+            expected[a]=set(cyc)
+            for r in orbit:orbit_of[r]=a
+            tracks+=1
+        for y in range(1,3*x+1):
+            k=orbit_of[canon(y,x)]; seen=set()
+            while y not in expected[k] and y not in seen:
+                seen.add(y);y=reduce_track(y,b,x)
+            check(y in expected[k])
+print(f"reduction tracks: {tracks} cycles; {checks} cumulative checks passed")
+
+# First-crossing finite descent census; independently enumerate starts
+# and all parity prefixes. Through L=10, verify exact word counts as well
+# as the elementary rational tail bound.
+def T(n): return (3*n+1)//2 if n&1 else n//2
+for L in range(1,11):
+    W=2**L; U=0; packets=[]
+    for u in range(W):
+        n=u; M=1; C=0; cap=None
+        for j in range(1,L+1):
+            bit=n&1; n=T(n)
+            if bit:M*=3;C=3*C+2**(j-1)
+            mu=2**j-M
+            if mu>0:
+                v=C//mu
+                cap=v if cap is None else min(cap,v)
+        if cap is None:U+=1
+        packets.append((u,cap))
+    check((U**5)*3456**L <= W**5*3125**L)
+    for B in (1,W-1,W,3*W+17):
+        count=0
+        for u,h in packets:
+            first=u or W
+            bound=B if h is None else min(B,h)
+            count+=max(0,(bound-first)//W+1)
+        direct=0
+        for n in range(1,B+1):
+            y=n
+            for j in range(L):
+                y=T(y)
+                if y<n:break
+            else:direct+=1
+        check(count==direct)
+        check(count<=3**L+((B+W-1)//W)*U)
+print(f"{checks} cumulative exact checks passed, including finite trajectory count")
+
+# The diamond's two-edge cut failure and optimal extra link.
+V=set(range(4)); E={(0,1),(1,3),(0,2),(2,3),(1,2)}
+def mincut(edges):
+    return min(sum((a in S)!=(b in S) for a,b in edges) for size in (1,2,3) for S in map(set,combinations(V,size)))
+check(mincut(E)==2)
+check([e for e in combinations(V,2) if mincut(list(E)+[e])>=3]==[(0,3)])
+
+# Extended [8,4,4] side label theorem: exhaustive conflict graph and all
+# linear side maps with one or two output bits (possibly redundant).
+C={x|(x.bit_count()%2)<<7 for x in range(128) if not __import__('functools').reduce(int.__xor__,(i+1 for i in range(7) if x>>i&1),0)}
+check(len(C)==16 and sorted(x.bit_count() for x in C)==[0]+[4]*14+[8])
+check(all(((a^b).bit_count()>4)==((a^b)==255) for a,b in combinations(C,2)))
+for a,b in product(range(16),repeat=2):
+    # systematic labels via a freely chosen linear isomorphic coordinate map
+    basis=[]
+    for v in sorted(C):
+        if v not in span(basis):basis.append(v)
+    vec={__import__('functools').reduce(int.__xor__,(g for j,g in enumerate(basis) if i>>j&1),0):i for i in range(16)}
+    val=lambda x:((vec[x]&a).bit_count()%2,(vec[x]&b).bit_count()%2)
+    cc=components(C,lambda x,y:val(x)==val(y) and (x^y).bit_count()<=4)
+    check(cc=={frozenset(y for y in C if val(y)==val(x)) for x in C})
+print(f"{checks} cumulative checks passed, including diamond and extended Hamming")
+
+# Exact quadratic polar rank versus maximum isotropic dimension. Every
+# alternating matrix through dimension 4, every subspace of those carriers.
+for n in range(1,5):
+    ws=range(1<<n)
+    subspaces={frozenset(span(g)) for k in range(n+1) for g in combinations(range(1,1<<n),k)}
+    pairs=list(combinations(range(n),2))
+    for bits in product(range(2),repeat=len(pairs)):
+        def polar(a,b):
+            return sum(v*((((a>>i)&1)*((b>>j)&1))^(((a>>j)&1)*((b>>i)&1))) for (i,j),v in zip(pairs,bits))%2
+        rad=[a for a in ws if not any(polar(a,b) for b in ws)]
+        rank=n-(len(rad).bit_length()-1)
+        best=max(len(U).bit_length()-1 for U in subspaces if all(not polar(a,b) for a in U for b in U))
+        check(rank%2==0 and best==n-rank//2)
+
+# BSD logical candidate fibres; Hodge trace quotient on cyclic module twins.
+for r in range(2,101):
+    candidates=[a for a in range(r+1) if a%2==r%2 and (a!=0 or r==0) and (a!=1 or r==1)]
+    check(set(candidates)=={r-2*j for j in range(r//2)})
+for m in range(2,12):
+    for N in range(1,12):
+        for i,p in product(range(m),repeat=2):
+            if (p*i-N)%m:continue
+            K={v for v in range(m) if p*v%m==0}
+            I={i*v%m for v in range(m)}
+            split={(a+b)%m for a in I for b in K}
+            imP={p*v%m for v in range(m)}
+            NB={N*v%m for v in range(m)}
+            check(m//len(split)==len(imP)//len(NB))
+            check(all(N*a%m in split for a in range(m)))
+            check(I&K=={i*b%m for b in range(m) if N*b%m==0})
+
+# Nonuniform plaquette: independently compare all principal minors of the
+# actual rational Gram against the two Schur inequalities at loop phases 0,pi.
+from itertools import permutations
+def determinant(M):
+    n=len(M);total=F(0)
+    for p in permutations(range(n)):
+        sign=(-1)**sum(p[i]>p[j] for i in range(n) for j in range(i+1,n))
+        v=F(sign)
+        for i in range(n):v*=M[i][p[i]]
+        total+=v
+    return total
+for r in product((F(0),F(1,3),F(1,2),F(3,5),F(1)),repeat=4):
+    for phase in (1,-1):
+        a,b,c,d=r
+        M=[[1,a,0,d*phase],[a,1,b,0],[0,b,1,c],[d*phase,0,c,1]]
+        actual=all(determinant([[M[i][j] for j in ix] for i in ix])>=0 for k in range(1,5) for ix in combinations(range(4),k))
+        sigma=sum(v*v for v in r)
+        ret=1-sigma+(a*c-b*d*phase)**2
+        check(determinant(M)==ret and actual==(sigma<=2 and ret>=0))
+print(f"{checks} cumulative checks passed, including quadratic, trace, rank and plaquette returns")
+
+# Direct projection check for a rational residual sensor: C=I, one
+# existing nonzero row p, candidate a. Compare the two-row Gram inverse.
+def dot(a,b): return sum(x*y for x,y in zip(a,b))
+def outer(a,b): return [[x*y for y in b] for x in a]
+def mv(M,x): return [dot(r,x) for r in M]
+for p in product(range(-1,2),repeat=3):
+    pp=dot(p,p)
+    if not pp:continue
+    K=[[F(i==j)-F(p[i]*p[j],pp) for j in range(3)] for i in range(3)]
+    for a in product(range(-1,2),repeat=3):
+        Ka=mv(K,a);d=dot(a,Ka);aa=dot(a,a);pa=dot(p,a)
+        det=pp*aa-pa*pa
+        if not det:
+            check(d==0 and not any(Ka));continue
+        new=[[K[i][j]-Ka[i]*Ka[j]/d for j in range(3)] for i in range(3)]
+        direct=[[F(i==j)-F(aa*p[i]*p[j]-pa*(p[i]*a[j]+a[i]*p[j])+pp*a[i]*a[j],det) for j in range(3)] for i in range(3)]
+        check(new==direct)
+        for t in ((1,0,0),(0,1,0),(0,0,1),(1,-1,1)):
+            check(dot(t,mv(K,t))-dot(t,mv(new,t))==dot(t,Ka)**2/d)
+
+# The complex energy identity is algebraic in A-1 and C-1:
+# verify separately on their two rational components, without rounding.
+for h,k in product(range(1,5),repeat=2):
+    for x,y,u,v in product(range(-2,3),repeat=4):
+        A=(F(x),F(y));C=(F(u),F(v))  # endpoints relative to B
+        D1=tuple((c-a)/(h+k) for a,c in zip(A,C))
+        D2=tuple(2*(h*c+k*a)/(h*k*(h+k)) for a,c in zip(A,C))
+        check(sum(a*a for a in A)/h+sum(c*c for c in C)/k==
+              (h+k)*(sum(a*a for a in D1)+F(h*k,4)*sum(a*a for a in D2)))
+print(f"{checks} cumulative checks passed, including exact sensor gain and skew energy")
