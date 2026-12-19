@@ -17,6 +17,10 @@ The scenes are not interchangeable. In one scene the participants change while a
 | **Dynamics and scale** | [A zero with motion](#where-can-a-zero-hide-motion) · [Arbitrary source arity and interacting fluid packets](#when-the-missing-relation-becomes-the-next-calculation) | Retained relations become inputs to new equations and bounds. |
 | **Evidence and research frontiers** | [Proof and experiment routes](#where-can-i-check-a-claim) · [Open problems across scales](#where-does-the-argument-still-have-to-cross-scales) | What has been proved, verified, measured, or still needs proof. |
 
+## One recognizer, two different scenes
+
+The fifteen-expression Hamming-family grammar recognizes all maximal prime-power blocks of the canonical full-exponent quotient at exactly two prime Mersenne lengths: $r=2$ gives $(5^2-1)/3=8=r^3$; $r=3$ gives $(10^6-1)/7=142857$. Only the second realizes the prescribed four-layer cyclotomic alignment. At every larger prime Mersenne length the quotient exceeds the capacity of all possible odd prime-power grammar blocks. The positive first case is not a mistake to discard: it distinguishes the grammar from the geometry it describes. Changing the period also changes which primes can persist; the exact valuation accounts for the base, order, and denominator, not period size alone. [Proof of the classification](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md#classification-of-the-fifteen-expression-grammar) · [Exact valuation in every base](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md#exact-prime-power-inheritance-in-every-base).
+
 ## How multiple scenes participate in one investigation
 
 Write each scene's admissible configurations as $S_i$, a reading as $r_i:S_i\to Y_i$, and the actual inter-scene relation as $R\subseteq\prod_i S_i$. Observing $y_i$ in each scene does not make the separate alternatives independently compatible. The joint possibilities are exactly
