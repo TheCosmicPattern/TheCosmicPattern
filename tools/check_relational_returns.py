@@ -797,3 +797,28 @@ for v in product(range(8),repeat=6):
                    for b in B for row in rows)
         check(direct==all(not any((m&h)==h for h in bad) for m in masks))
 print(f"{checks} cumulative checks; shortened leaders, damping compatibility, thermal comparisons, answer-set hyperedges")
+
+# All error supports in the ten-place scene, not just the shortest ones.
+spectra=[[0]*11 for _ in range(16)]
+for mask in range(1024):
+    t=0
+    for a in range(1,11):
+        if mask>>(a-1)&1: t^=a
+    spectra[t][weight(mask)]+=1
+poly=[[0]*11 for _ in range(16)]; poly[0][0]=1
+for a in range(1,11):
+    nxt=[row[:] for row in poly]
+    for t,k in product(range(16),range(10)):
+        nxt[t^a][k+1]+=poly[t][k]
+    poly=nxt
+check(poly==spectra and all(sum(row)==64 for row in spectra))
+check(spectra[11]==[0,0,3,10,12,12,16,10,0,0,1])
+check(spectra[13]==[0,0,3,9,13,15,13,7,3,1,0])
+for n in range(2,13):
+    Y=(1<<n)-1
+    for m in range(1<<n):
+        common=Y
+        for i in range(n):
+            if m>>i&1: common &= Y^(1<<i)
+        check(bool(common)==(m!=Y))
+print(f"{checks} cumulative checks; full support spectra and arbitrary arity")
