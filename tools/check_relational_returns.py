@@ -594,3 +594,22 @@ for rows in product(range(1,16),repeat=3):
     label_cases+=1
 check((good,label_cases)==(168,2520))
 print(f"{checks} cumulative checks; {pair_cases} finite pair-count scenes, {scope_cases} field reading families, {label_cases} rank-three side labels ({good} successful)")
+
+# The common count of admitted bitwise overlaps in two different codes.
+for n in (7,8):
+    code={word[:n] for word in C}
+    d=min(sum(word) for word in code if any(word))
+    M=len(code)
+    D=sum(not any(a and b for a,b in zip(u,v)) for u in code for v in code)
+    actual=sum(tuple(a&b for a,b in zip(u,v)) in code for u in code for v in code)
+    check(3*d>n and (M,D,actual)==(16,45,88))
+    check(actual==3*D-3*M+1)
+# No missing joint outcome does not preclude a repeated occurrence: all
+# nonnegative two-by-two tables through cell multiplicity four.
+for cells in product(range(5),repeat=4):
+    if not all((sum(cells[:2]),sum(cells[2:]),cells[0]+cells[2],cells[1]+cells[3])): continue
+    witnesses=[(i//2,i%2,j) for i,n in enumerate(cells) for j in range(n)]
+    B=sum(n-1 for n in Counter((a,b) for a,b,_ in witnesses).values())
+    missing=4-len({(a,b) for a,b,_ in witnesses})
+    check(B-missing==len(witnesses)-4)
+print(f"{checks} cumulative checks; overlap closure and joint multiplicity")
