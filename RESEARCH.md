@@ -1,6 +1,6 @@
 # Research that returns to the whole
 
-[Workshop](README.md) · [Scene atlas](ATLAS.md) · [Atlas inquiry ledger](ATLAS_AUDIT.md) · [Open inquiries](https://github.com/TheCosmicPattern/TheCosmicPattern/issues) · [Research Project](https://github.com/users/TheCosmicPattern/projects/2)
+[Workshop](README.md) · [Scene atlas](ATLAS.md) · [Atlas inquiry ledger](ATLAS_AUDIT.md) · [Open inquiries](https://github.com/TheCosmicPattern/TheCosmicPattern/issues) · [Open Inquiries Project view](https://github.com/users/TheCosmicPattern/projects/2/views/2)
 
 **Discern the rules of relation through relating, and allow the attained rules to participate in further relating.**
 
@@ -62,31 +62,28 @@ A chunk with nothing else presently discerned still receives a reasoned disposit
 
 Continue the existing precise [Riemann native-fibre](https://github.com/TheCosmicPattern/relational-distinction/issues/1), [Collatz variable-word](https://github.com/TheCosmicPattern/relational-distinction/issues/2), and [prime-tile failure](https://github.com/TheCosmicPattern/relational-distinction/issues/3) issues in their own repository. They are not duplicates of broad inquiries: the latter supply cross-scene work; the former retain precise obligations. The [Atlas scale routes](ATLAS.md#where-does-the-argument-still-have-to-cross-scales) preserve the separate open statements in BSD, Hodge, Navier–Stokes, P versus NP and Yang–Mills.
 
-## New worked connection: count the cost of forgetting a shared occurrence
+## Worked return: count the cost of forgetting a shared occurrence
 
-The Atlas [decimal report scene](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/2fa3103fc1ccb3cb8989488fba007c14ce8a5c23/ATLAS.md#L293-L298) has two local sets of assignments whose interface is the same pair of digits. Matching just their sum makes ten times as many combinations. This is an instance of an exact general identity, useful whenever a scene is assembled by matching local explanations.
+The Atlas's two local digit equations share two actual marks. Matching only a reported sum admits 10,000 combinations rather than 1,000. The [general shared-interface identity and proof](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#counting-the-false-joins-of-a-coarsened-shared-interface) counts the surplus exactly for any finite family of local explanation sets with multiplicities. It now lives in the Axioms residual-closure face, where the false-join set residual is already defined.
 
-Let finitely many local explanation sets have an actual shared interface X. For each i, let a_i(x) be the number of its explanations with interface x. Let c:X→Y be a possibly many-to-one description of the interface. The number of exact joint explanations is
+The [Dossiers application](https://github.com/TheCosmicPattern/dossiers/blob/main/PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#what-changes-when-the-marks-range-over-every-digit) returns the result to the native scene: with $n$ shared freely varying marks in base $m$, matching true occurrences admits $m^{n+1}$ explanations, whereas matching only their sum admits $m^{2n}$. The ratio is $m^{n-1}$. It does not imply every target changes, nor that every scene requires retaining the entire interface. [Exact checks](tools/check_interface_join.py) independently compare the two counts, the mixed tuple surplus and equality criterion (102,060 multiplicity/partition comparisons, 27 radix-width cases and adversarial twins, also under optimized Python).
 
-$$N=\sum_{x\in X}\prod_i a_i(x).$$
+The mathematical point is not merely that these examples resemble each other: the actual multiplicity formula can now be used to measure what a specified coarsening admits. The [joint-possibility inquiry](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/1) remains open for other interface relations and target-specific returns.
 
-If we instead regard equality of c(x) as enough to match, the relaxed count is
+## Native questions, distinct from broad inquiries
 
-$$\widetilde N=\sum_{y\in Y}\prod_i\left(\sum_{x:c(x)=y}a_i(x)\right).$$
+- [What survives from all-data weighted trajectories to the native early-time flow?](https://github.com/TheCosmicPattern/navier-stokes/issues/1)
+- [What controls the physical gap across changing lattice scales?](https://github.com/TheCosmicPattern/yang-mills/issues/1)
+- [What determines the cost of preserving a witness relation as circuits grow?](https://github.com/TheCosmicPattern/p-vs-np/issues/1)
+- [What must an all-place comparison actually retain at higher rank?](https://github.com/TheCosmicPattern/bsd/issues/1)
+- [What determines the existence and uniformity of actual algebraic cycle witnesses?](https://github.com/TheCosmicPattern/hodge/issues/1)
+- [What is the relation between structural resolution and universal integer trajectory exhaustion?](https://github.com/TheCosmicPattern/collatz/issues/1)
 
-Expanding the latter product, the terms for which all interfaces are the same are exactly N. The surplus is the sum of the remaining nonnegative terms over tuples with at least two distinct interfaces:
-
-$$\widetilde N-N=\sum_{y\in Y}\ \sum_{\substack{c(x_i)=y\ \forall i\\\text{not all }x_i\text{ equal}}}\prod_i a_i(x_i)\ \ge 0.$$
-
-For at least two local sets, equality holds iff for each active y (every factor has nonzero total), the supports of all the a_i in that fibre are a common singleton. Proof: if one support has two distinct points or two supports differ, choose a mixed tuple of positive multiplicity. Conversely common singletons admit only the diagonal. Inactive fibres contribute zero to both counts. This is an exact match-count statement about free combinations of local explanations subject only to interface equality. Further constraints, weights with cancellation or target-specific questions require their own analysis. A positive surplus need not change a particular target; it does invalidate certification of arbitrary explanations by the compressed join alone.
-
-For the digit case over any radix m≥2, generalize D,E to n≥1 independent shared digits and denote their sum mod m by c. Each hidden tuple fixes A by A+sum=p modulo m and permits m pairs (B,C) with B+C+sum=q. The exact count is m^(n+1). Each sum has m^(n−1) tuples, giving relaxed count m^(2n). Thus the ratio is m^(n−1). At m=10,n=2 the counts are 1000 and 10000, surplus 9000; with n=1 no surplus. This supplies a usable quantitative distinction, not a universal recommendation to retain every coordinate.
-
-**Return routes:** [shared hidden marks](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/2fa3103fc1ccb3cb8989488fba007c14ce8a5c23/ATLAS.md#L114-L164), [window offsets](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/2fa3103fc1ccb3cb8989488fba007c14ce8a5c23/ATLAS.md#L552-L573), [existence vs witness validation](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/2fa3103fc1ccb3cb8989488fba007c14ce8a5c23/ATLAS.md#L704-L724). In each, ask whether the interface is the same occurrence, a compressed label, or a relation that is itself changing. The count must be recomputed under the actual scene; no conclusion about fluid regularity, computational complexity or other global bounds follows merely from this identity. The [exact check](tools/check_interface_join.py) tests the identity and examples, including equal counts with no active shared fibre and a positive-surplus case with an unchanged target.
+The exact source passages are anchored in each issue. These are not imposed proof methods, nor claims that the stated question exhausts its field. The Collatz inquiry explicitly asks how the claims of structural resolution and an unresolved all-integer machine certificate relate, rather than equating the two.
 
 ## Project use
 
-Project fields describe **work**, not proof status of propositions. The same canonical Issue can appear in multiple views:
+Project fields describe **work**, not proof status of propositions. [Open Inquiries](https://github.com/users/TheCosmicPattern/projects/2/views/2) is a live saved view of open issues labelled help wanted; the original Scenes & Evidence view was retained. The same canonical Issue can appear in multiple views:
 - **Questions**: open broad inquiries and precise local obligations (no repository grouping necessary).
 - **Work in motion**: investigation, construction, verification, and integration; avoid due dates for discoveries.
 - **Return routes**: attained results that still need to participate in other scenes; direct source and destination in issue text.
