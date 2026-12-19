@@ -37,7 +37,7 @@ def counts(rows, code):
 
 def check_deficits():
     # Twelve copies of the constant digit above four low places. The
-    # ninth upper position is already in the resulting constant tail.
+    # tenth upper position is already in the resulting constant tail.
     rows = defaultdict(list)
     for c in range(10):
         for word in product((2,5,8), repeat=4):
@@ -90,6 +90,36 @@ def check_deficits():
     if joined != {(True,True):6,(False,True):100002,(False,False):801360}:
         raise AssertionError(joined)
 
+    support = defaultdict(set)
+    for report, occurrences in rows.items():
+        for d,_ in occurrences:
+            support[d].add(report)
+    if len(rows)!=13 or len(support)!=499:
+        raise AssertionError("unexpected report or deficit population")
+    for k,private,shared in ((2,243,13),(3,104,38)):
+        packs = {frozenset(s) for s in support.values() if len(s)==k-1}
+        separate = {d for d,s in support.items() if len(s)>=k}
+        if (len(separate),len(packs)) != (private,shared):
+            raise AssertionError("wrong allocation of marks")
+        codes = {d:d if d in separate else next(p for p in packs if s<=p)
+                 for d,s in support.items()}
+        actual = {r:{codes[d] for d,t in a} for r,a in rows.items()}
+        for selection in combinations(rows,k):
+            common = set.intersection(*(actual[r] for r in selection))
+            if common != {d for d,s in support.items() if s.issuperset(selection)}:
+                raise AssertionError((selection,common))
+    # Build forbidden mergers directly from different occurrences in the reports.
+    cross, repeated = set(), set()
+    for r,a in rows.items():
+        for s,b in rows.items():
+            target = repeated if r==s else cross
+            target.update((d,e) for d,_ in a for e,_ in b if d<e)
+    all_mergers = set(combinations(sorted(support),2))
+    if cross | repeated != all_mergers or len(repeated-cross)!=3215:
+        raise AssertionError("incorrect exclusions when reports repeat")
+    if all_mergers-cross != {(a,b) for a,b in all_mergers if len(support[a]|support[b])==1}:
+        raise AssertionError("misplaced singleton support")
+
 
 def main():
     check_ports()
@@ -114,6 +144,7 @@ def main():
         raise AssertionError("false compatibility twin")
     print(f"{checked} multiplicity comparisons, 27 radix-width cases, 3 adversarial twins")
     print("Shared deficits verified across 901368 triples, 6 exact, 100002 false tens matches")
+    print("Minimum marks verified for distinct patterns, 256 at two and 142 at three")
 
 
 def counts_fast(a,b,code):

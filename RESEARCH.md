@@ -117,7 +117,17 @@ $$|J|+\min\{|I|:\ \bigcup_{i\in I}(X\setminus S_i)=X\setminus J\}.$$
 
 Indeed, mixing any other attained value with a member of $J$ would pass an incorrect assignment. Every remaining mark must be absent from some report, since otherwise values with that mark could fill all places without a common value. Choosing one such report per mark covers the exclusions. Conversely, assign each excluded value to any covering report that forbids it. This proves both bounds, even when $J$ is empty. The four reports in the [same experiment](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#can-the-reports-belong-to-one-operation) admit every proper selection and exclude the whole. All four marks there are needed solely to preserve the incompatibility.
 
-[Check by direct decimal addition](tools/check_interface_join.py). The proof concerns one fixed family. Changing the reports, permitting extra checks or requiring a common start changes the problem.
+### What changes when the reports are chosen later?
+
+Keep all 13 patterns, all 499 attained deficits and the same equality check. The mark on a deficit must now work for **every selection of at least two distinct patterns**. Exactly **256 marks** suffice and are necessary. Allow a pattern to occur twice by itself and the minimum becomes **499**.
+
+Write $T(d)$ for the set of patterns admitting deficit $d$. Of the 499 deficits, 243 occur under multiple patterns. Each needs its own mark. If another deficit shares that mark, choose any pattern admitting the other and a different pattern admitting the first. Their marks would agree at unequal deficits. The other 256 deficits each occur under just one pattern. They may share by pattern, and all 13 patterns occur this way. Thus $243+13=256$, exactly eight bits at fixed width. When repetitions are allowed, two distinct deficits from even one pattern can appear in different places. Every merger now fails.
+
+More generally, admit every selection of at least $k$ distinct patterns, $k\ge2$. A mark shared by several deficits is safe exactly when their combined support contains fewer than $k$ patterns. Otherwise choose $k$ covered patterns and one deficit for each. If all the choices coincide, include a pattern admitting a second deficit, replacing one selected pattern if necessary. This permits a false match. Conversely, a mark covering fewer than $k$ patterns can never fill all the places.
+
+So count each deficit supported on at least $k$ patterns separately. For the rest, find the fewest sets of at most $k-1$ patterns such that each remaining support is contained in one of them. Each such set serves as a mark. At $k=3$ there are 104 separate deficits and 38 different two-pattern supports. All singletons fit within those 38, so **142** marks suffice and every one is necessary. Three deficits confined to three different individual patterns illustrate why allowing every merger separately can still fail when all three share a mark.
+
+[Check by direct decimal addition](tools/check_interface_join.py). These minima concern the common marking rule and independent starts above. Permitting extra checks or requiring a common start changes the problem.
 
 ## Project use
 
