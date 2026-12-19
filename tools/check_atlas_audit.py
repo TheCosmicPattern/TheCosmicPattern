@@ -13,6 +13,8 @@ REV = "d08a9e4a57a326a007c636485cb33e4705def604"
 BLOB = "97831784ebfdfacbfea196955bd382a34c424ab8"
 UPDATE = "ea80fee5a72098073da1935dc4b484f0482692d7"
 UPDATED_BLOB = "d8aed625dfd3c2e4c05019f0c56d96b67b31fe59"
+WORD = "77de925eb1ced51b01f72aedb5d28cbe6dcff76d"
+WORD_BLOB = "4b536e5cddd4350abe61d89d3b3143b919996d94"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 def require(ok, message):
     if not ok:
@@ -41,16 +43,24 @@ if __name__ == "__main__":
     source = pathlib.Path(sys.argv[2]).read_bytes() if len(sys.argv)==3 and sys.argv[1]=="--source" else subprocess.check_output(["git","show",REV+":ATLAS.md"],cwd=ROOT)
     current,marker,historical = (ROOT/"ATLAS_AUDIT.md").read_text().partition("## Original assessment")
     require(marker, "missing original assessment")
+    added,marker,previous = current.partition("## Previous assessment")
+    require(marker, "missing previous assessment")
     count, lines = check(source,historical)
     print(f"{count} chunks / {lines} lines; exact source hash and issue-anchor structure verified")
     updated = (ROOT/"ATLAS.md").read_bytes()
     if len(sys.argv)==3 and sys.argv[1]=="--source":
-        pinned = updated
+        latest = updated
+        parts = latest.splitlines(keepends=True)
+        pinned = b"".join(parts[:593]+parts[595:])
     else:
+        latest = subprocess.check_output(["git","show",WORD+":ATLAS.md"],cwd=ROOT)
         pinned = subprocess.check_output(["git","show",UPDATE+":ATLAS.md"],cwd=ROOT)
-    count, lines = check(pinned,current,UPDATE,UPDATED_BLOB,507,655)
+    count, lines = check(pinned,previous,UPDATE,UPDATED_BLOB,507,655)
     old,new = source.splitlines(keepends=True),pinned.splitlines(keepends=True)
     require(old[:506]==new[:506] and old[610:]==new[655:], "change outside reassessed lines")
     print(f"{count} replacement chunks / {lines} lines; unchanged prefix and suffix verified")
-    if updated!=pinned:
-        print("STALE: current Atlas differs from the audited version; assess the changed passages and dependent claims.")
+    check(latest,added,WORD,WORD_BLOB,594,595)
+    parts = latest.splitlines(keepends=True)
+    require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
+    print("Shared-word passage verified at 594–595; 922 other lines unchanged")
+    require(updated==latest, "STALE: current Atlas differs from the audited version; reassess changed passages.")

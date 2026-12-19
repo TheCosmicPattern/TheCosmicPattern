@@ -1,5 +1,13 @@
 # Atlas — first inquiry pass
 
+**Shared word at [77de925](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/77de925eb1ced51b01f72aedb5d28cbe6dcff76d/ATLAS.md).** Lines 1–593 retain their previous locations. The earlier 594–922 now occupy 596–924 unchanged. The [calculation](RESEARCH.md#can-the-same-bit-work-at-every-place) distinguishes a shared actual start from equal deviations at different backgrounds.
+
+| Added lines | Consequence and evidence | Further inquiry |
+|---|---|---|
+| [594–595](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/77de925eb1ced51b01f72aedb5d28cbe6dcff76d/ATLAS.md#L594-L595) | At 449 and 8528 the background changes the upper rises. The [replay](tools/check_interface_join.py) checks all 16 ties and the three conflicting digit distinctions across placements. | [#5](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/5) Which changes of windows remove the need for a third mark? |
+
+## Previous assessment
+
 **Revision at [ea80fee](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/ea80fee5a72098073da1935dc4b484f0482692d7/ATLAS.md).** The following entries replace the assessments for lines 507–610 at d08a9e4. The earlier table remains available below. Lines 1–506 are unchanged. The old lines 611–877 now occupy 656–922, with identical contents. The comparison checks those boundaries. It conveys no new reading credit for unchanged passages.
 
 | Revised lines | Consequence and evidence | Further inquiry |
