@@ -645,7 +645,7 @@
 
     function decimalAlternatives(start, sign) {
       const digits=Array.from({length:10},(_,i)=>i);
-      const seen=Array.from({length:7},(_,r)=>(10+start+sign*Math.floor(10*r/7))%10);
+      const seen=Array.from({length:7},(_,r)=>(10+sign*(Math.floor(10*r/7)-start))%10);
       const original=digits.filter(i=>!seen.includes(i));
       const bins=(g,d)=>digits.slice(0,d).map(j=>g.filter(i=>i%d===j).length);
       const widths=digits.filter(d=>d>0 && 10%d===0);
