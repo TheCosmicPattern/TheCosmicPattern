@@ -113,6 +113,8 @@ Public default-branch trees inventoried through GitHub on 2026-12-19; branch/tre
 
 ## Continued source pass — attained relations
 
+**Later check of the replay.** The [incoming implementation](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/e446e86/tools/check_relational_returns.py) passed its 125,029 checks. Its one-bit loop used masks 0, 1 and all ones. Its ordinary trajectory comparison checked totals. The [current replay](tools/check_relational_returns.py) ranges over every mask for each tested space through dimension five. It compares the actual surviving starts at each of the four bounds through prefix length ten. Exchanging 1 and 5 at length two preserves every residue count and fails membership. These changes account for 30,192 additional mask checks and two exchange checks. The earlier evidence below retains its original scope.
+
 2026-12-19. This is a differential source pass after the Atlas reading, not a substitute for a complete account audit. Branches were read at the immutable input revisions linked below, and actual new arguments/repairs were returned to each of the fifteen owned public investigations. The parent Atlas had concurrent independent returns; this pass leaves its existing revised intervals intact. The earlier inventory remains a historical snapshot. Only the intervals below receive this pass's source-reading credit. In particular the large handbook, results ledger, other source files, private material and third-party fork are not declared reviewed. Reading a Lean theorem is not rerunning Lean. Reports of observational measurements and existing test claims are not independently reproduced by a source reading.
 
 | Source | Read intervals and differentiated disposition | Direct returned result | Inquiry |

@@ -13,7 +13,7 @@ def check(ok):
         raise RuntimeError(f"check {checks+1} failed")
     checks+=1
 
-# Enumerate component shifts, all anchors, and all linear targets.
+# All shifts, with anchors and linear targets selected as specified below.
 for m in range(2,9):
     for c in range(1,4):
         xs=list(product(range(m), repeat=c))
@@ -61,7 +61,7 @@ for n in range(1,6):
         for visible in (2**n-1, (2**n-1)^1):
             for budget in (0,1,2):
                 reports={x:{r&visible for r in words if ((r^x)&visible).bit_count()<=budget} for x in C}
-                for L in (0,1,2**n-1):
+                for L in words:
                     val=lambda x:(x&L).bit_count()%2
                     cc=components(C,lambda a,b:val(a)==val(b) and bool(reports[a]&reports[b]))
                     W=span(h for h in C if val(h)==0 and (h&visible).bit_count()<=2*budget)
@@ -159,21 +159,28 @@ for L in range(1,11):
         packets.append((u,cap))
     check((U**5)*3456**L <= W**5*3125**L)
     for B in (1,W-1,W,3*W+17):
-        count=0
+        retained=set()
         for u,h in packets:
             first=u or W
             bound=B if h is None else min(B,h)
-            count+=max(0,(bound-first)//W+1)
-        direct=0
+            retained.update(range(first,bound+1,W))
+        direct=set()
         for n in range(1,B+1):
             y=n
             for j in range(L):
                 y=T(y)
                 if y<n:break
-            else:direct+=1
-        check(count==direct)
-        check(count<=3**L+((B+W-1)//W)*U)
-print(f"{checks} cumulative exact checks passed, including finite trajectory count")
+            else:direct.add(n)
+        check(retained==direct)
+        check(len(retained)<=3**L+((B+W-1)//W)*U)
+        if L==2 and B==3*W+17:
+            # Both 1 and 5 follow odd, even. One returns to 1 and the
+            # other falls to 4. Swapping them preserves every residue count.
+            check(1 in direct and 5 not in direct)
+            exchanged = retained.symmetric_difference({1,5})
+            check(sorted(n%W for n in exchanged)==sorted(n%W for n in direct)
+                  and exchanged!=direct)
+print(f"{checks} cumulative exact checks passed, including finite trajectory membership")
 
 # The diamond's two-edge cut failure and optimal extra link.
 V=set(range(4)); E={(0,1),(1,3),(0,2),(2,3),(1,2)}
