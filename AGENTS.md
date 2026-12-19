@@ -9,4 +9,6 @@ Read [RESEARCH.md](RESEARCH.md) before corpus-wide research, audit, writing or c
 - Return findings to actual affected mathematical sources, not merely a summary or issue. Replace obsolete or redundant material rather than accumulating summaries. Keep a concise trace to the evidence and identify unresolved distinctions. Mark changed source assessments stale until reviewed.
 - Respect public/private boundaries and external authorship. Do not publish private source details or modify upstream projects without explicit authority.
 
-Use `python3 tools/check_atlas_audit.py` for bookkeeping and `python3 tools/check_interface_join.py` for the first worked cross-scene result. Neither is evidence of the whole corpus being proved.
+Read the current issue, its evidence and [Work in Motion](https://github.com/users/TheCosmicPattern/projects/2/views/3) before extending an investigation. Link the contribution to its existing issue. Keep the broader question open when a result settles one case. Verify the project status against the actual work and the [Atlas evidence run](https://github.com/TheCosmicPattern/TheCosmicPattern/actions/workflows/atlas.yml) against the published commit. A Pages deployment establishes publication separately.
+
+Run `python3 tools/check_atlas_audit.py` for the assessed intervals, `python3 -O tools/check_interface_join.py` for the shared assignments and `python3 tools/check_relational_returns.py` for finite comparisons across subjects. Read the changed argument and its counterexamples directly.

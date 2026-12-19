@@ -1,0 +1,55 @@
+name: Atlas evidence
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # The audit compares earlier Atlas blobs to the proposed revision.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: "Atlas revisions and issue links (#8)"
+        run: python -B tools/check_atlas_audit.py
+      - name: "Shared assignments and placement conflicts (#1, #5)"
+        if: always() && !cancelled()
+        run: python -BO tools/check_interface_join.py
+      - name: "Finite checks across subjects (#1, #5, #8)"
+        if: always() && !cancelled()
+        run: python -B tools/check_relational_returns.py
+      - name: Reject a stale Atlas even when every line count agrees
+        if: always() && !cancelled()
+        run: |
+          python -B - <<'PY'
+          import runpy
+          from pathlib import Path
+          from unittest.mock import patch
+
+          read = Path.read_bytes
+          def stale(path):
+              data = read(path)
+              return data.replace(b"8528", b"8258", 1) if path.name == "ATLAS.md" else data
+
+          with patch.object(Path, "read_bytes", stale):
+              try:
+                  runpy.run_path("tools/check_atlas_audit.py", run_name="__main__")
+              except SystemExit as exc:
+                  if not str(exc).startswith("STALE:"):
+                      raise
+                  print("Stale revision rejected by the Atlas comparison")
+              else:
+                  raise AssertionError("stale revision accepted")
+          PY

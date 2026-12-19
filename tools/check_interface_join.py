@@ -104,6 +104,20 @@ def check_deficits():
                     starts[d,word].append((c,low,report))
 
     check_common_words(starts)
+    # Reassign the two actual blocks at 449. Every frequency and the
+    # background/upper-rise table survive, but the digit placements change.
+    key = (449, (8, 2, 5, 8))
+    (c, x, r), (e, y, s) = starts[key]
+    altered = dict(starts)
+    altered[key] = [(c, y, r), (e, x, s)]
+    try:
+        check_common_words(altered)
+    except AssertionError as exc:
+        if str(exc) != "missing 8528 comparison":
+            raise
+    else:
+        raise AssertionError("accepted exchanged blocks at 449")
+    print("Exchanged blocks at 449 rejected with counts unchanged")
     def check_cover(reports, expected, minimum):
         sets = [{d for d,t in rows[r]} for r in reports]
         shared = set.intersection(*sets)
