@@ -1,5 +1,7 @@
 # Atlas — first inquiry pass
 
+**Which records justify a decision?** [Opening](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/49fa296cabeb0cc36b9b12bafdc9d6c13c3657c3/ATLAS.md#L5-L13) · [Staffing](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/49fa296cabeb0cc36b9b12bafdc9d6c13c3657c3/ATLAS.md#L49-L75) · [Riemann comparison](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/49fa296cabeb0cc36b9b12bafdc9d6c13c3657c3/ATLAS.md#L926-L926). [#1](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/1) needs the actual shifts, [#2](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/2) the complete dispatch sheets, and [#8](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/8) the matrix to which a sign applies. The [checks](tools/check_relational_returns.py) compare exact and overlapping coverage, then reject a route assembled from incompatible sheets. The [separate scale proof](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#which-zeros-survive-a-change-of-scale) requires nonnegative forms.
+
 **Shared word at [77de925](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/77de925eb1ced51b01f72aedb5d28cbe6dcff76d/ATLAS.md).** Lines 1–593 retain their previous locations. The earlier 594–922 now occupy 596–924 unchanged. The [calculation](RESEARCH.md#can-the-same-bit-work-at-every-place) distinguishes a shared actual start from equal deviations at different backgrounds.
 
 | Added lines | Consequence and evidence | Further inquiry |
