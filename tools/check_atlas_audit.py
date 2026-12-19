@@ -41,13 +41,13 @@ def check(source, ledger, revision=REV, blob=BLOB, first=1, last=None):
 if __name__ == "__main__":
     # --source can supply the exact pinned source for an offline audit.
     source = pathlib.Path(sys.argv[2]).read_bytes() if len(sys.argv)==3 and sys.argv[1]=="--source" else subprocess.check_output(["git","show",REV+":ATLAS.md"],cwd=ROOT)
-    current,marker,historical = (ROOT/"ATLAS_AUDIT.md").read_text().partition("## Original assessment")
+    current,marker,historical = (ROOT/"ATLAS_AUDIT.md").read_text(encoding="utf-8").partition("## Original assessment")
     require(marker, "missing original assessment")
     added,marker,previous = current.partition("## Previous assessment")
     require(marker, "missing previous assessment")
     count, lines = check(source,historical)
     print(f"{count} chunks / {lines} lines; exact source hash and issue-anchor structure verified")
-    updated = (ROOT/"ATLAS.md").read_bytes()
+    updated = (ROOT/"ATLAS.md").read_bytes().replace(b"\r\n", b"\n")
     if len(sys.argv)==3 and sys.argv[1]=="--source":
         latest = updated
         parts = latest.splitlines(keepends=True)
