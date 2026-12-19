@@ -2,7 +2,7 @@
 
 [**What does 78 rule out?**](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md) Both `(8, 66, 70)` and `(9, 65, 69)` work. Can `(8, 65, 70)` work too? [Inspect the slips](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#which-addresses-can-change-together), then [keep all five addresses fixed and reverse which hidden choices fit together](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#can-an-unchanged-address-make-a-difference). [Explore the workshop](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-can-i-check-a-claim).
 
-**Five switches, one light; a finite fluid calculation, infinitely many modes.** What a result leaves out can become the next calculation. [Follow the new unrestricted source-arity and signed trajectory-return proofs](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation). One nonlinear 3D fluid family is now globally certified across every cutoff; the general finite-window obligation remains open.
+**Five switches, one light; a finite fluid calculation, infinitely many modes.** What a result leaves out can become the next calculation. [Follow the new unrestricted source-arity and signed trajectory-return proofs](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation). An explicit family of arbitrarily many genuinely nonlinear 3D fluid packets now has a global critical-amplification bound independent of frequency dilation and computational cutoff; the general finite-window obligation remains open.
 
 ## What changes in a calculation?
 
