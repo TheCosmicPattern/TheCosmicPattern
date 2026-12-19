@@ -841,11 +841,10 @@
         (same?'. The positions match.':'. The counts match, but the positions differ.');
     }
 
-    function drawReductions(){
-      const start=+document.getElementById('gapStart').value;
-      const sign=document.getElementById('gapTurn').checked?-1:1;
+    function drawGapChoices(start,sign){
+      if(gapChoices?.start===start && gapChoices.sign===sign) return;
       const {original,widths,margins,rows}=decimalAlternatives(start,sign);
-      gapChoices={original,rows};
+      gapChoices={start,sign,original,rows};
       document.getElementById('gapLabel').textContent=start;
       const counts=widths.map((d,i)=>'Modulo '+d+' · '+margins[i].join('  ')).join('<br>');
       const grid=rows.map(({gaps,contacts},index)=>{
@@ -855,6 +854,12 @@
       }).join('');
       document.getElementById('gapRows').innerHTML='<p>'+counts+'</p><code aria-hidden="true">0 1 2 3 4 5 6 7 8 9</code>'+grid;
       document.getElementById('gapReveal').textContent='';
+    }
+
+    function drawReductions(){
+      const start=+document.getElementById('gapStart').value;
+      const sign=document.getElementById('gapTurn').checked?-1:1;
+      drawGapChoices(start,sign);
       const width=+document.getElementById('gapWidth').value;
       document.getElementById('gapWidthLabel').textContent=width;
       const parity=x=>x%2?'odd':'even';

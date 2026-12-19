@@ -43,12 +43,31 @@ jobs:
             return Function('document',page.slice(start,end)+';return '+name)(document);
           }
           const gaps = example('decimalAlternatives','populationFamilies');
+          const fields = {gapStart:{}, gapTurn:{}, gapWidth:{value:5}, gapUnit:{}};
+          const doc = {getElementById:id=>fields[id] ??= {}, querySelectorAll:()=>[]};
+          const source = page.slice(page.indexOf('let gapChoices='),page.indexOf('function updateSimpson('));
+          const [draw,guess] = Function('document','decimalAlternatives',
+            source+';return [drawReductions,predictGaps]')(doc,gaps);
           for (let i=0; i<10; i++) for (const s of [-1,1]) {
             const {original,rows} = gaps(i,s);
             const expected = [3,6,9].map(d=>(10+s*(d-i))%10).sort();
             assert.deepEqual(original,expected);
             assert.equal(rows.length,3);
             assert.deepEqual(rows.filter(r=>!r.contacts).map(r=>r.gaps),[expected]);
+            fields.gapStart.value=i;
+            fields.gapTurn.checked=s<0;
+            draw();
+            assert.equal(fields.gapReveal.textContent,'');
+            for (const [index,row] of rows.entries()) {
+              guess(index);
+              const answer=fields.gapReveal.textContent;
+              assert.ok(answer.includes('omit '+expected.join(', ')+'.'));
+              assert.equal(answer.includes('positions match'),row.contacts===0);
+              fields.gapWidth.value=fields.gapWidth.value===5?4:5;
+              fields.gapUnit.checked=!fields.gapUnit.checked;
+              draw();
+              assert.equal(fields.gapReveal.textContent,answer);
+            }
           }
           function element() {
             return {children:[], appendChild(x){this.children.push(x)},
@@ -60,7 +79,7 @@ jobs:
           assert.equal(strip('<\u200B🌍','strip'),2);
           assert.deepEqual(root.children.map(box=>box.children.map(s=>s.textContent)),
             [['<','U+003C'],['[ZW]','U+200B'],['🌍','U+1F30D']]);
-          console.log('Verified 20 gap placements and literal, invisible and astral characters');
+          console.log('Verified 60 predictions across 20 placements, and literal, invisible and astral characters');
           JS
       - name: Accept CRLF and reject a stale Atlas of the same length
         if: always() && !cancelled()

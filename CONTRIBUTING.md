@@ -4,7 +4,7 @@
 
 **No checkout needed.** Pick an issue and follow its example. A comment with the exact input, what you expected, what happened and a link to the passage can settle a concrete question. If the work is already underway, try an independent case or review the proposed change.
 
-For example, start [Digits & gaps](https://thecosmicpattern.github.io/TheCosmicPattern/#allReductions) at 3. Which three positions disappear when you reverse direction? Can someone using only a keyboard find them? [Share the steps in the accessibility issue](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/13).
+For example, [a keyboard question](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/13) led to [a working prediction tool](https://github.com/TheCosmicPattern/TheCosmicPattern/pull/15). Try [Digits & gaps](https://thecosmicpattern.github.io/TheCosmicPattern/#allReductions) at 3, then at 8. Why does a remainder vanish in both cases? [Share an explanation](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/16).
 
 ## Send a change
 
