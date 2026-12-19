@@ -1,6 +1,6 @@
 # Scene atlas — Relational Distinction
 
-[Workshop map](README.md) · [Worked guide](START_HERE.md) · [Interactive experiments](https://thecosmicpattern.github.io/TheCosmicPattern/)
+[Workshop map](README.md) · [Worked guide](START_HERE.md) · [Interactive experiments](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Open research inquiries](RESEARCH.md) · [Atlas inquiry ledger](ATLAS_AUDIT.md)
 
 **Discern the rules of relation through relating, and allow the attained rules to participate in further relating.** Each scene is a particular question about participants, admissible configurations, relationships, observations and transformations. Quantity is an instrument for discerning the qualitative nature of those relationships.
 
@@ -294,7 +294,7 @@ print("Even sums", Counter(even), "Odd sums", Counter(odd))
 
 Keep the pattern of shared places and allow each mark to be any decimal digit. Require $a+d+e$ to end in $p$ and $b+c+d+e$ in $q$. Add one to both required endings. **Exactly the same visible triples A,B,C remain possible.** Adding one to D modulo ten matches each old explanation with a new one. Subtracting one reverses the match. Yet [1,100 minimal exclusions disappear and 1,100 others appear](https://github.com/TheCosmicPattern/dossiers/blob/main/PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#what-changes-when-the-marks-range-over-every-digit).
 
-Where do these changes meet? Each newly allowed choice at A,D,E fits exactly ten newly allowed choices at B,C,D,E. They must share the actual D and E, and any B leaves just one C. In reverse each B,C,D,E has only one A. The 100 changes on one set of places and 1,000 on the other describe **1,000 whole assignments**. Matching just the *last digit* of the sum of D and E admits ten times as many combinations. For example, $(0,0)$ and $(1,9)$ agree on that digit and disagree in both places.
+Where do these changes meet? Each newly allowed choice at A,D,E fits exactly ten newly allowed choices at B,C,D,E. They must share the actual D and E, and any B leaves just one C. In reverse each B,C,D,E has only one A. The 100 changes on one set of places and 1,000 on the other describe **1,000 whole assignments**. Matching just the *last digit* of the sum of D and E admits ten times as many combinations. For example, $(0,0)$ and $(1,9)$ agree on that digit and disagree in both places. [The exact false-join count](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#counting-the-false-joins-of-a-coarsened-shared-interface) shows that with $n$ freely varying shared marks in radix $m$, matching the sum instead of the actual tuple multiplies the joint count by $m^{n-1}$. A target may still agree; the invented combinations are not explanations of the shared occurrences.
 
 **Try all ten digits.** Write every way two digits can sum to a number ending in 0. Do the same for 8. The entire lists of signed differences between explanations agree. Now subtract one from each required ending and form the lists again. In which list can both digits increase by five together?
 
