@@ -331,6 +331,24 @@ for b in range(2,13):
         expected={} if n<2*b+4 else {(b+1)*(b+2):[(1,)*(2*b+1)+(3,),(2,)*(b+2)]}
         check(ties==expected)
 
+# Reading the sum and the first r width counts: boundary of injectivity.
+retained_widths=0
+for b in range(2,5):
+    for r in range(4):
+        a=r*(2*b+2)+2*b+4
+        z=r*(2*b+1)+3*(b+1)
+        N=min(a,z)
+        for n in (N-1,N):
+            seen=set()
+            excess=0
+            for p in partitions(n):
+                key=(tuple(sum(k>i for k in p) for i in range(r)),
+                     sum((b**k-1)//(b-1) for k in p))
+                excess+=key in seen
+                seen.add(key)
+                retained_widths+=1
+            check(excess==0 if n<N else excess>=1)
+
 @lru_cache(None)
 def graph_rank(n, es):
     # Exact row elimination on oriented incidence, independent of connectivity.
@@ -361,4 +379,4 @@ for n in range(1,6):
             check((graph_rank(n,unread)==len(unread))==(len(unread)==n-cu))
             graph_cases+=1
 
-print(f"{checks} cumulative checks passed; {trees} grouping trees, {widths} width multisets, {graph_cases} incidence cases")
+print(f"{checks} cumulative checks passed; {trees} grouping trees, {widths} width multisets, {retained_widths} retained-count cases, {graph_cases} incidence cases")
