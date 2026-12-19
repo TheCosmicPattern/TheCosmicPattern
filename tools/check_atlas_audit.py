@@ -21,6 +21,8 @@ SCOPE = "89b7f75f7166c9f2e7a1a246a4f869ac6e9aa89e"
 SCOPE_BLOB = "126e4796ffeaf5a2c1c06dd227490f6c13f34a3b"
 DECISIONS = "49fa296cabeb0cc36b9b12bafdc9d6c13c3657c3"
 DECISIONS_BLOB = "c1f65a5ab35b032006c78d652c3e33d9f6dca577"
+RELATIONS = "d2fef08b65d5756240d460e6dc29fedc790c0573"
+RELATIONS_BLOB = "f6b256ba64e6cadb5d6ab4018b82720f7b568a11"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 def require(ok, message):
     if not ok:
@@ -49,6 +51,7 @@ if __name__ == "__main__":
     parser.add_argument("--source", type=pathlib.Path, help="exact original Atlas for offline checking")
     parser.add_argument("--word", type=pathlib.Path, help="exact shared-word Atlas for offline checking")
     parser.add_argument("--scope", type=pathlib.Path, help="exact scope revision for offline checking")
+    parser.add_argument("--decisions", type=pathlib.Path, help="exact decision revision for offline checking")
     args = parser.parse_args()
     source = args.source.read_bytes() if args.source else subprocess.check_output(["git","show",REV+":ATLAS.md"],cwd=ROOT)
     ledger = (ROOT/"ATLAS_AUDIT.md").read_text(encoding="utf-8")
@@ -75,7 +78,7 @@ if __name__ == "__main__":
     require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
     digest = hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
-    require(digest == DECISIONS_BLOB, "STALE: current Atlas differs from the audited version; reassess changed passages.")
+    require(digest == RELATIONS_BLOB, "STALE: current Atlas differs from the audited version; reassess changed passages.")
     scope = args.scope.read_bytes() if args.scope else subprocess.check_output(
         ["git","show",SCOPE+":ATLAS.md"],cwd=ROOT)
     require(hashlib.sha1(b"blob " + str(len(scope)).encode() + b"\0" + scope).hexdigest()
@@ -92,7 +95,11 @@ if __name__ == "__main__":
     require("blob/"+SCOPE+"/ATLAS.md#L95-L95" in ledger,
             "missing reassessed scope passage")
     print("Return passages 15, 24–25, 34, 95 and 743 verified; 920 original lines unchanged")
-    old, new = new, updated.splitlines(keepends=True)
+    decisions = args.decisions.read_bytes() if args.decisions else subprocess.check_output(
+        ["git","show",DECISIONS+":ATLAS.md"],cwd=ROOT)
+    require(hashlib.sha1(b"blob " + str(len(decisions)).encode() + b"\0" + decisions).hexdigest()
+            == DECISIONS_BLOB, "wrong prior decision revision")
+    old, new = new, decisions.splitlines(keepends=True)
     require(old[:4] == new[:4] and old[13:48] == new[13:48] and
             old[73:923] == new[75:925] and old[924:] == new[926:],
             "change outside assessed decision passages")
@@ -100,3 +107,8 @@ if __name__ == "__main__":
         require("blob/"+DECISIONS+"/ATLAS.md#"+interval in ledger,
                 "missing decision source anchor: "+interval)
     print("Decision passages verified against the previous revision")
+    old, new = new, updated.splitlines(keepends=True)
+    require(len(old)==len(new) and old[:31]==new[:31] and old[32:]==new[32:],
+            "change outside reassessed common-answer passage")
+    require("blob/"+RELATIONS+"/ATLAS.md#L32-L32" in ledger, "missing common-answer source anchor")
+    print("Common-answer passage 32 verified; every other line unchanged")
