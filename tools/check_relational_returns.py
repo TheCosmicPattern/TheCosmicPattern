@@ -3,7 +3,7 @@
 Proofs are in Axioms Face IV/XIV; no finite replay constitutes universal proof.
 """
 from fractions import Fraction as F
-from itertools import product, combinations
+from itertools import product, combinations, permutations
 from math import comb, gcd
 from pathlib import Path
 
@@ -883,6 +883,66 @@ for P,Q,R,S,T in explaining:
 check(rejections == {(True,True):6,(False,True):6,(True,False):6})
 check({b for b in range(7) if (b*b-b+1)%7==0} == {3,5})
 check(3*3%7 == 2*8%7 and 2%7 != 3)
+
+# This time there is no given equality between the extra card and P.
+def blocked_starts(values, columns):
+    return tuple(-sum(values["PQRST".index(c)] for c in column)%7 for column in columns)
+
+
+def extra_starts(blocked, places):
+    check(len(blocked) == len(places))
+    return {u for u in range(1,7) if all((u*h-s)%7 for s,h in zip(blocked,places))}
+
+
+columns = "P R T QR RS PQT".split()
+obstructions = tuple(blocked_starts(v,columns) for v in representatives)
+check(obstructions == ((6,2,5,1,4,3),(6,3,4,1,6,1),(6,5,2,1,3,4)))
+for headings,wanted in ((columns,1),("Q R T PR RS PQT".split(),2),
+                        ("PT QT RS PQT PRS QRS".split(),0)):
+    for values in explaining:
+        blocked = blocked_starts(values,headings)
+        remaining = extra_starts(blocked,(1,)*6)
+        P,Q,R,S,T = values
+        way = 1 if 10*P%7 == T else 2 if 10*Q%7 == T else 0
+        scale = Q if wanted == 2 else P
+        expected = {2,-2} if wanted else {1,2,5,6}
+        check(remaining == ({scale*x%7 for x in expected} if way == wanted else set()))
+        # Every block of every proper split can choose its own extra value.
+        for size in range(6):
+            for block in combinations(blocked,size):
+                check(bool(extra_starts(block,(1,)*size)))
+
+# Directly try every possible card at each placement. No product or sign test here.
+survival = Counter(tuple(bool(extra_starts(row,h)) for row in obstructions)
+                   for h in product(range(1,7),repeat=6))
+check(survival == {(True,True,True):44640,(True,False,True):720,(False,True,True):576,
+                   (True,True,False):576,(False,True,False):144})
+for b in range(7):
+    for start in range(1,7):
+        places = tuple(start*pow(b,j,7) for j in range(6))
+        admitted = tuple(extra_starts(row,places) for row in obstructions)
+        check(tuple(map(bool,admitted)) == (b != 1,True,b != 1))
+        if b == 3:
+            check(tuple({start*u%7 for u in row} for row in admitted) == ({4,5},{4},{2,3}))
+# Independently count all injections, without requiring a return at P and QR.
+for b,example in ((3,(0,1,7,6,2,8)),(5,(0,2,8,6,1,7))):
+    wins = Counter()
+    for placement in permutations(range(9),6):
+        h = tuple(pow(b,j,7) for j in placement)
+        kept = tuple(extra_starts(row,h) for row in obstructions)
+        if sum(map(bool,kept)) == 1:
+            check(bool(kept[1]))
+            wins[tuple(sorted(placement))] += 1
+        if placement == example:
+            check(kept == (set(),{2,5},set()))
+    check(wins == {(0,1,2,6,7,8):24})
+for m in range(2,21):
+    for h,s in product(range(m),repeat=2):
+        g = gcd(h,m)
+        excluded = {u for u in range(m) if (h*u+s)%m == 0}
+        check(len(excluded) == (0 if s%g else g))
+        if excluded:
+            check(excluded == set(range(min(excluded),m,m//g)))
 
 # Keep occurrence multiplicity. Independent recurrence for subset-sum counts.
 for modulus in range(2,9):

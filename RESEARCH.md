@@ -345,6 +345,61 @@ Of the six possible $Q$ values, 6 would make $T=0$, 5 would make $PT$ whole and 
 
 This is the same arithmetic as the [signed difference of the two blocks](https://github.com/TheCosmicPattern/prismatic-lens/blob/a203d2eb72ec3e2c8cfa3b97ead131187dd9d630/proof/PROOF.md#which-way-does-the-difference-point). When the blocks are complementary the displacement from $P$ is $-2P$ modulo the denominator. In the last row that displacement occupies $T$ itself. Its decimal successor is $P$.
 
+### Can an unknown card settle the direction?
+
+Remove the promise that the extra card matches anything. It holds an unknown proper seventh $U$. Add that **same** card to each selection below. **None of the six sums is whole.** Can you tell which way the decimal remainders run without finding the card?
+
+Each entry is the one numerator for $U$ that would make the sum whole, in the units of the preceding table.
+
+| Arrangement | $P$ | $R$ | $T$ | $QR$ | $RS$ | $PQT$ | Still possible for $U$ |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Neither | 6 | 2 | 5 | 1 | 4 | 3 | None |
+| $P,T,Q$ | 6 | 3 | 4 | 1 | 6 | 1 | 2 or 5 |
+| $Q,T,P$ | 6 | 5 | 2 | 1 | 3 | 4 | None |
+
+For example $QR=-P$, so the fourth exclusion is always $P$. In the middle row $RS=-2T=P$ and $PQT=2T=-P$. The last two exclusions repeat the first and fourth. **The overlap leaves room for the direction.** Across all labellings the new card can still have any of the six values. What we learn about it is relative, $U=2P$ or $U=-2P$.
+
+Six is the exact minimum using only failed sums with one unrestricted extra card appearing once per sum. Each failure excludes at most one of its six values in any rival assignment. Leave any one unread and every arrangement returns. Even with all six failures, divide the observations in *any* way among independently valued cards, each used fewer than six times, and every arrangement returns. Conversely exchange $P,Q$ in the headings and the reverse order alone survives. Use $PT,QT,RS,PQT,PRS,QRS$ instead and only “neither” survives. The number of failures never changed.
+
+**What if the other places change too?** At denominator $m$ let $D$ be the admitted starting residues of the extra card. In a candidate arrangement let $s_j$ be each selected sum without that card. Let $h_j$ be its local multiplier, for example the product of the bases up to that place. All observed failures together permit exactly
+
+$$D\setminus\bigcup_j\{u\in D:h_ju=-s_j\pmod m\}.$$
+
+This follows in both directions by substituting the **same** $u$ throughout. An unread selection contributes no set. With $g=\gcd(h_j,m)$ the congruence has no solutions unless $g$ divides $s_j$. Otherwise divide by $g$ to get one class modulo $m/g$, then intersect with $D$. Hence a failure may exclude several starts or none. For instance $2u=-2$ modulo eight excludes 3 and 7, while $2u=-1$ excludes nothing. When the multipliers are units, fewer than $\lvert D\rvert$ failures cannot eliminate an arrangement. Whether that bound is attained depends on the available selections.
+
+For the six columns above let the multipliers vary independently over the six nonzero residues modulo seven. **Only 144 of the $6^6$ placements settle the direction. All 144 retain the middle row.** Here is why.
+
+Divide each column by its multiplier. To exclude a row its entries must be a permutation of 1 through 6, with product $-1$ modulo seven. The original outer rows have product $-1$ and the middle row has product 5. Division changes all three products by the same factor. Thus the middle row cannot disappear with either outer row. To exclude both outer rows, arrange the first as a permutation. In the last row exactly columns one and four stay unchanged and the other four reverse sign. The unchanged entries must therefore be negatives of each other, and this suffices. There are six choices for the first, one for the fourth and $4!$ for the rest. Each permutation specifies the multipliers uniquely. The count concerns placements of the extra card. The radix used to interpret $P,T,Q$ is a separate condition.
+
+**Can one radix perform both jobs?** Give the columns, in their printed order, successive multipliers $1,b,b^2,\ldots,b^5$. This is an additional placement rule. Only $b=1\bmod 7$ still singles out the middle arrangement. Indeed a multiple of seven leaves only the first exclusion effective. Otherwise the first and fourth entries must be opposites, so $b^3=1$. Of the candidates $1,2,4$, at 2 the first and last entries of the first row coincide after division, and at 4 the fourth and fifth coincide. At 1 the original table applies. A common nonzero multiplier on all six columns merely renames the starting values.
+
+Yet the bases in which the middle arrangement actually runs through $T$ have residues **3 and 5**. No single radix can both force the arrangement by these six successive placements and exhibit either direction. In decimal with a stationary card only the middle arrangement survives. With successive decimal placements all three survive, with possible starts $\{4,5\},\{4\},\{2,3\}$ respectively. **Even an unknown card and its continuation ask different questions of the same six exclusions.**
+
+**Where does the direction return?** In either of those two directional bases, even rearranging six consecutive places cannot help. The opposite entries in columns $P$ and $QR$ must remain opposite after division. Their multipliers must coincide. Both 3 and 5 have order six modulo seven, so the six consecutive multipliers are all different.
+
+Allow six distinct places with gaps. In **every shortest placement**, relative to its earliest place, the two occupied stretches are
+
+$$0,1,2\qquad 6,7,8.$$
+
+For example in decimal put $P,R,RS$ on the first stretch and $QR,T,PQT$ on the second. The multipliers on each are $1,3,2$. Only the middle row survives, again with $U=2$ or $5$. In base five exchange the placements of $R,T$ with those of $RS,PQT$ respectively. The three intervening places are unobserved. No failure there is required.
+
+Here is a finite proof of the minimum and every tie. In a window from 0 through 8, the places of $P,QR$ must differ by six. For each of their six ordered placements distribute the four other headings injectively over the remaining seven places. Test the first row for distinctness as proved above. This exhausts $6\cdot7\cdot6\cdot5\cdot4=5040$ possibilities per base, including every shorter placement.
+
+```python
+from itertools import permutations
+for b in (3, 5):
+    wins = []
+    for places in permutations(range(9), 6):
+        if abs(places[0] - places[3]) != 6:
+            continue
+        row = zip((6, 2, 5, 1, 4, 3), places)
+        if len({v * pow(b, -j, 7) % 7 for v, j in row}) == 6:
+            wins.append(tuple(sorted(places)))
+    assert wins == [(0, 1, 2, 6, 7, 8)] * 24
+```
+
+So the same six negative observations can settle the direction even while the unknown occurrence changes value. What matters here is **which places share a return**. A translation multiplies every place by the same unit, so the result selects no absolute beginning.
+
 **What does the base contribute?** In any denominator $m$, suppose $T=P+Q$ modulo $m$. A base-$b$ step multiplies each remainder by $b$ modulo $m$. The order $P,T,Q$ occurs exactly when
 
 $$Q=(b-1)P,\qquad (b^2-b+1)P=0\pmod m.$$
@@ -353,7 +408,7 @@ Indeed $T=bP$ and $Q=bT$ are precisely these conditions by substitution. Exchang
 
 For the sevenths the only base residues satisfying the polynomial are 3 and 5. Base ten has residue 3. At residue 5 the directions in the last two rows exchange. At every other residue neither path occurs. With independently changing bases $b,c$ the corresponding conditions become $Q=(b-1)P$ and $(bc-b+1)P=0$. For instance the steps 3 then 3 realize the middle row. Replacing them with 2 then 8 preserves their product modulo seven, yet the intermediate remainder is now 2 instead of 3. The shared placement of $T$ is decisive.
 
-The calculation can also be made without assigning any card the value one. With $P+Q=T$, the two extra exclusions rule out $Q=P$ and $Q=-3P$. Together with the original exclusions this leaves $Q=2P$ modulo seven. Hence $T=3P$ and $3T=Q$. A choice of radix is still required to interpret that same simultaneous relation as successive decimal remainders.
+The calculation can also be made without assigning any card the value one. With $P+Q=T$, the [two exclusions with a known copy](#can-every-exclusion-agree-while-the-direction-reverses) rule out $Q=P$ and $Q=-3P$. Together with the original exclusions this leaves $Q=2P$ modulo seven. Hence $T=3P$ and $3T=Q$. A choice of radix is still required to interpret that same simultaneous relation as successive decimal remainders.
 
 **Which omissions matter beyond five cards?** For distinct values $x,y$ consider exchanging their two cards while keeping all other occurrences. For any selection containing exactly one of them, let $s$ be the sum of the other selected numerators. Its verdict changes exactly when $s=-x$ or $s=-y$ modulo $m$. Selections containing both or neither are unchanged. Thus the swap survives *all* whole-sum observations exactly when neither residue occurs among the subset sums of the remaining cards, including the empty sum. If these residues occur with multiplicities $u,v$, exactly $2(u+v)$ verdicts change. For partial observations keep only the affected selections actually examined.
 
