@@ -305,6 +305,20 @@ $$\frac1N\sum_{h=1}^{N-1} D_h\omega^{-hb}=\delta_b-\frac1N\sum_a\delta_a.$$
 
 Indeed the sum of all $N$ phases at $a-b$ is $N$ for a coincidence and zero otherwise. Thus a common shift alone escapes all these comparisons. Any difference $\delta_b-\delta_c$ is available without choosing a fixed place as reference. The uniform spacing belongs to this particular observation. The displacements can vary freely. The earlier sector argument needs no circle.
 
+### Must the places be equally spaced?
+
+**Try moving just one point of a regular polygon along its circle.** Can some choice of unequal real changes still escape every winding from 1 through $N-1$? With $N$ distinct positions the answer is no. In fact, any nonzero solution requires a regular polygon and equal changes. With repetition the test sees only the total at each position.
+
+Why? On the unit circle, real changes that cancel at those windings also cancel at the negative windings. Thus the columns of powers $0,\ldots,N-1$ are mutually orthogonal under those weights. Each weighted sum of squared magnitudes equals the total change. Inverting the square array forces equal weights and orthogonality of the rows. The geometric sum between any two different rows vanishes precisely when their positions differ by a whole number of $N$ths of a turn. [Proof, including signed weights and a complex counterexample](https://github.com/TheCosmicPattern/relational-distinction/blob/7347239e7c25e524f8a58414af9627a2eb379e35/shipping_pack/theta_cell_flux_and_euler_mellin.tex#L291-L320)
+
+**What changes off the circle?** Use the same eight divisors of 30 as ordinary positions $d$ on a line. This time choose real weights, with total one, and observe the powers of $d-q$ about a reference $q$. Which weights make all seven sums of powers 1 through 7 zero?
+
+$$w_d(q)=\prod_{e\ne d}\frac{q-e}{d-e}.$$
+
+Indeed this is the polynomial equal to one at $d$ and zero at the other seven places, evaluated at $q$. Together the eight polynomials reproduce the value at $q$ of **every** polynomial of degree at most seven. At $q=6$ the sole nonzero weight sits at 6. At $q=8$ all eight weights are necessary. Both choices have the same seven zeros. The eighth sum is $-\prod_d(q-d)$, respectively **0 and 388,080**. Subtract the monic product $\prod_d(t-d)$ from $(t-q)^8$ to see why.
+
+This also locates the earlier prime calculation. At the logarithmic positions its prescribed signs permit cancellation through degree two. Here the weights can vary and their total is one. The seven zeros fix exactly how each place participates relative to the reference, even when the reference has no place of its own.
+
 ### Can every calibration but one agree?
 
 Return to the four signals. Here the sectors come from the exact rank calculation at a specified length. The example uses equally spaced axes. The earlier argument explains which parts of the result survive a change of geometry.

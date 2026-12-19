@@ -735,6 +735,26 @@ for a in range(30):
 check([phases((h*a,1) for a in (0,10,20)) for h in (1,2,3)] ==
       [vacant,vacant,(3,)+vacant[1:]])
 
+# Equal weights on every triangle and quadrilateral in the 30-point
+# grid. Detect regularity separately by the gaps, including wraparound.
+for size in (3,4):
+    for points in combinations(range(30),size):
+        gaps = {b-a for a,b in zip(points,points[1:]+(points[0]+30,))}
+        check(all(phases((a*h,1) for a in points) == vacant
+                  for h in range(1,size)) == (len(gaps) == 1))
+
+# Return to the actual divisor positions. Check all eight monomials,
+# the first one outside that span, and where the nonzero weights sit.
+for q in range(31):
+    ws = {d:prod(F(q-e,d-e) for e in divisors if e != d) for d in divisors}
+    check({d for d,w in ws.items() if w} == ({q} if q in divisors else set(divisors)))
+    for j in range(8):
+        check(sum(w*d**j for d,w in ws.items()) == q**j)
+    eighth = sum(w*(d-q)**8 for d,w in ws.items())
+    check(eighth == -prod(q-d for d in divisors))
+    if q in (6,8):
+        check(eighth == {6:0,8:388080}[q])
+
 seam_cases=0
 for b in range(2,13):
     for L in range(1,17):
