@@ -145,7 +145,7 @@ The two starts at 449 and 8528 survive either omission. Neither survives replaci
 | 3 | 3333456790128811 − 74 = 3333456790128737 | 1,1 | 0,9 |
 | 5 | 5555679012340033 − 74 = 5555679012339959 | 1,1 | 9,7 |
 
-Keep cut 6, all ten backgrounds, all four-place words over 2, 5, 8 and deficits 0 through 1111. A dash admits every value of that rise. Group by deficit and word **without** grouping by an unread value. The [check](tools/check_interface_join.py) compares every pair with different upper reports, including all three pairs above. The last column gives the marks in digit order 0 through 9.
+Keep the value at cut 0 equal to 6. Use all ten backgrounds, all four-place words over 2, 5, 8 and deficits 0 through 1111. A dash admits every value of that rise. Group by deficit and word **without** grouping by an unread value. The [check](tools/check_interface_join.py) compares every pair with different upper reports, including all three pairs above. The last column gives the marks in digit order 0 through 9.
 
 | Lower rises | Groups with 1 / 2 / 3 reports | Units conflicts | Tens conflicts | Shared rule |
 |---|---:|---|---|---|
