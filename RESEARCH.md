@@ -37,17 +37,11 @@ Lead an independent line of inquiry rather than service its infrastructure or in
 
 A chunk with nothing else presently discerned still receives a reasoned disposition. Coverage of line intervals is checkable; adequacy of the reading is not proved by coverage. Do not treat a ledger entry or completed Project item as proof of truth. Never publish private source details or create public cross-links to private material without authorization.
 
-## First inquiry queue
+<a id="first-inquiry-queue"></a>
 
-- [When can individually possible relationships coexist?](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/1)
-- [What can be known without knowing the source?](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/2)
-- [What travels with an attained relation when the scene changes?](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/3)
-- [What distinctions do zero, absence, and an excluded operation carry?](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/4)
-- [How much can a description retain, and what makes it sufficient?](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/5)
-- [When do equal readings or endpoints conceal different histories?](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/6)
-- [What persists when the size, scale or family of admissible scenes changes?](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/7)
-- [What does each mathematical passage actually make available?](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/8)
-- [Which questions become possible because something is already proved?](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/9)
+## Where can I contribute?
+
+Browse [open inquiries across the repositories](https://github.com/users/TheCosmicPattern/projects/2/views/2). Look under a question for its smaller tasks. For instance, [how much must a description retain?](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/5) includes both [a keyboard experiment](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/13) and [a calculation with a missing observation](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/14). [How to contribute](CONTRIBUTING.md).
 
 Continue the existing precise [Riemann native-fibre](https://github.com/TheCosmicPattern/relational-distinction/issues/1), [Collatz variable-word](https://github.com/TheCosmicPattern/relational-distinction/issues/2), and [prime-tile failure](https://github.com/TheCosmicPattern/relational-distinction/issues/3) issues in their own repository. They are not duplicates of broad inquiries: the latter supply cross-scene work; the former retain precise obligations. The [Atlas scale routes](ATLAS.md#where-does-the-argument-still-have-to-cross-scales) preserve the separate open statements in BSD, Hodge, Navier–Stokes, P versus NP and Yang–Mills.
 
@@ -59,16 +53,9 @@ The [Dossiers application](https://github.com/TheCosmicPattern/dossiers/blob/mai
 
 The mathematical point is not merely that these examples resemble each other: the actual multiplicity formula can now be used to measure what a specified coarsening admits. The [joint-possibility inquiry](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/1) remains open for other interface relations and target-specific returns.
 
-## Native questions, distinct from broad inquiries
+<a id="native-questions-distinct-from-broad-inquiries"></a>
 
-- [What survives from all-data weighted trajectories to the native early-time flow?](https://github.com/TheCosmicPattern/navier-stokes/issues/1)
-- [What controls the physical gap across changing lattice scales?](https://github.com/TheCosmicPattern/yang-mills/issues/1)
-- [What determines the cost of preserving a witness relation as circuits grow?](https://github.com/TheCosmicPattern/p-vs-np/issues/1)
-- [What must an all-place comparison actually retain at higher rank?](https://github.com/TheCosmicPattern/bsd/issues/1)
-- [What determines the existence and uniformity of actual algebraic cycle witnesses?](https://github.com/TheCosmicPattern/hodge/issues/1)
-- [What is the relation between structural resolution and universal integer trajectory exhaustion?](https://github.com/TheCosmicPattern/collatz/issues/1)
-
-The exact source passages are anchored in each issue. These are not imposed proof methods, nor claims that the stated question exhausts its field. The Collatz inquiry explicitly asks how the claims of structural resolution and an unresolved all-integer machine certificate relate, rather than equating the two.
+The [Collatz inquiry](https://github.com/TheCosmicPattern/collatz/issues/1) asks how a structural argument relates to the missing certificate for all integer trajectories. A proof about which transitions are compatible still owes an argument about which trajectories occur.
 
 ## Which reports can share a scale?
 
@@ -150,15 +137,9 @@ The [finite check](tools/check_interface_join.py) groups the original additions 
 
 ## Project use
 
-Project fields describe **work**, not proof status of propositions. [Open Inquiries](https://github.com/users/TheCosmicPattern/projects/2/views/2) is a live saved view of open issues labelled help wanted; the original Scenes & Evidence view was retained. All 18 open research issues (nine broad, six native, three pre-existing precise frontiers) were verified on the saved inquiry view on 2026-12-19. The same canonical Issue can appear in multiple views:
-- **Questions**: open broad inquiries and precise local obligations (no repository grouping necessary).
-- **[Work in Motion](https://github.com/users/TheCosmicPattern/projects/2/views/3)**: live status board of the same inquiry-labelled issues, including items after closure when their label is retained. Work status tracks investigation, construction, verification and integration; avoid due dates for discoveries.
-- **Return routes**: attained results that still need to participate in other scenes; direct source and destination in issue text.
-- **Coverage**: planned and completed audit passes, stale source assessments, and repositories not yet read; the exact per-file/chunk evidence remains in the ledger.
+[Work in Motion](https://github.com/users/TheCosmicPattern/projects/2/views/3) tracks the investigation. A completed task can leave the mathematical question open. The proof belongs beside the claim, and the [audit](ATLAS_AUDIT.md) identifies the passages examined.
 
 Follow [which assignments coexist](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/1) into [what a single digit can express](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/5). At [449 and 8528](#can-the-same-bit-work-at-every-place), exchange the actual blocks while keeping the counts. The [Atlas evidence workflow](https://github.com/TheCosmicPattern/TheCosmicPattern/actions/workflows/atlas.yml) checks that this exchange fails. [Inquiry 8](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/8) tracks what has actually been read and checked.
-
-Reference the existing issue in a commit or pull request so the investigation leads back to the change. Check the run for that revision and record what remains unresolved in the affected source. Keep [Work in Motion](https://github.com/users/TheCosmicPattern/projects/2/views/3) current as work changes. Preserve existing evidence, milestones, private material and external authorship.
 
 ## Attained relations at work across scenes
 

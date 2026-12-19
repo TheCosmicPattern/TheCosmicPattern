@@ -30,7 +30,39 @@ jobs:
       - name: "Finite checks across subjects (#1, #5, #8)"
         if: always() && !cancelled()
         run: python -B tools/check_relational_returns.py
-      - name: Reject a stale Atlas even when every line count agrees
+      - name: Check every start and direction, and literal Unicode display
+        if: always() && !cancelled()
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const page = require('node:fs').readFileSync('docs/index.html','utf8');
+          function example(name, next, document) {
+            const start = page.indexOf('function '+name+'(');
+            const end = page.indexOf('function '+next+'(',start);
+            assert.ok(start >= 0 && end > start, name);
+            return Function('document',page.slice(start,end)+';return '+name)(document);
+          }
+          const gaps = example('decimalAlternatives','populationFamilies');
+          for (let i=0; i<10; i++) for (const s of [-1,1]) {
+            const {original,rows} = gaps(i,s);
+            const expected = [3,6,9].map(d=>(10+s*(d-i))%10).sort();
+            assert.deepEqual(original,expected);
+            assert.equal(rows.length,3);
+            assert.deepEqual(rows.filter(r=>!r.contacts).map(r=>r.gaps),[expected]);
+          }
+          function element() {
+            return {children:[], appendChild(x){this.children.push(x)},
+                    set innerHTML(x){assert.equal(x,'');this.children=[]}};
+          }
+          const root = element();
+          const strip = example('renderStrip','updateHomograph',
+            {getElementById:()=>root, createElement:element});
+          assert.equal(strip('<\u200B🌍','strip'),2);
+          assert.deepEqual(root.children.map(box=>box.children.map(s=>s.textContent)),
+            [['<','U+003C'],['[ZW]','U+200B'],['🌍','U+1F30D']]);
+          console.log('Verified 20 gap placements and literal, invisible and astral characters');
+          JS
+      - name: Accept CRLF and reject a stale Atlas of the same length
         if: always() && !cancelled()
         run: |
           python -B - <<'PY'
@@ -39,6 +71,13 @@ jobs:
           from unittest.mock import patch
 
           read = Path.read_bytes
+          def windows(path):
+              data = read(path)
+              return data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n") if path.name == "ATLAS.md" else data
+
+          with patch.object(Path, "read_bytes", windows):
+              runpy.run_path("tools/check_atlas_audit.py", run_name="__main__")
+
           def stale(path):
               data = read(path)
               return data.replace(b"8528", b"8258", 1) if path.name == "ATLAS.md" else data

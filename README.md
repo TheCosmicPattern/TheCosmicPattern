@@ -2,9 +2,11 @@
 
 **What can happen together? What makes it possible? What changes when the scene changes?**
 
-An open research workshop in relational mathematics, exact computation, and verifiable applications. We discern relations through their measurable effects, then let the attained relations participate in further inquiry. A scene is not an inert backdrop: its participants, constraints, readings and transformations determine what a statement means and which possibilities remain.
+Six musicians each play the same number of concerts in two schedules. One schedule works. The other is impossible. [Find the missing encounter](ATLAS.md#who-never-plays-together), then try the same question with digits, signals or proofs.
 
 [**Try the experiments**](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Start here](START_HERE.md) · [Explore the scene atlas](ATLAS.md) · [Research monograph](https://github.com/TheCosmicPattern/relational-distinction) · [Research inquiries & method](RESEARCH.md) · [Research & verification board](https://github.com/users/TheCosmicPattern/projects/2)
+
+**Join in** · [Find a first issue](https://github.com/TheCosmicPattern/TheCosmicPattern/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) · [See open work across repositories](https://github.com/users/TheCosmicPattern/projects/2/views/2) · [Contribute evidence or a fix](CONTRIBUTING.md)
 
 ## What changes in a calculation?
 
@@ -60,8 +62,6 @@ These projects have specific results and runnable evidence. None is a claim to h
 
 ## Work with us
 
-Start from a proof, a counterexample, or a runnable demonstration. Report a result with its scene, assumptions and reproducible evidence. If a claim breaks, keep the break visible and return the distinction it exposed to the next investigation.
-
-[Review the result ledger](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md) · [Research & verification board](https://github.com/users/TheCosmicPattern/projects/2) · [Open cross-scene inquiries and return findings](https://github.com/TheCosmicPattern/TheCosmicPattern/issues) · [Atlas inquiry ledger](ATLAS_AUDIT.md)
+Can you [make the missing digits discoverable by keyboard](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/13) or [show what changes when one measurement is unavailable](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/14)? A worked example in the issue is welcome. [See work in progress](https://github.com/users/TheCosmicPattern/projects/2/views/3) and [check a proposed change](https://github.com/TheCosmicPattern/TheCosmicPattern/actions/workflows/atlas.yml).
 
 The [riemann-masullo fork](https://github.com/TheCosmicPattern/riemann-masullo) follows an outside formalization; related contributions are retained in the gists for [PR 7982](https://gist.github.com/TheCosmicPattern/1da226058f1344d554e7fa22d38cf8fb), [issue 5571: differential](https://gist.github.com/TheCosmicPattern/9adfb0207fcab4721b87cea2242e8740), and [issue 5571: criterion](https://gist.github.com/TheCosmicPattern/e4b809fdbf592cb4ee8d86dd80730021).
