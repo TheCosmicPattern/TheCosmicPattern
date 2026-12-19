@@ -180,6 +180,8 @@ Independently enumerated in JavaScript: 23,714 ordered grouping trees through 11
 
 ### Integral and modular returns — next source intervals
 
+Parent Atlas change: [24–25](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/83166d2e86e73fe12b866510c1823ea1a5f22b84/ATLAS.md#L24-L25) adds the exact channel-assembly and affine return; [743](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/83166d2e86e73fe12b866510c1823ea1a5f22b84/ATLAS.md#L743-L743) corrects the mathematical grouping and supplies exact width/cut recovery distinctions after reading the prior passage. All other lines agree with the previous 924-line revision. The checker verifies the changed intervals and unchanged spans independently.
+
 | Read source at input revision | Native return |
 |---|---|
 | Numeral Atlas [96–240](https://github.com/TheCosmicPattern/dossiers/blob/57eaa8c5c7f88c69d474a1b866f4e96b336882f3/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#L96-L240), partial: independent rotations, cuts, carry probes, missing digit, calibrated reading. | [Exact single-cut multiplicities](https://github.com/TheCosmicPattern/dossiers/blob/825c9d88da7cf09dcca207248eb91c0784761f3c/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#where-does-a-missing-place-matter), replaces the earlier injectivity-only argument. |

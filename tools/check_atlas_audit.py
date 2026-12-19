@@ -3,11 +3,11 @@
 Run from a clone of TheCosmicPattern; no network or third-party dependencies.
 This checks bookkeeping, not correctness or completeness of mathematical reading.
 """
+import argparse
 import hashlib
 import pathlib
 import re
 import subprocess
-import sys
 
 REV = "d08a9e4a57a326a007c636485cb33e4705def604"
 BLOB = "97831784ebfdfacbfea196955bd382a34c424ab8"
@@ -15,6 +15,8 @@ UPDATE = "ea80fee5a72098073da1935dc4b484f0482692d7"
 UPDATED_BLOB = "d8aed625dfd3c2e4c05019f0c56d96b67b31fe59"
 WORD = "77de925eb1ced51b01f72aedb5d28cbe6dcff76d"
 WORD_BLOB = "4b536e5cddd4350abe61d89d3b3143b919996d94"
+RETURN = "83166d2e86e73fe12b866510c1823ea1a5f22b84"
+RETURN_BLOB = "65a5d8468c3fe55a955d201df22c2cd405fc2063"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 def require(ok, message):
     if not ok:
@@ -39,8 +41,11 @@ def check(source, ledger, revision=REV, blob=BLOB, first=1, last=None):
     return count, next_line-first
 
 if __name__ == "__main__":
-    # --source can supply the exact pinned source for an offline audit.
-    source = pathlib.Path(sys.argv[2]).read_bytes() if len(sys.argv)==3 and sys.argv[1]=="--source" else subprocess.check_output(["git","show",REV+":ATLAS.md"],cwd=ROOT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=pathlib.Path, help="exact original Atlas for offline checking")
+    parser.add_argument("--word", type=pathlib.Path, help="exact shared-word Atlas for offline checking")
+    args = parser.parse_args()
+    source = args.source.read_bytes() if args.source else subprocess.check_output(["git","show",REV+":ATLAS.md"],cwd=ROOT)
     current,marker,historical = (ROOT/"ATLAS_AUDIT.md").read_text().partition("## Original assessment")
     require(marker, "missing original assessment")
     added,marker,previous = current.partition("## Previous assessment")
@@ -48,8 +53,8 @@ if __name__ == "__main__":
     count, lines = check(source,historical)
     print(f"{count} chunks / {lines} lines; exact source hash and issue-anchor structure verified")
     updated = (ROOT/"ATLAS.md").read_bytes()
-    if len(sys.argv)==3 and sys.argv[1]=="--source":
-        latest = updated
+    if args.word:
+        latest = args.word.read_bytes()
         parts = latest.splitlines(keepends=True)
         pinned = b"".join(parts[:593]+parts[595:])
     else:
@@ -63,4 +68,13 @@ if __name__ == "__main__":
     parts = latest.splitlines(keepends=True)
     require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
-    require(updated==latest, "STALE: current Atlas differs from the audited version; reassess changed passages.")
+    digest = hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
+    require(digest == RETURN_BLOB, "STALE: current Atlas differs from the audited version; reassess changed passages.")
+    old, new = latest.splitlines(keepends=True), updated.splitlines(keepends=True)
+    require(len(old)==924 and len(new)==926, "unexpected return line count")
+    require(old[:23]==new[:23] and old[23:740]==new[25:742] and old[741:]==new[743:],
+            "change outside assessed return passages")
+    for interval in ("L24-L25", "L743-L743"):
+        require("blob/"+RETURN+"/ATLAS.md#"+interval in (ROOT/"ATLAS_AUDIT.md").read_text(),
+                "missing return source anchor: "+interval)
+    print("Return passages 24–25 and 743 verified; 923 other lines unchanged")
