@@ -969,3 +969,54 @@ for n in range(2,13):
             if m>>i&1: common &= Y^(1<<i)
         check(bool(common)==(m!=Y))
 print(f"{checks} cumulative checks; full support spectra and arbitrary arity")
+
+# Compare the arc integral with the frequency experiment without importing
+# the manuscript verifier. Integrate the two-point kernel on the circle.
+def arc_points(n, shift=F(0)):
+    return [((F(a,n)+shift)%1, F(1,gcd(a,n))) for a in range(n)]
+
+def arc_square(points):
+    return sum(w*v*(t*t-t+F(1,6)) for x,w in points for y,v in points
+               for t in [(x-y)%1])
+
+turn=F(1,12)
+check(arc_square(arc_points(4))+arc_square(arc_points(6))==F(25,96))
+check(arc_square(arc_points(4)+arc_points(6))==F(25,96))
+check(arc_square(arc_points(4,turn)+arc_points(6,turn))==F(25,96))
+check(arc_square(arc_points(4)+arc_points(6,turn))==F(23,64))
+rows6=[arc_points(n) for n in range(1,7)]
+check(sum(map(arc_square,rows6))==F(751,800))
+check(arc_square(sum(rows6,[]))==F(1453,2400))
+check(arc_square([p for n in range(1,7) for p in arc_points(n,F(n,2))])==F(2033,2400))
+counts6=[0]*7
+for d in range(6,0,-1):
+    counts6[d]=1-sum(counts6[2*d::d])
+check(counts6[1:]==[-1,-1,0,1,1,1])
+swapped=counts6.copy()
+swapped[2],swapped[4]=swapped[4],swapped[2]
+check(sorted(swapped)==sorted(counts6))
+check([d for d in range(1,7) if sum(swapped[d::d])!=1]==[4])
+
+# Descend from actual masses to full grids at every denominator.
+grids={}
+for d in range(6,0,-1):
+    mass=sum(w for row in rows6 for x,w in row if x==F(1,d)%1)
+    grids[d]=mass-sum(v for h,v in grids.items() if h%d==0)
+spectrum=[sum(d*w for d,w in grids.items() if k%d==0) for k in range(60)]
+check(sum(spectrum[gcd(k,l)%60]**2 for k,l in product(range(60),repeat=2))
+      ==3600*6*arc_square(sum(rows6,[])))
+check(sum(x*x for x in spectrum)!=60*6*arc_square(sum(rows6,[])))
+
+def norm_five_tests(k,l):
+    return ((2*k-l)%5==0,(2*k+l)%5==0)
+
+from collections import Counter
+flags5=[norm_five_tests(k,l) for k,l in product(range(5),repeat=2)]
+check([(2+s*1j)**4 for s in (1,-1)]==[-7+24j,-7-24j])
+check([F(48,5)*(a-b) for a,b in (norm_five_tests(1,l) for l in (0,2,-2))]
+      ==[0,F(48,5),-F(48,5)])
+def common5(pairs):
+    return Counter((a and c,b and d) for (a,b),(c,d) in pairs)
+check(common5(product(flags5,repeat=2))=={(1,1):1,(1,0):24,(0,1):24,(0,0):576})
+check(common5(zip(flags5,flags5))=={(1,1):1,(1,0):4,(0,1):4,(0,0):16})
+print("Winding comparison verified on 3600 frequency pairs and all 625 norm-five pairs")
