@@ -259,7 +259,30 @@ for r in product((F(0),F(1,3),F(1,2),F(3,5),F(1)),repeat=4):
         sigma=sum(v*v for v in r)
         ret=1-sigma+(a*c-b*d*phase)**2
         check(determinant(M)==ret and actual==(sigma<=2 and ret>=0))
-print(f"{checks} cumulative checks passed, including quadratic, trace, rank and plaquette returns")
+# Check the blank by principal minors, independently of the prediction
+# argument. Filling it with zero passes all four deletions for both signs.
+for d, required in ((F(4, 5), F(24, 25)), (F(-4, 5), F(0))):
+    a, b = F(3, 5), F(4, 5)
+    admitted = []
+    for k in range(-25, 26):
+        s = F(k, 25)
+        table = [[1,a,0,d], [a,1,b,s], [0,b,1,a], [d,s,a,1]]
+        minors = {ix: determinant([[table[i][j] for j in ix] for i in ix])
+                  for size in range(1, 5) for ix in combinations(range(4), size)}
+        if s == 0:
+            check(all(value >= 0 for ix, value in minors.items() if len(ix) < 4))
+            check(all(value == 0 for ix, value in minors.items() if len(ix) == 3))
+        if min(minors.values()) >= 0:
+            admitted.append(s)
+    check(admitted == [required])
+# Predictions (A+C)/2 and (A-C)/2 leave half the variance each.
+# With one spare dimension every feasible table must be singular.
+half = F(1, 2)
+for s, expected_det in ((-half, 0), (0, F(1, 4)), (half, 0), (1, F(-3, 4))):
+    table = [[1,0,half,half], [0,1,half,-half],
+             [half,half,1,s], [half,-half,s,1]]
+    check(determinant(table) == expected_det)
+print(f"{checks} cumulative checks passed, including quadratic, trace, rank, plaquette and sensor completions")
 
 # Direct projection check for a rational residual sensor: C=I, one
 # existing nonzero row p, candidate a. Compare the two-row Gram inverse.

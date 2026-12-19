@@ -164,7 +164,32 @@ So $Q=0$ still certifies exactly one per shift. A positive score can hide **how 
 
 For the Riemann hypothesis the displacement of a zero is its real part minus $1/2$. In [one disk](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RH_UNIFIED_MANUSCRIPT.md#when-does-symmetry-fix-an-individual-zero), a count of one **and** reflection symmetry force the zero onto the line. With two zeros, reflection can exchange them. The proof compares two functions with the same count, mean and symmetry. Their squared displacements sum to 0 and $2\cdot10^{-18}$. The displaced zeros belong to a shifted product. The [interval calculation](https://github.com/TheCosmicPattern/relational-distinction/blob/main/scripts/verify_arb_certified.py#L570-L610) certifies the single disk for $\xi$. The global question remains open.
 
-Try the [eight vignettes](https://github.com/TheCosmicPattern/relational-distinction/blob/main/FOR_REVIEWERS.md#how-the-eight-vignettes-connect). A proposed variance of $-3/7$ rules out a common recording. Why can a negative value for a truncated model of zeta leave the original question open? [Which square was tested?](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#which-zeros-survive-a-change-of-scale) · [Source coverage](ATLAS_AUDIT.md#continued-source-pass--attained-relations)
+### Can four perfect predictions contradict each other?
+
+Four sensors record standardized signals. The table lists their proposed correlations. A and C are uncorrelated. **Can the blank be zero?**
+
+| Signal | A | B | C | D |
+|---|---:|---:|---:|---:|
+| A | 1 | 3/5 | 0 | 4/5 |
+| B | 3/5 | 1 | 4/5 | ? |
+| C | 0 | 4/5 | 1 | 3/5 |
+| D | 4/5 | ? | 3/5 | 1 |
+
+Write zero in both copies of the blank. Set aside any one sensor. The middle signal of the remaining chain is predicted perfectly by the outer signals. Its error variance is $1-(3/5)^2-(4/5)^2=0$. Every three-sensor report works.
+
+But in one recording the same A and C occur throughout. The zero errors require $B=(3A+4C)/5$ and $D=(4A+3C)/5$. Multiply and average. **The blank must be $24/25$.** Change the A,D correlation to $-4/5$ and the two terms cancel. Now zero is required. Both completions can be realized by choosing independent standardized A and C and using the indicated formulas.
+
+What changes when the predictions have errors? Project B and D onto A and C. Write $m$ for the mean product of the predicted parts and $u,v$ for the two error variances. With unrestricted dimension the possible correlations fill
+
+$$[m-\sqrt{uv},\,m+\sqrt{uv}].$$
+
+Each error is perpendicular to both predictors. Only the product of the errors can contribute beyond $m$, and Cauchy–Schwarz bounds its mean by $\sqrt{uv}$ in magnitude. In a space with two spare orthogonal directions, varying the angle between the errors attains the entire interval. Even **one** perfect prediction fixes the missing entry. [All completions](https://github.com/TheCosmicPattern/relational-distinction/blob/main/shipping_pack/obstruction_persistence_and_gram_phase.tex) · [The chain at equality](https://github.com/TheCosmicPattern/relational-distinction/blob/main/shipping_pack/stieltjes_jacobi_chain_identities.tex) · [Check the four deletions](tools/check_relational_returns.py)
+
+**Where can the errors occur together?** If both variances are positive and the space perpendicular to A and C has only one dimension, the two errors must point along the same line. Only the ends of the interval remain. For instance, give each prediction half the variance and use uncorrelated predicted parts. With one spare direction the missing correlation must be $-1/2$ or $1/2$. A measured zero requires another direction. If either variance vanishes, the interval collapses to a single value in every dimension that admits the signals.
+
+**What does this buy us in the zeta calculation?** The same algebra applies to a proposed average $L$ of polynomial values that is nonnegative on squares. If $L((1-x)^2)=0$, then $L((1-x)x^2)=0$. Otherwise adding a small multiple of $x^2$ to $1-x$ with the right sign makes the average square negative. A missing third moment is now forced to equal the second. For the [full zeta moments](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#which-zeros-survive-a-change-of-scale), RH would require strictly positive averages of every nonzero polynomial square because the positive weights occupy infinitely many distinct points. A modified matrix with finitely many Euler factors can fail without settling RH.
+
+Try the [eight vignettes](https://github.com/TheCosmicPattern/relational-distinction/blob/main/FOR_REVIEWERS.md#how-the-eight-vignettes-connect). When every local proportion agrees, which amplitudes still distinguish heat times? When every first step from one rises, which cycles actually exclude one? [Source coverage](ATLAS_AUDIT.md#continued-source-pass--attained-relations)
 
 | Enter the scene | What the work does | What is now available |
 |---|---|---|
