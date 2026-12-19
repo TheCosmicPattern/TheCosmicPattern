@@ -1,0 +1,22 @@
+name: Share a calculation, a question or a problem
+description: Show what happened in a proof, experiment or check. A hand calculation is welcome.
+labels: ["help wanted"]
+projects: ["TheCosmicPattern/2"]
+body:
+  - type: markdown
+    attributes:
+      value: If [an open inquiry](https://github.com/users/TheCosmicPattern/projects/2/views/2) fits, add your example there. Share public material only.
+  - type: textarea
+    id: example
+    attributes:
+      label: Where did you get a result or get stuck?
+      description: A passage, link, calculation or set of controls is enough to start.
+      placeholder: In Digits & gaps, width 5, I tried starts 3 and 8 with the missing digit 3. Both remainders were zero.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: What would help you tell the cases apart?
+      description: Include a different prediction, a change you tried or a question someone else could check.
+      placeholder: I expected the turn count to change sign when I reversed direction. What should happen at start 3?

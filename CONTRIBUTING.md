@@ -1,6 +1,6 @@
 # Contribute a case, a proof or a repair
 
-[Open work across repositories](https://github.com/users/TheCosmicPattern/projects/2/views/2) · [Who's working on what](https://github.com/users/TheCosmicPattern/projects/2/views/3) · [Report a new problem](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/new)
+[Open work across repositories](https://github.com/users/TheCosmicPattern/projects/2/views/2) · [Who's working on what](https://github.com/users/TheCosmicPattern/projects/2/views/3) · [Share a new example or problem](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/new?template=example.yml)
 
 **No checkout needed.** Pick an issue and follow its example. A comment with the exact input, what you expected, what happened and a link to the passage can settle a concrete question. If the work is already underway, try an independent case or review the proposed change.
 
