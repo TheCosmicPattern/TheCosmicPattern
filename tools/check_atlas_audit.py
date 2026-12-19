@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Verify pinned Atlas blob, contiguous interval coverage and issue linkage.
+Run from a clone of TheCosmicPattern; no network or third-party dependencies.
+This checks bookkeeping, not correctness or completeness of mathematical reading.
+"""
+import hashlib
+import pathlib
+import re
+import subprocess
+import sys
+
+REV = "2fa3103fc1ccb3cb8989488fba007c14ce8a5c23"
+BLOB = "16105042d1077d0afbc62c0cf31f95e504d3c604"
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+def require(ok, message):
+    if not ok:
+        raise SystemExit(message)
+def check(source, ledger):
+    digest = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+    require(digest == BLOB, "wrong source revision/blob")
+    next_line = 1
+    count = 0
+    for line in ledger.splitlines():
+        if not line.startswith("| [") or "/ATLAS.md#L" not in line:
+            continue
+        m = re.match(r"\| \[(\d+)–(\d+)\]\(https://github\.com/TheCosmicPattern/TheCosmicPattern/blob/"+ REV + r"/ATLAS\.md#L(\d+)-L(\d+)\) \|", line)
+        require(m is not None, "bad source anchor: " + line[:100])
+        a,b,c,d = map(int,m.groups())
+        require((a,b)==(c,d) and a==next_line and b>=a, "gap, overlap, or mismatched range")
+        require(re.search(r"\[#\d+\]\(https://github\.com/TheCosmicPattern/TheCosmicPattern/issues/\d+\)",line), "missing inquiry link")
+        next_line = b+1
+        count += 1
+    require(next_line-1 == len(source.splitlines()), "not all source lines covered")
+    return count, next_line-1
+
+if __name__ == "__main__":
+    # --source can supply the exact pinned source for an offline audit.
+    source = pathlib.Path(sys.argv[2]).read_bytes() if len(sys.argv)==3 and sys.argv[1]=="--source" else subprocess.check_output(["git","show",REV+":ATLAS.md"],cwd=ROOT)
+    count, lines = check(source,(ROOT/"ATLAS_AUDIT.md").read_text())
+    print(f"{count} chunks / {lines} lines; exact source hash and issue-anchor structure verified")
+    if (ROOT/"ATLAS.md").exists() and (ROOT/"ATLAS.md").read_bytes()!=source:
+        print("STALE: current Atlas differs from the audited version; assess the changed passages and dependent claims.")

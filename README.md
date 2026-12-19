@@ -4,7 +4,7 @@
 
 An open research workshop in relational mathematics, exact computation, and verifiable applications. We discern relations through their measurable effects, then let the attained relations participate in further inquiry. A scene is not an inert backdrop: its participants, constraints, readings and transformations determine what a statement means and which possibilities remain.
 
-[**Try the experiments**](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Start here](START_HERE.md) · [Explore the scene atlas](ATLAS.md) · [Research monograph](https://github.com/TheCosmicPattern/relational-distinction) · [Research & verification board](https://github.com/users/TheCosmicPattern/projects/2)
+[**Try the experiments**](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Start here](START_HERE.md) · [Explore the scene atlas](ATLAS.md) · [Research monograph](https://github.com/TheCosmicPattern/relational-distinction) · [Research inquiries & method](RESEARCH.md) · [Research & verification board](https://github.com/users/TheCosmicPattern/projects/2)
 
 ## What changes in a calculation?
 
@@ -62,6 +62,6 @@ These projects have specific results and runnable evidence. None is a claim to h
 
 Start from a proof, a counterexample, or a runnable demonstration. Report a result with its scene, assumptions and reproducible evidence. If a claim breaks, keep the break visible and return the distinction it exposed to the next investigation.
 
-[Review the result ledger](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md) · [Research & verification board](https://github.com/users/TheCosmicPattern/projects/2) · [Report a finding](https://github.com/TheCosmicPattern/relational-distinction/issues)
+[Review the result ledger](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md) · [Research & verification board](https://github.com/users/TheCosmicPattern/projects/2) · [Open cross-scene inquiries and return findings](https://github.com/TheCosmicPattern/TheCosmicPattern/issues) · [Atlas inquiry ledger](ATLAS_AUDIT.md)
 
 The [riemann-masullo fork](https://github.com/TheCosmicPattern/riemann-masullo) follows an outside formalization; related contributions are retained in the gists for [PR 7982](https://gist.github.com/TheCosmicPattern/1da226058f1344d554e7fa22d38cf8fb), [issue 5571: differential](https://gist.github.com/TheCosmicPattern/9adfb0207fcab4721b87cea2242e8740), and [issue 5571: criterion](https://gist.github.com/TheCosmicPattern/e4b809fdbf592cb4ee8d86dd80730021).
