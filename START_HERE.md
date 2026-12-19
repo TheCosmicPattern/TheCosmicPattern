@@ -1,4 +1,8 @@
-# What can change while a measurement stays the same?
+# Start here — what can change while a measurement stays the same?
+
+Relational Distinction asks which relationships make an observation possible, what else could give that same observation, and what a change of participants, conditions, or measurement can establish. Each example below takes a different kind of scene seriously; there is no need to learn the technical vocabulary before trying it.
+
+[Workshop map](README.md) · [Scene atlas](ATLAS.md) · [Live experiments](https://thecosmicpattern.github.io/TheCosmicPattern/)
 
 [**Explore the atlas**](ATLAS.md) · Can one swap make a festival possible while every attendance count stays the same? [Try the six trios.](ATLAS.md#who-never-plays-together)
 

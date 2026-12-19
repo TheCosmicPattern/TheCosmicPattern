@@ -1,4 +1,33 @@
-# TheCosmicPattern · Atlas of relational distinction
+# Scene atlas — Relational Distinction
+
+[Workshop map](README.md) · [Worked guide](START_HERE.md) · [Interactive experiments](https://thecosmicpattern.github.io/TheCosmicPattern/)
+
+**Discern the rules of relation through relating, and allow the attained rules to participate in further relating.** Each scene is a particular question about participants, admissible configurations, relationships, observations and transformations. Quantity is an instrument for discerning the qualitative nature of those relationships.
+
+The scenes are not interchangeable. In one scene the participants change while a constraint persists. In another the participants remain fixed while their possible associations change. In a third the interrogation or coordinate map changes; in a fourth the attained relation itself participates in subsequent dynamics. A zero can be an attained value, an excluded possibility, an inapplicable operation or an uncollected reading. Do not conclude that one is the other.
+
+## Choose a question
+
+| What are we discerning? | Scene to enter | What changes in the mathematics? |
+|---|---|---|
+| **Joint possibility** | [Six musicians, six concerts](#who-never-plays-together) · [Three card reports](#which-addresses-can-change-together) | Local reports versus admissible joint configurations. |
+| **What a reading does not expose** | [Fixed addresses, different compatible choices](#can-an-unchanged-address-make-a-difference) · [All ten digits](#what-changes-when-every-digit-can-participate) · [Zero identifying a digit](#can-zero-identify-a-digit) | The same observations may have different source dependence, exclusions or attainable targets. |
+| **Transport and change of participants** | [Relations that survive changing participants](#what-can-persist-through-a-change-of-participants) | A relation may persist under one transformation and fail under another; the map must be retained. |
+| **Reconstruction without source uniqueness** | [Unknown source, certifiable target](#what-can-be-certified-when-the-source-remains-unknown) · [Arithmetic contributions](#where-did-the-missing-contribution-go) | A target can be forced even when its source is not determined. |
+| **Dynamics and scale** | [A zero with motion](#where-can-a-zero-hide-motion) · [Arbitrary source arity and interacting fluid packets](#when-the-missing-relation-becomes-the-next-calculation) | Retained relations become inputs to new equations and bounds. |
+| **Evidence and research frontiers** | [Proof and experiment routes](#where-can-i-check-a-claim) · [Open problems across scales](#where-does-the-argument-still-have-to-cross-scales) | What has been proved, verified, measured, or still needs proof. |
+
+## How multiple scenes participate in one investigation
+
+Write each scene's admissible configurations as $S_i$, a reading as $r_i:S_i\to Y_i$, and the actual inter-scene relation as $R\subseteq\prod_i S_i$. Observing $y_i$ in each scene does not make the separate alternatives independently compatible. The joint possibilities are exactly
+
+$$J(y)=R\cap\prod_i r_i^{-1}(y_i).$$
+
+A target $t$ defined on the admissible joint scene is determined by these readings precisely when $J(y)$ is nonempty and $t(J(y))$ is a singleton. Empty means contradiction, not a determined value. Multiple attainable targets mean ambiguity; multiple configurations with one target mean determination without source reconstruction. If a further scene receives the attained relation, it must receive its actual domain and map as well.
+
+This elementary joint-fiber criterion is a useful organizing relation, not a substitute for the specific geometry, arithmetic or dynamics of a scene. See the [exact unrestricted source-arity proof](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return) and the [nonlinear trajectory bound](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md) for distinct consequences in finite and evolving settings.
+
+## What do three reports determine?
 
 **What does 78 rule out?** Three reports from a deck of 72 cards admit the following assignments under a shared convention. Every address differs. The outer sum stays fixed. Cover the middle column. Can you reconstruct it from 78 alone?
 
@@ -10,8 +39,6 @@
 **With the shared convention**, 8 at A requires 66 at B. **With just the outer sum**, 8 at A permits 65 or 66 at B. Both go with 70 at C. Switching the two C entries instead preserves every column inventory but changes the sums to 77 and 79.
 
 Which differences can coexist? [Recover the exact choices](#which-addresses-can-change-together), then [keep every address fixed and reverse which hidden choices agree](#can-an-unchanged-address-make-a-difference). Try the same question with digits. [When can two zeros identify a 3?](#can-zero-identify-a-digit) [Why would recognizing 1 or 8 help?](#why-would-recognizing-1-or-8-help)
-
-[**Change who meets**](#who-never-plays-together) · [**Follow the zero**](#can-an-unchanged-address-make-a-difference) · [**Try all ten digits**](#what-changes-when-every-digit-can-participate) · [**Change the relationships**](#what-can-persist-through-a-change-of-participants) · [**Find what survives a fault**](#what-can-be-certified-when-the-source-remains-unknown) · [**Listen for a missing echo**](#where-can-a-zero-hide-motion) · [**Explore the work**](#where-can-i-check-a-claim) · [**Open problems**](#where-does-the-argument-still-have-to-cross-scales)
 
 ## Who never plays together?
 
