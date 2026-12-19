@@ -282,7 +282,113 @@ for s, expected_det in ((-half, 0), (0, F(1, 4)), (half, 0), (1, F(-3, 4))):
     table = [[1,0,half,half], [0,1,half,-half],
              [half,half,1,s], [half,-half,s,1]]
     check(determinant(table) == expected_det)
-print(f"{checks} cumulative checks passed, including quadratic, trace, rank, plaquette and sensor completions")
+
+def span_dimension(table):
+    """Exact principal minors. None means no Gram realization."""
+    rank = 0
+    for size in range(1, len(table)+1):
+        for ix in combinations(range(len(table)), size):
+            minor = determinant([[table[i][j] for j in ix] for i in ix])
+            if minor < 0:
+                return None
+            if minor:
+                rank = size
+    return rank
+
+
+def recording(errors):
+    ab, bc, cd, da, ac, bd = errors
+    a, b = F(3,5), F(4,5)
+    return [[1,a+ab,ac,b+da], [a+ab,1,b+bc,bd],
+            [ac,b+bc,1,a+cd], [b+da,bd,a+cd,1]]
+
+
+# All 64 corner choices, including the correlations reported as zero.
+for radius in (F(1,8), F(2,15)):
+    feasible = []
+    for errors in product((-radius, radius), repeat=6):
+        dimension = span_dimension(recording(errors))
+        if dimension is not None:
+            feasible.append((errors, dimension))
+    check(feasible == ([] if radius == F(1,8) else [((-radius,)*4+(radius,)*2, 3)]))
+for t, rank in ((-1,None), (F(-4,5),3), (F(-3,5),4), (F(-2,5),3), (F(-1,5),None)):
+    check(span_dimension(recording((t,)*6)) == rank)
+check(span_dimension(recording((F(-1,5),)*4+(0,0))) == 3)
+check(span_dimension(recording((F(-3,10), F(1,5))*2+(F(3,10),)*2)) == 2)
+
+# Overlapping triangles. For each zero pattern try both signs of AB.
+# At 3/40 every all-full table works, even as four corners with one
+# vanished entry have already crossed the singular boundary.
+for t in (F(1,16), F(7,100), F(3,40)):
+    failed = []
+    for bits in product((0,1), repeat=4):
+        ac, ad, bc, bd = (-6*t*i for i in bits)
+        for ab in (-7*t, 7*t):
+            matrix = [[1,ab,ac,ad], [ab,1,bc,-bd], [ac,bc,1,0], [ad,-bd,0,1]]
+            rank = span_dimension(matrix)
+            if rank is None:
+                failed.append((bits, ab))
+            else:
+                check(rank == 4)
+    expected = [((0,1,1,1),7*t), ((1,0,1,1),-7*t),
+                ((1,1,0,1),7*t), ((1,1,1,0),-7*t)]
+    check(failed == (expected if t == F(3,40) else []))
+
+# Equal magnitudes in each column. Allow one to vary while the
+# other is at its limit. Check the determinant directly on both sides.
+for t in (F(3,40), F(79,1000)):
+    x = 6*t
+    for part in range(13):
+        y = x*F(part,12)
+        for p, q, r in ((x,y,-7*t), (y,x,7*t)):
+            tied = [[1,r,-p,-q], [r,1,-p,q], [-p,-p,1,0], [-q,q,0,1]]
+            check(determinant(tied) == (1-72*t*t-7*t)*(1-2*y*y+7*t))
+            check(span_dimension(tied) == (4 if t == F(3,40) else None))
+for sign, expected in ((-1,3), (1,4)):
+    p, r = F(6,16), F(-7,16)
+    check(span_dimension([[1,r,-p,-p], [r,1,-p,sign*p],
+                          [-p,-p,1,0], [-p,sign*p,0,1]]) == expected)
+
+# Enumerate all partitions of AC, AD, BC, BD by first appearance.
+# Count the corners crossing by t=3/40 independently for each partition.
+sharing = [p for p in product(range(4), repeat=4)
+           if p[0] == 0 and all(p[i] <= 1+max(p[:i]) for i in range(1,4))]
+check(len(sharing) == 15)
+t = F(3,40)
+without_singletons = []
+for labels in sharing:
+    singles = [i for i, g in enumerate(labels) if labels.count(g) == 1]
+    if not singles:
+        without_singletons.append(labels)
+    rejected = []
+    for values in product((0, -6*t), repeat=max(labels)+1):
+        u, v, w, z = [values[g] for g in labels]
+        for r in (-7*t, 7*t):
+            table = [[1,r,u,v], [r,1,w,-z], [u,w,1,0], [v,-z,0,1]]
+            if span_dimension(table) is None:
+                rejected.append([i for i, entry in enumerate((u,v,w,z)) if not entry])
+    check(sorted(rejected) == [[i] for i in singles])
+check(without_singletons == [(0,0,0,0), (0,0,1,1), (0,1,0,1), (0,1,1,0)])
+
+# Same A, B and C throughout. Hold the norm of the D column fixed
+# while rotating its direction, including a small rational rotation.
+for k in (0, 1, 7, 12, 13):
+    x, y = -F(k,12)*F(4,5), F(k,12)*F(12,13)
+    for u in (F(0), F(1,100000)):
+        c, s = (1-u*u)/(1+u*u), 2*u/(1+u*u)
+        p, q = c*x-s*y, s*x+c*y
+        check(p*p+q*q == x*x+y*y)
+        r, a, b = F(-33,65), F(-3,5), F(-5,13)
+        matrix = [[1,r,a,p], [r,1,b,q], [a,b,1,0], [p,q,0,1]]
+        expected = None if k > 12 or (k and u) else (2 if k == 12 else 3)
+        check(span_dimension(matrix) == expected)
+
+# An uncertain second moment occurs at three positions in one table.
+for t, rank in ((F(1,4), None), (F(1,2), 3), (F(3,4), None)):
+    check(span_dimension([[1,0,t], [0,t,F(3,5)], [t,F(3,5),1]]) == rank)
+check(F(5,8)**4 > F(4,27))
+check(span_dimension([[1,0,F(1,4)], [0,F(3,4),F(5,8)], [F(1,4),F(5,8),1]]) == 3)
+print(f"{checks} cumulative checks passed, including sensor dimensions, shared moments and overlapping triangles")
 
 # Direct projection check for a rational residual sensor: C=I, one
 # existing nonzero row p, candidate a. Compare the two-row Gram inverse.

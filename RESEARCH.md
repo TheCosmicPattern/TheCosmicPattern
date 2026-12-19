@@ -187,7 +187,68 @@ Each error is perpendicular to both predictors. Only the product of the errors c
 
 **Where can the errors occur together?** If both variances are positive and the space perpendicular to A and C has only one dimension, the two errors must point along the same line. Only the ends of the interval remain. For instance, give each prediction half the variance and use uncorrelated predicted parts. With one spare direction the missing correlation must be $-1/2$ or $1/2$. A measured zero requires another direction. If either variance vanishes, the interval collapses to a single value in every dimension that admits the signals.
 
-**What does this buy us in the zeta calculation?** The same algebra applies to a proposed average $L$ of polynomial values that is nonnegative on squares. If $L((1-x)^2)=0$, then $L((1-x)x^2)=0$. Otherwise adding a small multiple of $x^2$ to $1-x$ with the right sign makes the average square negative. A missing third moment is now forced to equal the second. For the [full zeta moments](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#which-zeros-survive-a-change-of-scale), RH would require strictly positive averages of every nonzero polynomial square because the positive weights occupy infinitely many distinct points. A modified matrix with finitely many Euler factors can fail without settling RH.
+### How accurate would the four sensors have to be?
+
+Put zero in the blank and keep the positive signs. Could the reports come from one recording if each correlation is accurate to within $1/5$? **It depends on which errors can occur together.** Keep the four variances at one. A dimension here is an independent direction in the span of the signals.
+
+| How the six reports can differ from the truth | Smallest error bound allowing any recording | First span dimension |
+|---|---:|---:|
+| Each correlation can vary separately | $2/15$ | 3 |
+| Both zeros are exact, the four other errors can vary separately | $1/5$ | 3 |
+| One additive correction applies to all six | $2/5$ | 3 |
+
+Why does sharing an error cost so much? The reports assign variance $-8/5$ to $A-B+C-D$. Lowering the four edge correlations by $e$ and raising the two opposite zeros by $s$ adds $8e+4s$. No other changes within those bounds can add more. At $2e+s=2/5$ the corrected table works. To check, the four mutually perpendicular sign patterns have eigenvalues $0$, $12/5-2e+s$ and $1-s\pm1/5$. The zero means $A+C=B+D$ in mean square.
+
+With a common correction $t$, whatever helps the edges hurts the opposite entries. The variance becomes $-8/5-4t$. The entire allowed range is $-4/5\le t\le-2/5$. At one end $A+B+C+D$ vanishes, at the other $A-B+C-D$ vanishes. Between them four dimensions are needed. No common correction permits a plane. With separate errors a plane first works at $3/10$. [Why no smaller error works](https://github.com/TheCosmicPattern/relational-distinction/blob/main/shipping_pack/obstruction_persistence_and_gram_phase.tex#L162)
+
+### Which correlation has to vanish?
+
+Here is a different recording. **Every correlation is reported as zero.** Keep C and D exactly orthogonal. The table describes possible true correlations. The signs apply whenever the value is nonzero.
+
+| | C | D |
+|---|---:|---:|
+| A | $[-6t,0]$ | $[-6t,0]$ |
+| B | $[-6t,0]$ | $[0,6t]$ |
+
+Allow the correlation of A and B to lie anywhere from $-7t$ to $7t$, for $t\ge0$. With no error four dimensions are necessary. As we widen the intervals, which entry will first let the signals fit in three?
+
+**Exactly one of the four displayed entries must be zero. Any one will do.** The other three have to reach their limits. The choice fixes the sign required between A and B.
+
+Project A and B onto C and D. With all four entries at full magnitude their two products cancel, $36t^2-36t^2=0$. Each prediction leaves variance $1-72t^2$. To fit in three dimensions, the prediction errors must lie on one line, so the magnitude of their correlation contribution must equal that full variance.
+
+Now put zero at BD. One product survives. The remaining variances are $1-72t^2$ and $1-36t^2$. Choosing $AB=-7t$ lets the errors contribute $-7t-36t^2$. This reaches the one-line condition **earlier**, at the first positive solution of
+
+$$(1-72t^2)(1-36t^2)=(7t+36t^2)^2.$$
+
+The threshold lies between $0.070$ and $0.075$. Keeping every magnitude maximal delays it until after $0.075$. In this example zero removes a cancellation. Which entry vanishes is free, but the need for one is shared across the entire table. [Proof including every intermediate value](https://github.com/TheCosmicPattern/relational-distinction/blob/main/shipping_pack/obstruction_persistence_and_gram_phase.tex#L356) · [Independent checks](tools/check_relational_returns.py)
+
+Change just BD to $[-6t,0]$. The products can now reinforce each other at full magnitude. The first loss occurs at $1/16$ with all four magnitudes full.
+
+**Keep the original signs but share a magnitude within each column.** Write the rows as $(-x,-y)$ and $(-x,y)$, with $0\le x,y\le6t$. Each error has variance $1-x^2-y^2$. Its largest possible absolute cross term with the other error, using the AB report alone, is $7t+|x^2-y^2|$. To fit on one line we therefore need
+
+$$1\le7t+x^2+y^2+|x^2-y^2|=7t+2\max(x^2,y^2).$$
+
+At the first equality $7t+72t^2=1$, take $x=6t$ and $AB=-7t$. **Every** $y$ from zero to $6t$ works, since the two errors can be exact negatives. Interchange the columns and change the sign of AB for the other family. An entire column can disappear, vary continuously or reach its limit without changing the dimension. All individual error intervals are exactly as printed above.
+
+**These observations settle all 15 ways to share magnitudes in this table.** Places assigned the same magnitude must agree. Other places may happen to agree. At the first scale where three dimensions suffice, the possibilities are as follows.
+
+| Which magnitudes must agree? | Ways | What is possible at that scale? |
+|---|---:|---|
+| At least one place can vary on its own | 11 | Exactly one zero, at any such place. All others are full. |
+| Within columns | 1 | A full column and any magnitude in the other, including zero. |
+| Within rows, across diagonals, or everywhere | 3 | All magnitudes must be full. No zero is possible. |
+
+Why is this exhaustive? The earlier threshold requires a single zero. It survives precisely when that place can vary alone. There are four ways to leave one place independent of three tied places, six ways to tie just two places, and one way to leave all four independent. With no such place, only two blocks of size two or a single block of four remain. For rows or diagonals the products always cancel. Both residual variances are at least $1-72t^2$, so their geometric mean reaches $7t$ for the first time only with every magnitude full. Both signs of AB then work. The column case has the **same threshold** and a different set of possibilities.
+
+**Why can the column vary?** Change the measurement ranges, keeping C and D orthogonal. Fix $AB=-33/65$ and the C column at $(-3/5,-5/13)$. After projecting out C the residual table is $uu^\top$ with $u=(4/5,-12/13)^\top$. A D column $v$ leaves $uu^\top-vv^\top$. In any direction perpendicular to $u$, its cost is the negative of a square. So $v$ must lie along $u$. Conversely every $v=-s u$ with $0\le s\le1$ works with the displayed signs. For $s<1$ the span has dimension three, and at $s=1$ it has dimension two. Even an arbitrarily small tilt of a nonzero column away from that line excludes **every** dimension.
+
+Now let the measurements leave several such directions possible. Each admissible rank-one residual table supplies its own segment. A column compatible with **some** calibration belongs to their union. A fixed column required to work under **every** calibration belongs to their intersection. With two nonparallel directions and zero allowed throughout, the latter consists of zero alone. If the column can change with the calibration, retain the assignment to each segment. Pooling the columns loses which changes can coexist. [Contribute a measurement case](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/4).
+
+### What does this buy us in the zeta calculation?
+
+For an average $L$ nonnegative on polynomial squares, $L((1-x)^2)=0$ forces $L((1-x)x^2)=0$. Otherwise adding a small multiple of $x^2$ to $1-x$ with the right sign makes the average square negative. A missing third moment must equal the second. With $0\le L((1-x)^2)\le\eta$, the same argument bounds the squared difference of the moments by $\eta L(x^4)$. A single uncertain second moment must take the same value wherever it occurs. [See how splitting it admits an impossible table](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#which-zeros-survive-a-change-of-scale).
+
+For the full zeta moments, RH would require strictly positive averages of every nonzero polynomial square because the positive weights occupy infinitely many distinct points. A modified matrix with finitely many Euler factors can fail without settling RH.
 
 Try the [eight vignettes](https://github.com/TheCosmicPattern/relational-distinction/blob/main/FOR_REVIEWERS.md#how-the-eight-vignettes-connect). When every local proportion agrees, which amplitudes still distinguish heat times? When every first step from one rises, which cycles actually exclude one? [Source coverage](ATLAS_AUDIT.md#continued-source-pass--attained-relations)
 
