@@ -244,7 +244,70 @@ Why is this exhaustive? The earlier threshold requires a single zero. It survive
 
 Now let the measurements leave several such directions possible. Each admissible rank-one residual table supplies its own segment. A column compatible with **some** calibration belongs to their union. A fixed column required to work under **every** calibration belongs to their intersection. With two nonparallel directions and zero allowed throughout, the latter consists of zero alone. If the column can change with the calibration, retain the assignment to each segment. Pooling the columns loses which changes can coexist. [Contribute a measurement case](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/4).
 
+### Which relations leave just zero?
+
+Draw any four different straight lines through the same point. Make the gaps as unequal as you like. Treat the common point as zero displacement. For each line, exclude the open sector between its neighbours that contains it, on both sides of the crossing. Keep the boundaries.
+
+**Which displacements remain?**
+
+* At the crossing every boundary condition is met.
+* Anywhere else on a line exactly one exclusion applies, its own. The neighbouring exclusions have their boundaries there.
+* In a gap exactly the exclusions at its two sides apply.
+
+Together the exclusions leave zero alone. Leave out one and its entire line becomes possible. Leaving out two adjacent exclusions also opens the whole gap between them. Two separated omissions admit no gap. Reinstating an omitted condition and merely changing how the diagram is drawn have different consequences.
+
+This works for arbitrarily many distinct lines, starting at three. Stretch or shear the entire drawing. Every stated incidence survives. A radius, equal angular spacing and a measurement error play no part. The choice to keep the boundaries matters. Excluding them too would lose the line promised by a single omission. [Exact determinant test and converse](https://github.com/TheCosmicPattern/relational-distinction/blob/main/shipping_pack/obstruction_persistence_and_gram_phase.tex#L279)
+
+### Where do the prime offsets appear?
+
+Take the divisors of 30. Assign the sign of each term in $(1-2^{-s})(1-3^{-s})(1-5^{-s})$. Each divisor $d$ has a place at $\log d$, and a line $x+y\log d=0$ in the preceding drawing. All eight lines meet at zero. The signs below belong to the Euler expansion. The exclusions above concern where its lines meet and border one another.
+
+| Positive terms | Negative terms |
+|---|---|
+| 1, 6, 10, 15 | 2, 3, 5, 30 |
+
+Place zero at any one of the eight positions by subtracting its logarithm from every position. **How much of the arithmetic can tell where zero sits?** Write $M_j$ for the sum of the $j$th powers of the shifted positions on the positive side minus that sum on the negative side. At degree zero count all occurrences, including the one at zero.
+
+The counts, sums and sums of squares agree across the two sides. The cubes differ by $-6\log2\log3\log5$ wherever zero sits. Only at degree four does the choice become visible in these signed totals. If zero sits at $d$, then
+
+$$\frac{M_4}{4M_3}=\frac12\log(30/d^2).$$
+
+In particular the placements at 5 and 6 give opposite answers. Their degree-three totals agree. Neither the prime offsets nor the choice of placement can be read from the lower zeros alone.
+
+**Why three, and why can that change?** In a square of a sum of individual prime offsets, every term misses at least one prime. Its contributions with and without that prime cancel. A cube admits all three together in six orders. With $k$ distinct primes the first surviving power is $k$ for the unaltered logarithmic offsets.
+
+Now shift just the positions of 6 and 30 by $\log(4/3)$. Their new positions are $\log8$ and $\log40$. The order of the eight places stays the same. So do the incidences in the drawing. The new offset belongs to the simultaneous presence of 2 and 3. Its product with the offset at 5 already occurs in the square. The signed sum of squares is now $-2\log(4/3)\log5$. This variation changes the arithmetic beyond the original Euler product.
+
+[Derive the first surviving terms, unequal phase rates and signed cancellations](https://github.com/TheCosmicPattern/relational-distinction/blob/main/shipping_pack/theta_cell_flux_and_euler_mellin.tex#L71) · [Check the occurrences](tools/check_relational_returns.py) · [Trace other roles of zero](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/4)
+
+### What changes when the same positions wind differently?
+
+Keep **all thirty places**, including zero. At place $a=0,\ldots,29$ put $t_a=\log\gcd(a,30)$. Zero has the largest value, $\log30$. For winding number $h$, weigh each place by its phase $\omega^{ha}$, where $\omega=e^{2\pi i/30}$. Compare the sums of $e^{zt_a}$ with those weights. The coefficient of $z^j$ is the weighted power sum of degree $j$ divided by $j!$.
+
+| Winding $h$ | Primes dividing 30 that also divide $h$ | First nonzero degree |
+|---|---|---:|
+| 1 | none | 3 |
+| 2 | 2 | 2 |
+| 6 | 2, 3 | 1 |
+| 30 | 2, 3, 5 | 0 |
+
+Why? Each position modulo 30 corresponds to one simultaneous choice of residues modulo 2, 3 and 5. On each prime cycle the phases sum to zero unless $p$ divides $h$, when they sum to $p$. Residue zero on that cycle has the extra weight $p^z-1$. The [product over these conditions](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RH_UNIFIED_MANUSCRIPT.md#L1060) has one vanishing factor per prime missing from the middle column. At winding one the sum is the earlier divisor expression with its sign reversed. Omit place zero and even the constant cancellation fails. Leave the place present but replace its value by zero and the linear term is $-z\log30$. At $z=-1$ the weights are the masses in [the shared arc experiment](#which-rows-moved-together).
+
+**Can the displacement itself locate the change?** Keep the places and allow arbitrary changes $\delta_a$ in their values. The change in the linear coefficient is
+
+$$D_h=\sum_{a=0}^{29}\delta_a\omega^{ha}.$$
+
+If just one value changes, by a nonzero amount, then $D_2/D_1=\omega^a$. The location and signed amount are both recoverable. At winding one alone, moving the change fifteen places and reversing its sign leaves the answer unchanged. If several places can change, even the ratio can mislead. Add the same amount at 0, 10 and 20. At windings one and two those three additions sum to zero. At winding three they add in full.
+
+For any number $N$ of places, with $\omega=e^{2\pi i/N}$, the complete family except winding zero records exactly the relative changes
+
+$$\frac1N\sum_{h=1}^{N-1} D_h\omega^{-hb}=\delta_b-\frac1N\sum_a\delta_a.$$
+
+Indeed the sum of all $N$ phases at $a-b$ is $N$ for a coincidence and zero otherwise. Thus a common shift alone escapes all these comparisons. Any difference $\delta_b-\delta_c$ is available without choosing a fixed place as reference. The uniform spacing belongs to this particular observation. The displacements can vary freely. The earlier sector argument needs no circle.
+
 ### Can every calibration but one agree?
+
+Return to the four signals. Here the sectors come from the exact rank calculation at a specified length. The example uses equally spaced axes. The earlier argument explains which parts of the result survive a change of geometry.
 
 Replace the exact zero in the perpendicular direction by a small positive variance. In the two perpendicular directions let the residual variances be $a>b>0$ with zero cross term. A column of length $r$ at angle $\theta$ to the stronger direction fits exactly when
 

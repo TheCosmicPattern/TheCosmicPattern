@@ -383,6 +383,59 @@ for k in (0, 1, 7, 12, 13):
         expected = None if k > 12 or (k and u) else (2 if k == 12 else 3)
         check(span_dimension(matrix) == expected)
 
+# Exact log offsets as coefficients of log 2, log 3 and log 5.
+# Expand the signed powers in the polynomial ring before evaluating
+# anything. Repeated words accumulate at their actual monomial.
+def log_power(rows, degree):
+    terms = {}
+    for sign, coefficients in rows:
+        for word in product(range(3), repeat=degree):
+            powers = tuple(word.count(i) for i in range(3))
+            value = sign
+            for j in word:
+                value *= coefficients[j]
+            terms[powers] = terms.get(powers, 0) + value
+    return {p: v for p, v in terms.items() if v}
+
+
+divisors = (1,2,3,5,6,10,15,30)
+marks = [tuple(int(d % p == 0) for p in (2,3,5)) for d in divisors]
+for start in marks:
+    rows = [((-1)**sum(m), tuple(x-y for x,y in zip(m,start))) for m in marks]
+    check(all(log_power(rows, j) == {} for j in range(3)))
+    check(log_power(rows, 3) == {(1,1,1): -6})
+    check(log_power(rows, 4) == {tuple(1+int(i==j) for j in range(3)): 24*start[i]-12
+                                 for i in range(3)})
+    check(sum(not any(c) for _, c in rows) == 1)
+    check(log_power([(s,c) for s,c in rows if any(c)], 0) != {})
+changed = [(s, (a+2,b-1,c) if d % 6 == 0 else (a,b,c))
+           for d,(s,(a,b,c)) in zip(divisors, [((-1)**sum(m),m) for m in marks])]
+check(log_power(changed, 1) == {})
+check(log_power(changed, 2) == {(1,0,1): -4, (0,1,1): 2})
+
+# On the real chart at log h the sign of log d - log h is the sign
+# of d-h. Include the missing chart direction (constant form 1).
+for places in (divisors, tuple(2**a*3**b*5**c for _,(a,b,c) in changed)):
+    check(all(x < y for x,y in zip(places,places[1:])))
+    n = len(places)
+    for i, place in enumerate(places):
+        for gap in (False, True):
+            if not gap:
+                values = [x-place for x in places]
+            elif i+1 == n:
+                values = [1]*n
+            else:
+                values = [2*x-place-places[i+1] for x in places]
+            failed = set()
+            for j, d in enumerate(places):
+                a, b = j-1, (j+1)%n
+                if values[a]*values[b]*(places[a]-d)*(places[b]-d) > 0:
+                    failed.add(j)
+            expected = {i, (i+1)%n} if gap else {i}
+            for mask in range(1 << n):
+                omitted = {j for j in range(n) if mask & (1 << j)}
+                check((failed <= omitted) == (expected <= omitted))
+
 # At squared length 8/25, use exact outer products in units of 1/50.
 # The four orientations are witnesses for all proper selections.
 # The covering-arc proof in RESEARCH also excludes intermediate angles.
@@ -633,11 +686,55 @@ def monic_divide(a,b):
     return out
 
 phis={}
-for L in range(1,17):
+for L in range(1,31):
     p=[-1]+[0]*(L-1)+[1]
     for d in range(1,L):
         if L%d==0:p=monic_divide(p,phis[d])
     phis[L]=p
+
+# Evaluate the actual places in the ring of thirtieth roots, using
+# the same polynomial division as the seam calculation. No trig tolerance.
+def phases(terms):
+    coeff = [0]*30
+    for power, multiplicity in terms:
+        coeff[power % 30] += multiplicity
+    phi = phis[30]
+    for i in range(30-len(phi), -1, -1):
+        q = coeff[i+len(phi)-1]
+        for j, value in enumerate(phi):
+            coeff[i+j] -= q*value
+    return tuple(coeff[:len(phi)-1])
+
+
+vacant = phases([])
+for h in range(1,31):
+    terms = []
+    for d,mark in zip(divisors,marks):
+        coeff = phases((a*h,1) for a in range(30) if gcd(a,30) == d)
+        expected = prod(p-1 if h % p == 0 else -1 for p in (2,3,5) if d % p)
+        check(coeff == (expected,) + vacant[1:])
+        terms.append((coeff[0],mark))
+    order = sum(h % p != 0 for p in (2,3,5))
+    check(next(j for j in range(4) if log_power(terms,j)) == order)
+    if h == 1:
+        without_zero = terms[:-1]  # only a=0 has gcd 30
+        flat = without_zero + [(1,(0,0,0))]
+        check(log_power(without_zero,0) == {(0,0,0):-1})
+        check(log_power(flat,0) == {})
+        check(log_power(flat,1) == {(1,0,0):-1,(0,1,0):-1,(0,0,1):-1})
+
+for a in range(30):
+    check(phases([(a,1)]) == phases([(a+15,-1)]))
+    check(phases([(2*a,1)]) != phases([(2*(a+15),-1)]))
+    for b in range(30):
+        # D2 = omega^b D1. Also recover the mean-free part of every
+        # individual displacement, hence every superposition by linearity.
+        check((phases([(2*a,1),(a+b,-1)]) == vacant) == (a == b))
+        check(phases((h*(a-b),1) for h in range(1,30)) ==
+              (30*int(a == b)-1,) + vacant[1:])
+check([phases((h*a,1) for a in (0,10,20)) for h in (1,2,3)] ==
+      [vacant,vacant,(3,)+vacant[1:]])
+
 seam_cases=0
 for b in range(2,13):
     for L in range(1,17):
