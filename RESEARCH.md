@@ -342,6 +342,10 @@ For an average $L$ nonnegative on polynomial squares, $L((1-x)^2)=0$ forces $L((
 
 For the full zeta moments, RH would require strictly positive averages of every nonzero polynomial square because the positive weights occupy infinitely many distinct points. A modified matrix with finitely many Euler factors can fail without settling RH.
 
+**Which direction actually occurs?** Measure the squared distance from $(0,x,y)$ to the line $(t,2t,0)$. The nearest point has $t=2x/5$. With $x^2+y^2=1$ the squared distance is at least $1/5$, attained at $(x,y)=(1,0)$. At $(0,1)$ it is one. Keeping the actual direction of the discrepancy improves the lower bound to $1/(1+4x^2)$ by projecting onto $(-2x,x,y)$, perpendicular to the line. Try $x^2=y^2=1/2$. This bound gives $1/3$ while the distance squared is $3/5$.
+
+In the [shifted order-seven calculation](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#which-direction-pays-the-cost-of-the-comparison) the required threshold is one after division by the deficit. The worst-direction bound falls short. Using the actual direction gives 1.048172 and the full squared distance gives 1.279615, rounded. The [interval calculation](https://github.com/TheCosmicPattern/relational-distinction/blob/main/scripts/verify_arb_certified.py#L211) checks all four cases. The positive sign of the full matrix at these sizes was already known. The new distinction is which evidence suffices to establish it. A uniform argument across sizes remains open.
+
 ### Which rows moved together?
 
 Put a point at each $a/n$ for $0\le a<n$, with mass $1/\gcd(a,n)$. At zero the mass is $1/n$. Give the same arc to rows 4 and 6. For each row subtract the expected mass (length times row mass) from the mass in the arc. Square the sum of these discrepancies and average over all starts and lengths.

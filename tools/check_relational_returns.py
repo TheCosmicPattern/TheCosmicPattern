@@ -1137,3 +1137,15 @@ def common5(pairs):
 check(common5(product(flags5,repeat=2))=={(1,1):1,(1,0):24,(0,1):24,(0,0):576})
 check(common5(zip(flags5,flags5))=={(1,1):1,(1,0):4,(0,1):4,(0,0):16})
 print("Winding comparison verified on 3600 frequency pairs and all 625 norm-five pairs")
+
+# At fixed residual length vary the direction. Compute the distance from
+# the nearest point and the lower bound from a perpendicular vector.
+for x2 in (F(0),F(1,2),F(1)):
+    y2=1-x2
+    nearest=F(4,25)*x2 + F(1,25)*x2 + y2
+    projected=(x2+y2)**2/(4*x2+x2+y2)
+    check(F(1,5)<=projected<=nearest)
+    check((projected==nearest)==(x2 in (0,1)))
+    if x2==F(1,2):
+        check((projected,nearest)==(F(1,3),F(3,5)))
+print("Fixed length, two axes and the mixed direction checked")
