@@ -417,3 +417,88 @@ for n in range(1,6):
             graph_cases+=1
 
 print(f"{checks} cumulative checks passed; {trees} grouping trees, {widths} width multisets, {retained_widths} retained-count cases, {graph_cases} incidence cases, {divisibility_observations} width divisibility observations")
+
+# A triangular cut: full observation fibres for every radix through 1000.
+from collections import Counter
+from math import prod, lcm
+
+def root_count(D,p,e):
+    D%=p**e
+    if D==0:return p**(e//2)
+    v=0
+    while D%p==0:D//=p;v+=1
+    return 0 if v%2 or pow(D,(p-1)//2,p)!=1 else 2*p**(v//2)
+
+cut_cases=0
+for b in range(2,1001):
+    u=b
+    while u%2==0:u//=2
+    fs=tuple(prime_powers(u)) if u>1 else ()
+    counts=Counter(a*(a+1)//2%b for a in range(b))
+    for y in range(b):
+        check(counts[y]==prod(root_count(8*y+1,p,e) for p,e in fs))
+        cut_cases+=1
+    check(len(counts)==b//u*prod(1+sum((p-1)*p**(e-2*v-1)//2
+                                   for v in range((e+1)//2)) for p,e in fs))
+    check(max(counts.values())==prod(p**(e//2)*(1+e%2) for p,e in fs))
+
+# Mixed carry closure: actual cyclic differences, including nonunit multipliers.
+carry_cases=0
+for M in range(2,9):
+    for L in range(1,4):
+        V=list(product(range(M),repeat=L))
+        for bs in product(range(1,5),repeat=L):
+            g=gcd(prod(bs)-1,M)
+            counts=Counter(tuple((b*c[j]-c[(j+1)%L])%M for j,b in enumerate(bs)) for c in V)
+            for d in V:
+                R=0
+                for b,x in zip(bs,d):R=b*R+x
+                check(counts[d]==(g if R%g==0 else 0))
+                carry_cases+=1
+
+# Anchored affine components: compare the predicted target with actual roots.
+anchor_cases=0
+for M in range(2,9):
+    ds=[g for g in range(1,M+1) if M%g==0]
+    for gs in product(ds,repeat=2):
+        H=list(product(*(range(g) for g in gs)))
+        def reading(row,h):
+            return sum(M//g*s*x for g,s,x in zip(gs,row,h))%M
+        for S in H:
+            counts=Counter(reading(S,h) for h in H)
+            d=gcd(M,*(M//g*s for g,s in zip(gs,S)))
+            check(set(counts)==set(range(0,M,d)) and set(counts.values())=={prod(gs)*d//M})
+            K=[h for h in H if reading(S,h)==0]
+            for T in H:
+                check(all(reading(T,h)==0 for h in K)==
+                      any(all((t-k*s)%g==0 for g,s,t in zip(gs,S,T)) for k in range(M)))
+                anchor_cases+=1
+
+# Cyclotomic factors from exact polynomial division; compare separate seam
+# classes to the true common carry closure.
+def monic_divide(a,b):
+    a=list(a);out=[0]*(len(a)-len(b)+1)
+    for i in reversed(range(len(out))):
+        q=a[i+len(b)-1];out[i]=q
+        for j,v in enumerate(b):a[i+j]-=q*v
+    check(not any(a))
+    return out
+
+phis={}
+for L in range(1,17):
+    p=[-1]+[0]*(L-1)+[1]
+    for d in range(1,L):
+        if L%d==0:p=monic_divide(p,phis[d])
+    phis[L]=p
+seam_cases=0
+for b in range(2,13):
+    for L in range(1,17):
+        fs=[sum(x*b**i for i,x in enumerate(phis[d])) for d in phis if L%d==0]
+        Q=b**L-1;M=lcm(*fs)
+        check(prod(fs)==Q)
+        if Q<=100000:
+            for x in range(Q):
+                check(all(x%f==0 for f in fs)==(x%M==0))
+                seam_cases+=1
+check(lcm(9,11,111,91)==333333 and 333333%999999!=0)
+print(f"{checks} cumulative checks; {cut_cases} triangular readings, {carry_cases} carry fibres, {anchor_cases} affine target comparisons, {seam_cases} seam residue classes")

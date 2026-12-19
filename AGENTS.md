@@ -1,6 +1,6 @@
 # Working in TheCosmicPattern
 
-Read [RESEARCH.md](RESEARCH.md) before corpus-wide research, audit, writing or cross-scene changes. Use [ATLAS.md](ATLAS.md) to enter the scenes; use [ATLAS_AUDIT.md](ATLAS_AUDIT.md) and its source revision for coverage. The protocol is itself open to refinement.
+Read [RESEARCH.md](RESEARCH.md) before corpus-wide research, audit, writing or cross-scene changes. Use [ATLAS.md](ATLAS.md) to enter the scenes; use [ATLAS_AUDIT.md](ATLAS_AUDIT.md) and its source revision for coverage. Treat the corpus as your research responsibility; the protocol and organizing questions are themselves hypotheses, not marching orders. Find their blind spots.
 
 - Read actual source; do not accept an assertion, terminology, or apparent analogy just because it is in the corpus. Preserve evidence and scope. Test the failing twin as well as the claimed result.
 - Discern what the whole presentation does: language (including combinations of acts), notation, position, spacing, grouping, order and omissions. Test which distinctions survive changes in these participants. Separate the act from the result and its evidence.

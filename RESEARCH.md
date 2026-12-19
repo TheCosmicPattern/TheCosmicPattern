@@ -12,7 +12,7 @@ There is a general test for what a description can express about a relationship.
 
 ## Where to find the evidence
 
-Use the **atlas** to follow a question across subjects. Each **repository** holds its definitions, proofs, programs, evidence and limits. An **issue** records a question with a direct link to the relevant argument and room for competing approaches. The **project** tracks related inquiries and where a result could matter next. The **ledger** records which passages were read at which revisions, what they establish and what remains to check.
+Use the **atlas** to follow a question across subjects. Each **repository** holds its definitions, proofs, programs, evidence and limits. An **issue** records a question with a direct link to the relevant argument and room for competing approaches. A **Project** organizes a genuinely cross-scene investigation into a fundamental relation, not another catalogue of repositories; the current grouping and even its question remain open to interrogation. The **ledger** records which passages were read at which revisions, what they establish and what remains to check.
 
 <a id="read-for-verbs-not-just-nouns-or-caveats"></a>
 
@@ -24,7 +24,7 @@ Discern the work a passage performs, often in combination: define and delimit; p
 
 Keep act, mathematical object, evidence and scope distinct. A definition may fail; a correct theorem may be unexplored; a counterexample can supply a new construction. Distinguish a cited proof, independent derivation, finite replay and formal verification. A link, explanation or test count is not in itself a proof, nor is a proof automatically evidence about another scene.
 
-When recording a connection, ask: **What can I now calculate, construct, rule out, verify or ask at the destination that I could not before?** If nothing is identified yet, call it a proposed route, not an established bridge. Keep its possible falsifier. Give the direction. A result transporting from A to B does not automatically return from B to A.
+Lead the inquiry rather than service its infrastructure. The organization of the work is itself a hypothesis: look for mathematics that existing labels, views and proof routes hide. When recording a connection, ask: **What can I now calculate, construct, rule out, verify or ask at the destination that I could not before?** If nothing is identified yet, call it a proposed route, not an established bridge. Keep its possible falsifier. Give the direction. A result transporting from A to B does not automatically return from B to A.
 
 ## Trace each chunk, not keyword hits
 
