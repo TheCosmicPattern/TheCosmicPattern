@@ -349,6 +349,43 @@ for b in range(2,5):
                 retained_widths+=1
             check(excess==0 if n<N else excess>=1)
 
+# GCD records under separate rotations: compare both directions of the
+# predicted partition of relative starts against actual observations.
+from math import gcd
+
+def prime_powers(m):
+    for p in range(3,m+1,2):
+        e=0
+        while m%p==0:
+            m//=p
+            e+=1
+        if e:
+            yield p,e
+        if m==1:
+            break
+
+def local_class(t,p,e):
+    v=0
+    while v<e and t%p**(v+1)==0:
+        v+=1
+    return None if 2*v>=e else (v,t%p**(e-v))
+
+divisibility_observations=0
+for m in range(3,244,2):
+    factors=tuple(prime_powers(m))
+    predictions={}
+    records={}
+    for t in range(m):
+        pred=tuple(local_class(t,p,e) for p,e in factors)
+        record=tuple(gcd(k*(k-t),m) for k in range(1,m))
+        check(predictions.setdefault(pred,record)==record)
+        check(records.setdefault(record,pred)==pred)
+        divisibility_observations+=m-1
+    count=1
+    for p,e in factors:
+        count*=1+sum((p-1)*p**(e-2*v-1) for v in range((e+1)//2))
+    check(len(records)==count)
+
 @lru_cache(None)
 def graph_rank(n, es):
     # Exact row elimination on oriented incidence, independent of connectivity.
@@ -379,4 +416,4 @@ for n in range(1,6):
             check((graph_rank(n,unread)==len(unread))==(len(unread)==n-cu))
             graph_cases+=1
 
-print(f"{checks} cumulative checks passed; {trees} grouping trees, {widths} width multisets, {retained_widths} retained-count cases, {graph_cases} incidence cases")
+print(f"{checks} cumulative checks passed; {trees} grouping trees, {widths} width multisets, {retained_widths} retained-count cases, {graph_cases} incidence cases, {divisibility_observations} width divisibility observations")
