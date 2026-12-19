@@ -15,8 +15,8 @@ UPDATE = "ea80fee5a72098073da1935dc4b484f0482692d7"
 UPDATED_BLOB = "d8aed625dfd3c2e4c05019f0c56d96b67b31fe59"
 WORD = "77de925eb1ced51b01f72aedb5d28cbe6dcff76d"
 WORD_BLOB = "4b536e5cddd4350abe61d89d3b3143b919996d94"
-RETURN = "83166d2e86e73fe12b866510c1823ea1a5f22b84"
-RETURN_BLOB = "65a5d8468c3fe55a955d201df22c2cd405fc2063"
+RETURN = "18c6de8434372db7d1dad809d2526d892fef1762"
+RETURN_BLOB = "8b297847556d86e5824b694b4aca8576efdeb5f3"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 def require(ok, message):
     if not ok:
@@ -72,9 +72,10 @@ if __name__ == "__main__":
     require(digest == RETURN_BLOB, "STALE: current Atlas differs from the audited version; reassess changed passages.")
     old, new = latest.splitlines(keepends=True), updated.splitlines(keepends=True)
     require(len(old)==924 and len(new)==926, "unexpected return line count")
-    require(old[:23]==new[:23] and old[23:740]==new[25:742] and old[741:]==new[743:],
+    require(old[:14]==new[:14] and old[15:23]==new[15:23] and
+            old[23:31]==new[25:33] and old[32:740]==new[34:742] and old[741:]==new[743:],
             "change outside assessed return passages")
-    for interval in ("L24-L25", "L743-L743"):
+    for interval in ("L15-L15", "L24-L25", "L34-L34", "L743-L743"):
         require("blob/"+RETURN+"/ATLAS.md#"+interval in (ROOT/"ATLAS_AUDIT.md").read_text(),
                 "missing return source anchor: "+interval)
-    print("Return passages 24–25 and 743 verified; 923 other lines unchanged")
+    print("Return passages 15, 24–25, 34 and 743 verified; 921 original lines unchanged")
