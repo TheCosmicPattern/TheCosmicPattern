@@ -17,6 +17,8 @@ WORD = "77de925eb1ced51b01f72aedb5d28cbe6dcff76d"
 WORD_BLOB = "4b536e5cddd4350abe61d89d3b3143b919996d94"
 RETURN = "18c6de8434372db7d1dad809d2526d892fef1762"
 RETURN_BLOB = "8b297847556d86e5824b694b4aca8576efdeb5f3"
+SCOPE = "89b7f75f7166c9f2e7a1a246a4f869ac6e9aa89e"
+SCOPE_BLOB = "126e4796ffeaf5a2c1c06dd227490f6c13f34a3b"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 def require(ok, message):
     if not ok:
@@ -69,13 +71,16 @@ if __name__ == "__main__":
     require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
     digest = hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
-    require(digest == RETURN_BLOB, "STALE: current Atlas differs from the audited version; reassess changed passages.")
+    require(digest == SCOPE_BLOB, "STALE: current Atlas differs from the audited version; reassess changed passages.")
     old, new = latest.splitlines(keepends=True), updated.splitlines(keepends=True)
     require(len(old)==924 and len(new)==926, "unexpected return line count")
     require(old[:14]==new[:14] and old[15:23]==new[15:23] and
-            old[23:31]==new[25:33] and old[32:740]==new[34:742] and old[741:]==new[743:],
+            old[23:31]==new[25:33] and old[32:92]==new[34:94] and
+            old[93:740]==new[95:742] and old[741:]==new[743:],
             "change outside assessed return passages")
     for interval in ("L15-L15", "L24-L25", "L34-L34", "L743-L743"):
         require("blob/"+RETURN+"/ATLAS.md#"+interval in (ROOT/"ATLAS_AUDIT.md").read_text(),
                 "missing return source anchor: "+interval)
-    print("Return passages 15, 24–25, 34 and 743 verified; 921 original lines unchanged")
+    require("blob/"+SCOPE+"/ATLAS.md#L95-L95" in (ROOT/"ATLAS_AUDIT.md").read_text(),
+            "missing reassessed scope passage")
+    print("Return passages 15, 24–25, 34, 95 and 743 verified; 920 original lines unchanged")
