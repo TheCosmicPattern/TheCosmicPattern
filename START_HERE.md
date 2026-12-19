@@ -113,6 +113,12 @@ Compare the [source checks in mathlint](https://github.com/TheCosmicPattern/math
 
 Five switches can jointly control one light: the output fits in one bit, but the relation still depends on every switch. In a fluid calculation, each of arbitrarily many separated packets can evolve through its entire nonlinear equation. Their collective interaction becomes the next calculation: an explicit bound on critical amplification for every larger computational cutoff. [Follow the two proofs and the exact nonlinear example](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
 
+### Can a measurement stay the same while its clock changes?
+
+A fluid mode at twice the frequency diffuses four times as fast. Swapping frequency-normalized Fourier coefficients can therefore retain the same entire critical Fourier norm while changing the clock. In fact every smooth datum has a reversible regular carrier obtained this way. This does not say that its original evolution is regular. The original flow, without moving its data, also has a uniform weighted chiral trajectory bound when the changing coordinate is kept in the conservation law.
+
+The same possibility appears with whole-number trajectories and changing radices: an endpoint can agree while intermediate states differ. [Follow the three exact scenes in the atlas](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
+
 ## Where to Go Next
 
 [Follow the shared question through the workshop](ATLAS.md#where-can-i-check-a-claim) · [See what remains open](ATLAS.md#where-does-the-argument-still-have-to-cross-scales)
