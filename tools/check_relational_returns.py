@@ -290,3 +290,75 @@ for h,k in product(range(1,5),repeat=2):
         check(sum(a*a for a in A)/h+sum(c*c for c in C)/k==
               (h+k)*(sum(a*a for a in D1)+F(h*k,4)*sum(a*a for a in D2)))
 print(f"{checks} cumulative checks passed, including exact sensor gain and skew energy")
+
+# Actual presentation choices: ordered parenthesizations, space-separated
+# repunits, and directional flows in an undirected support.
+from functools import lru_cache
+
+@lru_cache(None)
+def subtraction_signs(n):
+    if n==1:
+        return [(1,)]
+    return [a+tuple(-x for x in b) for k in range(1,n)
+            for a in subtraction_signs(k) for b in subtraction_signs(n-k)]
+
+trees=0
+for n in range(1,12):
+    signs=subtraction_signs(n)
+    expected=1 if n==1 else 2**(n-2)
+    check(len(set(signs))==expected)
+    check(len({sum(v*3**i for i,v in enumerate(row)) for row in signs})==expected)
+    for row in signs:
+        check(row[0]==1 and (n==1 or row[1]==-1))
+    trees+=len(signs)
+
+def partitions(n, low=1):
+    if n==0:
+        yield ()
+    for k in range(low,n+1):
+        for tail in partitions(n-k,k):
+            yield (k,)+tail
+
+widths=0
+for b in range(2,13):
+    for n in range(1,2*b+5):
+        totals={}
+        for p in partitions(n):
+            val=sum((b**k-1)//(b-1) for k in p)
+            totals.setdefault(val,[]).append(p)
+            widths+=1
+        ties={v:ps for v,ps in totals.items() if len(ps)>1}
+        expected={} if n<2*b+4 else {(b+1)*(b+2):[(1,)*(2*b+1)+(3,),(2,)*(b+2)]}
+        check(ties==expected)
+
+@lru_cache(None)
+def graph_rank(n, es):
+    # Exact row elimination on oriented incidence, independent of connectivity.
+    A=[[int(v==b)-int(v==a) for a,b in es] for v in range(n)]
+    r=0
+    for j in range(len(es)):
+        k=next((k for k in range(r,n) if A[k][j]),None)
+        if k is None: continue
+        A[k],A[r]=A[r],A[k]
+        for k in range(r+1,n):
+            if A[k][j]:
+                a,z=A[r][j],A[k][j]
+                A[k]=[a*x-z*y for x,y in zip(A[k],A[r])]
+        r+=1
+    return r
+
+graph_cases=0
+for n in range(1,6):
+    edges=list(combinations(range(n),2))
+    for flags in product((0,1),repeat=len(edges)):
+        es=tuple(e for e,f in zip(edges,flags) if f)
+        c=len(components(range(n),lambda a,b: tuple(sorted((a,b))) in es))
+        check(graph_rank(n,es)==n-c)
+        graph_cases+=1
+        for flags2 in product((0,1),repeat=len(es)):
+            unread=tuple(e for e,f in zip(es,flags2) if f)
+            cu=len(components(range(n),lambda a,b: tuple(sorted((a,b))) in unread))
+            check((graph_rank(n,unread)==len(unread))==(len(unread)==n-cu))
+            graph_cases+=1
+
+print(f"{checks} cumulative checks passed; {trees} grouping trees, {widths} width multisets, {graph_cases} incidence cases")
