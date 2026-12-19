@@ -991,7 +991,13 @@
         const display = (cp === 0x200B || cp === 0x200C || cp === 0x200D || cp === 0xFEFF) ? '[ZW]' : (cp < 32 ? '[CTL]' : ch);
         const box = document.createElement('div');
         box.className = 'char-box' + (isSuspect ? ' suspect' : '');
-        box.innerHTML = `<span class="ch">${display}</span><span class="cp">${hex}</span>`;
+        const shown = document.createElement('span'), code = document.createElement('span');
+        shown.className = 'ch';
+        shown.textContent = display;
+        code.className = 'cp';
+        code.textContent = hex;
+        box.appendChild(shown);
+        box.appendChild(code);
         el.appendChild(box);
       }
       return suspects;
