@@ -317,9 +317,47 @@ For two copies of $x/7$ the required third numerator is $y\equiv-2x\pmod7$. Sinc
 * For triples with three different types, forgetting the copies now recovers the original two triples. Together with the complements these recover the undirected cycle.
 * For a triple with two copies of one type, the single type precedes the repeated one in decimal. Reversing this assertion would require $x=4x$ modulo seven, impossible for a proper seventh.
 
-Every individual copy retains its place in each selection. Permuting copies of the same type leaves these relations unchanged. Missing an entire type can make the first comparison inconclusive. If both $5/7$ and $6/7$ are unavailable, $1/7$ and $2/7$ have identical empty partner sets.
+Every individual copy retains its place in each selection. Permuting copies of the same type leaves these relations unchanged. Missing an entire type can make the first comparison inconclusive. If both $5/7$ and $6/7$ are unavailable, $1/7$ and $2/7$ have identical empty partner sets. [Try five cards where even the complete list of exclusions leaves the direction open.](#can-every-exclusion-agree-while-the-direction-reverses)
 
 The same repeated selection fixes $y=5x$ modulo seven in **every** radix. At radix five this is the successor, at ten the predecessor, and at two neither. In general take $k$ copies of $x/m$ and one further fraction $y/m$ in a whole sum, with $0<x,y<m$. Write $q=m/\gcd(x,m)$. Then $y\equiv-kx\pmod m$. A single radix-$b$ step from $y$ reaches $x$ exactly when $q\mid bk+1$. A step from $x$ reaches $y$ exactly when $q\mid b+k$. Both tests include the starting position through $q$. For $1\le k<q$ the sum is also minimal. Any proper nonempty selection or its complement consists of $j$ copies of $x/m$ alone with $1\le j\le k$. A whole sum would require $q\mid j$.
+
+### Can every exclusion agree while the direction reverses?
+
+Give five cards $P,Q,R,S,T$ a proper seventh each. Cards may carry the same fraction. For **every** selection record whether its sum is whole. Write $RT$ for selecting cards $R$ and $T$ together. Apart from the empty selection, the complete list of successes is
+
+$$RT,\quad ST,\quad PQR,\quad PQS,\quad PQRST.$$
+
+Can you tell whether the decimal remainder at $P$ continues through $T$ to $Q$? All 32 decisions are available. Every card participates.
+
+| Numerators at $P,Q,R,S,T$ | Decimal continuation through $T$ | With a copy $P'$, is $PP'R$ whole? | Is $PP'T$ whole? |
+|---|---|---|---|
+| 1, 1, 5, 5, 2 | Neither way | Yes | No |
+| 1, 2, 4, 4, 3 | $P,T,Q$ | No | No |
+| 1, 4, 2, 2, 5 | $Q,T,P$ | No | Yes |
+
+The first four named sums are one in every row. The full sum is two. In particular, even these whole values leave both directions and a third possibility open.
+
+**Why exactly these rows?** Use the letters also for the numerators modulo seven. The successes require $R=S=-T$ and $P+Q=T$. Multiplying all numerators by the same nonzero residue preserves every whole-sum decision and commutes with every radix step. Thus writing $P=1$ is a choice of units for this proof. Each row represents six assignments, with no preferred starting card in the observations.
+
+Of the six possible $Q$ values, 6 would make $T=0$, 5 would make $PT$ whole and 3 would make $QT$ whole. The three remaining possibilities are precisely the table. Check the converse on the ten selections of size two. Exactly $RT,ST$ succeed. Since the full sum is whole, complementary selections agree, which settles all other sizes.
+
+**What do two exclusions do together?** Supply one more card $P'$ bearing the same fraction as $P$. Now $PP'R$ is whole exactly when $P=Q$, and $PP'T$ exactly when $2P=-T$. Either negative observation alone leaves two rows. Both negatives together certify the middle row. Withhold either observation and the second possibility returns. Allow $P'$ to vary independently and both failures can occur in every row, since at most two of its six possible values are forbidden.
+
+This is the same arithmetic as the [signed difference of the two blocks](https://github.com/TheCosmicPattern/prismatic-lens/blob/a203d2eb72ec3e2c8cfa3b97ead131187dd9d630/proof/PROOF.md#which-way-does-the-difference-point). When the blocks are complementary the displacement from $P$ is $-2P$ modulo the denominator. In the last row that displacement occupies $T$ itself. Its decimal successor is $P$.
+
+**What does the base contribute?** In any denominator $m$, suppose $T=P+Q$ modulo $m$. A base-$b$ step multiplies each remainder by $b$ modulo $m$. The order $P,T,Q$ occurs exactly when
+
+$$Q=(b-1)P,\qquad (b^2-b+1)P=0\pmod m.$$
+
+Indeed $T=bP$ and $Q=bT$ are precisely these conditions by substitution. Exchange $P,Q$ for the reverse order. The second condition involves the sixth cyclotomic polynomial at the base and the **reduced** denominator $m/\gcd(m,P)$. The first condition says which occurrences actually meet. Knowing only the polynomial cannot select the direction.
+
+For the sevenths the only base residues satisfying the polynomial are 3 and 5. Base ten has residue 3. At residue 5 the directions in the last two rows exchange. At every other residue neither path occurs. With independently changing bases $b,c$ the corresponding conditions become $Q=(b-1)P$ and $(bc-b+1)P=0$. For instance the steps 3 then 3 realize the middle row. Replacing them with 2 then 8 preserves their product modulo seven, yet the intermediate remainder is now 2 instead of 3. The shared placement of $T$ is decisive.
+
+The calculation can also be made without assigning any card the value one. With $P+Q=T$, the two extra exclusions rule out $Q=P$ and $Q=-3P$. Together with the original exclusions this leaves $Q=2P$ modulo seven. Hence $T=3P$ and $3T=Q$. A choice of radix is still required to interpret that same simultaneous relation as successive decimal remainders.
+
+**Which omissions matter beyond five cards?** For distinct values $x,y$ consider exchanging their two cards while keeping all other occurrences. For any selection containing exactly one of them, let $s$ be the sum of the other selected numerators. Its verdict changes exactly when $s=-x$ or $s=-y$ modulo $m$. Selections containing both or neither are unchanged. Thus the swap survives *all* whole-sum observations exactly when neither residue occurs among the subset sums of the remaining cards, including the empty sum. If these residues occur with multiplicities $u,v$, exactly $2(u+v)$ verdicts change. For partial observations keep only the affected selections actually examined.
+
+For example with $1,2,3,4$ modulo seven the remaining $3,4$ never sum to 5 or 6, so 1 and 2 can exchange. Repeat 3 and $3+3$ exposes the exchange. Repeat 4 instead and it remains hidden. With at least two copies of every nonzero value the [general reconstruction](https://github.com/TheCosmicPattern/prismatic-lens/blob/a203d2eb72ec3e2c8cfa3b97ead131187dd9d630/proof/PROOF.md#can-the-direction-be-recovered-after-erasing-the-numbers) recovers even the addition table from the selections of size two and three alone.
 
 ### Why must 8 and 19 occur together?
 

@@ -858,6 +858,46 @@ for m in range(2,25):
                 check((b*x%m == y) == ((b+k)%q == 0))
 
 
+def whole_selections(values, modulus):
+    return {s for size in range(len(values)+1)
+            for s in combinations(range(len(values)),size)
+            if sum(values[i] for i in s)%modulus == 0}
+
+
+# All 32 decisions on five different cards. Never supply a first value to the search.
+observed = {(),(2,4),(3,4),(0,1,2),(0,1,3),(0,1,2,3,4)}
+explaining = {v for v in product(range(1,7),repeat=5) if whole_selections(v,7)==observed}
+representatives = ((1,1,5,5,2),(1,2,4,4,3),(1,4,2,2,5))
+check(len(explaining)==18 and explaining == {
+    tuple(k*x%7 for x in row) for row in representatives for k in range(1,7)})
+rejections = Counter()
+for P,Q,R,S,T in explaining:
+    rejections[(2*P+R)%7 != 0,(2*P+T)%7 != 0] += 1
+    check(((2*P+R)%7 != 0 and (2*P+T)%7 != 0) ==
+          (10*P%7 == T and 10*T%7 == Q))
+    check(any((P+u+R)%7 and (P+u+T)%7 for u in range(1,7)))
+    for b,c in product(range(7),repeat=2):
+        for x,y in ((P,Q),(Q,P)):
+            check((b*x%7==T and c*T%7==y) ==
+                  ((b-1)*x%7==y and (b*c-b+1)*x%7==0))
+check(rejections == {(True,True):6,(False,True):6,(True,False):6})
+check({b for b in range(7) if (b*b-b+1)%7==0} == {3,5})
+check(3*3%7 == 2*8%7 and 2%7 != 3)
+
+# Keep occurrence multiplicity. Independent recurrence for subset-sum counts.
+for modulus in range(2,9):
+    for others in product(range(modulus),repeat=3):
+        counts = Counter({0:1})
+        for value in others:
+            counts += Counter({(s+value)%modulus:k for s,k in counts.items()})
+        for x,y in combinations(range(modulus),2):
+            one = whole_selections((x,y)+others,modulus)
+            other = whole_selections((y,x)+others,modulus)
+            check(len(one ^ other)==2*(counts[-x%modulus]+counts[-y%modulus]))
+for others, survives in (((3,4),True),((3,3,4),False),((3,4,4),True)):
+    check((whole_selections((1,2)+others,7)==whole_selections((2,1)+others,7)) == survives)
+
+
 def average_through(row, d):
     step = len(row)//d
     return tuple(F(sum(row[j%step::step]), d) for j in range(len(row)))
