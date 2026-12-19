@@ -9,8 +9,8 @@ import re
 import subprocess
 import sys
 
-REV = "2fa3103fc1ccb3cb8989488fba007c14ce8a5c23"
-BLOB = "16105042d1077d0afbc62c0cf31f95e504d3c604"
+REV = "d08a9e4a57a326a007c636485cb33e4705def604"
+BLOB = "97831784ebfdfacbfea196955bd382a34c424ab8"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 def require(ok, message):
     if not ok:
@@ -27,7 +27,8 @@ def check(source, ledger):
         require(m is not None, "bad source anchor: " + line[:100])
         a,b,c,d = map(int,m.groups())
         require((a,b)==(c,d) and a==next_line and b>=a, "gap, overlap, or mismatched range")
-        require(re.search(r"\[#\d+\]\(https://github\.com/TheCosmicPattern/TheCosmicPattern/issues/\d+\)",line), "missing inquiry link")
+        matches = re.findall(r"\[#(\d+)\]\(https://github\.com/TheCosmicPattern/TheCosmicPattern/issues/(\d+)\)",line)
+        require(matches and all(a == b for a,b in matches), "missing or mismatched inquiry link")
         next_line = b+1
         count += 1
     require(next_line-1 == len(source.splitlines()), "not all source lines covered")
