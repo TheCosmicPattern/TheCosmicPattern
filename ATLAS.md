@@ -591,6 +591,8 @@ For an attainable report, keep $x$ and just one bit of the comparison. **Is $y$ 
 
 Every other deficit digit agrees in each row. Thus any selection of raw digits must include both positions. With the first rise $x$ instead, **even the whole deficit** leaves three ambiguities. They occur at $(d,x)=(9,2),(481,6),(511,6)$. Knowing the background also leaves a further question. At deficit 149, both 2525 and 5222 on background 0 have rises 3 and 2.
 
+**Keep the word instead.** At deficit 449 the same deviations 8528 and the same lower observations admit original blocks 5295 and 6306. Every digit differs. Given the deficit and word, one bit about an actual digit at any known place suffices to recover the upper rises throughout this experiment. [Why does using the same rule at units and any higher place require three marks?](RESEARCH.md#can-the-same-bit-work-at-every-place)
+
 **Return to four decimal places and the original overlap at cut 2.** Across every admitted addition, 22 forbidden combinations of two names leave nine candidate triples and no larger possibility. Eight triples have their own conflicts. **Only 2, 5, 8 can remain unnamed together.** The extra distinction belongs to the joint omission. Counting the visible digits, or even comparing every two omissions, misses it.
 
 **What changes at five places?** The very same infinite inputs can fit both widths. Try …9999 94009 and …0000 02110. Their original deviations are 05110 and 02110. The fifth deviation is zero in both. With addition 1,234,567,896,899, cuts 1 to 3 read 8, 4, 0 and 7, 3, 9. One shared shift hides the difference. All other cuts agree. Leaving even 2 and 5 unnamed now fails.

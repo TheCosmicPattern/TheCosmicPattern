@@ -129,6 +129,36 @@ So count each deficit supported on at least $k$ patterns separately. For the res
 
 [Check by direct decimal addition](tools/check_interface_join.py). These minima concern the common marking rule and independent starts above. Permitting extra checks or requiring a common start changes the problem.
 
+### Can the same bit work at every place?
+
+Keep the [975 decimal occurrences](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#can-the-reports-belong-to-one-operation). Now require a common deficit **and** a common original deviation word. Can different upper reports still coexist? At deficit 449 the word 8528 admits both.
+
+| Background | Original block | Block less 449 | Result relative to background | Upper rises |
+|---:|---:|---:|---:|---:|
+| 7 | 5295 | 4846 | 7179 | 6,5 |
+| 8 | 6306 | 5857 | 7079 | 5,4 |
+
+Every original digit differs. Within the resulting relative block the difference is confined to hundreds. Its extra unit in the first row offsets the extra unit in the first upper rise, leaving the two lower rises unchanged. A common actual start would exclude this variation.
+
+Even without requiring the same word, **the original tens deviation is forced at each attained deficit**. Lower rises 1 and 8 fix the resulting tens deviation at 7. Write $d_1$ for the tens digit of the deficit, $i$ for the incoming borrow, and $c,C$ for the original and resulting backgrounds. Reversing the subtraction at tens requires
+
+$$w_1\equiv7+d_1+i+(C-c)\pmod{10}.$$
+
+The continuing carry changes 9 to 0, so $C-c$ is 0 or 1 modulo ten. Among three consecutive residues at most one belongs to $\{2,5,8\}$. In particular **no deficit with tens digit 2 occurs**. The candidates would be 9, 0 and 1.
+
+Of 959 attained combinations of deficit and word, 16 admit two upper reports. The others admit one. Suppose the deficit, word and sampled position are known. Which marks on a single **actual original digit** distinguish the reports? Each entry below names two digits that compete at that place in some tie.
+
+| Place | All conflicts | Digits marked 1 in a sufficient binary rule |
+|---|---|---|
+| Units | 04, 13, 23, 37, 56, 57 | 3, 4, 5 |
+| Tens | 09, 13, 17, 57 | 3, 6, 7, 8, 9 |
+| Hundreds | 08, 17, 23, 56 | 3, 6, 7, 8, 9 |
+| Thousands | 08, 09, 17, 23, 56 | 3, 6, 7, 8, 9 |
+
+Try using one rule at units and any higher place. Units require 1 and 3 to differ, and 3 and 7 to differ. Every higher place also requires 1 and 7 to differ. **Together they require three marks.** The classes $\{0,1,2,5\},\{3,4,6,8,9\},\{7\}$ separate every conflict, proving sufficiency. The exact extra requirement lies in sharing the rule across those placements. Learning the place after recording the mark cannot undo a merger there.
+
+The [finite check](tools/check_interface_join.py) groups the original additions by deficit and word, compares the actual digits in every tie and checks all 1,024 possible common binary rules. These conflicts concern recovery under the specified lower observations. Certifying an arbitrary proposed start would require checking the start itself.
+
 ## Project use
 
 Project fields describe **work**, not proof status of propositions. [Open Inquiries](https://github.com/users/TheCosmicPattern/projects/2/views/2) is a live saved view of open issues labelled help wanted; the original Scenes & Evidence view was retained. All 18 open research issues (nine broad, six native, three pre-existing precise frontiers) were verified on the saved inquiry view on 2026-12-19. The same canonical Issue can appear in multiple views:

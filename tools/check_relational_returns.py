@@ -6,6 +6,9 @@ from fractions import Fraction as F
 from itertools import product, combinations
 from math import gcd
 
+# The same finite words can be checked on Python 3.9.
+weight = getattr(int, "bit_count", lambda x: bin(x).count("1"))
+
 checks=0
 def check(ok):
     global checks
@@ -60,11 +63,11 @@ for n in range(1,6):
     for C in codes:
         for visible in (2**n-1, (2**n-1)^1):
             for budget in (0,1,2):
-                reports={x:{r&visible for r in words if ((r^x)&visible).bit_count()<=budget} for x in C}
+                reports={x:{r&visible for r in words if weight((r^x)&visible)<=budget} for x in C}
                 for L in words:
-                    val=lambda x:(x&L).bit_count()%2
+                    val=lambda x:weight(x&L)%2
                     cc=components(C,lambda a,b:val(a)==val(b) and bool(reports[a]&reports[b]))
-                    W=span(h for h in C if val(h)==0 and (h&visible).bit_count()<=2*budget)
+                    W=span(h for h in C if val(h)==0 and weight(h&visible)<=2*budget)
                     check(cc=={frozenset(x^h for h in W) for x in C})
 
 # Hamming codes: parity-check columns are 1,...,2**r-1.
@@ -76,10 +79,10 @@ for r in (2,3,4):
             if x>>j&1:s^=j+1
         return s
     C={x for x in range(1<<n) if syn(x)==0}
-    check(span(x for x in C if x.bit_count()==3)==C)
+    check(span(x for x in C if weight(x)==3)==C)
 C={0,3,12,15}
-check(span(x for x in C if x.bit_count()<=2)==C)
-check(span(x for x in C if (x&5).bit_count()%2==0 and x.bit_count()<=2)=={0})
+check(span(x for x in C if weight(x)<=2)==C)
+check(span(x for x in C if weight(x&5)%2==0 and weight(x)<=2)=={0})
 
 # Exact chi-square conditional variance using tables of joint probabilities.
 def chi(P):
@@ -191,17 +194,17 @@ check([e for e in combinations(V,2) if mincut(list(E)+[e])>=3]==[(0,3)])
 
 # Extended [8,4,4] side label theorem: exhaustive conflict graph and all
 # linear side maps with one or two output bits (possibly redundant).
-C={x|(x.bit_count()%2)<<7 for x in range(128) if not __import__('functools').reduce(int.__xor__,(i+1 for i in range(7) if x>>i&1),0)}
-check(len(C)==16 and sorted(x.bit_count() for x in C)==[0]+[4]*14+[8])
-check(all(((a^b).bit_count()>4)==((a^b)==255) for a,b in combinations(C,2)))
+C={x|(weight(x)%2)<<7 for x in range(128) if not __import__('functools').reduce(int.__xor__,(i+1 for i in range(7) if x>>i&1),0)}
+check(len(C)==16 and sorted(weight(x) for x in C)==[0]+[4]*14+[8])
+check(all((weight(a^b)>4)==((a^b)==255) for a,b in combinations(C,2)))
 for a,b in product(range(16),repeat=2):
     # systematic labels via a freely chosen linear isomorphic coordinate map
     basis=[]
     for v in sorted(C):
         if v not in span(basis):basis.append(v)
     vec={__import__('functools').reduce(int.__xor__,(g for j,g in enumerate(basis) if i>>j&1),0):i for i in range(16)}
-    val=lambda x:((vec[x]&a).bit_count()%2,(vec[x]&b).bit_count()%2)
-    cc=components(C,lambda x,y:val(x)==val(y) and (x^y).bit_count()<=4)
+    val=lambda x:(weight(vec[x]&a)%2,weight(vec[x]&b)%2)
+    cc=components(C,lambda x,y:val(x)==val(y) and weight(x^y)<=4)
     check(cc=={frozenset(y for y in C if val(y)==val(x)) for x in C})
 print(f"{checks} cumulative checks passed, including diamond and extended Hamming")
 

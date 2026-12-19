@@ -35,10 +35,60 @@ def counts(rows, code):
         raise AssertionError((rows,code,exact,relaxed,mixed))
     return exact,relaxed
 
+def check_common_words(starts):
+    # Hold the actual operation and the relative word, allowing the
+    # background to vary. Reconstruct the upper report, not just its count.
+    conflicts = [set() for _ in range(4)]
+    ties = Counter()
+    for (d, word), cases in starts.items():
+        tens = d // 10 % 10
+        if (word[1] - 7 - tens) % 10 > 2:
+            raise AssertionError((d, word, "tens outside borrow range"))
+        if len(cases) == 1:
+            continue
+        if len(cases) != 2:
+            raise AssertionError((d, word, cases))
+        (c, low, r), (e, other, s) = cases
+        ties[c, e, r, s] += 1
+        for j in range(4):
+            x, y = sorted((low // 10**j % 10, other // 10**j % 10))
+            conflicts[j].add((x, y))
+    if len(starts) != 959 or ties != {
+        (7, 8, (6, 5), (5, 4)): 10,
+        (3, 5, (0, 9), (9, 7)): 4,
+        (5, 9, (8, 7), (4, 2)): 2,
+    }:
+        raise AssertionError(ties)
+    if starts.get((449, (8, 2, 5, 8))) != [(7, 5295, (6, 5)), (8, 6306, (5, 4))]:
+        raise AssertionError("missing 8528 comparison")
+    expected = [
+        {(0,4),(1,3),(2,3),(3,7),(5,6),(5,7)},
+        {(0,9),(1,3),(1,7),(5,7)},
+        {(0,8),(1,7),(2,3),(5,6)},
+        {(0,8),(0,9),(1,7),(2,3),(5,6)},
+    ]
+    if conflicts != expected:
+        raise AssertionError(conflicts)
+    for j, edges in enumerate(conflicts):
+        ones = {3,4,5} if j == 0 else {3,6,7,8,9}
+        if any((x in ones) == (y in ones) for x,y in edges):
+            raise AssertionError((edges, ones))
+    for higher in conflicts[1:]:
+        if not {(1,3), (1,7), (3,7)} <= conflicts[0] | higher:
+            raise AssertionError("missing obstruction across places")
+    pooled = set.union(*conflicts)
+    if any(all(code[x] != code[y] for x,y in pooled) for code in product(range(2), repeat=10)):
+        raise AssertionError("unexpected common bit")
+    code = (0,0,0,1,1,0,1,2,1,1)
+    if any(code[x] == code[y] for x,y in pooled):
+        raise AssertionError("common three-symbol code failed")
+
+
 def check_deficits():
     # Twelve copies of the constant digit above four low places. The
     # tenth upper position is already in the resulting constant tail.
     rows = defaultdict(list)
+    starts = defaultdict(list)
     for c in range(10):
         for word in product((2,5,8), repeat=4):
             low = sum((v+c)%10 * 10**j for j,v in enumerate(word))
@@ -49,8 +99,11 @@ def check_deficits():
                 if (-sum(w[1:]))%10 != 1 or (-sum(w[2:]))%10 != 8:
                     continue
                 if sum((i+1)*v for i,v in enumerate(w))%10 == 6:
-                    rows[-sum(w[4:])%10,-sum(w[5:])%10].append((d,word[1]))
+                    report = (-sum(w[4:])%10, -sum(w[5:])%10)
+                    rows[report].append((d,word[1]))
+                    starts[d,word].append((c,low,report))
 
+    check_common_words(starts)
     def check_cover(reports, expected, minimum):
         sets = [{d for d,t in rows[r]} for r in reports]
         shared = set.intersection(*sets)
@@ -145,6 +198,7 @@ def main():
     print(f"{checked} multiplicity comparisons, 27 radix-width cases, 3 adversarial twins")
     print("Shared deficits verified across 901368 triples, 6 exact, 100002 false tens matches")
     print("Minimum marks verified for distinct patterns, 256 at two and 142 at three")
+    print("959 deficit and word combinations, 16 ties, all 1024 common bits excluded")
 
 
 def counts_fast(a,b,code):
