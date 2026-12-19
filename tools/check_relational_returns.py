@@ -520,3 +520,77 @@ for m in range(2,9):
         matrix_cases+=1
         target_cases+=m*m
 print(f"{checks} cumulative checks; {matrix_cases} simultaneous-equation matrices, {target_cases} linear targets")
+
+# Grammatical scope: separate admissible comparisons from one comparison.
+# Arbitrary finite sets first; no field or linear-difference assumption.
+pair_cases=0
+cube=list(product(range(2),repeat=3))
+for mask in range(256):
+    S=[x for i,x in enumerate(cube) if mask>>i&1]
+    for imask in range(8):
+        I=[i for i in range(3) if imask>>i&1]
+        direct=sum(x!=y and all(x[i]!=y[i] for i in I) for x in S for y in S)
+        total=0
+        for j in range(len(I)+1):
+            for J in combinations(I,j):
+                counts=Counter(tuple(x[i] for i in J) for x in S)
+                total+=(-1)**j*sum(v*(v-1) for v in counts.values())
+        check(total==direct)
+        pair_cases+=1
+# Distinct prime-field linear readings. Cardinality of each intersection is
+# calculated by elimination, independently of the enumerated differences.
+def scope_rank(rows,p,d):
+    rows=[list(row) for row in rows]
+    r=0
+    for j in range(d):
+        pivot=next((i for i in range(r,len(rows)) if rows[i][j]%p),None)
+        if pivot is None: continue
+        rows[r],rows[pivot]=rows[pivot],rows[r]
+        inv=pow(rows[r][j]%p,-1,p)
+        rows[r]=[(v*inv)%p for v in rows[r]]
+        for i in range(r+1,len(rows)):
+            f=rows[i][j]
+            rows[i]=[(a-f*b)%p for a,b in zip(rows[i],rows[r])]
+        r+=1
+    return r
+scope_cases=0
+for p,d in [(2,2),(3,2),(5,2),(7,2),(2,3),(3,3)]:
+    X=list(product(range(p),repeat=d))
+    L=[x for x in X if next((a for a in x if a),0)==1]
+    sizes=range(1,len(L)+1) if d==2 or p==2 else range(1,5)
+    for k in sizes:
+        for I in combinations(L,k):
+            direct=sum(all(sum(a*b for a,b in zip(x,l))%p for l in I) for x in X)
+            count=sum((-1)**j*p**(d-scope_rank(J,p,d)) for j in range(k+1) for J in combinations(I,j))
+            check(count==direct)
+            if k<=p: check(count>0)
+            if d==2: check((count==0)==(k==p+1))
+            scope_cases+=1
+# Actual five records from PRES-16: (both, only one, only two, neither).
+agreements=[(1,1),(1,0),(1,0),(0,0),(0,0)]
+check(sum(not(a and b) for a,b in agreements)==4)
+check(sum(not a and not b for a,b in agreements)==2)
+# The two linear scopes in the parity triple, with each possible anchor.
+even=[x for x in cube if sum(x)%2==0]
+for x in even:
+    check(all(any(all(x[i]!=y[i] for i in J) for y in even)
+              for J in combinations(range(3),2)))
+    check(not any(all(a!=b for a,b in zip(x,y)) for y in even))
+# The extended Hamming code as all affine binary functions on three bits.
+# Coefficient mask 8 is the constant-one function.
+C=[tuple(((weight((u&7)&x)+((u>>3)&1))%2) for x in range(8)) for u in range(16)]
+label_cases=good=0
+for rows in product(range(1,16),repeat=3):
+    labels=[tuple(weight(r&u)%2 for r in rows) for u in range(16)]
+    if len(set(labels))!=8: continue
+    # All distinct pairs in a side fibre, not just the first pair.
+    diffs=[sum(a!=b for a,b in zip(C[u],C[v]))
+           for u in range(16) for v in range(u+1,16) if labels[u]==labels[v]]
+    check(len(diffs)==8)
+    can_correct=min(diffs)>4
+    check(can_correct==(labels[8]==labels[0]))
+    check(sum(k==8 for k in diffs)==(8 if can_correct else 0))
+    good+=can_correct
+    label_cases+=1
+check((good,label_cases)==(168,2520))
+print(f"{checks} cumulative checks; {pair_cases} finite pair-count scenes, {scope_cases} field reading families, {label_cases} rank-three side labels ({good} successful)")
