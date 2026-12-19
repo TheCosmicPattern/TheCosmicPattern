@@ -311,13 +311,25 @@ Indeed the sum of all $N$ phases at $a-b$ is $N$ for a coincidence and zero othe
 
 Why? On the unit circle, real changes that cancel at those windings also cancel at the negative windings. Thus the columns of powers $0,\ldots,N-1$ are mutually orthogonal under those weights. Each weighted sum of squared magnitudes equals the total change. Inverting the square array forces equal weights and orthogonality of the rows. The geometric sum between any two different rows vanishes precisely when their positions differ by a whole number of $N$ths of a turn. [Proof, including signed weights and a complex counterexample](https://github.com/TheCosmicPattern/relational-distinction/blob/7347239e7c25e524f8a58414af9627a2eb379e35/shipping_pack/theta_cell_flux_and_euler_mellin.tex#L291-L320)
 
+**How much depends on the last winding?** Among consecutive windings starting at one, the bound is sharp for every $N\ge3$. Even with positive weights at every place, the first $N-2$ zeros allow unequal gaps. The next sum can be any prescribed real number $a$ strictly between $-1$ and $1$.
+
+Here is a construction. In an orthonormal basis $e_0,\ldots,e_{N-1}$ choose $b=\sqrt{1-a^2}$ and the orthogonal matrix
+
+$$Ue_j=e_{j+1}\ (0\le j<N-2),\qquad Ue_{N-2}=a e_0+b e_{N-1},\qquad Ue_{N-1}=b e_0-a e_{N-1}.$$
+
+The coefficient of $e_0$ in $U^h e_0$ vanishes for $1\le h\le N-2$ and equals $a$ at $N-1$. Why is this a statement about places on a circle? Over the complex numbers an orthogonal matrix has an orthonormal eigenbasis. Its eigenvalues are points on the unit circle. The coefficient in question is the sum of their $h$th powers weighted by the squared lengths of the projections of $e_0$ onto the eigenspaces. Since $b>0$, the first $N$ vectors starting with $e_0$ span the entire space. Each eigenspace can supply at most one direction to that span. Thus there are exactly $N$ distinct places and every weight is positive.
+
+At $a=0$ this is a regular polygon. At any other allowed $a$ it cannot be regular. On a rotated regular polygon the $(N-1)$st sum is a common phase times the conjugate of the first sum, hence zero. The same earlier zeros permit all these alternatives.
+
+In fact the possible next sums fill the **open unit disk** for positive weights of total one. Rotating all positions through angle $\theta$ multiplies the next sum by $e^{i(N-1)\theta}$ and preserves all the zeros. A sum on the boundary would require every $(N-1)$st power to coincide. There are at most $N-1$ such positions, one too few.
+
 **What changes off the circle?** Use the same eight divisors of 30 as ordinary positions $d$ on a line. This time choose real weights, with total one, and observe the powers of $d-q$ about a reference $q$. Which weights make all seven sums of powers 1 through 7 zero?
 
 $$w_d(q)=\prod_{e\ne d}\frac{q-e}{d-e}.$$
 
 Indeed this is the polynomial equal to one at $d$ and zero at the other seven places, evaluated at $q$. Together the eight polynomials reproduce the value at $q$ of **every** polynomial of degree at most seven. At $q=6$ the sole nonzero weight sits at 6. At $q=8$ all eight weights are necessary. Both choices have the same seven zeros. The eighth sum is $-\prod_d(q-d)$, respectively **0 and 388,080**. Subtract the monic product $\prod_d(t-d)$ from $(t-q)^8$ to see why.
 
-This also locates the earlier prime calculation. At the logarithmic positions its prescribed signs permit cancellation through degree two. Here the weights can vary and their total is one. The seven zeros fix exactly how each place participates relative to the reference, even when the reference has no place of its own.
+At the logarithmic positions the prescribed Euler signs permitted cancellation through degree two. Here the seven zeros fix exactly how each place participates relative to the reference, even when the reference has no place of its own. Allow only nonnegative weights and 8 is already excluded at degree two. Every squared distance from 8 is positive. At 6 the original solution still works.
 
 ### Can every calibration but one agree?
 

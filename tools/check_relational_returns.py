@@ -743,6 +743,23 @@ for size in (3,4):
         check(all(phases((a*h,1) for a in points) == vacant
                   for h in range(1,size)) == (len(gaps) == 1))
 
+# The last winding can vary continuously while the earlier ones vanish.
+# Work with rational orthogonal columns. Test the full cyclic span by
+# the actual vectors, then check the first return and its sign.
+for size in range(3,18):
+    for a,b in ((F(-3,5),F(4,5)),(F(0),F(1)),(F(5,13),F(12,13))):
+        basis = [tuple(int(i == j) for i in range(size)) for j in range(size)]
+        columns = basis[1:-1]+[(a,)+(0,)*(size-2)+(b,), (b,)+(0,)*(size-2)+(-a,)]
+        for i,j in product(range(size), repeat=2):
+            check(sum(x*y for x,y in zip(columns[i],columns[j])) == int(i == j))
+        v = basis[0]
+        for h in range(1,size):
+            v = tuple(sum(x*y for x,y in zip(row,v)) for row in zip(*columns))
+            if h < size-1:
+                check(v == basis[h])
+            else:
+                check(v[0] == a and v[-1] == b and b > 0)
+
 # Return to the actual divisor positions. Check all eight monomials,
 # the first one outside that span, and where the nonzero weights sit.
 for q in range(31):
