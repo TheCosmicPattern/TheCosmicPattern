@@ -5,6 +5,7 @@ Proofs are in Axioms Face IV/XIV; no finite replay constitutes universal proof.
 from fractions import Fraction as F
 from itertools import product, combinations
 from math import gcd
+from pathlib import Path
 
 # The same finite words can be checked on Python 3.9.
 weight = getattr(int, "bit_count", lambda x: bin(x).count("1"))
@@ -613,3 +614,75 @@ for cells in product(range(5),repeat=4):
     missing=4-len({(a,b) for a,b,_ in witnesses})
     check(B-missing==len(witnesses)-4)
 print(f"{checks} cumulative checks; overlap closure and joint multiplicity")
+
+
+def staffing(schedules):
+    """Try complete staffing choices, including those with extra coverage."""
+    def alternatives(shifts):
+        staff = sorted(set("".join(shifts)))
+        for selection in product((False, True), repeat=len(staff)):
+            chosen = "".join(name for name, keep in zip(staff, selection) if keep)
+            yield chosen, [len(set(row).intersection(chosen)) for row in shifts]
+
+    original, changed = schedules
+    for roster, histogram in zip(schedules, ({1:12, 2:3}, {0:1, 1:10, 2:4})):
+        if len(roster) != 6 or any(len(set(row)) != 3 for row in roster):
+            return False
+        if Counter("".join(roster)) != Counter(dict.fromkeys("ABCDEF", 3)):
+            return False
+        counts = [ns for group, ns in alternatives(roster) if len(group) == 2]
+        if Counter(ns.count(0) for ns in counts) != histogram:
+            return False
+        if any(ns.count(0) != ns.count(2) for ns in counts):
+            return False
+    if [(i+1) for i,row in enumerate(original) if "C" in row] != [2,3,6]:
+        return False
+    if changed != [original[0].replace("D","C"), original[1].replace("C","D"), *original[2:]]:
+        return False
+    exact = lambda roster: [s for s, ns in alternatives(roster) if set(ns) == {1}]
+    if exact(original) or exact(changed) != ["CE"]:
+        return False
+    replacements = iter("XYZ")
+    split = [s.replace("C",next(replacements)) if "C" in s else s for s in changed]
+    covers = [s for s, ns in alternatives(split) if min(ns)]
+    return exact(split) == ["EXYZ"] and "ABF" in covers and min(map(len,covers)) == 3
+
+
+def dispatch():
+    """Reconstruct the books independently of the argument by cycles."""
+    root = Path(__file__).resolve().parents[1]
+    atlas = (root / "ATLAS.md").read_text(encoding="utf-8").replace("**", "")
+    schedules = [[cell.strip() for cell in line.split("|")[2:-1]]
+                 for line in atlas.splitlines()
+                 if line.startswith(("| Original |", "| One exchange |"))]
+    check(staffing(schedules))
+    # An exchange in the opposite direction preserves all headcounts.
+    check(not staffing(schedules[::-1]))
+    guide = (root / "START_HERE.md").read_text(encoding="utf-8")
+    rows = [line.split("|")[2:4] for line in guide.splitlines()
+            if line.startswith(("| Ivy |", "| Kai |", "| Mia |", "| Leo |"))]
+    shown = {tuple(tuple(cell.split()) for cell in column) for column in zip(*rows)}
+    check(len(shown) == 2 and {next(i for i,r in enumerate(s) if r[1]=="A")
+                               for s in shown} == {1,3})
+    orders = list(permutations("ABCD"))
+    def complete(prefix):
+        if len(prefix) == 4:
+            yield prefix
+            return
+        for row in orders:
+            if all(x not in col for x, col in zip(row, zip(*prefix))):
+                yield from complete(prefix + (row,))
+    books = set(complete(()))
+    check(len(books) == 576 and shown <= books)
+    check(all(sum(b[i][j] == letter for b in books) == 144
+              for i,j,letter in product(range(4), range(4), "ABCD")))
+    moves = Counter(tuple(b[1].index(x) for x in b[0]) for b in books)
+    check(Counter(moves.values()) == {96:3, 48:6})
+    check(sum(n for m,n in moves.items() if m[m[0]] == 0) == 288)
+    edges = [(0,1), (1,2), (2,0)]
+    check(all(any(m[i] == j for m in moves) for i,j in edges))
+    check(not any(all(m[i] == j for i,j in edges) for m in moves))
+    print("Both schedules, split shifts, 576 dispatch sheets and shared routes checked")
+
+
+dispatch()

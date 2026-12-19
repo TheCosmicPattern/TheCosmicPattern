@@ -1,16 +1,35 @@
 # Start here — what can change while a measurement stays the same?
 
-Relational Distinction asks which relationships make an observation possible, what else could give that same observation, and what a change of participants, conditions, or measurement can establish. Each example below takes a different kind of scene seriously; there is no need to learn the technical vocabulary before trying it.
+**What should you record now so you can answer a question later?** In a [kitchen schedule](ATLAS.md#who-should-get-the-two-training-places), knowing who works with whom is enough to decide who needs training. Try relying on the same kind of information below.
 
 [Workshop map](README.md) · [Scene atlas](ATLAS.md) · [Research inquiries](RESEARCH.md) · [Live experiments](https://thecosmicpattern.github.io/TheCosmicPattern/)
 
-[**Explore the atlas**](ATLAS.md) · Can one swap make a festival possible while every attendance count stays the same? [Try the six trios.](ATLAS.md#who-never-plays-together)
+## Which parcel went where?
 
-> **Prefer to click around instead of reading?** Try the live browser demos at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/)**.
+Four couriers deliver to four lockers. Each courier visits each locker once and delivers one parcel of each type A, B, C, D. Each locker receives one of each type. Three logs survive. They list every courier with each locker, every courier with each type and every locker with each type, all exactly once.
 
----
+**A parcel of type A at locker 2 was damaged. Can you tell who delivered it?** Compare these two possible dispatch sheets. Read across a row for one courier's deliveries to lockers 1, 2, 3 and 4.
 
-In the signal model below, zero unexplained variance means an exact linear prediction within that model. Zero force at one end of a string can accompany motion across its whole length. Which other situations fit the same observation?
+| Courier | Sheet I | Sheet II |
+|---|---|---|
+| Ivy | A B C D | A B C D |
+| Kai | B A D C | B C D A |
+| Mia | C D A B | C D A B |
+| Leo | D C B A | D A B C |
+
+It could have been Kai or Leo. Across all possible sheets **each courier fits 144 times**. Blaming someone from the three logs would be unjustified. For this dispute, one receipt linking the locker, type and courier settles the question. Collecting another copy of any existing log buys nothing.
+
+<details>
+<summary>Why 576 sheets? And what can all 576 rule out?</summary>
+
+There are 24 possible first rows. Match each locker to the locker where the second courier delivers the same type. No locker matches itself. The only possibilities are three ways of making two exchanges, or six ways of making a circuit of four. A circuit of three would force the fourth locker to match itself.
+
+In Sheet I, the last two couriers can split C and D across lockers 1 and 2 in either order, independently of how they split A and B across 3 and 4. Four completions. In Sheet II, choosing Mia's first parcel forces the rest. For example C at 1 forces D at 2, A at 3 and B at 4. Two completions. Renaming the lockers and types covers every exchange and circuit. Thus $24(3\cdot4+6\cdot2)=576$. Renaming the couriers shares the disputed parcel equally among them.
+
+**Here is a claim you can reject without finding the sheet.** The individual matches 1 to 2, 2 to 3 and 3 to 1 each appear in the records of some possible sheet. No single sheet admits all three. After two matches you are back at the same locker on exactly 288 sheets. On the other 288 you are elsewhere. [Check every sheet](tools/check_relational_returns.py).
+</details>
+
+The [signal test](#2-can-all-four-signals-coexist) also rejects a joint report using information spread across its parts. The [eight research examples](https://github.com/TheCosmicPattern/relational-distinction/blob/main/FOR_REVIEWERS.md#how-the-eight-vignettes-connect) follow what counts as evidence in each subject. First, see how a change of workload can reverse a decision even when the recorded rates are right.
 
 ---
 
@@ -31,11 +50,11 @@ For 100 cases each, A handles 80 easy and 20 hard cases, recording 68 + 10 succe
 
 ## 2. Can all four signals coexist?
 
-Three standardized signals have mutual correlation −0.20. A proposed target T has the same positive correlation with each. If its square is 0.256, any two signals leave 9/25 of T’s variance unexplained. Together the three would leave −7/25. A squared error cannot be negative. The three signals themselves are compatible.
+**Should you combine three calibration reports into a single prediction?** Three standardized signals have mutual correlation −0.20. A proposed target T has the same positive correlation with each. If that correlation squared is 0.256, any two signals leave 9/25 of T’s variance unexplained. Together the three would leave −7/25. A squared error cannot be negative. Check whether the reports came from the same conditions before trusting the combined model. The three signals themselves are compatible.
 
 Choose **Exact prediction** to change the square to 0.200. Any two now leave half the variance. All three leave exactly zero. T is a scaled sum of the signals.
 
-In the [three reports from the deck](ATLAS.md#which-addresses-can-change-together), every address can change. The exact predictions there are a sum and a difference. See which exclusions keep them fixed.
+In the [card reports](ATLAS.md#which-addresses-can-change-together), every address can change while a sum and a difference stay fixed. Here, exact prediction fixes the target once the signals are known. [Try changing one sign](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#can-these-signals-share-one-recording) to see how a contradiction can disappear while every correlation magnitude stays fixed.
 
 **Can the residuals reveal how many signals were tested?** With two uncorrelated predictors, propose a correlation of 0.8 between each and T. One leaves $1-0.8^2=9/25$ of the variance. Both would leave $1-2(0.8)^2=-7/25$. The same results now come from smaller sets.
 

@@ -2,15 +2,15 @@
 
 [Workshop map](README.md) · [Worked guide](START_HERE.md) · [Interactive experiments](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Open research inquiries](RESEARCH.md) · [Atlas inquiry ledger](ATLAS_AUDIT.md)
 
-**Discern the rules of relation through relating, and allow the attained rules to participate in further relating.** Each scene is a particular question about participants, admissible configurations, relationships, observations and transformations. Quantity is an instrument for discerning the qualitative nature of those relationships.
+**What decision would you make differently if you could see what went together?** A manager has enough training places for two people. A warehouse has three complete logs. Three instruments each agree with the others in separate tests. Which records justify acting on them?
 
-The scenes are not interchangeable. In one scene the participants change while a constraint persists. In another the participants remain fixed while their possible associations change. In a third the interrogation or coordinate map changes; in a fourth the attained relation itself participates in subsequent dynamics. A zero can be an attained value, an excluded possibility, an inapplicable operation or an uncollected reading. Do not conclude that one is the other.
+Try changing one relationship while keeping the totals. Sometimes all explanations disappear. Sometimes hundreds remain, but they all settle the decision. Sometimes they disagree about the very thing you need. In each example look for the evidence that distinguishes these outcomes, including what was ruled out and what went unobserved.
 
 ## Choose a question
 
 | What are we discerning? | Scene to enter | What changes in the mathematics? |
 |---|---|---|
-| **Joint possibility** | [Six musicians, six concerts](#who-never-plays-together) · [Three card reports](#which-addresses-can-change-together) | Local reports versus admissible joint configurations. |
+| **Joint possibility** | [Cover six shifts](#who-should-get-the-two-training-places) · [Recover a delivery](START_HERE.md#which-parcel-went-where) · [Three card reports](#which-addresses-can-change-together) | Can you act on an assignment, rule it out or still choose among several? |
 | **What a reading does not expose** | [Fixed addresses, different compatible choices](#can-an-unchanged-address-make-a-difference) · [All ten digits](#what-changes-when-every-digit-can-participate) · [Zero identifying a digit](#can-zero-identify-a-digit) | The same observations may have different source dependence, exclusions or attainable targets. |
 | **Relations across changing participants** | [Relations that survive changing participants](#what-can-persist-through-a-change-of-participants) | Compare what remains admissible when the participants, relations, or way of reading them differ. |
 | **Reconstruction without source uniqueness** | [Unknown source, certifiable target](#what-can-be-certified-when-the-source-remains-unknown) · [Arithmetic contributions](#where-did-the-missing-contribution-go) | A target can be forced even when its source is not determined. |
@@ -46,31 +46,33 @@ This criterion concerns the actual admissible relations, not their carrier or th
 
 Which differences can coexist? [Recover the exact choices](#which-addresses-can-change-together), then [keep every address fixed and reverse which hidden choices agree](#can-an-unchanged-address-make-a-difference). Try the same question with digits. [When can two zeros identify a 3?](#can-zero-identify-a-digit) [Why would recognizing 1 or 8 help?](#why-would-recognizing-1-or-8-help)
 
-## Who never plays together?
+<a id="who-never-plays-together"></a>
 
-Six musicians play six trios. Everyone plays three times. Each trio needs exactly one singer. Anyone designated a singer sings at **every** appearance. Can the festival work?
+## Who should get the two training places?
 
-| Programme | Concert 1 | 2 | 3 | 4 | 5 | 6 |
+Six people staff a community kitchen. Every shift needs someone trained to close up. You can train two people, and each works three shifts. **Should you book the training or change the schedule first?**
+
+| Schedule | Shift 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
 | Original | **ABD** | **BCE** | CDF | DEA | EFB | FAC |
 | One exchange | **ABC** | **BDE** | CDF | DEA | EFB | FAC |
 
 <details>
-<summary><strong>Find the singers by looking at who is absent</strong></summary>
+<summary><strong>Try C and E. Which shift would be left open?</strong></summary>
 
-Six singing appearances require exactly two singers because each appears three times. Their concert lists must be disjoint. Two disjoint lists of length three already cover all six concerts.
+C works 2, 3, 6. E works 2, 4, 5. Both can close on shift 2. Nobody can close on shift 1. The six trained appearances add up perfectly.
 
-In the original programme everyone meets everyone. For instance, A meets B and D, D and E, F and C. Check the other names in the same way. No assignment works.
+**Each overlap costs exactly one uncovered shift.** Six appearances minus the number of overlaps is the number of distinct shifts covered. In the original schedule everyone works with everyone else. Of the 15 choices, 12 leave one shift open and three leave two. Training a different two people cannot fix it.
 
-Exchange C and D in the first two concerts. Now C appears at 1, 3, 6 and E at 2, 4, 5. They never meet. Every other combination still meets. **C and E are the unique solution.** No headcount has changed.
+**Exchange C and D on the first two shifts.** C now works 1, 3, 6. E still works 2, 4, 5. Their schedules fill each other's gaps. Everyone else still meets every possible partner. Train C and E. Nobody has to work an extra hour if the shifts are equal in length.
 
 </details>
 
-**Change the cast again.** In the revised programme a substitute can take every one of C’s appearances. Or three different substitutes can each take one. In the latter case, E and all three substitutes can sing. The performance requirement persists, the number of singers changes and the old counting argument no longer applies.
+**What if C leaves?** One replacement can take C’s whole schedule. Split it among three new people and keep the requirement of exactly one designated closer per shift. E and all three replacements now have to qualify. The old budget fails. If extra trained people may overlap, A, B and F together cover all six. Two still cannot, because the remaining three-shift staff all overlap.
 
-For *any* roster with fixed singing roles, a solution is exactly a selection of musicians whose appearance sets cover all concerts without overlap. Necessity follows from exactly one singer at each concert. For sufficiency, appoint the selected musicians. This correspondence keeps every solution, including different people with identical schedules. If roles can vary freely at each appearance, either six-trio programme admits $3^6=729$ assignments.
+This is where the original concert example earns its different rule. A singer sings at **every** appearance, and each trio needs **exactly one** singer. A solution is an exact cover of the concerts by whole appearance lists. Every solution selects such lists and every such selection works, keeping distinct musicians with identical schedules. If the trio can choose its singer afresh each night, either programme admits $3^6=729$ choices. The [executable comparison](tools/check_relational_returns.py) checks both staffing rules on the actual lists.
 
-[Compare four signals whose smaller collections all work](START_HERE.md#2-can-all-four-signals-coexist) · [Inspect a joint contradiction in Axioms](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md)
+In the kitchen, the names **on the same shift** settle the question. [Would even three complete sets of two-way records settle a delivery dispute?](START_HERE.md#which-parcel-went-where) · [Inspect a joint contradiction in Axioms](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md)
 
 ## Which addresses can change together?
 
@@ -921,6 +923,6 @@ These investigations are open. Each example illustrates a specific obstacle. Fol
 | P versus NP | [Shared assignments at a Boolean gate](https://github.com/TheCosmicPattern/p-vs-np/blob/main/examples/worked_run.py) | [What is the total bit cost of preserving consistency as the input grows?](https://github.com/TheCosmicPattern/p-vs-np/blob/main/OPEN_STATEMENTS.md) |
 | Yang–Mills | [Commuting and noncommuting directions](https://github.com/TheCosmicPattern/yang-mills/blob/main/examples/worked_run.py) | [What gap persists in physical units as spacing shrinks and volume grows?](https://github.com/TheCosmicPattern/yang-mills/blob/main/OPEN_STATEMENTS.md) |
 
-For the Riemann investigation, compare the [workshop’s result ledger](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md) with the [fork of an external formalization](https://github.com/TheCosmicPattern/riemann-masullo). The fork has its own authorship and proof obligations.
+For the Riemann investigation, [a negative variance rules out a recording](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#can-these-signals-share-one-recording). A negative quadratic value also rules out positivity in a moment test. **Which test failed?** Every fixed finite choice of prime factors eventually fails. One failure for the full zeta matrix would refute RH. [See why a zero can disappear when the missing factors return](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#which-zeros-survive-a-change-of-scale). The [fork of an external formalization](https://github.com/TheCosmicPattern/riemann-masullo) has its own authorship and proof obligations.
 
 [Workshop and measurements](README.md) · [Worked guide](START_HERE.md) · [Interactive experiments](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Return to the opening comparison](#which-addresses-can-change-together)

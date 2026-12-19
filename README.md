@@ -2,7 +2,7 @@
 
 **What can happen together? What makes it possible? What changes when the scene changes?**
 
-Six musicians each play the same number of concerts in two schedules. One schedule works. The other is impossible. [Find the missing encounter](ATLAS.md#who-never-plays-together), then try the same question with digits, signals or proofs.
+You have six shifts to cover and enough money to train two people. Everyone works three shifts. **Can you cover all six?** [Find a swap that makes it possible](ATLAS.md#who-should-get-the-two-training-places). Then try a [delivery dispute](START_HERE.md#which-parcel-went-where) where even knowing who went where leaves 576 possibilities.
 
 [**Try the experiments**](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Start here](START_HERE.md) · [Explore the scene atlas](ATLAS.md) · [Research monograph](https://github.com/TheCosmicPattern/relational-distinction) · [Research inquiries & method](RESEARCH.md) · [Research & verification board](https://github.com/users/TheCosmicPattern/projects/2)
 
@@ -12,7 +12,7 @@ Six musicians each play the same number of concerts in two schedules. One schedu
 
 | Try a scene | What it reveals |
 |---|---|
-| [Six musicians and six concerts](ATLAS.md#who-never-plays-together) | One exchange changes whether a festival can work, while every musician's attendance count stays fixed. Absence can be evidence. |
+| [Six shifts, two training places](ATLAS.md#who-should-get-the-two-training-places) | Every time the two trained people work together, another shift goes uncovered. A change of staffing can break this counting rule. |
 | [Three signals and a proposed target](https://thecosmicpattern.github.io/TheCosmicPattern/#trio) | Every two-signal test passes; the joint proposal is impossible. Local feasibility is not joint feasibility. |
 | [One light, arbitrarily many switches](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation) | Every proper projection can be full while the complete relation excludes possibilities. A compact result is not a small dependency. |
 | [A moving string under changing supports](ATLAS.md#where-can-a-zero-hide-motion) | Equal output readings can conceal different motion; changing how the string is interrogated recovers distinctions. |
