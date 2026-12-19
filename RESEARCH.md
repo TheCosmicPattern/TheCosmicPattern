@@ -244,6 +244,21 @@ Why is this exhaustive? The earlier threshold requires a single zero. It survive
 
 Now let the measurements leave several such directions possible. Each admissible rank-one residual table supplies its own segment. A column compatible with **some** calibration belongs to their union. A fixed column required to work under **every** calibration belongs to their intersection. With two nonparallel directions and zero allowed throughout, the latter consists of zero alone. If the column can change with the calibration, retain the assignment to each segment. Pooling the columns loses which changes can coexist. [Contribute a measurement case](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/4).
 
+### Can every calibration but one agree?
+
+Replace the exact zero in the perpendicular direction by a small positive variance. In the two perpendicular directions let the residual variances be $a>b>0$ with zero cross term. A column of length $r$ at angle $\theta$ to the stronger direction fits exactly when
+
+$$r^2\left(\frac{\cos^2\theta}{a}+\frac{\sin^2\theta}{b}\right)\le1.$$
+
+Divide each component by the corresponding standard deviation. The remaining table is the identity minus the outer product of the rescaled column. Its eigenvalues are one and one minus the squared length above. At equality one dimension disappears. With $r^2\le b$ every angle works. With $r^2=a$ only exact alignment works. The zero column needs no angle at all.
+
+Try $a=4/5$, $b=1/5$, $r^2=8/25$. The column must be within $45°$ of the stronger axis. Suppose the calibration leaves four possible axes, at $0°,45°,90°,135°$. An axis has the same direction modulo a half turn.
+
+* If any one calibration is removed, take the direction perpendicular to the missing axis. Its angles to the remaining three are $45°,0°,45°$ in some order. The residual ranks are one, two and one.
+* Keep all four. The axes would have to fit in an arc of length $90°$ on the half turn. The largest empty gap is $45°$, so the shortest covering arc is $135°$. No direction works, including between the printed angles.
+
+**The number of measurements needed to expose this conflict has no bound imposed by the dimension.** Equally space any $m\ge2$ axes on the half turn. Omitting one doubles the largest gap, so a shorter covering arc suffices. Choose the length that just fits after any deletion. Every proper selection works and the whole fails. [Derivation and exact length for arbitrary placements](https://github.com/TheCosmicPattern/relational-distinction/blob/ac2d6c7389b633340f5bfb10fb8b7afd2b4c4981/shipping_pack/obstruction_persistence_and_gram_phase.tex#L279-L329)
+
 ### What does this buy us in the zeta calculation?
 
 For an average $L$ nonnegative on polynomial squares, $L((1-x)^2)=0$ forces $L((1-x)x^2)=0$. Otherwise adding a small multiple of $x^2$ to $1-x$ with the right sign makes the average square negative. A missing third moment must equal the second. With $0\le L((1-x)^2)\le\eta$, the same argument bounds the squared difference of the moments by $\eta L(x^4)$. A single uncertain second moment must take the same value wherever it occurs. [See how splitting it admits an impossible table](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#which-zeros-survive-a-change-of-scale).

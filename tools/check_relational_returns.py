@@ -383,6 +383,24 @@ for k in (0, 1, 7, 12, 13):
         expected = None if k > 12 or (k and u) else (2 if k == 12 else 3)
         check(span_dimension(matrix) == expected)
 
+# At squared length 8/25, use exact outer products in units of 1/50.
+# The four orientations are witnesses for all proper selections.
+# The covering-arc proof in RESEARCH also excludes intermediate angles.
+allowed = {}
+for i, (k, l, m) in enumerate(((40,0,10), (25,15,25), (10,0,40), (25,-15,25))):
+    admitted = {}
+    for j, (x,y,z) in enumerate(((16,0,0), (8,8,8), (0,0,16), (8,-8,8))):
+        residual = [[k-x,l-y], [l-y,m-z]]
+        rank = span_dimension(residual)
+        if rank is not None:
+            admitted[j] = rank
+    check(admitted == {i: 2, (i-1)%4: 1, (i+1)%4: 1})
+    allowed[i] = set(admitted)
+for n in range(5):
+    for selection in combinations(range(4), n):
+        common = set(range(4)).intersection(*(allowed[i] for i in selection))
+        check(common == {(i+2)%4 for i in range(4) if i not in selection})
+
 # An uncertain second moment occurs at three positions in one table.
 for t, rank in ((F(1,4), None), (F(1,2), 3), (F(3,4), None)):
     check(span_dimension([[1,0,t], [0,t,F(3,5)], [t,F(3,5),1]]) == rank)
