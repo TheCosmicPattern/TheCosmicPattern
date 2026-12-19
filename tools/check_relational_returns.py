@@ -686,3 +686,79 @@ def dispatch():
 
 
 dispatch()
+
+# Shortened code: compare all retained subsets in four syndrome dimensions.
+for mask in range(1<<15):
+    A={j for j in range(1,16) if mask>>(j-1)&1}
+    for t in set(range(1,16))-A:
+        direct=sum((a^b)==t for a,b in combinations(A,2))
+        check(2*direct==len(A & {a^t for a in A}) and
+              (len(A)<=8 or direct>0))
+for r in range(2,8):
+    for m in range(1<<(r-1),1<<r):
+        for t in range(m+1,1<<r):
+            check(sum(a<(a^t)<=m for a in range(1,m+1))==m-(1<<(r-1))+1)
+
+# Damping, exact scaled reports p'=(X,Y)/100 and d'=D/100.
+reports=set()
+for x,y,z in product(range(-4,5),repeat=3):
+    if x*x+y*y+z*z<=16:
+        for a in range(6):
+            reports.add((5*a*x,5*a*y,a*a*(4-z)))
+for X,Y,D in reports:
+    for b in range(6):
+        direct=(D==X==Y==0) if not b else (
+            (X*b)**2+(Y*b)**2+(20*b*b-5*D)**2<=(20*b*b)**2)
+        criterion=(X==Y==0) if not D else (
+            b>0 and b*b*(200*D-X*X-Y*Y)>=25*D*D)
+        check(direct==criterion)
+# Compare all pairs via the deeper report as a constructive witness, not a
+# privileged origin. The square root relation is checked by squared integers.
+def same_normalized(a,b,d,e):
+    return ((a>0)-(a<0))==((b>0)-(b<0)) and a*a*e==b*b*d
+for a,b in combinations(sorted(reports),2):
+    x,y,d=a; X,Y,D=b
+    compatible=not d or not D or (
+        same_normalized(x,X,d,D) and same_normalized(y,Y,d,D))
+    if D>d: x,y,d,X,Y,D=X,Y,D,x,y,d
+    # If both north, or one north, the other report is a common preparation.
+    if D==0: direct=X==Y==0
+    else:
+        direct=all((U==0 and u==0) or
+                   (U*u>0 and U*U*d==u*u*D) for U,u in ((X,x),(Y,y)))
+    check(compatible==direct)
+
+# Strict thermal comparisons, weights powers of two. Work in scaled
+# logarithms only to test all 4096 finite comparison graphs on three sites.
+arcs=[(i,j) for i in range(3) for j in range(3) if i!=j]
+for weights in product((None,-1,0,1),repeat=6):
+    edges={arc:w for arc,w in zip(arcs,weights) if w is not None}
+    cycle_ok=True
+    for u,v in arcs:
+        paths=[[(u,v),(v,u)],[(u,v),(v,3-u-v),(3-u-v,u)]]
+        for path in paths:
+            if all(e in edges for e in path) and sum(edges[e] for e in path)<=0:
+                cycle_ok=False
+    vals=[0,0,0]
+    for _ in range(2):
+        nxt=vals[:]
+        for (u,v),w in edges.items(): nxt[v]=min(nxt[v],vals[u]+4*w-1)
+        vals=nxt
+    check(cycle_ok==all(vals[v]<vals[u]+4*w for (u,v),w in edges.items()))
+
+# Two occasions, three encoder cells, three possible answers; a zero
+# bitmask is an inhabited occasion with no valid answer.
+partitions=[[(0,1,2)],[(0,1),(2,)],[(0,2),(1,)],[(1,2),(0,)],[(0,),(1,),(2,)]]
+for v in product(range(8),repeat=6):
+    rows=(v[:3],v[3:])
+    bad=[]
+    for m in range(1,8):
+        if any(not any(all(not (m>>i&1) or row[i]>>ans&1
+                           for i in range(3)) for ans in range(3)) for row in rows):
+            bad.append(m)
+    for B in partitions:
+        masks=[sum(1<<i for i in b) for b in B]
+        direct=all(any(all(row[i]>>ans&1 for i in b) for ans in range(3))
+                   for b in B for row in rows)
+        check(direct==all(not any((m&h)==h for h in bad) for m in masks))
+print(f"{checks} cumulative checks; shortened leaders, damping compatibility, thermal comparisons, answer-set hyperedges")
