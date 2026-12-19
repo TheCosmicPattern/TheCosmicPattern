@@ -95,6 +95,30 @@ If the scale may vary within a parity, the set becomes $(A_1\cup A_3)^n\cup A_2^
 
 This distinction travels back to the [atlas](ATLAS.md#why-would-recognizing-1-or-8-help). Ask which whole arrangements disappear under a shared requirement, then count how many explanations remain inside each one. The [check](tools/check_interface_join.py) constructs the actual records and compares both counts.
 
+## Which exclusions have to survive a change of operation?
+
+In the [four-place experiment](ATLAS.md#why-would-recognizing-1-or-8-help), take reports with upper rises $(3,2),(5,4),(7,6)$. The lower windows and cut zero have the same readings throughout. Each start can vary, but the subtraction from the prescribed addition must be the same. [Inspect the six assignments](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#can-the-reports-belong-to-one-operation).
+
+The common deficits are 149, 479 and 509. On these assignments the tens digit of any original deviation word identifies the operation. Can we use agreement of those digits to decide **which assignments belong together** in the first place?
+
+| Tens digit | 3,2 | 5,4 | 7,6 |
+|---:|---:|---:|---:|
+| 2 | 36 | 24 | 36 |
+| 5 | 36 | 24 | 36 |
+| 8 | 35 | 30 | 36 |
+
+Multiply across each row and add. Agreement admits **100,008** triples. Only six have one operation throughout. Even a perfect way to identify the operation after establishing compatibility can be a poor way to establish compatibility.
+
+**How many marks suffice if each place can mark its own deficit by the same rule and the only check is agreement of marks?** For these reports the exact minimum is six. Each common deficit needs a private mark. Every other deficit lacks at least one report. Mark it by a missing report. No such mark can ever appear across all three places. Three distinct marks for the exclusions are necessary because deficits 82, 146 and 277 each lack a different report and admit both others. Merging any two would admit a false triple.
+
+The same reasoning works for any finite family of at least two reports with independent local choices subject only to equality of a shared value. Write $S_i$ for the values possible at report $i$, $X$ for their union and $J$ for their intersection. The minimum number of marks used on $X$ is
+
+$$|J|+\min\{|I|:\ \bigcup_{i\in I}(X\setminus S_i)=X\setminus J\}.$$
+
+Indeed, mixing any other attained value with a member of $J$ would pass an incorrect assignment. Every remaining mark must be absent from some report, since otherwise values with that mark could fill all places without a common value. Choosing one such report per mark covers the exclusions. Conversely, assign each excluded value to any covering report that forbids it. This proves both bounds, even when $J$ is empty. The four reports in the [same experiment](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#can-the-reports-belong-to-one-operation) admit every proper selection and exclude the whole. All four marks there are needed solely to preserve the incompatibility.
+
+[Check by direct decimal addition](tools/check_interface_join.py). The proof concerns one fixed family. Changing the reports, permitting extra checks or requiring a common start changes the problem.
+
 ## Project use
 
 Project fields describe **work**, not proof status of propositions. [Open Inquiries](https://github.com/users/TheCosmicPattern/projects/2/views/2) is a live saved view of open issues labelled help wanted; the original Scenes & Evidence view was retained. All 18 open research issues (nine broad, six native, three pre-existing precise frontiers) were verified on the saved inquiry view on 2026-12-19. The same canonical Issue can appear in multiple views:

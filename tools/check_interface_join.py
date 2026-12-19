@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exact finite checks for shared-interface compression. No dependencies."""
-from itertools import product
+from collections import Counter, defaultdict
+from itertools import combinations, product
 from math import prod
 from fractions import Fraction
 
@@ -34,8 +35,65 @@ def counts(rows, code):
         raise AssertionError((rows,code,exact,relaxed,mixed))
     return exact,relaxed
 
+def check_deficits():
+    # Twelve copies of the constant digit above four low places. The
+    # ninth upper position is already in the resulting constant tail.
+    rows = defaultdict(list)
+    for c in range(10):
+        for word in product((2,5,8), repeat=4):
+            low = sum((v+c)%10 * 10**j for j,v in enumerate(word))
+            total = low + 10000*(111111111111*c + 12345679)
+            for d in range(1112):
+                digits = str(total-d).zfill(16)[-16:][::-1]
+                w = [ord(v)-ord(digits[-1]) for v in digits]
+                if (-sum(w[1:]))%10 != 1 or (-sum(w[2:]))%10 != 8:
+                    continue
+                if sum((i+1)*v for i,v in enumerate(w))%10 == 6:
+                    rows[-sum(w[4:])%10,-sum(w[5:])%10].append((d,word[1]))
+
+    def check_cover(reports, expected, minimum):
+        sets = [{d for d,t in rows[r]} for r in reports]
+        shared = set.intersection(*sets)
+        outside = set.union(*sets)-shared
+        if shared != expected:
+            raise AssertionError((reports,shared))
+        for n in range(len(sets)+1):
+            for choice in combinations(range(len(sets)),n):
+                if any(all(d in sets[i] for i in choice) for d in outside):
+                    continue
+                if len(shared)+n != minimum:
+                    raise AssertionError((reports,choice))
+                marks = {d: next(i for i in choice if d not in sets[i]) for d in outside}
+                marks.update({d:-d-1 for d in shared})
+                bins = [Counter(marks[d] for d,t in rows[r]) for r in reports]
+                exact = [Counter(d for d,t in rows[r]) for r in reports]
+                if sum(prod(b[k] for b in bins) for k in set(marks.values())) != sum(
+                        prod(b[d] for b in exact) for d in shared):
+                    raise AssertionError("a false assignment survived")
+                return
+        raise AssertionError("missing cover")
+
+    three = ((3,2),(5,4),(7,6))
+    check_cover(three,{149,479,509},6)
+    check_cover(((2,1),(7,6),(8,7),(9,8)),set(),4)
+    for d,missing in ((82,1),(146,2),(277,0)):
+        if [i for i,r in enumerate(three) if all(a!=d for a,t in rows[r])] != [missing]:
+            raise AssertionError((d,missing))
+    observed = [Counter(t for _,t in rows[r]) for r in three]
+    table = [[c[t] for c in observed] for t in (2,5,8)]
+    if table != [[36,24,36],[36,24,36],[35,30,36]]:
+        raise AssertionError(table)
+    joined = Counter()
+    for triple in product(*(rows[r] for r in three)):
+        ds,ts = zip(*triple)
+        joined[len(set(ds))==1,len(set(ts))==1] += 1
+    if joined != {(True,True):6,(False,True):100002,(False,False):801360}:
+        raise AssertionError(joined)
+
+
 def main():
     check_ports()
+    check_deficits()
     checked = 0
     for k in (2,3):
         for rows in product(list(product(range(3), repeat=3)), repeat=k):
@@ -54,7 +112,10 @@ def main():
         raise AssertionError("inactive fibre twin")
     if counts(((1,0),(0,1)),(0,0))!=(0,1):
         raise AssertionError("false compatibility twin")
-    print(f"{checked} exact multiplicity/partition comparisons; 27 radix-width cases; 3 adversarial twins")
+    print(f"{checked} multiplicity comparisons, 27 radix-width cases, 3 adversarial twins")
+    print("Shared deficits verified across 901368 triples, 6 exact, 100002 false tens matches")
+
+
 def counts_fast(a,b,code):
     exact=sum(x*y for x,y in zip(a,b))
     relaxed=sum(sum(x for x,c in zip(a,code) if c==y)*sum(x for x,c in zip(b,code) if c==y) for y in set(code))
