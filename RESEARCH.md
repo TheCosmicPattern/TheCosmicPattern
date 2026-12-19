@@ -2,25 +2,25 @@
 
 [Workshop](README.md) · [Scene atlas](ATLAS.md) · [Atlas inquiry ledger](ATLAS_AUDIT.md) · [Open inquiries](https://github.com/TheCosmicPattern/TheCosmicPattern/issues) · [Open Inquiries Project view](https://github.com/users/TheCosmicPattern/projects/2/views/2)
 
-**Discern the rules of relation through relating, and allow the attained rules to participate in further relating.**
+**Which differences are possible together?** In the [opening example](ATLAS.md#which-addresses-can-change-together), $A+B=74$ and $A+C=78$. Across any two compatible arrangements the differences have the form $(t,-t,-t)$. Each of the three addresses can change. The way they can differ is already in their relationships. Keep only 78 and the difference at B is free within its available choices.
 
-The object of this workshop is not a catalogue of results or a catalogue of limitations. It is mathematics that becomes available to do more mathematics. The scene participates: a relation between identical readings may be different from a relation between the participants, their possible histories, their admissible operations or their witnesses.
+What if even the relationships vary? In the [numeral experiment](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#can-the-reports-belong-to-one-operation), consider the four reports $(2,1),(7,6),(8,7),(9,8)$. Set aside each report in turn. The other three admit respectively ten, one, one and one possible operations. No operation fits all four. Try the [exclusion argument](#which-exclusions-have-to-survive-a-change-of-operation), the [count with repeated explanations](#which-reports-can-share-a-scale) or the [same question in other subjects](#attained-relations-at-work-across-scenes).
 
-## Five distinct surfaces, one research circulation
+There is a general test for what a description can express about a relationship. Let $X$ contain the admitted arrangements, $R$ the ones with the property in question and $f$ the description. Membership in $R$ is available exactly when $f(R)$ and $f(X\setminus R)$ are disjoint. An overlap exhibits conflicting answers to the same description. With no overlap every attained description belongs to exactly one side. This leaves open how many witnesses there are, where they coincide, and whether the available language can name the required set. [Foundations and the limits of finite observations](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RH_UNIFIED_MANUSCRIPT.md#which-distinctions-survive-identification).
 
-- **Repository:** the investigation, definitions, proofs, programs, evidence and limits.
-- **Issue:** a question opened by the investigation; not a declaration that one remedy is needed.
-- **Project:** a view of inquiries across repositories, their relations, movement and results ready to return. It is not a second repository directory.
-- **Atlas:** routes into different mathematical scenes and between their discerned relations.
-- **Ledger:** source-revision coverage, what each passage does, what it makes available, what remains to be verified or explored, and where it participates.
+<a id="five-distinct-surfaces-one-research-circulation"></a>
 
-Do not reproduce whole proofs in an issue, or turn the Atlas into a project status report. Keep canonical evidence where it belongs, and link directly to the operation or proposition that can be used.
+## Where to find the evidence
 
-## Read for verbs, not just nouns or caveats
+Use the **atlas** to follow a question across subjects. Each **repository** holds its definitions, proofs, programs, evidence and limits. An **issue** records a question with a direct link to the relevant argument and room for competing approaches. The **project** tracks related inquiries and where a result could matter next. The **ledger** records which passages were read at which revisions, what they establish and what remains to check.
 
-A passage may perform several actions in succession or together. The following are prompts, not a closed taxonomy or required vocabulary.
+<a id="read-for-verbs-not-just-nouns-or-caveats"></a>
 
-| Action | What it gives another investigator | What it does not automatically give |
+## What does the passage establish?
+
+Keep the mathematical relationships distinct from the actions in the exposition. The equations for 74 and 78 have no designated input, output or clock. A calculation can start at any of the three addresses. When order matters, as it does within a trajectory, identify the rule and the evidence for that order. The prompts below concern the work a passage does for an investigator.
+
+| Work in the passage | What is available | What still needs evidence |
 |---|---|---|
 | Specify / define / delimit | Domain, admissibility, meaning, hypotheses | Existence or correctness |
 | Pose / vary / interrogate | A question and a changed scene | A preferred answer or valid experiment |
