@@ -134,6 +134,7 @@
     }
 
     button:hover { border-color: var(--accent); }
+    #gapRows button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
     button.primary {
       background: var(--accent-soft);
       border-color: rgba(88, 166, 255, 0.5);
@@ -486,8 +487,9 @@
           <input type="range" min="0" max="9" value="0" id="gapStart" oninput="drawReductions()">
         </label>
         <p><label><input type="checkbox" id="gapTurn" onchange="drawReductions()"> Reverse direction</label></p>
-        <p>Every row below has the same counts. A filled square marks a gap. The columns are the ten places after the chosen change of coordinates.</p>
+        <p>Every row below has the same counts. A filled square marks a gap. The columns are the ten places after the chosen change of coordinates. Choose the row you think comes from the seven quotients.</p>
         <div id="gapRows" aria-live="polite"></div>
+        <p id="gapReveal" role="status"></p>
         <h3>What changes at a zero remainder?</h3>
         <p>Keep the three original digits as integers. Measure from the starting place above, in the selected direction. The signed difference equals the number of whole periods times the width, plus the remainder. Reverse direction with and without a zero remainder.</p>
         <label>Width <output id="gapWidthLabel">5</output>
@@ -828,18 +830,31 @@
     }
     if(document.getElementById('waveEnd')?.value) drawString();
 
+    let gapChoices=null;
+    function predictGaps(index){
+      const {original,rows}=gapChoices, guess=rows[index].gaps;
+      const same=guess.length===original.length&&guess.every((gap,i)=>gap===original[i]);
+      document.querySelectorAll('#gapRows button').forEach((button,i)=>
+        button.setAttribute('aria-pressed',String(i===index)));
+      document.getElementById('gapReveal').textContent='You predicted '+guess.join(', ')+
+        '. The seven quotients omit '+original.join(', ')+
+        (same?'. The positions match.':'. The counts match, but the positions differ.');
+    }
+
     function drawReductions(){
       const start=+document.getElementById('gapStart').value;
       const sign=document.getElementById('gapTurn').checked?-1:1;
-      const {widths,margins,rows}=decimalAlternatives(start,sign);
+      const {original,widths,margins,rows}=decimalAlternatives(start,sign);
+      gapChoices={original,rows};
       document.getElementById('gapLabel').textContent=start;
       const counts=widths.map((d,i)=>'Modulo '+d+' · '+margins[i].join('  ')).join('<br>');
-      const grid=rows.map(({gaps,contacts})=>{
+      const grid=rows.map(({gaps,contacts},index)=>{
         const strip=Array.from({length:10},(_,i)=>gaps.includes(i)?'■':'·').join(' ');
-        return '<div style="margin:.8rem 0"><code aria-hidden="true" style="white-space:pre">'+strip+'</code><br>Gaps '+gaps.join(', ')+
-          ' · '+(contacts?'neighbours':'no neighbours')+'</div>';
+        return '<button type="button" aria-pressed="false" onclick="predictGaps('+index+')" style="display:block;width:100%;text-align:left;margin:.6rem 0;font:inherit;font-weight:400"><code aria-hidden="true" style="white-space:pre">'+strip+'</code><br>Gaps '+gaps.join(', ')+
+          ' · '+(contacts?'neighbours':'no neighbours')+'</button>';
       }).join('');
-      document.getElementById('gapRows').innerHTML='<p>'+counts+'</p><code>0 1 2 3 4 5 6 7 8 9</code>'+grid;
+      document.getElementById('gapRows').innerHTML='<p>'+counts+'</p><code aria-hidden="true">0 1 2 3 4 5 6 7 8 9</code>'+grid;
+      document.getElementById('gapReveal').textContent='';
       const width=+document.getElementById('gapWidth').value;
       document.getElementById('gapWidthLabel').textContent=width;
       const parity=x=>x%2?'odd':'even';
