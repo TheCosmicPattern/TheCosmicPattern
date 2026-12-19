@@ -83,9 +83,9 @@ The exact source passages are anchored in each issue. These are not imposed proo
 
 ## Project use
 
-Project fields describe **work**, not proof status of propositions. [Open Inquiries](https://github.com/users/TheCosmicPattern/projects/2/views/2) is a live saved view of open issues labelled help wanted; the original Scenes & Evidence view was retained. The same canonical Issue can appear in multiple views:
+Project fields describe **work**, not proof status of propositions. [Open Inquiries](https://github.com/users/TheCosmicPattern/projects/2/views/2) is a live saved view of open issues labelled help wanted; the original Scenes & Evidence view was retained. All 18 open research issues (nine broad, six native, three pre-existing precise frontiers) were verified on the saved inquiry view on 2026-12-19. The same canonical Issue can appear in multiple views:
 - **Questions**: open broad inquiries and precise local obligations (no repository grouping necessary).
-- **Work in motion**: investigation, construction, verification, and integration; avoid due dates for discoveries.
+- **[Work in Motion](https://github.com/users/TheCosmicPattern/projects/2/views/3)**: live status board of the same inquiry-labelled issues, including items after closure when their label is retained. Work status tracks investigation, construction, verification and integration; avoid due dates for discoveries.
 - **Return routes**: attained results that still need to participate in other scenes; direct source and destination in issue text.
 - **Coverage**: planned and completed audit passes, stale source assessments, and repositories not yet read; the exact per-file/chunk evidence remains in the ledger.
 
