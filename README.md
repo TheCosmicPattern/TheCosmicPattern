@@ -2,6 +2,8 @@
 
 [**What does 78 rule out?**](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md) Both `(8, 66, 70)` and `(9, 65, 69)` work. Can `(8, 65, 70)` work too? [Inspect the slips](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#which-addresses-can-change-together), then [keep all five addresses fixed and reverse which hidden choices fit together](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#can-an-unchanged-address-make-a-difference). [Explore the workshop](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-can-i-check-a-claim).
 
+**Five switches, one light; a finite fluid calculation, infinitely many modes.** What a result leaves out can become the next calculation. [Follow the new unrestricted source-arity and signed trajectory-return proofs](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation). One nonlinear 3D fluid family is now globally certified across every cutoff; the general finite-window obligation remains open.
+
 ## What changes in a calculation?
 
 **Remainder as reality.** The same four terms give `0`, `1`, or `2` under float32 loop reordering—and `2` in every order when the remainder is retained. On `SmolLM2-135M-Instruct`, certified output-head screening skips **`47.29%` of weight–input products**, while lossless storage keeps every weight bit at **`13.0122` bits per weight**. In the graph and rule-learning examples, retaining the omitted relation yields **`0` fault smearing** and **`0` extra parity words**.
@@ -44,7 +46,7 @@ Reproduce the arithmetic with [`kernels`](https://github.com/TheCosmicPattern/ke
 |---|---|
 | [BSD · integer matrices with equal determinant](https://github.com/TheCosmicPattern/bsd/blob/main/examples/worked_run.py) | [Integral comparison at every place](https://github.com/TheCosmicPattern/bsd/blob/main/OPEN_STATEMENTS.md) |
 | [Hodge · cycles in a family](https://github.com/TheCosmicPattern/hodge/blob/main/examples/worked_run.py) | [Uniform control of degrees and denominators](https://github.com/TheCosmicPattern/hodge/blob/main/OPEN_STATEMENTS.md) |
-| [Navier–Stokes · helicity in a triad](https://github.com/TheCosmicPattern/navier-stokes/blob/main/examples/worked_run.py) | [Control along a flow as the cutoff grows](https://github.com/TheCosmicPattern/navier-stokes/blob/main/OPEN_STATEMENTS.md) |
+| [Navier–Stokes · cutoff-uniform trajectory return](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md) | [Guaranteed coverage for arbitrary initial data](https://github.com/TheCosmicPattern/navier-stokes/blob/main/OPEN_STATEMENTS.md) |
 | [P versus NP · shared witnesses](https://github.com/TheCosmicPattern/p-vs-np/blob/main/examples/worked_run.py) | [Uniform complexity bounds](https://github.com/TheCosmicPattern/p-vs-np/blob/main/OPEN_STATEMENTS.md) |
 | [Yang–Mills · interactions across scales](https://github.com/TheCosmicPattern/yang-mills/blob/main/examples/worked_run.py) | [A gap in physical units in the continuum limit](https://github.com/TheCosmicPattern/yang-mills/blob/main/OPEN_STATEMENTS.md) |
 

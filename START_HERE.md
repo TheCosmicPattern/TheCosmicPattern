@@ -105,6 +105,10 @@ Compare the [source checks in mathlint](https://github.com/TheCosmicPattern/math
 
 ---
 
+## Can the missing part of a calculation do useful work?
+
+Five switches can jointly control one light: the output fits in one bit, but the relation still depends on every switch. In a fluid calculation, a few Fourier modes can supply a reference whose full equation error certifies what every larger calculation does. [Follow the two proofs and the exact nonlinear example](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
+
 ## Where to Go Next
 
 [Follow the shared question through the workshop](ATLAS.md#where-can-i-check-a-claim) · [See what remains open](ATLAS.md#where-does-the-argument-still-have-to-cross-scales)

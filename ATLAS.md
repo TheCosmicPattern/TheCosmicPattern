@@ -803,6 +803,16 @@ At positive damping, equal heating rates at the same heat mean $xy=0$. **Which s
 
 [Unknown initial motion](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-string-is-already-moving) · [The support that never moves](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-is-measurable-at-the-support-that-never-moves) · [All derivatives vanish at the contact](START_HERE.md#can-every-derivative-vanish-and-the-support-still-move)
 
+## When the missing relation becomes the next calculation
+
+**Five switches, one light.** Suppose the light flips whenever any switch flips. Knowing the light gives one bit; it does not recover the five switch positions. Every proper selection of the six coordinates is possible, but only half the complete assignments work. Replace five by any number, or replace switches by an ordered product in a nontrivial finite group: the proof is the same. A compact result does not make its source relation low-arity. [Prove it, count the unresolved targets, and distinguish direct exclusions from reconstruction](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return).
+
+**Now let the relation move.** A fluid calculation on finitely many Fourier modes omits infinitely many potential modes. The missing part of the equation can be calculated from the finite reference, including modes outside its cutoff. Return that signed residual to the equation for the difference between the reference and the true flow. The resulting energy budget certifies every larger Galerkin cutoff at once when the budget fits.
+
+This is more than a distinction or a numerical example. For an explicit nonlinear three-dimensional family (with arbitrarily large kinetic and critical energy across the family), the certificate closes for all time and for a fixed critical-norm neighborhood. For arbitrary smooth data the same analysis yields a cutoff-uniform late-time bound; coverage of the preceding finite interval is still open. [Read the theorem, proof, worked family, and exact rational replay](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md).
+
+The common operation: **discern which relations survive a reading, then let the relations recovered from its remainder participate in the next reading.** A count, a gate, a coordinate, a cutoff, or a signed balance is useful precisely to the extent that its admissible alternatives and discarded contributions can be accounted for. This does not transfer a solved finite relation into a proof of an unrelated infinite problem.
+
 ## Where can I check a claim?
 
 Follow the question across the workshop. Each link opens the example, its evidence or the condition limiting the comparison.
@@ -825,7 +835,7 @@ These investigations are open. Each example illustrates a specific obstacle. Fol
 |---|---|---|
 | Birch and Swinnerton-Dyer | [Two integer matrices with determinant four](https://github.com/TheCosmicPattern/bsd/blob/main/examples/worked_run.py) | [What integral information must agree across all places, including at higher rank?](https://github.com/TheCosmicPattern/bsd/blob/main/OPEN_STATEMENTS.md) |
 | Hodge | [Recovering cycles from intersection data](https://github.com/TheCosmicPattern/hodge/blob/main/examples/worked_run.py) | [Where would uniform bounds on degrees and denominators come from across a family?](https://github.com/TheCosmicPattern/hodge/blob/main/OPEN_STATEMENTS.md) |
-| Navier–Stokes | [Changing the helicity signs of a 3, 4, 5 triad](https://github.com/TheCosmicPattern/navier-stokes/blob/main/examples/worked_run.py) | [What controls the accumulated contribution along the actual flow as the frequency cutoff increases?](https://github.com/TheCosmicPattern/navier-stokes/blob/main/OPEN_STATEMENTS.md) |
+| Navier–Stokes | [Signed residual trajectory return; a globally certified nonlinear family](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md) | [What guarantees finite-window certificate coverage for every smooth datum?](https://github.com/TheCosmicPattern/navier-stokes/blob/main/OPEN_STATEMENTS.md) |
 | P versus NP | [Shared assignments at a Boolean gate](https://github.com/TheCosmicPattern/p-vs-np/blob/main/examples/worked_run.py) | [What is the total bit cost of preserving consistency as the input grows?](https://github.com/TheCosmicPattern/p-vs-np/blob/main/OPEN_STATEMENTS.md) |
 | Yang–Mills | [Commuting and noncommuting directions](https://github.com/TheCosmicPattern/yang-mills/blob/main/examples/worked_run.py) | [What gap persists in physical units as spacing shrinks and volume grows?](https://github.com/TheCosmicPattern/yang-mills/blob/main/OPEN_STATEMENTS.md) |
 
