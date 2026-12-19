@@ -48,13 +48,14 @@ if __name__ == "__main__":
     parser.add_argument("--word", type=pathlib.Path, help="exact shared-word Atlas for offline checking")
     args = parser.parse_args()
     source = args.source.read_bytes() if args.source else subprocess.check_output(["git","show",REV+":ATLAS.md"],cwd=ROOT)
-    current,marker,historical = (ROOT/"ATLAS_AUDIT.md").read_text().partition("## Original assessment")
+    ledger = (ROOT/"ATLAS_AUDIT.md").read_text(encoding="utf-8")
+    current,marker,historical = ledger.partition("## Original assessment")
     require(marker, "missing original assessment")
     added,marker,previous = current.partition("## Previous assessment")
     require(marker, "missing previous assessment")
     count, lines = check(source,historical)
     print(f"{count} chunks / {lines} lines; exact source hash and issue-anchor structure verified")
-    updated = (ROOT/"ATLAS.md").read_bytes()
+    updated = (ROOT/"ATLAS.md").read_bytes().replace(b"\r\n", b"\n")
     if args.word:
         latest = args.word.read_bytes()
         parts = latest.splitlines(keepends=True)
@@ -79,8 +80,8 @@ if __name__ == "__main__":
             old[93:740]==new[95:742] and old[741:]==new[743:],
             "change outside assessed return passages")
     for interval in ("L15-L15", "L24-L25", "L34-L34", "L743-L743"):
-        require("blob/"+RETURN+"/ATLAS.md#"+interval in (ROOT/"ATLAS_AUDIT.md").read_text(),
+        require("blob/"+RETURN+"/ATLAS.md#"+interval in ledger,
                 "missing return source anchor: "+interval)
-    require("blob/"+SCOPE+"/ATLAS.md#L95-L95" in (ROOT/"ATLAS_AUDIT.md").read_text(),
+    require("blob/"+SCOPE+"/ATLAS.md#L95-L95" in ledger,
             "missing reassessed scope passage")
     print("Return passages 15, 24–25, 34, 95 and 743 verified; 920 original lines unchanged")
