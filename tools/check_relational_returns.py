@@ -1801,3 +1801,28 @@ for group in product(reports,repeat=3):
                      (b is None or offset_observed(u,q,len(w))[1]==b) for u,w,b in group))
 check(common_offset(((1,(1,),0),(3,(1,),0))) is None)
 print(f"{checks} cumulative checks; exact carry residue and common-offset parity reports")
+
+# Exact joint traces: compare convolution with direct admitted choices.
+mark_sets = [tuple(x for i, x in enumerate((-1, 0, 2)) if mask & (1 << i))
+             for mask in range(1, 8)]
+trace_weights = list(product(range(-1, 2), repeat=2))
+for A, B in product(mark_sets, repeat=2):
+    for u, v in product(trace_weights, repeat=2):
+        poly = Counter({(0, 0): 1})
+        for domain, weight in ((A, u), (B, v)):
+            extended = Counter()
+            for (x, y), multiplicity in poly.items():
+                for a in domain:
+                    extended[x + weight[0]*a, y + weight[1]*a] += multiplicity
+            poly = extended
+        direct = Counter((u[0]*a+v[0]*b, u[1]*a+v[1]*b)
+                         for a, b in product(A, B))
+        check(poly == direct)
+totals = Counter(2*a+3*b for a, b in product(range(3), repeat=2))
+check(totals == {0:1, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1, 8:1, 10:1})
+check([(a, b, 2*a+3*b) for a, b in product(range(3), repeat=2)
+       if (2*a+3*b-9)%2 == (2*a+3*b-9)%3 == 0] == [(0, 1, 3)])
+for q in range(1, 100, 2):
+    a, b, c = ((3*u+q)//2 for u in (1, 3, 5))
+    check(2*b == a+c and 2*(a+b+c) == 27+3*q)
+print(f"{checks} cumulative checks; nonuniform simultaneous trace fibres")
