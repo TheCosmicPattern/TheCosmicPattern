@@ -153,11 +153,12 @@ jobs:
           repository: TheCosmicPattern/collatz
           path: siblings/collatz
           persist-credentials: false
-      - name: Compare the nine actual shared files
+      - name: Compare shared letters, examples and the robotics brief
         run: |
           status=0
           cmp siblings/notes/tex/E2_Bose_Fermi_QEC_Letter.tex siblings/dossiers/shipping_pack/E2_Bose_Fermi_QEC_Letter.tex || status=1
           cmp siblings/notes/tex/E3_Cographic_Holonomy_SLAM_Letter.tex siblings/dossiers/shipping_pack/E3_Cographic_Holonomy_SLAM_Letter.tex || status=1
+          cmp siblings/notes/notes/E3_SLAM_HOLONOMY_BRIEF.md siblings/dossiers/shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md || status=1
           cmp siblings/notes/verify/boson_fermion_stabilizer_and_symplectic_pauli.py siblings/dossiers/demonstrators/boson_fermion_stabilizer_and_symplectic_pauli.py || status=1
           cmp siblings/notes/verify/nonabelian_gauge_holonomy_and_cographic_faults.py siblings/dossiers/demonstrators/nonabelian_gauge_holonomy_and_cographic_faults.py || status=1
           cmp siblings/notes/verify/coalescing_nodes_divided_differences.py siblings/dossiers/demonstrators/coalescing_nodes_divided_differences.py || status=1
