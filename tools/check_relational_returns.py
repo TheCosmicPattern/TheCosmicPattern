@@ -2020,3 +2020,18 @@ for n in range(1,6):
             for k in range(1,n+1):
                 check((determinant([row[:k] for row in G[:k]])>0)==(k<=m))
 print(f"{checks} cumulative checks; arbitrary digit blocks, modular group profiles and positive shear Gram ranks")
+
+# Many actual one-odd Collatz cycles coexist at the same odd offset.
+for mask in range(1,256):
+    lengths = [k for k in range(2,10) if mask & (1<<(k-2))]
+    q = lcm(*(2**k-3 for k in lengths))
+    occupied = set()
+    for k in lengths:
+        u = q//(2**k-3)
+        x = u
+        for j in range(k):
+            check(x not in occupied and x%2 == (j==0))
+            occupied.add(x)
+            x = (3*x+q)//2 if x%2 else x//2
+        check(x==u)
+print(f"{checks} cumulative checks; simultaneous one-odd cycle realizations")
