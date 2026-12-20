@@ -83,6 +83,13 @@ if __name__ == "__main__":
     parts = latest.splitlines(keepends=True)
     require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
+    require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
+            == "7d28ad33370b91bc31dc8729b06b74949a3897fc",
+            "STALE: current Atlas differs from the assessed attention example.")
+    require("54ac8f905abe3377d2e932b1f4ccda8ff9fd4cfb/ATLAS.md#L853-L856" in ledger,
+            "missing attention example assessment")
+    attention_parts = updated.splitlines(keepends=True)
+    updated = b"".join(attention_parts[:852] + attention_parts[856:])
     trace_parts = updated.splitlines(keepends=True)
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
             == "e426cb088a438280ca42c3ecb7b574935bb8658c", "STALE: current Atlas differs from the audited version; reassess changed passages.")
