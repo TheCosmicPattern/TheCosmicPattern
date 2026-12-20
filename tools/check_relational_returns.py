@@ -1826,3 +1826,59 @@ for q in range(1, 100, 2):
     a, b, c = ((3*u+q)//2 for u in (1, 3, 5))
     check(2*b == a+c and 2*(a+b+c) == 27+3*q)
 print(f"{checks} cumulative checks; nonuniform simultaneous trace fibres")
+
+# Whole winning sets given all ties, not a selected winning index.
+def returned_winners(scores, selected):
+    return frozenset(i for i in selected if all(scores[i] >= scores[j] for j in selected))
+
+row_selections = [frozenset(i for i in range(4) if mask & (1 << i))
+                  for mask in range(1, 16)]
+for selection_family in combinations(row_selections, 3):
+    observed = {}
+    for scores in product(range(4), repeat=4):
+        reports = tuple(returned_winners(scores, s) for s in selection_family)
+        observed.setdefault(reports, set()).add(returned_winners(scores, range(4)))
+    for reports, actual in observed.items():
+        classes = [{i} for i in range(4)]
+        for winners in reports:
+            joined = [c for c in classes if c & winners]
+            classes = [c for c in classes if not c & winners] + [set().union(*joined)]
+        unbeaten = [c for c in classes if all(not c & (s-w)
+                    for s, w in zip(selection_family, reports))]
+        predicted = {frozenset().union(*group) for k in range(1, len(unbeaten)+1)
+                     for group in combinations(unbeaten, k)}
+        check(predicted == actual)
+
+# Whole Hamming admission sizes, and exact count per native vacancy support.
+for r in range(2, 5):
+    n = (1 << r)-1
+    actual = Counter()
+    for bits in product((0, 1), repeat=n):
+        syndrome = 0
+        for i, bit in enumerate(bits, 1):
+            if bit:
+                syndrome ^= i
+        if syndrome == 0:
+            actual[sum(bits)] += 1
+    for k in range(n+1):
+        signed = sum((-1)**j*comb(1 << (r-1), j)*comb((1 << (r-1))-1, k-j)
+                     for j in range(k+1))
+        check((1 << r)*actual[k] == comb(n, k)+n*signed)
+
+def column_count(b, total, participants):
+    if participants == 0:
+        return int(total == 0)
+    return sum(column_count(b, total-d, participants-1) for d in range(b))
+
+for b in (2, 3):
+    for k in (1, 2, 3):
+        marks = tuple(product(range(b), repeat=2))
+        actual = Counter((sum(x[0] for x in group), sum(x[1] for x in group),
+                          sum(x != (0, 0) for x in group))
+                         for group in product(marks, repeat=k))
+        for x, y in product(range(k*(b-1)+1), repeat=2):
+            for m in range(k+1):
+                exact = comb(k, m)*sum((-1)**(m-h)*comb(m, h)*column_count(b, x, h)
+                                         *column_count(b, y, h) for h in range(m+1))
+                check(exact == actual[x, y, m])
+print(f"{checks} cumulative checks; winning sets, admitted sizes and vacancy counts")
