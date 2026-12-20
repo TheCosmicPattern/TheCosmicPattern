@@ -850,6 +850,10 @@ $$
 
 At 6 and 7 the value is 3. At 8 it falls to zero. Ignoring the 8 column on the grounds that nothing new was added there would erase the entire rise at 6. A second doubling with no fresh additions leaves $(r_{16}-r_4)/4$. Which columns are available for a change and which are present in the result are different questions.
 
+**What would deleting a zero do?** Give values 2 and 4 weights 1 and 2. Their average is $10/3$. Include a zero of weight 3 and it becomes $10/6$. The numerator never moved. In [attention](https://github.com/TheCosmicPattern/dossiers/blob/8846572/benchmarks/README.md#L57), every retained contribution now has a different share. Even when a deletion preserves the average for this query, a different query can expose the omitted mass. And where a surviving key sits in memory need not be where it occurred. Compare [changing the selections to close a gap](RESEARCH.md#can-an-unknown-card-settle-the-direction) with [retaining the distance across one](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/rope_way_extrapolation_and_barycentric_kv.py).
+
+**Could we keep two of the three entries?** Give three equal-weight entries the keys $(0,0),(1,0),(0,1)$ and values $0,0,1$. Their mean key is $(1/3,1/3)$. Any two original keys lie on an edge of the triangle. Reweighting them cannot put their mean inside it. Yet putting weight two at $(1/2,0)$ with value zero and keeping the third entry preserves the response and all its first derivatives at equal weights. A vertical query change still treats the two original zeros alike. A horizontal change can distinguish their positions. If it multiplies their weights by one and four, their combined weight is five, while the midpoint's weight becomes four. The value-one entry then has share $1/6$ in the original and $1/5$ after replacement. [Exact conditions and executable example](https://github.com/TheCosmicPattern/dossiers/blob/8846572/benchmarks/README.md#L59)
+
 <details>
 <summary><strong>What survives if the scale itself changes at every step?</strong></summary>
 
