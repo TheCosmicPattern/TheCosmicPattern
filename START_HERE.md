@@ -124,6 +124,8 @@ In signed eight-bit arithmetic with modular wraparound, negating `−128` return
 
 Compare the [source checks in mathlint](https://github.com/TheCosmicPattern/mathlint/blob/main/mathlint.py) with the arithmetic checks in [Exact Residuals](https://github.com/TheCosmicPattern/exact-residuals) and [Kernels](https://github.com/TheCosmicPattern/kernels). Each covers particular operations. Even a complete list of spellings can leave [two occurrences of the same letter indistinguishable](https://github.com/TheCosmicPattern/dossiers/blob/main/CONCEPTS/SCENE_DOSSIER.md#when-can-a-redundant-observation-become-essential).
 
+Not every consequential space is invisible. Three hidden digits have all-spaced sum 5; joining the first two adds 4, joining the last two adds 2, and joining all three adds 18. The extra joint effect is 18−4−2=12. Dividing by the first gap's effect gives radix 3; the digits are 2, 1, 2. In the [full digit-block theorem](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#what-can-the-spaces-and-digits-discern-together), even the base can become discernible through the actual arrangement. Early zero digits can instead leave an entire family of bases possible.
+
 **Try it live:** Paste or click the look-alike words in Demo 3 at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/#twins)**.
 
 ---

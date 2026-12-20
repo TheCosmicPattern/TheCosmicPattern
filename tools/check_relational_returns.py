@@ -1974,3 +1974,49 @@ for mask in range(1, 64):
                        for a,b in combinations(coherent, 2))
         check(distance == cut)
 print(f"{checks} cumulative checks; eventual reports and noncommuting fault cuts")
+
+# Arbitrary digit marks and all gap arrangements; direct integer block reading.
+for b in range(2, 6):
+    for n in range(1, 6):
+        for ds in product(range(b), repeat=n):
+            for gaps in product((0,1), repeat=n-1):
+                actual, block = 0, ds[0]
+                for i, g in enumerate(gaps):
+                    if g:
+                        block = b*block + ds[i+1]
+                    else:
+                        actual += block
+                        block = ds[i+1]
+                actual += block
+                predicted = sum(ds) + (b-1)*sum(
+                    ds[i]*b**(j-i)*prod(gaps[i:j+1])
+                    for i in range(n-1) for j in range(i,n-1))
+                check(actual == predicted)
+
+# Modular image sizes and modular homology of integral Smith blocks.
+for p in (2,3,5):
+    for k in (1,2,3):
+        q = p**k
+        kernels = [sum((p**e*x)%q==0 for x in range(q)) for e in range(5)]
+        for es in product(range(5), repeat=3):
+            a,b,c = (kernels[e] for e in es)
+            groups = (a,a*b,b*c,c)
+            previous = 1
+            for i, value in enumerate(groups):
+                returned = value // previous
+                check(value==previous*returned and returned==(
+                    p**min(k,es[i]) if i<3 else 1))
+                previous = returned
+            check(prod(q//kernels[e] for e in es)==
+                  p**sum(max(0,k-e) for e in es))
+
+# Positive shear energy Gram rank; rational z=e^(-2 nu t) in (0,1].
+for n in range(1,6):
+    for m in range(1,5):
+        for shift in (1,2,3):
+            z = [F(i*i+shift, 40) for i in range(n)]
+            G = [[sum(j*(x*y)**(j*j) for j in range(1,m+1))
+                  for y in z] for x in z]
+            for k in range(1,n+1):
+                check((determinant([row[:k] for row in G[:k]])>0)==(k<=m))
+print(f"{checks} cumulative checks; arbitrary digit blocks, modular group profiles and positive shear Gram ranks")
