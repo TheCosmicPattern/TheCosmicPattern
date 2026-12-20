@@ -34,6 +34,8 @@ The [direction calculation](https://github.com/TheCosmicPattern/relational-disti
 |---|---|---|
 | [594–595](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/77de925eb1ced51b01f72aedb5d28cbe6dcff76d/ATLAS.md#L594-L595) | At 449 and 8528 the background changes the upper rises. The [replay](tools/check_interface_join.py) checks all 16 ties and the three conflicting digit distinctions across placements. | [#5](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/5) Which changes of windows remove the need for a third mark? |
 
+The [joint trace return at 36–37](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/0ca6aa2804e37231af3e728f09bffc061ed1b95e/ATLAS.md#L36-L37) derives the nine attainable totals of two equally valued marks and another three. The exact total 9 is impossible although 8 and 10 occur; simultaneous divisibility witnesses for 9 can only produce 3. The remaining 928 lines are unchanged against the previously assessed blob. The [general proof](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#when-differences-and-traces-retain-nonuniform-freedom) and the finite trace replay test the actual relations; [inquiry 1](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/1) remains open to further native scenes.
+
 ## Previous assessment
 
 **Revision at [ea80fee](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/ea80fee5a72098073da1935dc4b484f0482692d7/ATLAS.md).** The following entries replace the assessments for lines 507–610 at d08a9e4. The earlier table remains available below. Lines 1–506 are unchanged. The old lines 611–877 now occupy 656–922, with identical contents. The comparison checks those boundaries. It conveys no new reading credit for unchanged passages.

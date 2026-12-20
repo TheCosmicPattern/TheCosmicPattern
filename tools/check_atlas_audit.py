@@ -83,8 +83,16 @@ if __name__ == "__main__":
     parts = latest.splitlines(keepends=True)
     require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
+    trace_parts = updated.splitlines(keepends=True)
+    require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
+            == "e426cb088a438280ca42c3ecb7b574935bb8658c", "STALE: current Atlas differs from the audited version; reassess changed passages.")
+    require(len(trace_parts) == 930, "unexpected trace return length")
+    require("blob/0ca6aa2804e37231af3e728f09bffc061ed1b95e/ATLAS.md#L36-L37" in ledger,
+            "missing trace return source anchor")
+    updated = b"".join(trace_parts[:35] + trace_parts[37:])
+    print("Joint trace return at 36–37 verified; remaining 928 lines reassessed through their prior revision")
     digest = hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
-    require(digest == SEVENTHS_BLOB, "STALE: current Atlas differs from the audited version; reassess changed passages.")
+    require(digest == SEVENTHS_BLOB, "changed outside the assessed trace return")
     scope = args.scope.read_bytes() if args.scope else subprocess.check_output(
         ["git","show",SCOPE+":ATLAS.md"],cwd=ROOT)
     require(hashlib.sha1(b"blob " + str(len(scope)).encode() + b"\0" + scope).hexdigest()
