@@ -115,34 +115,101 @@ def reduce_track(y,b,x):
     y+=x
     while y%b==0:y//=b
     return y
-tracks=0
-for b in range(2,13):
-    for x in range(2,81):
-        if gcd(b,x)!=1:continue
-        unseen=set(range(1,x+1)); orbit_of={}; expected={}
-        while unseen:
-            a=min(unseen); r=a; orbit=[]; leng=0
-            while True:
-                rn=canon(b*r,x)
-                leng+=(b*r-rn)//x
-                orbit.append(r)
-                r=rn
-                if r==a:break
-            unseen.difference_update(orbit)
-            seed=next(r for r in orbit if r%b)
-            cyc=[seed]; y=reduce_track(seed,b,x)
-            while y!=seed and y not in cyc:
-                cyc.append(y);y=reduce_track(y,b,x)
-            check(y==seed and len(cyc)==leng)
-            expected[a]=set(cyc)
-            for r in orbit:orbit_of[r]=a
-            tracks+=1
-        for y in range(1,3*x+1):
-            k=orbit_of[canon(y,x)]; seen=set()
-            while y not in expected[k] and y not in seen:
-                seen.add(y);y=reduce_track(y,b,x)
-            check(y in expected[k])
-print(f"reduction tracks: {tracks} cycles; {checks} cumulative checks passed")
+def coprime_cycles(b, x):
+    """Long division predicts the entire cycle attached to each residue."""
+    unseen = set(range(1, x+1))
+    by_residue = {}
+    while unseen:
+        orbit = []
+        r = min(unseen)
+        period = 0
+        while r in unseen:
+            unseen.remove(r)
+            orbit.append(r)
+            following = canon(b*r, x)
+            period += (b*r-following)//x
+            r = following
+        check(r == orbit[0])
+        states = set()
+        for t in orbit:
+            digit = (-t*pow(x, -1, b)) % b
+            check(digit == next(i for i in range(b) if (t+i*x) % b == 0))
+            states.update(t+j*x for j in range(digit))
+        cycle = frozenset(states)
+        check(len(cycle) == period)
+        by_residue.update(dict.fromkeys(orbit, cycle))
+    check(2*sum(map(len, set(by_residue.values()))) == (b-1)*(x+1))
+    return by_residue
+
+
+def literal_basin(y, b, x, cache):
+    """Follow single additions. A full base period without division recurs modulo b."""
+    path = []
+    position = {}
+    additions = 0
+    while y not in cache and y not in position:
+        position[y] = len(path)
+        path.append(y)
+        following = reduce_track(y, b, x)
+        additions = additions+1 if following == y+x else 0
+        if additions == b:
+            result = None
+            break
+        y = following
+    else:
+        result = cache[y] if y in cache else frozenset(path[position[y]:])
+    cache.update(dict.fromkeys(path, result))
+    return result
+
+
+tracks = mixed_tracks = escaping_starts = 0
+for b in range(2, 13):
+    for x in range(1, 81):
+        common = gcd(b, x)
+        a = x
+        while gcd(a, b) > 1:
+            a //= gcd(a, b)
+        h = x//a
+        by_residue = coprime_cycles(b, a)
+        predicted = {frozenset(h*z for z in cycle) for cycle in set(by_residue.values())
+                     if all(h*z % b != 0 for z in cycle)}
+        cache = {}
+        observed = set()
+        # This also visits every candidate cyclic state, including ones above 3x.
+        for start in range(1, max(3, b)*x+1):
+            cycle = literal_basin(start, b, x, cache)
+            if cycle is not None:
+                observed.add(cycle)
+            if h == 1:
+                check(cycle == by_residue[canon(start, x)])
+            else:
+                # Independent basin test: jump to the first divisible sum, or
+                # certify that no such sum exists. Every division strips all b's.
+                y = start
+                visited = set()
+                while y not in visited and y % common == 0:
+                    visited.add(y)
+                    j = next(i for i in range(1, b+1) if (y+i*x) % b == 0)
+                    y += j*x
+                    while y % b == 0:
+                        y //= b
+                if y in visited:
+                    check(cycle in predicted and y in cycle)
+                else:
+                    check(cycle is None and all((y+i*x) % b for i in range(1, b+1)))
+                    escaping_starts += int(start <= 3*x)
+        check(observed == predicted)
+        if h > 1:
+            mixed_tracks += len(observed)
+        elif x >= 2:
+            tracks += len(observed)
+        if (b, x) == (4, 6):
+            check(observed == {frozenset({2})} and cache[1] is None)
+        if (b, x) == (4, 2):
+            check(not observed)
+check(tracks == 3682)
+print(f"reduction tracks: {tracks} coprime cycles (x >= 2), {mixed_tracks} shared-factor cycles, "
+      f"{escaping_starts} escaping starts through 3x; {checks} cumulative checks passed")
 
 # First-crossing finite descent census; independently enumerate starts
 # and all parity prefixes. Through L=10, verify exact word counts as well
@@ -1906,32 +1973,7 @@ for hs in product(range(4), repeat=3):
         check(by_signature.setdefault(signature, law) == law)
         check(by_law.setdefault(law, signature) == signature)
 
-# Direct cycle membership against positive add-and-reduce iterates.
-for b in range(2, 9):
-    for x in range(2, 41):
-        if gcd(b, x) != 1:
-            continue
-        cyclic = {t+j*x for t in range(1, x+1)
-                  for d in range(b) if (t+d*x)%b == 0 for j in range(d)}
-        actual = set()
-        for y in range(1, (b-1)*x+1):
-            path, z = set(), y
-            while z not in path and z not in actual:
-                path.add(z)
-                z += x
-                while z%b == 0:
-                    z //= b
-            if z in path:
-                first = z
-                while True:
-                    actual.add(z)
-                    z += x
-                    while z%b == 0:
-                        z //= b
-                    if z == first:
-                        break
-        check(actual == cyclic and len(cyclic)*2 == (b-1)*(x+1))
-print(f"{checks} cumulative checks; complete syndrome invariants and cycle membership")
+print(f"{checks} cumulative checks; complete syndrome invariants")
 
 # A specified eventual report: exact positive offsets versus actual iterates.
 def word_end(u, q, word):
@@ -2098,41 +2140,6 @@ for m in range(1,7):
     check(sum(w/(x+l) for l,w in zip(locations,weights)) != 0)
 print(f"{checks} cumulative checks; irregular spacing, common divisors and sharp positive-mixture ambiguity")
 
-
-# Arbitrary increments: enumerate all actual cycles, including shared factors.
-for b in range(2, 10):
-    for x in range(1, 31):
-        a=x
-        while gcd(a,b)>1:
-            a//=gcd(a,b)
-        h,g=x//a,gcd(b,x)
-        unseen=set(range(1,a+1))
-        admitted=set()
-        while unseen:
-            t=next(iter(unseen))
-            states=set()
-            while t in unseen:
-                unseen.remove(t)
-                d=next(j for j in range(b) if (t+j*a)%b==0)
-                states.update(h*(t+j*a) for j in range(d))
-                t=(b*t-1)%a+1
-            if all(z%b for z in states):
-                admitted.update(states)
-        observed=set()
-        for y in range(1,b*x+1):
-            path,z={},y
-            while z not in path:
-                if z%g:
-                    check((z+x)%b!=0 and (z+2*x)%b!=0)
-                    break
-                path[z]=len(path)
-                z+=x
-                while z%b==0:
-                    z//=b
-            else:
-                observed.update(list(path)[path[z]:])
-        check(admitted==observed)
-print(f"{checks} cumulative checks; every shared-factor cyclic membership and explicit escape")
 
 
 # Algebraic support: positive shifted companion form certifies without
