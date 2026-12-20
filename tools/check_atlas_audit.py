@@ -90,11 +90,16 @@ if __name__ == "__main__":
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
     trace_parts = updated.splitlines(keepends=True)
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
-            == "e426cb088a438280ca42c3ecb7b574935bb8658c", "STALE: current Atlas differs from the audited version; reassess changed passages.")
+            == "ce65180bfa43abb2c4a6eb74cbdb15046c2739ce", "STALE: current Atlas differs from the audited version; reassess changed passages.")
     require(len(trace_parts) == 930, "unexpected trace return length")
     require("blob/0ca6aa2804e37231af3e728f09bffc061ed1b95e/ATLAS.md#L36-L37" in ledger,
             "missing trace return source anchor")
-    updated = b"".join(trace_parts[:35] + trace_parts[37:])
+    prior_atlas = subprocess.check_output(["git","show","d15571934f2937de4f58e118c3b4e96bbdb91c3d:ATLAS.md"],cwd=ROOT)
+    prior_parts = prior_atlas.splitlines(keepends=True)
+    require(trace_parts[:808] == prior_parts[:808] and trace_parts[809:] == prior_parts[809:],
+            "change outside reassessed observation paragraph")
+    require("ATLAS.md#how-far-does-that-distinction-extend" in ledger, "missing observation reassessment")
+    updated = b"".join(prior_parts[:35] + prior_parts[37:])
     print("Joint trace return at 36–37 verified; remaining 928 lines reassessed through their prior revision")
     digest = hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
     require(digest == SEVENTHS_BLOB, "changed outside the assessed trace return")
