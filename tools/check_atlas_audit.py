@@ -43,8 +43,13 @@ def check(source, ledger, revision=REV, blob=BLOB, first=1, last=None):
         require(m is not None, "bad source anchor: " + line[:100])
         a,b,c,d = map(int,m.groups())
         require((a,b)==(c,d) and a==next_line and b>=a, "gap, overlap, or mismatched range")
-        matches = re.findall(r"\[#(\d+)\]\(https://github\.com/TheCosmicPattern/TheCosmicPattern/issues/(\d+)\)",line)
-        require(matches and all(a == b for a,b in matches), "missing or mismatched inquiry link")
+        issues = list(re.finditer(r"\[#(\d+)\]", line))
+        require(issues, f"missing inquiry link at Atlas lines {a}–{b}")
+        for issue in issues:
+            number = issue[1]
+            target = f"(https://github.com/TheCosmicPattern/TheCosmicPattern/issues/{number})"
+            require(line.startswith(target, issue.end()),
+                    f"wrong destination for inquiry #{number} at Atlas lines {a}–{b}")
         next_line = b+1
         count += 1
     require(next_line-1 == (last or len(source.splitlines())), "not all source lines covered")

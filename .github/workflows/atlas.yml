@@ -26,7 +26,24 @@ jobs:
         with:
           python-version: "3.12"
       - name: "Atlas revisions and issue links (#8)"
-        run: python -B tools/check_atlas_audit.py
+        run: |
+          python -B tools/check_atlas_audit.py
+          python -B - <<'PY'
+          from pathlib import Path
+          import runpy, subprocess
+          audit = runpy.run_path("tools/check_atlas_audit.py")
+          source = subprocess.check_output(["git", "show", audit["REV"] + ":ATLAS.md"])
+          ledger = Path("ATLAS_AUDIT.md").read_text().split("## Original assessment", 1)[1]
+          correct = "[#4](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/4)"
+          wrong = "[#4](https://github.com/TheCosmicPattern/notes/issues/4)"
+          try:
+              audit["check"](source, ledger.replace(correct, wrong, 1))
+          except SystemExit as exc:
+              if str(exc) != "wrong destination for inquiry #4 at Atlas lines 1–8":
+                  raise
+          else:
+              raise SystemExit("A valid second link concealed a misdirected first link")
+          PY
       - name: "Shared assignments and placement conflicts (#1, #5)"
         if: always() && !cancelled()
         run: python -BO tools/check_interface_join.py
