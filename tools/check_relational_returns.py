@@ -2193,10 +2193,10 @@ for n in range(2,8):
     words=range(1<<n)
     for mask in range(1,1<<(n-1)):
         def f(x):
-            return (x&1)* (weight((x>>1)&mask)%2)
+            return (x&1)*(bin((x>>1)&mask).count('1')%2)
         polars={tuple(f(u^v)^f(u)^f(v)^f(0) for v in words) for u in words}
         check(len(polars)==4)
         check(all(f(x)==0 for x in words if x%2==0))
-    check(len({tuple((x&1)*(weight((x>>1)&mask)%2) for x in words)
+    check(len({tuple((x&1)*(bin((x>>1)&mask).count('1')%2) for x in words)
                for mask in range(1<<(n-1))})==1<<(n-1))
 print(f"{checks} cumulative checks; torsion downstairs, indistinguishable complexes, joint contacts and quadratic outputs")
