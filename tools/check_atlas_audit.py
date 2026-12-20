@@ -88,9 +88,19 @@ if __name__ == "__main__":
     parts = latest.splitlines(keepends=True)
     require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
+    require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
+            == "9b00f37614e72109682873dc5db13fbd4379efdf", "STALE: current Atlas differs from the audited version; reassess changed passages.")
+    prior_grammar = subprocess.check_output(["git","show","aaec9fb1f35b359ef4c9d2937f7f054e29e42244:ATLAS.md"],cwd=ROOT)
+    grammar_parts, old_grammar = updated.splitlines(keepends=True), prior_grammar.splitlines(keepends=True)
+    require(len(grammar_parts)==len(old_grammar)==930 and grammar_parts[:21]==old_grammar[:21]
+            and grammar_parts[22:]==old_grammar[22:] and grammar_parts[21]!=old_grammar[21],
+            "change outside reassessed grammar passage at 22")
+    require("proof/PROOF.md#classification-of-the-fifteen-expression-grammar" in ledger,
+            "missing grammar reassessment")
+    updated = prior_grammar
     trace_parts = updated.splitlines(keepends=True)
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
-            == "ce65180bfa43abb2c4a6eb74cbdb15046c2739ce", "STALE: current Atlas differs from the audited version; reassess changed passages.")
+            == "ce65180bfa43abb2c4a6eb74cbdb15046c2739ce", "wrong prior Atlas revision")
     require(len(trace_parts) == 930, "unexpected trace return length")
     require("blob/0ca6aa2804e37231af3e728f09bffc061ed1b95e/ATLAS.md#L36-L37" in ledger,
             "missing trace return source anchor")
