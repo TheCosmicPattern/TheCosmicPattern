@@ -89,6 +89,13 @@ if __name__ == "__main__":
     require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
+            == "39a0ae6aad67d62a698a429957bcb6de314b82b9",
+            "STALE: current Atlas differs from the assessed support-speed example.")
+    require("84d0d54" in ledger and "can-the-returning-waves-fix-a-moving-reference" in ledger,
+            "missing support-speed derivation in the Atlas audit")
+    lines = updated.splitlines(keepends=True)
+    updated = b"".join(lines[:887] + lines[889:])
+    require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
             == "9b00f37614e72109682873dc5db13fbd4379efdf", "STALE: current Atlas differs from the audited version; reassess changed passages.")
     prior_grammar = subprocess.check_output(["git","show","aaec9fb1f35b359ef4c9d2937f7f054e29e42244:ATLAS.md"],cwd=ROOT)
     grammar_parts, old_grammar = updated.splitlines(keepends=True), prior_grammar.splitlines(keepends=True)

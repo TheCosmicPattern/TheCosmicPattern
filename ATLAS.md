@@ -885,6 +885,8 @@ $$
 
 At positive damping, equal heating rates at the same heat mean $xy=0$. **Which sum vanishes can itself change during the motion.** For equal heat histories the condition holds throughout, with both sums evaluated at that shared history. Equal heat at the end allows much more. [Two pulses finish at the same heat and velocity but leave the support in different places.](START_HERE.md#can-a-later-return-reveal-the-direction)
 
+Can a return reveal the speed with both later wave readings missing? On one string, initial readings 5 and 1 give normalized force 2. At damping ratio 2 the support speed is 1. At the return the ratio is 3, so an unknown speed $v$ corresponds to force $3v$. The fixed-end return requires $2-3v=1+v$. The speed is $1/4$ while the later recording level remains free. [Derivation and conditions for several strings](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#can-the-returning-waves-fix-a-moving-reference).
+
 [Unknown initial motion](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-string-is-already-moving) · [The support that never moves](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-is-measurable-at-the-support-that-never-moves) · [All derivatives vanish at the contact](START_HERE.md#can-every-derivative-vanish-and-the-support-still-move)
 
 ## When the missing relation becomes the next calculation
