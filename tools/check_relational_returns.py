@@ -4,7 +4,7 @@ Proofs are in Axioms Face IV/XIV; no finite replay constitutes universal proof.
 """
 from fractions import Fraction as F
 from itertools import product, combinations, permutations
-from math import comb, gcd
+from math import comb, gcd, perm
 from pathlib import Path
 
 # The same finite words can be checked on Python 3.9.
@@ -943,6 +943,153 @@ for m in range(2,21):
         check(len(excluded) == (0 if s%g else g))
         if excluded:
             check(excluded == set(range(min(excluded),m,m//g)))
+
+# Change the selections themselves. Use the same start on both layouts, including
+# starts rejected by the joint observation. Do not infer six matches from one verdict.
+headings = tuple("".join(s) for k in range(6) for s in combinations("PQRST",k))
+outside = {s:"".join(c for c in "PQRST" if c not in s) for s in headings}
+stretches = (0,1,2,6,7,8)
+packed = tuple(range(6))
+
+
+def replies(v,u,b,word,positions):
+    check(len(word) == len(positions))
+    return tuple((u*pow(b,j,7)-x)%7 == 0
+                 for j,x in zip(positions,blocked_starts(v,word)))
+
+
+def possible(word,positions,b):
+    return tuple({u for u in range(1,7) if not any(replies(v,u,b,word,positions))}
+                 for v in representatives)
+
+
+for b,word in ((3,"P R RS QR T PQT"),(5,"P RS R QR PQT T")):
+    long = word.split()
+    short = long[:3]+[outside[s] for s in long[3:]]
+    check(len(set(short)) == 5)
+    for v,u in product(explaining,range(1,7)):
+        check(replies(v,u,b,long,stretches) == replies(v,u,b,short,packed))
+    check(possible(short,packed,b) == (set(),{2,5},set()))
+
+    # Match each original column to a new place and a distinct selection.
+    # A column is compared on every candidate and start, not just the winners.
+    def observed_column(s,j):
+        return tuple((u*pow(b,j,7)-blocked_starts(v,[s])[0])%7 == 0
+                     for v in representatives for u in range(1,7))
+
+    required = [observed_column(s,j) for s,j in zip(long,stretches)]
+    check(len(set(required)) == 6)
+    offers = {col:[] for col in required}
+    for s,j in product(headings,range(7)):
+        col = observed_column(s,j)
+        if col in offers:
+            offers[col].append((s,j))
+    fits = Counter()
+    for choice in product(*(offers[col] for col in required)):
+        names,locations = zip(*choice)
+        if len(set(names)) == len(set(locations)) == 6:
+            fits[tuple(sorted(set(range(7))-set(locations)))] += 1
+    check(fits == ({(2,):6048,(5,):6048} if b == 3 else {(1,):6048,(4,):6048}))
+
+check(all(possible_set for possible_set in possible("P R RS QR T PQT".split(),packed,3)))
+check(possible("P R RS QST PQRS RS".split(),packed,3) == (set(),{5},{1}))
+for v,u in product(explaining,range(1,7)):
+    check(replies(v,u,3,"P R RS QR T PQT".split(),stretches) ==
+          replies(v,u,3,"P R RS PRT S T".split(),(0,1,2,3,4,6)))
+    # Sum the actual selected and unselected occurrences independently.
+    cards = dict(zip("PQRST",v))
+    cards["X"] = 4*u%7
+    check(sum(cards.values())%7 == cards["X"] and (2*u+u)%7 != 0)
+    check((2*3*u+u)%7 == 0 and (2*u)%7 != (10*u)%7)
+    for selection in headings:
+        for subset in (selection,selection+"X"):
+            a = sum(cards[c] for c in subset)+2*u
+            z = sum(x for c,x in cards.items() if c not in subset)+u
+            check((a+z)%7 == 0 and (a%7==0) == (z%7==0))
+            check((a+z-cards["X"])%7 != 0)
+for b,u,s,j in product(range(7),range(1,7),range(7),packed):
+    other = -s if j%2 else s
+    check(((s+b**j*u)%7 == 0) == ((other+(-b)**j*u)%7 == 0))
+for text,outcome in (("P S QRS QT PS PQT",({1,4},set(),set())),
+                     ("P S PRS PQ QT QST",(set(),{2,5},set())),
+                     ("Q S QRS PQ PT PST",(set(),set(),{1,6}))):
+    word = text.split()
+    check(tuple(map(len,word)) == (1,1,3,2,2,3))
+    check(tuple("".join(word).count(c) for c in "PQRST") == (3,3,1,3,2))
+    check(possible(word,packed,3) == outcome)
+    check(possible(word[::-1],packed,5) ==
+          tuple({u*pow(3,5,7)%7 for u in group} for group in outcome))
+
+# Count every six-place assignment that leaves at most one row. A repeated
+# exclusion makes that row impossible to eliminate in six places. Two such
+# rows prune the branch. Group equal columns while accounting for their names.
+profiles = Counter(zip(*(blocked_starts(v,headings) for v in representatives)))
+check(profiles.pop((0,0,0)) == 6 and sum(profiles.values()) == 26)
+
+
+def selection_counts(base):
+    # After place zero a multiple of seven contributes zero. A whole
+    # selection there contradicts the reported failure for every start.
+    if base%7 == 0:
+        check(all(len(extra_starts((x,)*6,(1,0,0,0,0,0))) == 5 for x in range(1,7)))
+        checks = Counter()
+        for first,second in product(headings,repeat=2):
+            survivors = tuple(len(extra_starts(blocked_starts(v,[first,second]),(1,0)))
+                              for v in representatives)
+            checks[survivors] += 1
+        check(checks == {(0,0,0):32*6,(5,5,5):26**2,(6,6,6):6*26})
+        return ((0,0,0,perm(32,6)-27*perm(26,5)),(0,0,0,32**6-32*26**5))
+    # Bits 0..5 are the six starts. None marks a row already certain to survive.
+    columns_at = [[tuple(1 << (x*pow(base,-j,7)%7-1) for x in profile)
+                   for profile in profiles] for j in range(6)]
+    sizes = list(profiles.values())
+    left = sizes.copy()
+    totals = [[0]*4 for _ in range(2)]
+
+    def take(j,covered,distinct,free):
+        live = [i for i,c in enumerate(covered) if c is None]
+        if len(live) >= 2:
+            return
+        if j == 6:
+            check(all(c is None or c == 63 for c in covered))
+            slot = live[0] if live else 3
+            totals[0][slot] += distinct
+            totals[1][slot] += free
+            return
+        for k,bits in enumerate(columns_at[j]):
+            nxt = tuple(None if c is None or c & bit else c | bit
+                        for c,bit in zip(covered,bits))
+            available = left[k]
+            left[k] -= 1
+            take(j+1,nxt,distinct*max(0,available),free*sizes[k])
+            left[k] += 1
+
+    take(0,(0,0,0),1,1)
+    return tuple(map(tuple,totals))
+
+
+by_base = [selection_counts(b) for b in range(7)]
+check(by_base[0] == ((0,0,0,439331040),(0,0,0,693537792)))
+check(by_base[1] == ((985680,207360,207360,0),)*2)
+check(by_base[6] == ((565056,58752,58752,0),by_base[1][1]))
+check(by_base[2] == by_base[4] == ((19584,44376,44376,5760),(76816,53864,53864,60216)))
+check(by_base[3] == by_base[5] == ((33408,28080,28080,5760),by_base[2][1]))
+
+for m in range(2,19):
+    for b,d,s in product(range(m),range(1,7),range(m)):
+        factor = pow(b,d,m)
+        check(all(((s+u)%m == 0) == ((-s+factor*u)%m == 0) for u in range(m))
+              == (gcd(factor,m)==1 and (factor+1)*s%m==0))
+    # The cyclic subgroup generated by the actual start can be proper.
+    for b,x in product(range(m),range(1,m)):
+        if (b*b-b+1)*x%m == 0:
+            subgroup = {k*x%m for k in range(m)}
+            check(all((b**3*y+y)%m == 0 for y in subgroup))
+            check(all(((s+u)%m == 0) == ((-s+b**3*u)%m == 0)
+                      for s,u in product(subgroup,repeat=2)))
+check({u for u in range(14) if (2+u)%14 == 0} == {12})
+check({u for u in range(14) if (-2+10**3*u)%14 == 0} == {5,12})
+print("Changed selections: all 32 subsets, all seven radix residues and every shortest transfer")
 
 # Keep occurrence multiplicity. Independent recurrence for subset-sum counts.
 for modulus in range(2,9):

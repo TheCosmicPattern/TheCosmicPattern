@@ -400,7 +400,7 @@ for b in (3, 5):
     assert wins == [(0, 1, 2, 6, 7, 8)] * 24
 ```
 
-So the same six negative observations can settle the direction even while the unknown occurrence changes value. What matters here is **which places share a return**. A translation multiplies every place by the same unit, so the result selects no absolute beginning.
+For these six selections the direction depends on **which places share a return**. Translating every place multiplies all six contributions of the unknown card by the same unit, so this selects no absolute beginning. [Change the selections and the three gaps can disappear.](#can-the-missing-places-change-who-participates)
 
 **What does the base contribute?** In any denominator $m$, suppose $T=P+Q$ modulo $m$. A base-$b$ step multiplies each remainder by $b$ modulo $m$. The order $P,T,Q$ occurs exactly when
 
@@ -415,6 +415,77 @@ The calculation can also be made without assigning any card the value one. With 
 **Which omissions matter beyond five cards?** For distinct values $x,y$ consider exchanging their two cards while keeping all other occurrences. For any selection containing exactly one of them, let $s$ be the sum of the other selected numerators. Its verdict changes exactly when $s=-x$ or $s=-y$ modulo $m$. Selections containing both or neither are unchanged. Thus the swap survives *all* whole-sum observations exactly when neither residue occurs among the subset sums of the remaining cards, including the empty sum. If these residues occur with multiplicities $u,v$, exactly $2(u+v)$ verdicts change. For partial observations keep only the affected selections actually examined.
 
 For example with $1,2,3,4$ modulo seven the remaining $3,4$ never sum to 5 or 6, so 1 and 2 can exchange. Repeat 3 and $3+3$ exposes the exchange. Repeat 4 instead and it remains hidden. With at least two copies of every nonzero value the [general reconstruction](https://github.com/TheCosmicPattern/prismatic-lens/blob/a203d2eb72ec3e2c8cfa3b97ead131187dd9d630/proof/PROOF.md#can-the-direction-be-recovered-after-erasing-the-numbers) recovers even the addition table from the selections of size two and three alone.
+
+### Can the missing places change who participates?
+
+**All three gaps can disappear while every individual answer stays the same.** The [nine-place minimum](#can-an-unknown-card-settle-the-direction) kept the six selections fixed. Here is the same decimal experiment with the last three selections changed. Each occupied place also contains the unknown seventh at that place. A dot means no observation.
+
+```text
+Place                      0   1   2   3    4     5    6   7   8
+Original                   P   R   RS  ·    ·     ·    QR  T   PQT
+Move only                  P   R   RS  QR   T     PQT
+Move and take the rest     P   R   RS  PST  PQRS  RS
+```
+
+Moving only leaves **all three** arrangements possible. Moving and taking the rest leaves precisely $P,T,Q$ with $U=2P$ or $-2P$. In particular the two observations labelled $RS$ are different. Their multipliers are 2 and 5 modulo seven. They exclude opposite starts.
+
+Why does this work even on the rejected assignments? The five original cards have whole total. Whatever sum $s$ a selection has modulo seven, the cards left out sum to $-s$. Meanwhile $10^3=-1\bmod 7$. The old and new sums at a moved place are
+
+$$s+10^{j+3}U,\qquad -s+10^jU.$$
+
+They are negatives of each other. Both the whole and the nonwhole answers agree separately at each place. In the first moved column the rest of $QR$ is $PST$. Substitute $QST$ instead and even with six failures the reverse arrangement returns. Its surviving start is $P$, while the forward arrangement admits only $5P$. Knowing how many cards entered the sum would miss the substitution.
+
+**Why three places across bases?** The [order through the middle place](#can-an-unknown-card-settle-the-direction) requires $(b^2-b+1)P=0$ modulo the denominator. Multiplication by $b+1$ yields $(b^3+1)P=0$. Therefore every multiple of $P$ changes sign after three places. Whenever the whole total is zero modulo that denominator and the moving value belongs to this same set of multiples, the replacement above works. The converse to the polynomial implication can fail. At base six modulo seven a single step already negates every residue, yet $6^2-6+1$ is nonzero modulo seven.
+
+**Which other gaps work?** Let $H$ be the product of the bases across an interval. With incoming value $u$, compare $s+Hu$ with $-s+u$. They are negatives for every admitted $u$ precisely when $(H+1)u=0$ for each one. Thus the required divisors of $H+1$ are all the reduced denominators $m/\gcd(m,u)$ together. The interior may contain different bases. Two successive steps 2 and 3 replace three decimal steps on sevenths, though the intermediate values differ.
+
+**What if the total changes with the participants?** Write $W$ for the total of all the cards available for selection in that arrangement, $s$ for the sum selected and $v,w$ for the two local contributions. Then
+
+$$(s+v)+((W-s)+w)=W+v+w.$$
+
+The selected cards disappear from this equation. Opposite sums require exactly $W+v+w=0$ on each admitted arrangement. None of the three terms has to vanish separately. For example modulo seven take $v=2u,w=u$ and $W=4u$. The two answers agree for every selection even though $2u$ and $u$ are never negatives for a proper seventh. The varying total supplies the difference. If the cards themselves have changed, check which occurrences still make up the remainder $W-s$. Any discrepancy enters this same equation.
+
+Requiring only the whole-sum answers to agree is weaker. For a particular $s$, the two sets of starts must agree after restriction to the admitted starts. Over **all** residues modulo $m$ this means $\gcd(H,m)=1$ and $(H+1)s=0$. Indeed $u=s$ must solve $Hu=-s$ and be its sole solution. For example, modulo 14 the decimal step through $P=2$ stays among the even residues. With $s=2$ the tests $s+u=0$ and $-s+10^3u=0$ agree there. Admitting odd starts adds 5 alongside 12 to the second test alone. This is why the actual population of starts matters.
+
+**What if no selection may recur?** Keep each of the six original whole-sum answers on every assignment and start, allowing the columns to be rearranged with their identities retained. At decimal places 2 and 5 the only selections that reproduce any of the six columns are $RS$ and $PQT$. At place 2 they reproduce respectively the original columns at 2 and 8. At place 5 they reproduce 8 and 2. Using both selections once would repeat a column. Using both columns would repeat a selection.
+
+Check all 32 subsets in the three original arrangements. For each position $j$ write the three forbidden starts as $-s/b^j$ modulo seven. A zero entry forbids no proper start. Match the resulting triples to the six original triples. Simultaneous scaling preserves the comparisons. At seven places there is room for six different selections. Here is a decimal example.
+
+```text
+Place                 0   1   2   3    4   5   6
+Selection             P   R   RS  PRT  S   ·   T
+Original place        0   1   2   6    7   ·   8
+```
+
+Here $R=S$ and $RT$ is whole, so $PRT$ can stand for $P$ in a sum. At the last place $10^6=1$ and $10^8=2$ modulo seven. The original $PQT$ sums to $2T$, so the last test now uses $T$ and divides the entire old sum by two. This also preserves both answers.
+
+The [exhaustive check](tools/check_relational_returns.py) matches every original column to a place and a selection, without reusing either. In a seven-place window the only possible omissions are **2 or 5** at base residue 3 and **1 or 4** at residue 5, using the corresponding original layout above. Each omission admits 6,048 assignments. Translation of both layouts preserves the comparison. A different absolute phase on only one side needs its own matching.
+
+**Can direction alone survive on six different consecutive selections?** Yes. In each row below the six sums fail. The six selection sizes agree column by column. Even the total appearances of $P,Q,R,S,T$ agree, at $3,3,1,3,2$ respectively.
+
+| 0 | 1 | 2 | 3 | 4 | 5 | Only decimal arrangement | Possible $U/P$ modulo seven |
+|---|---|---|---|---|---|---|---|
+| P | S | QRS | QT | PS | PQT | Neither | 1, 4 |
+| P | S | PRS | PQ | QT | QST | $P,T,Q$ | 2, 5 |
+| Q | S | QRS | PQ | PT | PST | $Q,T,P$ | 1, 6 |
+
+For example, in the middle experiment the excluded starts are $6,3,5,2,1,4$ for neither, $6,1,6,3,4,1$ for the forward order and $6,4,1,5,3,2$ for the reverse. Only the forward exclusions overlap. The same six positions and the same participation counts can therefore settle the direction either way or exclude both directions.
+
+**How often?** Allow any subset at each of six consecutive positions, including the empty selection. For each base residue, count the ordered lists that leave just the **middle arrangement** of the original five cards after six failures. The test identifies an arrangement. Only residues 3 and 5 also exhibit a direction through $T$, reversed between them.
+
+| Base modulo 7 | Six distinct selections | Reuse allowed |
+|---|---:|---:|
+| 0 | 0 | 0 |
+| 1 | 207,360 | 207,360 |
+| 2 or 4 | 44,376 | 53,864 |
+| 3 or 5 | 28,080 | 53,864 |
+| 6 | 58,752 | 207,360 |
+
+For a unit base, to remove a rival all six exclusions must be different and nonzero in that rival. Enumerate the selections keeping the sets of excluded starts in all three arrangements. As soon as a start repeats or a column excludes nothing, that arrangement must survive. Two such survivors rule out a unique answer. At the end count only the required survivor. Equivalent subsets count separately, subtracting those already used when repetition is forbidden. For a multiple of seven all positions after zero contribute zero from the extra card. Each of those failures either rules out every arrangement or leaves all of them. The first position alone cannot decide.
+
+The equal counts have a reason. Inverting a unit base reverses the six columns with a common change of starting value. Negating the base and complementing precisely the odd positions preserves every decision because the multiplier changes sign there. This second correspondence can turn distinct selections into repetitions. **A restriction on who may occur again makes the sign of the base distinguishable by counts.**
+
+In the [byte comparison](https://github.com/TheCosmicPattern/kernels/blob/5a688b2228ecdc4d08ed77dbb9fa6e17d6477eaf/docs/mersenne_tess.md) a zero byte contributes no term of its own, yet the rotation through its place remains. Here an unobserved place contributes no verdict, yet its multiplier remains. Each calculation identifies what changes when the place itself is removed.
 
 ### Why must 8 and 19 occur together?
 
