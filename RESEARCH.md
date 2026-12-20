@@ -487,6 +487,56 @@ The equal counts have a reason. Inverting a unit base reverses the six columns w
 
 In the [byte comparison](https://github.com/TheCosmicPattern/kernels/blob/5a688b2228ecdc4d08ed77dbb9fa6e17d6477eaf/docs/mersenne_tess.md) a zero byte contributes no term of its own, yet the rotation through its place remains. Here an unobserved place contributes no verdict, yet its multiplier remains. Each calculation identifies what changes when the place itself is removed.
 
+### Can the direction be known while the base is hidden?
+
+**Yes. Even the card values can change with the base.** Use the same five marked cards and the same [list of whole selections](#can-every-exclusion-agree-while-the-direction-reverses), now in thirty-firsts. The base $b$ and the extra card $U$ are unknown. At each observed place $j$ the indicated selection together with $b^jU$ is whole.
+
+| Place | 6 | 10 | 15 |
+|---|---|---|---|
+| Selection | QR | T | P |
+| Required extra residue | $P$ | $-T$ | $-P$ |
+
+For example, $QR$ sums to $-P$ because $PQR$ is whole. No intervening place supplies a verdict. Its effect remains in the differences of exponents. With a unit base all places can shift together by $h$ if $U$ changes to $b^{-h}U$. Every local residue stays the same. This leaves the absolute start free whenever the new positions and start are admitted.
+
+At 6 and 15 the extra residues are opposites. Thus $b^9=-1$ modulo 31. The nonzero residues have order dividing 30, so raising to the seventh power gives $b^3=-1$. At 10 the extra residue is $b^4P=-bP$, hence $T=bP$. So far this leaves a spurious explanation.
+
+**Which absence matters?** The original list excludes $PT$. Thus $(b+1)P$ is nonzero. Since
+
+$$(b+1)(b^2-b+1)=b^3+1=0\pmod{31},$$
+
+we have $b^2=b-1$. Consequently $bT=(b-1)P=Q$. The orientation is $P,T,Q$ in both possible bases modulo 31. Here are all solutions in units of $P$.
+
+| Base residue | P | Q | R | S | T | U |
+|---|---|---|---|---|---|---|
+| 6 | 1 | 5 | 25 | 25 | 6 | 1 |
+| 26 | 1 | 25 | 5 | 5 | 26 | 1 |
+
+These are the roots of the quadratic. Each realizes all 32 original decisions. The base residues are inverses. Inverting the base alone reverses the path. Inverting it while exchanging the value on $Q$ with the common value on $R,S$ and letting $T=P+Q$ preserves the path. Keeping only the positive original reports also admits $b=30,T=30,Q=29$ in these units. Both $PT$ and its remainder $QRS$ would then be whole. Either exclusion suffices. Leaving just one unread changes nothing.
+
+Now keep **all** the original decisions and withhold one placed report. In the first row keep every card, including $U$, fixed. Omit 6 and base 3 also works. Omit 10 and base 26 works, this time with **the reverse order** $Q,T,P$. Omit 15 and base 25 works. The [check](tools/check_relational_returns.py) finds respectively 20, 81 and 28 normalized explanations when the cards too may vary. With independent extra cards even the three reports together permit the reverse. Each required residue could be met separately.
+
+### How many intervening places can be indispensable?
+
+**There is no finite bound as the denominator varies, even with these five cards and a single shared extra card.** Each placed report rules out a change of base that all the others miss. For any $k\ge4$ choose $k$ different primes including 2, 3, 5 and 7. Write $N$ for their product. Use one reported place per prime.
+
+* At $N/2$ select $P$.
+* At $N/3$ or $2N/3$, whichever is 4 modulo 6, select $T$.
+* At $N/p$ for each remaining prime select $QR$.
+
+As above, each sum including its local extra residue is whole. Work modulo $m$ with $P$ and $P+T$ units and with $R=S=-T$, $P+Q=T$. Every admitted base is a unit since a positive power times $U$ equals $P$. For each $p\ge5$, the extra residues at $N/2$ and $N/p$ are opposite. Thus $b$ raised to each exponent
+
+$$2(N/2-N/p)=(p-2)N/p$$
+
+is 1. Their greatest common divisor is exactly 6. The exponents for 5 and 7 have gcd $N/35$ since 21 and 25 are coprime. Each further prime $p$ is absent from its own exponent, and 6 divides every exponent. Hence $b^6=1$. The places for $QR,P,T$ are respectively $0,3,4$ modulo 6. Thus $U=P$, $b^3=-1$ and $T=bP$. The unit condition on $P+T$ permits the same cancellation as above. This proves the orientation for **every** compatible base and assignment.
+
+**Why can no place be removed?** Take $B=2^N$, $m=B^2-B+1$, $b=B$, $P=U=1$, $T=B$, $Q=B-1$, $R=S=-B$. Here $B^3=-1$ modulo $m$, and $B+1$ is a unit since its gcd with $m$ divides 3 and $B=1$ modulo 3. A subset has sum $a+cB$ with $a$ the inclusion of $P$ minus that of $Q$, and $c$ the inclusions of $Q,T$ minus those of $R,S$. It is whole exactly when both coefficients vanish. This recovers the original list.
+
+The order of 2 modulo $m$ is $6N$. It divides $6N$, cannot be below $2N$ since $2^{2N-1}<m$, and is neither $2N$ nor $3N$ since the corresponding powers are $B-1$ and $-1$. For the omitted prime $p$ replace $b$ by $b\,2^{6N/p}$ while keeping the cards fixed. The extra factor has order $p$. Every other reported exponent is divisible by $p$, and the omitted exponent is not. Thus **all other local residues agree**, even if every selection there is observed. Yet the new base no longer carries $P$ to $T$. Each individual omission permits a rival, so every proper subcollection does too.
+
+**Where can the argument fail?** Modulo 91 take $b=T=69$, $P=U=1$, $Q=68$, $R=S=22$. All 32 decisions still agree and $b^3=-1$. Yet $bT=29$, not 68. The sum $PT$ is nonwhole modulo 91 but whole modulo 7. In general, with $T=bP$ and $b^3=-1$, the obstruction $e=bT-Q$ satisfies $(b+1)e=0$. Thus the decisive question is which nonzero errors multiplication by $b+1$ can hide. A single nonzero test cannot certify cancellation in every modulus.
+
+Compare [four scores whose printed values agree](https://github.com/TheCosmicPattern/kernels/blob/afff45aae6d4a56f8b2827989d1de542340b5667/docs/argmax_prescreen.md#what-do-the-missing-rows-tell-us). There three different omissions suffice for any number of fixed scores. Here the same number of named cards admits arbitrarily many indispensable placements. What matters is which rival explanations survive together.
+
 ### Why must 8 and 19 occur together?
 
 Keep the two simultaneous sums and let **every digit vary**. In radix $b\ge2$ use all blocks of width six, including leading zeros and shorter repeats. Require the sums of opposite rotations and of alternate rotations to be whole numbers when the blocks are read as repeating fractions.

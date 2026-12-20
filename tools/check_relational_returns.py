@@ -1091,6 +1091,73 @@ check({u for u in range(14) if (2+u)%14 == 0} == {12})
 check({u for u in range(14) if (-2+10**3*u)%14 == 0} == {5,12})
 print("Changed selections: all 32 subsets, all seven radix residues and every shortest transfer")
 
+# The base is hidden. Derive admissible cards from the positive selections
+# and check every negative one. Test the placed sums directly, without
+# assuming a unit base, the orientation or a value for the extra card.
+def placed_hits(cards, b, u, reports, m):
+    return {j for j, selection in reports.items()
+            if (u*pow(b,j,m) + sum(cards[i] for i in selection)) % m == 0}
+
+
+placed = {6:(1,2), 10:(4,), 15:(0,)}
+survivors = {j:set() for j in (*placed, None)}
+positive_only = set()
+for q in range(1,30):
+    cards = (1,q,30-q,30-q,q+1)
+    hits = whole_selections(cards,31)
+    check(observed <= hits)
+    for b,u in product(range(31),range(1,31)):
+        passed = placed_hits(cards,b,u,placed,31)
+        if passed == placed.keys():
+            positive_only.add((q,b,u))
+        if hits == observed:
+            for omitted, candidates in survivors.items():
+                if placed.keys()-passed <= {omitted}:
+                    candidates.add((q,b,u))
+check(survivors[None] == {(5,6,1),(25,26,1)})
+check(positive_only - survivors[None] == {(29,30,1)})
+check(whole_selections((1,29,1,1,30),31)-observed == {(0,4),(1,2,3)})
+for q,b,u in survivors[None]:
+    check((b,b*(q+1)%31) == (q+1,q))
+for j,b,count in ((6,3,20),(10,26,81),(15,25,28)):
+    check(len(survivors[j]) == count and (5,b,1) in survivors[j])
+    check((5,b,1) not in survivors[None])
+check((26*5%31,26*6%31) == (6,1))
+check(all(any(j in placed_hits((1,5,25,25,6),26,u,placed,31) for u in range(1,31))
+          for j in placed))
+
+
+def intervening(primes):
+    n = prod(primes)
+    positions = {p:n//p for p in primes}
+    if positions[3]%6 != 4:
+        positions[3] *= 2
+    reports = {j:placed[{2:15,3:10}.get(p,6)] for p,j in positions.items()}
+    check(len(reports) == len(primes))
+    check(gcd(*(2*(positions[2]-positions[p]) for p in primes[2:])) == 6)
+    return n, positions, reports
+
+
+for primes in ((2,3,5,7),(2,3,5,7,11)):
+    n,positions,reports = intervening(primes)
+    b = 2**n
+    m = b*b-b+1
+    cards = (1,b-1,m-b,m-b,b)
+    check(whole_selections(cards,m) == observed and gcd(b+1,m) == 1)
+    check(placed_hits(cards,b,1,reports,m) == reports.keys())
+    for p,j in positions.items():
+        rival = b*pow(2,6*n//p,m)%m
+        check(rival != b and placed_hits(cards,rival,1,reports,m) == reports.keys()-{j})
+        check(all((pow(rival,k,m) == pow(b,k,m)) == (k != j) for k in reports))
+
+# Same support and same placed successes. A nonzero factor need not cancel.
+_,_,reports = intervening((2,3,5,7))
+cards = (1,68,22,22,69)
+check(whole_selections(cards,91) == observed)
+check(placed_hits(cards,69,1,reports,91) == reports.keys())
+check(69**2%91 == 29 and 70*(29-68)%91 == 0)
+print("Hidden base: both orientations after omission, all remaining residues intact at four and five places")
+
 # Keep occurrence multiplicity. Independent recurrence for subset-sum counts.
 for modulus in range(2,9):
     for others in product(range(modulus),repeat=3):
