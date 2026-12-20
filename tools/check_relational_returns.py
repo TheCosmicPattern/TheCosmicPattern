@@ -2035,3 +2035,65 @@ for mask in range(1,256):
             x = (3*x+q)//2 if x%2 else x//2
         check(x==u)
 print(f"{checks} cumulative checks; simultaneous one-odd cycle realizations")
+
+
+# Irregular spacing records: the actual simultaneous count, including unknown radix.
+def block_read(b, ds, gaps):
+    total, block = 0, ds[0]
+    for d, g in zip(ds[1:], gaps):
+        if g:
+            block = b*block+d
+        else:
+            total, block = total+block, d
+    return total+block
+
+admitted = [(b, ds) for b in (2, 3) for ds in product(range(b), repeat=3)
+            if tuple(block_read(b, ds, g) for g in ((1,0), (0,1))) == (9,7)]
+check(admitted == [(3,(2,1,2))])
+for n in range(1,5):
+    gaps = list(product((0,1), repeat=n-1))
+    for k in range(1, len(gaps)+1):
+        for records in combinations(gaps, k):
+            for b in (2,3,4):
+                ws = [tuple(b**next((j for j,g in enumerate(row[i:]) if g == 0),
+                                    len(row[i:])) for row in records) for i in range(n)]
+                poly = Counter({(0,)*k: 1})
+                for w in ws:
+                    new = Counter()
+                    for values,count in poly.items():
+                        for d in range(b):
+                            new[tuple(v+d*a for v,a in zip(values,w))] += count
+                    poly = new
+                actual = Counter(tuple(block_read(b,ds,g) for g in records)
+                                 for ds in product(range(b), repeat=n))
+                check(poly == actual)
+                check(all((v-values[0])%(b-1)==0 for values in actual for v in values))
+                free = sum(all(wj==1 for wj in w) for w in ws)
+                for t in range(b):
+                    check(actual[(t,)*k] == comb(t+free-1,free-1))
+
+# Common divisor along actual odd-offset iterates and arbitrary starting values.
+for q in range(1,102,2):
+    for u in range(1,102):
+        x, power = u, 1
+        for t in range(51):
+            check(gcd(x,q)==gcd(power*u,q))
+            if x%2:
+                power = (3*power)%q
+                x = (3*x+q)//2
+            else:
+                x //= 2
+
+# Sharpness for positive Stieltjes records: signed residues of a rational function
+# with arbitrary uneven positive zeros and distinct nonnegative support locations.
+for m in range(1,7):
+    xs = [i*i+i+1 for i in range(2*m)]
+    locations = [i*i+2*i for i in range(2*m+1)]
+    weights = [F(prod(-l-x for x in xs), prod(z-l for z in locations if z!=l))
+               for l in locations]
+    check(sum(w>0 for w in weights)==m+1 and sum(w<0 for w in weights)==m)
+    for x in xs:
+        check(sum(w/(x+l) for l,w in zip(locations,weights)) == 0)
+    x = xs[-1]+1
+    check(sum(w/(x+l) for l,w in zip(locations,weights)) != 0)
+print(f"{checks} cumulative checks; irregular spacing, common divisors and sharp positive-mixture ambiguity")
