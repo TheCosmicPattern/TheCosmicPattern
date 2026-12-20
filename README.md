@@ -1,8 +1,8 @@
-# TheCosmicPattern — Relational Distinction
+### *TheCosmicPattern — A Relational Distinction Workshop*
 
 **What are the archetypes of which interactions can happen together? What makes those archetypes possible? What changes when their scene is always included? What can minimal packing allow relations to show distinct?**
 
-Common across different mathematical scenes, there are emerging commonalities in these maths which allow the presentation to participate: [grouping subtraction](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_02_MINUS_SUB_DIFF_DOSSIER.md#how-much-information-does-grouping-carry) changes the function; [spaces between identical digits](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#when-do-different-spacings-first-yield-the-same-sum) first conceal even block lengths at a radix-dependent threshold. Transferring an attained result requires its actual hypotheses.
+This workshop is pursuing indications that there are commonalities across Mathematics which are empowered whenever the presentation is allowed to participate: [grouping subtraction](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_02_MINUS_SUB_DIFF_DOSSIER.md#how-much-information-does-grouping-carry) changes the function; [spaces between identical digits](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#when-do-different-spacings-first-yield-the-same-sum) first conceal even block lengths at a radix-dependent threshold. Transferring an attained result requires its actual hypotheses.
 
 *Example:* You have six shifts to cover and enough money to train two people. Everyone works three shifts. **Can you cover all six?** [Find a swap that makes it possible](ATLAS.md#who-should-get-the-two-training-places). Then try a [delivery dispute](START_HERE.md#which-parcel-went-where) where even knowing who went where leaves 576 possibilities.
 
@@ -25,8 +25,8 @@ Common across different mathematical scenes, there are emerging commonalities in
 | Repository | Research focus | Direct evidence |
 |---|---|---|
 | [Relational Distinction](https://github.com/TheCosmicPattern/relational-distinction) | Every two-coordinate minor can be positive while the full system is impossible. Laws of compatibility, residual transport and reconstruction. | [Proof and result ledger](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md) |
-| [Axioms / pure-relations](https://github.com/TheCosmicPattern/axioms) | One bit can retain a relation among arbitrarily many sources. [Detecting hidden differences is not determining their source](https://github.com/TheCosmicPattern/axioms/blob/a46c812944be880ee39a946b673e5c5d08228712/axioms/paired_evidence_and_exclusion.md#L38-L39). Exact joint consistency in Python. | [Source-arity theorem](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return) |
-| [Prismatic Lens](https://github.com/TheCosmicPattern/prismatic-lens) | Two sequence rules agree for 53 terms, then split. A Hamming-family factor grammar accepts two scenes, while the prescribed alignment accepts one. Separate digits, carries and remainders; [shared phase sums](https://github.com/TheCosmicPattern/prismatic-lens/blob/565ef80e0c1b3934ac9a1800859425a082cc3491/proof/PROOF.md#L284-L288) remove repeated channel calculations. | [Grammar classification](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md#classification-of-the-fifteen-expression-grammar) · [Proofs](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md) |
+| [Axioms / pure-relations](https://github.com/TheCosmicPattern/axioms) | One result bit can retain a relation among arbitrarily many sources. Exact joint consistency and typed absence in Python. | [Source-arity theorem](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return) |
+| [Prismatic Lens](https://github.com/TheCosmicPattern/prismatic-lens) | Two sequence rules agree for 53 terms, then split. A Hamming-family factor grammar accepts two scenes, while the prescribed alignment accepts one. Separate digits, carrying and remainder relations. | [Grammar classification](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md#classification-of-the-fifteen-expression-grammar) · [Proofs](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md) |
 | [Rubicon](https://github.com/TheCosmicPattern/Rubicon) | Two charts of one Hamming code agree on 16 of 128 inputs before transport, on all 128 after transport. | [Verify the coordinate map](https://github.com/TheCosmicPattern/Rubicon/blob/main/verify_rubicon.py) |
 | [Collatz](https://github.com/TheCosmicPattern/collatz) | Locally compatible transfers can fail to coexist in one integer trajectory. Exact descent and order laws; universal termination open. | [Reconstruct a trajectory](https://github.com/TheCosmicPattern/collatz/blob/main/examples/worked_run_7.py) |
 
@@ -60,7 +60,7 @@ These projects have specific results and runnable evidence. None is a claim to h
 
 [Follow the obstacles across scales](ATLAS.md#where-does-the-argument-still-have-to-cross-scales).
 
-## Work with us
+## Work within the Workshop -- examples of things that could be contributory
 
 Can you [explain two different zero remainders](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/16) or [show what changes when one measurement is unavailable](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/14)? A worked example in the issue is welcome. [See work in progress](https://github.com/users/TheCosmicPattern/projects/2/views/3) and [check a proposed change](https://github.com/TheCosmicPattern/TheCosmicPattern/actions/workflows/atlas.yml).
 
