@@ -2097,3 +2097,39 @@ for m in range(1,7):
     x = xs[-1]+1
     check(sum(w/(x+l) for l,w in zip(locations,weights)) != 0)
 print(f"{checks} cumulative checks; irregular spacing, common divisors and sharp positive-mixture ambiguity")
+
+
+# Arbitrary increments: enumerate all actual cycles, including shared factors.
+for b in range(2, 10):
+    for x in range(1, 31):
+        a=x
+        while gcd(a,b)>1:
+            a//=gcd(a,b)
+        h,g=x//a,gcd(b,x)
+        unseen=set(range(1,a+1))
+        admitted=set()
+        while unseen:
+            t=next(iter(unseen))
+            states=set()
+            while t in unseen:
+                unseen.remove(t)
+                d=next(j for j in range(b) if (t+j*a)%b==0)
+                states.update(h*(t+j*a) for j in range(d))
+                t=(b*t-1)%a+1
+            if all(z%b for z in states):
+                admitted.update(states)
+        observed=set()
+        for y in range(1,b*x+1):
+            path,z={},y
+            while z not in path:
+                if z%g:
+                    check((z+x)%b!=0 and (z+2*x)%b!=0)
+                    break
+                path[z]=len(path)
+                z+=x
+                while z%b==0:
+                    z//=b
+            else:
+                observed.update(list(path)[path[z]:])
+        check(admitted==observed)
+print(f"{checks} cumulative checks; every shared-factor cyclic membership and explicit escape")
