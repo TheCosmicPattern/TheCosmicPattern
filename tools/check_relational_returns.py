@@ -1882,3 +1882,53 @@ for b in (2, 3):
                                          *column_count(b, y, h) for h in range(m+1))
                 check(exact == actual[x, y, m])
 print(f"{checks} cumulative checks; winning sets, admitted sizes and vacancy counts")
+
+# Complete independent-bit syndrome invariants, including erased characters.
+for hs in product(range(4), repeat=3):
+    by_signature, by_law = {}, {}
+    for ps in product(range(5), repeat=3):
+        U = {0}
+        for h, p in zip(hs, ps):
+            if p == 2:
+                U |= {u ^ h for u in U}
+        rep = lambda h: min(u ^ h for u in U)
+        groups, sign = [F(1)] * 4, 0
+        mass = [1, 0, 0, 0]
+        for h, p in zip(hs, ps):
+            mass = [(4-p)*mass[s] + p*mass[s^h] for s in range(4)]
+            h = rep(h)
+            if h:
+                groups[h] *= abs(F(2-p, 2))
+                if p > 2:
+                    sign ^= h
+        signature = (frozenset(U), tuple(groups), sign)
+        law = tuple(mass)
+        check(by_signature.setdefault(signature, law) == law)
+        check(by_law.setdefault(law, signature) == signature)
+
+# Direct cycle membership against positive add-and-reduce iterates.
+for b in range(2, 9):
+    for x in range(2, 41):
+        if gcd(b, x) != 1:
+            continue
+        cyclic = {t+j*x for t in range(1, x+1)
+                  for d in range(b) if (t+d*x)%b == 0 for j in range(d)}
+        actual = set()
+        for y in range(1, (b-1)*x+1):
+            path, z = set(), y
+            while z not in path and z not in actual:
+                path.add(z)
+                z += x
+                while z%b == 0:
+                    z //= b
+            if z in path:
+                first = z
+                while True:
+                    actual.add(z)
+                    z += x
+                    while z%b == 0:
+                        z //= b
+                    if z == first:
+                        break
+        check(actual == cyclic and len(cyclic)*2 == (b-1)*(x+1))
+print(f"{checks} cumulative checks; complete syndrome invariants and cycle membership")
