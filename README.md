@@ -4,7 +4,7 @@
 
 Common across different mathematical scenes, there are emerging commonalities in these maths which allow the presentation to participate: [grouping subtraction](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_02_MINUS_SUB_DIFF_DOSSIER.md#how-much-information-does-grouping-carry) changes the function; [spaces between identical digits](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#when-do-different-spacings-first-yield-the-same-sum) first conceal even block lengths at a radix-dependent threshold. Transferring an attained result requires its actual hypotheses.
 
-You have six shifts to cover and enough money to train two people. Everyone works three shifts. **Can you cover all six?** [Find a swap that makes it possible](ATLAS.md#who-should-get-the-two-training-places). Then try a [delivery dispute](START_HERE.md#which-parcel-went-where) where even knowing who went where leaves 576 possibilities.
+*Example:* You have six shifts to cover and enough money to train two people. Everyone works three shifts. **Can you cover all six?** [Find a swap that makes it possible](ATLAS.md#who-should-get-the-two-training-places). Then try a [delivery dispute](START_HERE.md#which-parcel-went-where) where even knowing who went where leaves 576 possibilities.
 
 [**Try the experiments**](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Start here](START_HERE.md) · [Explore the scene atlas](ATLAS.md) · [Research monograph](https://github.com/TheCosmicPattern/relational-distinction) · [Research inquiries & method](RESEARCH.md) · [Research & verification board](https://github.com/users/TheCosmicPattern/projects/2)
 
