@@ -134,13 +134,15 @@ Read the digits of `−128` exactly and negate the value in signed eight-bit ari
 
 ## Can the missing part of a calculation do useful work?
 
-Five switches can jointly control one light: the output fits in one bit, but the relation still depends on every switch. In a fluid calculation, each of arbitrarily many separated packets can evolve through its entire nonlinear equation. Their collective interaction becomes the next calculation: an explicit bound on critical amplification for every larger computational cutoff. [Follow the two proofs and the exact nonlinear example](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
+Five switches control a light. Flipping any one switch changes the light. Knowing its state leaves 16 possible switch settings. Knowing any four switch settings still leaves both light states possible. What is missing depends on the question you want to answer. [Check the switch argument for any number of switches](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return).
+
+In a fluid simulation you can ask a question the light alone cannot answer. **How much could the omitted detail change the calculation?** A simulation follows finitely many frequencies. Even when each packet solves its own equation exactly, interactions between packets can produce frequencies outside that selection. Substituting the computed flow into the full equation reveals those missing terms. When their contribution fits the paper’s error bound, the same estimate covers every larger cutoff. The paper gives examples with arbitrarily many separated packets, each with its own nonlinear motion.
 
 ### Can a measurement stay the same while its clock changes?
 
-A fluid mode at twice the frequency diffuses four times as fast. Swapping frequency-normalized Fourier coefficients can therefore retain the same entire critical Fourier norm while changing the clock. In fact every smooth datum has a reversible regular carrier obtained this way. This does not say that its original evolution is regular. The original flow, without moving its data, also has a uniform weighted chiral trajectory bound when the changing coordinate is kept in the conservation law.
+Double a frequency and its viscous decay rate quadruples. Two flows can therefore have exactly the same critical Fourier norm and different decay rates. The paper constructs a regular flow by reversibly exchanging normalized Fourier coefficients of smooth initial data. Undoing the exchange restores the data, but the exchanged frequencies evolved at different rates. Regularity of the constructed flow leaves regularity of the original flow unsettled. For the original flow, a separate estimate bounds the variation of two weighted quantities by tracking the changing enstrophy, a measure of the strength of rotation. [Read the hypotheses and proofs](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md#5-multiplicity-of-scenes-return-without-a-small-amplitude-assumption).
 
-The same possibility appears with whole-number trajectories and changing radices: an endpoint can agree while intermediate states differ. [Follow the three exact scenes in the atlas](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
+You can see the distinction between an endpoint and its history in ordinary division. Dividing 17 successively by 2 and 3, or by 3 and 2, leaves the same final quotient of 2. The first remainders are 1 and 2. The atlas also shows how a changing width affects the apparent displacement along an integer trajectory. [Compare the worked examples](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
 
 ## Where to Go Next
 
