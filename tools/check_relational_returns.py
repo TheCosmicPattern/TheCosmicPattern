@@ -2162,3 +2162,41 @@ for s in ((2,4,12,40,136), (2,1,5,7,17)):
 Hnegative = [[F((-2)**(i+j+1)+(-1)**(i+j+1)) for j in range(2)] for i in range(2)]
 check(Hnegative[0][0]<0 and determinant(Hnegative)>0)
 print(f"{checks} cumulative checks; algebraic positive support and determinant-sign failing twin")
+
+
+# Torsion downstairs: the same reduced images, distinct internal doubled images.
+G1={(j,0) for j in range(4)}
+G2=set(product((0,2),range(2)))
+for G in (G1,G2):
+    check(len({(a%2,b) for a,b in G})==2 and len(G)==4)
+check(len({(2*a%4,2*b%2) for a,b in G1})==2)
+check(len({(2*a%4,2*b%2) for a,b in G2})==1)
+
+# Two different integral differentials coincide at every supplied modulus.
+for moduli in ((2,4,3),(5,9,16),(7,11,13,17)):
+    L=lcm(*moduli)
+    check(L!=0 and all(all((L*x)%m==0 for x in range(m)) for m in moduli))
+
+# Actual complex disk centers with rational coordinates: all two-neighbor
+# restrictions feasible, but the weighted squared distance excludes the whole.
+radius=F(24,49)
+centers=[(F(25,49),F(0)),(F(-15,49),F(20,49)),(F(-15,49),F(-20,49))]
+weights=[F(3,8),F(5,16),F(5,16)]
+for u,v in combinations(centers,2):
+    check(sum((a-b)**2 for a,b in zip(u,v))<=4*radius**2)
+check([sum(w*c[j] for w,c in zip(weights,centers)) for j in (0,1)]==[0,0])
+check(sum(w*sum(x*x for x in c) for w,c in zip(weights,centers))==F(625,2401)>radius**2)
+
+# Independent AND output classes: enumerate every nonzero XOR, confirm
+# nonzero polar form and scalar rank 2, while common x_1=0 restriction suffices.
+for n in range(2,8):
+    words=range(1<<n)
+    for mask in range(1,1<<(n-1)):
+        def f(x):
+            return (x&1)* (weight((x>>1)&mask)%2)
+        polars={tuple(f(u^v)^f(u)^f(v)^f(0) for v in words) for u in words}
+        check(len(polars)==4)
+        check(all(f(x)==0 for x in words if x%2==0))
+    check(len({tuple((x&1)*(weight((x>>1)&mask)%2) for x in words)
+               for mask in range(1<<(n-1))})==1<<(n-1))
+print(f"{checks} cumulative checks; torsion downstairs, indistinguishable complexes, joint contacts and quadratic outputs")
