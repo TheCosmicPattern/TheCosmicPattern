@@ -1,6 +1,6 @@
 # TheCosmicPattern — Relational Distinction
 
-**What can happen together? What makes it possible? What changes when the scene changes?**
+**What are the archetypes of which interactions can happen together? What makes those archetypes possible? What changes when their scene is always included? What can minimal packing allow relations to show distinct?**
 
 You have six shifts to cover and enough money to train two people. Everyone works three shifts. **Can you cover all six?** [Find a swap that makes it possible](ATLAS.md#who-should-get-the-two-training-places). Then try a [delivery dispute](START_HERE.md#which-parcel-went-where) where even knowing who went where leaves 576 possibilities.
 
