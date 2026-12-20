@@ -1932,3 +1932,45 @@ for b in range(2, 9):
                         break
         check(actual == cyclic and len(cyclic)*2 == (b-1)*(x+1))
 print(f"{checks} cumulative checks; complete syndrome invariants and cycle membership")
+
+# A specified eventual report: exact positive offsets versus actual iterates.
+def word_end(u, q, word):
+    for bit in word:
+        if u%2 != bit:
+            return None
+        u = (3*u+q)//2 if bit else u//2
+    return u
+
+words_a = [w for L in range(3) for w in product(range(2), repeat=L)]
+words_w = [w for L in range(1, 6) for w in product(range(2), repeat=L)]
+for a, w in product(words_a, words_w):
+    Ma, Ca = offset_word_coeff(a)
+    M, C = offset_word_coeff(w)
+    D = (1<<len(w))-M
+    for q in range(1, 16, 2):
+        v = F(q*C, D)
+        u = F(q*((1<<len(a))*C-D*Ca), D*Ma)
+        admitted = v>0 and u>0 and u.denominator==v.denominator==1
+        if admitted:
+            check(word_end(int(u), q, a)==v and word_end(int(v), q, w)==v)
+        for x in range(1, 6):
+            y = word_end(x, q, a)
+            check((y is not None and word_end(y, q, w)==y)==(admitted and x==u))
+
+# Noncommuting group-valued links: distances across all four-vertex graphs.
+from itertools import permutations
+S3 = list(permutations(range(3)))
+gm = [[S3.index(tuple(p[z] for z in q)) for q in S3] for p in S3]
+gi = [row.index(0) for row in gm]
+edges4 = list(combinations(range(4), 2))
+coherent = [tuple(gm[g[v]][gi[g[u]]] for u, v in edges4)
+            for tail in product(range(6), repeat=3) for g in [(0,)+tail]]
+for mask in range(1, 64):
+    J = [j for j in range(6) if (mask>>j)&1]
+    cut = min(sum(((U>>edges4[j][0])^(U>>edges4[j][1]))&1 for j in J)
+              for U in range(1, 15))
+    if cut:
+        distance = min(sum(a[j]!=b[j] for j in J)
+                       for a,b in combinations(coherent, 2))
+        check(distance == cut)
+print(f"{checks} cumulative checks; eventual reports and noncommuting fault cuts")
