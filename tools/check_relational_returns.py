@@ -2133,3 +2133,25 @@ for b in range(2, 10):
                 observed.update(list(path)[path[z]:])
         check(admitted==observed)
 print(f"{checks} cumulative checks; every shared-factor cyclic membership and explicit escape")
+
+
+# Algebraic support: positive shifted companion form certifies without
+# rational-root extraction; two negative directions can hide in a determinant.
+for s in ((2,4,12,40,136), (2,1,5,7,17)):
+    H0 = [[F(s[i+j]) for j in range(2)] for i in range(2)]
+    H1 = [[F(s[i+j+1]) for j in range(2)] for i in range(2)]
+    check(determinant(H0)>0)
+    if s[1]==4:
+        check(determinant(H1)==16)
+        check(all(s[i+2]==4*s[i+1]-2*s[i] for i in range(3)))
+        check([sum(comb(i,j)*s[j] for j in range(i+1))*(-1)**(4-i)
+               for i in range(4,-1,-1)]==[386,-90,22,-6,2])
+    else:
+        check(determinant(H1)==-18)
+        check(all(s[i+2]==s[i+1]+2*s[i] for i in range(3)))
+        check([sum(comb(i,j)*2**(i-j)*s[j] for j in range(i+1))*(-1)**(4-i)
+               for i in range(4,-1,-1)]==[257,-65,17,-5,2])
+# Positive determinant for two negative eigenvalues is not PSD.
+Hnegative = [[F((-2)**(i+j+1)+(-1)**(i+j+1)) for j in range(2)] for i in range(2)]
+check(Hnegative[0][0]<0 and determinant(Hnegative)>0)
+print(f"{checks} cumulative checks; algebraic positive support and determinant-sign failing twin")
