@@ -2,6 +2,8 @@
 
 **What are the archetypes of which interactions can happen together? What makes those archetypes possible? What changes when their scene is always included? What can minimal packing allow relations to show distinct?**
 
+Common across different mathematical scenes, there are emerging commonalities in these maths which allow the presentation to participate: [grouping subtraction](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_02_MINUS_SUB_DIFF_DOSSIER.md#how-much-information-does-grouping-carry) changes the function; [spaces between identical digits](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#when-do-different-spacings-first-yield-the-same-sum) first conceal even block lengths at a radix-dependent threshold. Transferring an attained result requires its actual hypotheses.
+
 You have six shifts to cover and enough money to train two people. Everyone works three shifts. **Can you cover all six?** [Find a swap that makes it possible](ATLAS.md#who-should-get-the-two-training-places). Then try a [delivery dispute](START_HERE.md#which-parcel-went-where) where even knowing who went where leaves 576 possibilities.
 
 [**Try the experiments**](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Start here](START_HERE.md) · [Explore the scene atlas](ATLAS.md) · [Research monograph](https://github.com/TheCosmicPattern/relational-distinction) · [Research inquiries & method](RESEARCH.md) · [Research & verification board](https://github.com/users/TheCosmicPattern/projects/2)
@@ -17,8 +19,6 @@ You have six shifts to cover and enough money to train two people. Everyone work
 | [One light, arbitrarily many switches](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation) | Every proper projection can be full while the complete relation excludes possibilities. A compact result is not a small dependency. |
 | [A moving string under changing supports](ATLAS.md#where-can-a-zero-hide-motion) | Equal output readings can conceal different motion; changing how the string is interrogated recovers distinctions. |
 | [Same datum, different clocks](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md#every-datum-has-a-lossless-regular-carrier) | Move Fourier pairs reversibly without changing their critical Fourier norm; every smooth datum has a globally regular carrier. The clocks change, so an unchanged norm does not imply unchanged dynamics. |
-
-These are different mathematical scenes, not different names for one residual. The presentation can participate too: [grouping subtraction](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_02_MINUS_SUB_DIFF_DOSSIER.md#how-much-information-does-grouping-carry) changes the function; [spaces between identical digits](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#when-do-different-spacings-first-yield-the-same-sum) first conceal even block lengths at a radix-dependent threshold. Transferring an attained result requires its actual hypotheses.
 
 ## Follow the proofs and connections
 
