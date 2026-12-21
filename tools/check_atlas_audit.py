@@ -88,6 +88,18 @@ if __name__ == "__main__":
     parts = latest.splitlines(keepends=True)
     require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
+    current_parts = updated.splitlines(keepends=True)
+    prior = subprocess.check_output(["git", "show", "1891910:ATLAS.md"], cwd=ROOT)
+    prior_parts = prior.splitlines(keepends=True)
+    digest = hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
+    require(digest == "5d33f37a8aeb1c1b1828c6345463db73d4183320", "STALE: reassess the current Atlas")
+    require(current_parts[:802] == prior_parts[:802]
+            and current_parts[805:858] == prior_parts[803:856]
+            and current_parts[860:] == prior_parts[856:], "change outside the two reviewed comparisons")
+    for reference in ("2b176ee/docs/PROOFS_AND_PLAYBOOKS.md#L410-L419",
+                      "ed15488/benchmarks/README.md#L60"):
+        require(reference in ledger, "missing comparison source: " + reference)
+    updated = prior
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
             == "1e1da80f0cfc939e1bbde33f41b0337efcb5360a", "STALE: reassess the current Atlas")
     require("https://github.com/TheCosmicPattern/dossiers/pull/6" in ledger,

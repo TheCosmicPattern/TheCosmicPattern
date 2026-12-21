@@ -280,6 +280,28 @@ def mincut(edges):
 check(mincut(E)==2)
 check([e for e in combinations(V,2) if mincut(list(E)+[e])>=3]==[(0,3)])
 
+# A one-edge repair must subtract the entire cycle sum at that edge.
+reported_rises = (1, 0, 0)
+repairs = [tuple(value - (sum(reported_rises) if edge == chosen else 0)
+                 for edge, value in enumerate(reported_rises)) for chosen in range(3)]
+check(all(sum(rises) == 0 for rises in repairs))
+for first, second in combinations(repairs, 2):
+    check(sum(a == b for a, b in zip(first, second)) == 1)
+check(all(len(set(column)) == 2 for column in zip(*repairs)))
+
+# The block averages agree at the combined query but the shared zero can distinguish them.
+corners = list(product((-2, 2), (-1, 1)))
+for horizontal, vertical, expected in ((1, 0, 0), (0, 1, F(3, 5)), (1, 1, F(3, 5))):
+    weights = [F(2) ** (horizontal * (x // 2) + vertical * y) for x, y in corners]
+    numerator = sum(w * y for w, (_, y) in zip(weights, corners))
+    check(numerator / sum(weights) == expected)
+    if horizontal and vertical:
+        check(numerator / (sum(weights) + 1) == F(15, 29))
+collapsed = [(2 * F(2) ** y, y) for y in (-1, 1)]
+total = sum(w * y for w, y in collapsed)
+mass = sum(w for w, _ in collapsed)
+check(total / mass == F(3, 5) and total / (mass + 1) == F(1, 2))
+
 # Extended [8,4,4] side label theorem: exhaustive conflict graph and all
 # linear side maps with one or two output bits (possibly redundant).
 C={x|(weight(x)%2)<<7 for x in range(128) if not __import__('functools').reduce(int.__xor__,(i+1 for i in range(7) if x>>i&1),0)}
