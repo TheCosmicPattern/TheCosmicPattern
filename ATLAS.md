@@ -850,6 +850,10 @@ $$
 
 At 6 and 7 the value is 3. At 8 it falls to zero. Ignoring the 8 column on the grounds that nothing new was added there would erase the entire rise at 6. A second doubling with no fresh additions leaves $(r_{16}-r_4)/4$. Which columns are available for a change and which are present in the result are different questions.
 
+**What would deleting a zero do?** Values 2 and 4 with weights 1 and 2 have weighted mean $10/3$. Include a zero of weight 3 and the mean becomes $10/6$. The weighted sum stays at 10. In an attention head, a zero-valued entry can change the share of every other entry this way. [Calculation for any omitted block](https://github.com/TheCosmicPattern/dossiers/blob/8846572/benchmarks/README.md#L57-L58) If retained entries move together in storage, their original separations can still matter. Compare [gaps in a selection](RESEARCH.md#can-an-unknown-card-settle-the-direction) with [recovering a positional displacement](https://github.com/TheCosmicPattern/dossiers/blob/8846572/demonstrators/rope_way_extrapolation_and_barycentric_kv.py#L125-L135).
+
+**Could two entries preserve the response of three?** Give the keys $(0,0),(1,0),(0,1)$ equal weights and values $0,0,1$. Their mean key lies inside the triangle. Any two original keys have their weighted mean on an edge. Now replace the two zero-valued entries with a single entry of weight two at their midpoint $(1/2,0)$. At the initial query the mean key, response and all first derivatives agree. A vertical query still weights the original two zeros equally. A horizontal query that multiplies their weights by one and four gives them total weight five. It multiplies the midpoint's weight by two, giving it weight four. The share of the value-one entry is now $1/6$ in the original and $1/5$ after replacement. [Derivation and conditions for a replacement](https://github.com/TheCosmicPattern/dossiers/blob/8846572/benchmarks/README.md#L60-L67)
+
 <details>
 <summary><strong>What survives if the scale itself changes at every step?</strong></summary>
 

@@ -17,6 +17,26 @@ def check(ok):
         raise RuntimeError(f"check {checks+1} failed")
     checks+=1
 
+# Three entries in the Atlas triangle. Double the key coordinates so that
+# the midpoint and the queries multiplying a weight by four use integers.
+triangle = [(1, (0, 0), 0), (1, (2, 0), 0), (1, (0, 2), 1)]
+midpoint = [(2, (1, 0), 0), (1, (0, 2), 1)]
+def triangle_moments(rows):
+    return tuple(sum(w * a(v) * b(k) for w, k, v in rows)
+                 for a in (lambda v: 1, lambda v: v)
+                 for b in (lambda k: 1, lambda k: k[0], lambda k: k[1]))
+
+def triangle_share(rows, direction):
+    weights = [w * 2**sum(d*x for d, x in zip(direction, k)) for w, k, _ in rows]
+    return F(sum(w * v for w, (_, _, v) in zip(weights, rows)), sum(weights))
+
+check(triangle_moments(triangle) == triangle_moments(midpoint))
+for direction, original, merged in (((0, 0), F(1, 3), F(1, 3)),
+                                    ((0, 1), F(2, 3), F(2, 3)),
+                                    ((1, 0), F(1, 6), F(1, 5))):
+    check(triangle_share(triangle, direction) == original)
+    check(triangle_share(midpoint, direction) == merged)
+
 # All shifts, with anchors and linear targets selected as specified below.
 for m in range(2,9):
     for c in range(1,4):

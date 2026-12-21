@@ -89,6 +89,12 @@ if __name__ == "__main__":
     require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
+            == "1e1da80f0cfc939e1bbde33f41b0337efcb5360a", "STALE: reassess the current Atlas")
+    require("https://github.com/TheCosmicPattern/dossiers/pull/6" in ledger,
+            "missing attention proof and test reference")
+    parts = updated.splitlines(keepends=True)
+    updated = b"".join(parts[:852] + parts[856:])
+    require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
             == "39a0ae6aad67d62a698a429957bcb6de314b82b9",
             "STALE: current Atlas differs from the assessed support-speed example.")
     require("84d0d54" in ledger and "can-the-returning-waves-fix-a-moving-reference" in ledger,
