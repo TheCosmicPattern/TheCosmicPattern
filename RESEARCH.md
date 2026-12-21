@@ -142,6 +142,29 @@ Try using one rule at units and any higher place. Units require 1 and 3 to diffe
 
 The [finite check](tools/check_interface_join.py) groups the original additions by deficit and word, compares the actual digits in every tie and checks all 1,024 possible common binary rules. These conflicts concern recovery under the specified lower observations. Certifying an arbitrary proposed start would require checking the start itself.
 
+### What if one lower rise goes unread?
+
+The two starts at 449 and 8528 survive either omission. Neither survives replacing one lower rise by zero. At deficit **74** and word **5588**, reading just the first rise as 1 leaves **three** different reports. Reading the second as zero leaves **none**. Here are the full subtractions, including the borrow across the low block in the last row.
+
+| Background | Subtraction | Lower rises | Upper rises |
+|---:|---|---|---|
+| 1 | 1111234567906699 − 74 = 1111234567906625 | 1,2 | 2,1 |
+| 3 | 3333456790128811 − 74 = 3333456790128737 | 1,1 | 0,9 |
+| 5 | 5555679012340033 − 74 = 5555679012339959 | 1,1 | 9,7 |
+
+Keep the value at cut 0 equal to 6. Use all ten backgrounds, all four-place words over 2, 5, 8 and deficits 0 through 1111. A dash admits every value of that rise. Group by deficit and word **without** grouping by an unread value. The [check](tools/check_interface_join.py) compares every pair with different upper reports, including all three pairs above. The last column gives the marks in digit order 0 through 9.
+
+| Lower rises | Groups with 1 / 2 / 3 reports | Units conflicts | Tens conflicts | Shared rule |
+|---|---:|---|---|---|
+| –,8 | 8929 / 352 / 0 | 04 08 09 13 14 18 19 23 35 37 46 47 56 57 68 | 08 09 13 14 17 18 19 24 34 47 57 67 | `0001201321` |
+| 0,8 | 964 / 13 / 0 | 09 13 23 56 57 | 09 13 57 | `0001001111` |
+| 1,– | 8363 / 280 / 1 | 04 06 08 09 13 16 19 23 34 37 39 49 56 57 67 | 06 08 09 13 16 17 19 39 49 57 | `0001201223` |
+| 1,0 | 916 / 16 / 0 | 04 23 37 56 | 09 17 | `0010101101` |
+
+**Either omission preserves every original conflict and raises the minimum from three to four.** With the first rise unread, digits 1, 3, 4, 7 conflict pairwise across units and tens. With the second unread, suppose three marks suffice. Both 0 and 3 conflict with 4 and 9, which conflict with each other. So 0 and 3 must share a mark. Likewise 3 and 6 must share one because both conflict with 1 and 7, which conflict with each other. But units forbid 06.
+
+**Either zero reading needs just two marks.** Each row still has a conflict, and its binary rule separates every pair. All four rules work even when shared across all four places. In fact, given the word, one actual original digit at a known place always determines the background by subtraction modulo ten. The uncertainty is in how much of that digit we can discard.
+
 ## Project use
 
 [Work in Motion](https://github.com/users/TheCosmicPattern/projects/2/views/3) tracks the investigation. A completed task can leave the mathematical question open. The proof belongs beside the claim, and the [audit](ATLAS_AUDIT.md) identifies the passages examined.

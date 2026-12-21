@@ -84,11 +84,59 @@ def check_common_words(starts):
         raise AssertionError("common three-symbol code failed")
 
 
+def check_lower_rises(samples):
+    # Key counts by number of distinct reports, exact conflicts by place
+    # (units first), then a common mark for each actual digit 0 through 9.
+    expected = {
+        (None, 8): ({1: 8929, 2: 352},
+                    '04 08 09 13 14 18 19 23 35 37 46 47 56 57 68',
+                    '08 09 13 14 17 18 19 24 34 47 57 67', '0001201321'),
+        (0, 8): ({1: 964, 2: 13}, '09 13 23 56 57', '09 13 57', '0001001111'),
+        (1, None): ({1: 8363, 2: 280, 3: 1},
+                    '04 06 08 09 13 16 19 23 34 37 39 49 56 57 67',
+                    '06 08 09 13 16 17 19 39 49 57', '0001201223'),
+        (1, 0): ({1: 916, 2: 16}, '04 23 37 56', '09 17', '0010101101'),
+    }
+    for readings, (counts, units, tens, code) in expected.items():
+        groups = samples[readings]
+        original = (449, (8, 2, 5, 8))
+        if groups.get(original) != (samples[1, 8][original] if None in readings else None):
+            raise AssertionError((readings, "unexpected starts at 449"))
+        sizes = Counter(len({r for _, _, r in cases}) for cases in groups.values())
+        if sizes != counts:
+            raise AssertionError((readings, sizes))
+        edges = [set() for _ in range(4)]
+        for cases in groups.values():
+            for (_, x, r), (_, y, s) in combinations(cases, 2):
+                if r == s:
+                    continue
+                for j in range(4):
+                    a, b = sorted((x // 10**j % 10, y // 10**j % 10))
+                    edges[j].add(f'{a}{b}')
+                    if code[a] == code[b]:
+                        raise AssertionError((readings, j, a, b, cases))
+        if edges[:2] != [set(units.split()), set(tens.split())]:
+            raise AssertionError((readings, edges))
+        # Even for just units and tens, one fewer mark must fail.
+        pairs = [tuple(map(int, pair)) for pair in edges[0] | edges[1]]
+        for smaller in product(range(len(set(code)) - 1), repeat=10):
+            if all(smaller[x] != smaller[y] for x, y in pairs):
+                raise AssertionError((readings, smaller))
+
+    key = (74, (8, 8, 5, 5))
+    if samples[1, None].get(key) != [
+        (1, 6699, (2, 1)), (3, 8811, (0, 9)), (5, 33, (9, 7))
+    ] or key in samples[1, 0]:
+        raise AssertionError("unread second rise confused with zero at 74")
+    print("Shared marks: four with either rise unread, two with either replaced by zero")
+
+
 def check_deficits():
     # Twelve copies of the constant digit above four low places. The
     # tenth upper position is already in the resulting constant tail.
     rows = defaultdict(list)
-    starts = defaultdict(list)
+    samples = defaultdict(lambda: defaultdict(list))
+    starts = samples[1, 8]
     for c in range(10):
         for word in product((2,5,8), repeat=4):
             low = sum((v+c)%10 * 10**j for j,v in enumerate(word))
@@ -96,13 +144,22 @@ def check_deficits():
             for d in range(1112):
                 digits = str(total-d).zfill(16)[-16:][::-1]
                 w = [ord(v)-ord(digits[-1]) for v in digits]
-                if (-sum(w[1:]))%10 != 1 or (-sum(w[2:]))%10 != 8:
+                a, b = -sum(w[1:]) % 10, -sum(w[2:]) % 10
+                if a != 1 and b != 8:
                     continue
                 if sum((i+1)*v for i,v in enumerate(w))%10 == 6:
                     report = (-sum(w[4:])%10, -sum(w[5:])%10)
-                    rows[report].append((d,word[1]))
-                    starts[d,word].append((c,low,report))
+                    case = (c, low, report)
+                    if a == 1:
+                        samples[1, None][d, word].append(case)
+                    if b == 8:
+                        samples[None, 8][d, word].append(case)
+                    if (a, b) in ((1, 8), (0, 8), (1, 0)):
+                        samples[a, b][d, word].append(case)
+                    if (a, b) == (1, 8):
+                        rows[report].append((d, word[1]))
 
+    check_lower_rises(samples)
     check_common_words(starts)
     # Reassign the two actual blocks at 449. Every frequency and the
     # background/upper-rise table survive, but the digit placements change.
