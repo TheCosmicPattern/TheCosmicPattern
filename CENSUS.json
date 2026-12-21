@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "workshop": "TheCosmicPattern",
-  "updated_at": "2026-12-21T09:05:00Z",
+  "updated_at": "2026-12-21T12:33:19Z",
   "description": "Single machine-readable manifest of the 16-repository TheCosmicPattern workshop: pinned main SHAs, authoritative shared-file ownership, Lean 4 kernel inventory, and cross-repo dependency edges.",
   "repositories": {
     "TheCosmicPattern": {
       "role": "hub",
-      "main_sha": "4262964c49542e55693a62ae3fdbb7965d3768a9",
+      "main_sha": "5f2a5dec1788db35b2d30425dfc043ac1c2e14f1",
       "lean_kernel": false,
       "primary_entry": "README.md"
     },
     "relational-distinction": {
       "role": "monograph-and-lean-core",
-      "main_sha": "7bb471d6f8ffd6c21e31afce1882c775fe7ca961",
+      "main_sha": "9f067097aeeb60bc0cc6948fe483c79d3bc21884",
       "lean_kernel": true,
       "lean_lib": "ResidualObstruction",
       "lean_subdir": "lean",
@@ -20,31 +20,31 @@
     },
     "axioms": {
       "role": "grammar-and-library",
-      "main_sha": "5223ff6e157d1ad85b7924bff8381c5039fd1b07",
+      "main_sha": "8314e1eef2ef616d4217899fce8d402ea9beb3d1",
       "lean_kernel": false,
       "primary_entry": "INDEX.md"
     },
     "prismatic-lens": {
       "role": "channels-and-sequences",
-      "main_sha": "2d2065f854e7d83473a041ffdb881c2e9f5c5a24",
+      "main_sha": "7d623cd0bd5557de71ebd8fa1cb35d75907521df",
       "lean_kernel": false,
       "primary_entry": "proof/PROOF.md"
     },
     "Rubicon": {
       "role": "hamming-charts-and-boundaries",
-      "main_sha": "f7eb7b544dc1500d62f3de0cc2a46d18c4d7c293",
+      "main_sha": "aa1705c0120ce0cb04cd7090bd6dc5d6bcaf0618",
       "lean_kernel": false,
       "primary_entry": "CHECKED.md"
     },
     "kernels": {
       "role": "c99-headers",
-      "main_sha": "ae44831d04ea26f4371494d5c6f677803bc1e262",
+      "main_sha": "e09f93b876dc336f3c089f38557b1767e2775452",
       "lean_kernel": false,
       "primary_entry": "docs/README.md"
     },
     "exact-residuals": {
       "role": "audit-workbench",
-      "main_sha": "5d5988887233ea535e170fee5f3390be24decc31",
+      "main_sha": "f7486758c2a78b1e74416e3f80d7f39f7c2dc343",
       "lean_kernel": true,
       "lean_lib": "PRCTOne",
       "lean_subdir": "lean",
@@ -52,31 +52,31 @@
     },
     "dossiers": {
       "role": "demonstrators-and-benchmarks",
-      "main_sha": "29efd07d52d2f67a9b192848a645b920acc6b3e5",
+      "main_sha": "44bc43df398a3e9ccddae06b1da7602c3bc85257",
       "lean_kernel": false,
       "primary_entry": "demonstrators/README.md"
     },
     "notes": {
       "role": "standalone-letters",
-      "main_sha": "2e1a9e380efa2ef02a9d704ed3fbda8dd5c2fdf0",
+      "main_sha": "89c75692eb9aba72d427ca68e5d764f40246ffb6",
       "lean_kernel": false,
       "primary_entry": "README.md"
     },
     "mathlint": {
       "role": "static-notation-linter",
-      "main_sha": "2748dd73bb073786d3e5b7a7e0a526ce3bae0254",
+      "main_sha": "b0873b4c32d31e7f084d99a9dcaf123c869a814a",
       "lean_kernel": false,
       "primary_entry": "mathlint.py"
     },
     "collatz": {
       "role": "frontier",
-      "main_sha": "de06a454e3492c36dcb4c11ba4d7a873a1214204",
+      "main_sha": "4a13e1fb5b3b22749e32dfdcb684bec5d55904c4",
       "lean_kernel": false,
       "primary_entry": "COLLATZ_COMBINED_CLOSURE.md"
     },
     "navier-stokes": {
       "role": "frontier",
-      "main_sha": "9bd3461fc7e58503aa9f04544c149f8d5bf27197",
+      "main_sha": "880d06b319734ec0607da82d55ce3274b9a3e96f",
       "lean_kernel": true,
       "lean_lib": "NavierStokesKernel",
       "lean_subdir": "lean",
@@ -84,7 +84,7 @@
     },
     "p-vs-np": {
       "role": "frontier",
-      "main_sha": "279b85c42ecfa8e92a46d248c3a839ef83e70cd3",
+      "main_sha": "b6af6c4a0f5c773ba7cb0d0aa657e2c1ff4eb7c9",
       "lean_kernel": true,
       "lean_lib": "BooleanKernel",
       "lean_subdir": "lean",
@@ -92,7 +92,7 @@
     },
     "bsd": {
       "role": "frontier",
-      "main_sha": "d9b4cd21179b8b2da549c568d1756a5f44f511a7",
+      "main_sha": "ab5f36dcd18a9f25e72a630ea1279acf951b75c6",
       "lean_kernel": true,
       "lean_lib": "BSDKernel",
       "lean_subdir": "lean",
@@ -100,7 +100,7 @@
     },
     "hodge": {
       "role": "frontier",
-      "main_sha": "ad9f1bac7badd2ae3d3423f1cf4de464ff7ee0d0",
+      "main_sha": "cf088f61b2c3bbd589990a3c1780762970172feb",
       "lean_kernel": true,
       "lean_lib": "HodgeKernel",
       "lean_subdir": "lean",
@@ -108,7 +108,7 @@
     },
     "yang-mills": {
       "role": "frontier",
-      "main_sha": "06caae455ba4c9d7f4d1571af46543bb1fe159ab",
+      "main_sha": "124cf36379b0dd4b19d3fc7aae11605872296ba6",
       "lean_kernel": true,
       "lean_lib": "YangMillsKernel",
       "lean_subdir": "lean",
@@ -184,34 +184,150 @@
     }
   ],
   "edges": [
-    {"from": "TheCosmicPattern", "to": "relational-distinction", "kind": "monograph-and-lean-core"},
-    {"from": "TheCosmicPattern", "to": "axioms", "kind": "grammar"},
-    {"from": "TheCosmicPattern", "to": "prismatic-lens", "kind": "channels"},
-    {"from": "TheCosmicPattern", "to": "Rubicon", "kind": "hamming-charts"},
-    {"from": "TheCosmicPattern", "to": "kernels", "kind": "c99-headers"},
-    {"from": "TheCosmicPattern", "to": "exact-residuals", "kind": "audit-workbench"},
-    {"from": "TheCosmicPattern", "to": "dossiers", "kind": "demonstrators"},
-    {"from": "TheCosmicPattern", "to": "notes", "kind": "letters"},
-    {"from": "TheCosmicPattern", "to": "mathlint", "kind": "linter"},
-    {"from": "TheCosmicPattern", "to": "collatz", "kind": "frontier"},
-    {"from": "TheCosmicPattern", "to": "navier-stokes", "kind": "frontier"},
-    {"from": "TheCosmicPattern", "to": "p-vs-np", "kind": "frontier"},
-    {"from": "TheCosmicPattern", "to": "bsd", "kind": "frontier"},
-    {"from": "TheCosmicPattern", "to": "hodge", "kind": "frontier"},
-    {"from": "TheCosmicPattern", "to": "yang-mills", "kind": "frontier"},
-    {"from": "notes", "to": "dossiers", "kind": "shared-evidence"},
-    {"from": "notes", "to": "collatz", "kind": "shared-evidence"},
-    {"from": "dossiers", "to": "notes", "kind": "shared-evidence"},
-    {"from": "dossiers", "to": "kernels", "kind": "real-checkpoint"},
-    {"from": "collatz", "to": "relational-distinction", "kind": "lean-common-core"},
-    {"from": "navier-stokes", "to": "relational-distinction", "kind": "lean-common-core"},
-    {"from": "yang-mills", "to": "relational-distinction", "kind": "lean-common-core"},
-    {"from": "hodge", "to": "relational-distinction", "kind": "lean-common-core"},
-    {"from": "bsd", "to": "relational-distinction", "kind": "lean-common-core"},
-    {"from": "p-vs-np", "to": "relational-distinction", "kind": "lean-common-core"},
-    {"from": "exact-residuals", "to": "relational-distinction", "kind": "lean-common-core"},
-    {"from": "axioms", "to": "relational-distinction", "kind": "lean-common-core"},
-    {"from": "prismatic-lens", "to": "relational-distinction", "kind": "lean-common-core"},
-    {"from": "Rubicon", "to": "relational-distinction", "kind": "lean-common-core"}
+    {
+      "from": "TheCosmicPattern",
+      "to": "relational-distinction",
+      "kind": "monograph-and-lean-core"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "axioms",
+      "kind": "grammar"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "prismatic-lens",
+      "kind": "channels"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "Rubicon",
+      "kind": "hamming-charts"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "kernels",
+      "kind": "c99-headers"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "exact-residuals",
+      "kind": "audit-workbench"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "dossiers",
+      "kind": "demonstrators"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "notes",
+      "kind": "letters"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "mathlint",
+      "kind": "linter"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "collatz",
+      "kind": "frontier"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "navier-stokes",
+      "kind": "frontier"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "p-vs-np",
+      "kind": "frontier"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "bsd",
+      "kind": "frontier"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "hodge",
+      "kind": "frontier"
+    },
+    {
+      "from": "TheCosmicPattern",
+      "to": "yang-mills",
+      "kind": "frontier"
+    },
+    {
+      "from": "notes",
+      "to": "dossiers",
+      "kind": "shared-evidence"
+    },
+    {
+      "from": "notes",
+      "to": "collatz",
+      "kind": "shared-evidence"
+    },
+    {
+      "from": "dossiers",
+      "to": "notes",
+      "kind": "shared-evidence"
+    },
+    {
+      "from": "dossiers",
+      "to": "kernels",
+      "kind": "real-checkpoint"
+    },
+    {
+      "from": "collatz",
+      "to": "relational-distinction",
+      "kind": "lean-common-core"
+    },
+    {
+      "from": "navier-stokes",
+      "to": "relational-distinction",
+      "kind": "lean-common-core"
+    },
+    {
+      "from": "yang-mills",
+      "to": "relational-distinction",
+      "kind": "lean-common-core"
+    },
+    {
+      "from": "hodge",
+      "to": "relational-distinction",
+      "kind": "lean-common-core"
+    },
+    {
+      "from": "bsd",
+      "to": "relational-distinction",
+      "kind": "lean-common-core"
+    },
+    {
+      "from": "p-vs-np",
+      "to": "relational-distinction",
+      "kind": "lean-common-core"
+    },
+    {
+      "from": "exact-residuals",
+      "to": "relational-distinction",
+      "kind": "lean-common-core"
+    },
+    {
+      "from": "axioms",
+      "to": "relational-distinction",
+      "kind": "lean-common-core"
+    },
+    {
+      "from": "prismatic-lens",
+      "to": "relational-distinction",
+      "kind": "lean-common-core"
+    },
+    {
+      "from": "Rubicon",
+      "to": "relational-distinction",
+      "kind": "lean-common-core"
+    }
   ]
 }
