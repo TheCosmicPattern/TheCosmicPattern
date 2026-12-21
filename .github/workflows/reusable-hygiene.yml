@@ -1,0 +1,70 @@
+name: Reusable repository hygiene
+
+on:
+  workflow_call:
+    inputs:
+      check-citation:
+        description: "Verify CITATION.cff required metadata fields when present"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Verify local Markdown links and CITATION.cff metadata
+        env:
+          CHECK_CITATION: ${{ inputs.check-citation }}
+        run: |
+          python3 -B - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+          from urllib.parse import unquote
+
+          root = Path(".").resolve()
+          link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+          md_files = sorted(
+              p for p in root.rglob("*.md")
+              if not any(part.startswith(".") or part in ("node_modules", "build", "_site") for part in p.parts)
+          )
+          assert md_files, "no Markdown files scanned"
+          broken = []
+          for md in md_files:
+              text = md.read_text(encoding="utf-8", errors="replace")
+              # Strip fenced code blocks before scanning links
+              text = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+              for raw in link_re.findall(text):
+                  target = raw.strip().split()[0]
+                  if target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  rel_path = unquote(target.split("#", 1)[0])
+                  if not rel_path:
+                      continue
+                  resolved = (md.parent / rel_path).resolve()
+                  if not resolved.exists():
+                      broken.append(f"{md.relative_to(root)} -> {target}")
+          if broken:
+              for b in broken[:25]:
+                  print(f"[FAIL] broken relative link: {b}")
+              raise SystemExit(f"{len(broken)} broken relative Markdown link(s)")
+          print(f"[PASS] Checked {len(md_files)} Markdown files: 0 broken relative links")
+
+          cff = root / "CITATION.cff"
+          if os.environ.get("CHECK_CITATION", "true").lower() == "true" and cff.exists():
+              txt = cff.read_text(encoding="utf-8")
+              for field in ("cff-version:", "title:", "authors:"):
+                  if field not in txt:
+                      raise SystemExit(f"CITATION.cff missing required field {field}")
+              print("[PASS] CITATION.cff required fields present")
+          PY
