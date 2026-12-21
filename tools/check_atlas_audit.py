@@ -90,7 +90,7 @@ if __name__ == "__main__":
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
     nav_lines = updated.splitlines(keepends=True)
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
-            == "fb061e5ddee67cab06381e5e368471c2c888236f", "STALE: reassess the current Atlas")
+            == "1874986cb20a27cb964dd6718c91841715261d19", "STALE: reassess the current Atlas")
     for reference in ("Precipitated offset differential relations across the seven kernels",
                       "Navigating across charts, chains, and primordial cleaves"):
         require(reference in ledger, "missing navigation assessment in audit: " + reference)
