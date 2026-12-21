@@ -88,6 +88,19 @@ if __name__ == "__main__":
     parts = latest.splitlines(keepends=True)
     require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
+    nav_lines = updated.splitlines(keepends=True)
+    require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
+            == "fb061e5ddee67cab06381e5e368471c2c888236f", "STALE: reassess the current Atlas")
+    for reference in ("Precipitated offset differential relations across the seven kernels",
+                      "Navigating across charts, chains, and primordial cleaves"):
+        require(reference in ledger, "missing navigation assessment in audit: " + reference)
+    base_nav = subprocess.check_output(["git", "show", "5162618:ATLAS.md"], cwd=ROOT)
+    base_nav_lines = base_nav.splitlines(keepends=True)
+    require(nav_lines[:17] == base_nav_lines[:17]
+            and nav_lines[28:937] == base_nav_lines[18:927]
+            and nav_lines[969:] == base_nav_lines[927:],
+            "change outside audited index router, precipitated-offset, and cleave-navigation passages")
+    updated = base_nav
     signal_lines = updated.splitlines(keepends=True)
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
             == "7ed5b5ff2fc24f04f60eda9100417db4098e2c1a", "STALE: reassess the current Atlas")
