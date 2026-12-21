@@ -42,7 +42,39 @@
     .wrap {
       max-width: 920px;
       margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .scale-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      border-radius: 999px;
+      padding: 0.14rem 0.55rem;
+      margin-bottom: 0.45rem;
     }
 
     header.hero {
@@ -394,76 +426,90 @@
 </head>
 <body>
   <div class="wrap">
+    <nav class="topbar" aria-label="Breadcrumb">
+      <div>
+        <a href="https://github.com/TheCosmicPattern/TheCosmicPattern">TheCosmicPattern</a> &rsaquo;
+        <strong>Interactive Playground</strong> &middot;
+        Resolution: 5-Min Live Demos &middot; Mode: Explore
+      </div>
+      <div class="topbar-links">
+        <a href="https://github.com/TheCosmicPattern/TheCosmicPattern#headline-findings--ordered-by-scale">All 16 Repos</a>
+        <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">5-Min Guide</a>
+        <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md">Atlas</a>
+        <a href="https://thecosmicpattern.github.io/relational-distinction/">Monograph Reader</a>
+      </div>
+    </nav>
+
     <header class="hero">
-      <div class="eyebrow">TheCosmicPattern · Relational Distinction</div>
-      <h1>Keep the remainder. See what silently failed — and what becomes solvable.</h1>
+      <div class="eyebrow">TheCosmicPattern &middot; Shared Thesis Across 16 Repositories</div>
+      <h1>Keep the remainder. See what silently failed &mdash; and what becomes solvable.</h1>
       <p class="lead">
-        Interactive experiments paired directly with 147 zero-<code>sorry</code> Lean 4 theorems (zero Mathlib), zero-dependency C99 ML kernels, exact graph and causal verifiers, and structural footholds across six open mathematical problems.
+        Every projection, summary, or coordinate chart drops a remainder that still governs what can coexist. The live experiments below feed one bidirectional loop: bit- and data-level witnesses sharpen <strong>147 zero-<code>sorry</code> Lean 4 theorems</strong> (bare <code>Init</code>, zero Mathlib), which compile into zero-dependency C99 ML kernels and extend onto six classical infinite frontiers.
       </p>
       <div class="stat-bar" aria-label="Verified repository metrics">
-        <span class="stat-pill"><strong>147</strong> Lean 4 theorems (bare <code>Init</code>)</span>
-        <span class="stat-pill"><strong>47.29%</strong> SmolLM2 exact-argmax product skip</span>
-        <span class="stat-pill"><strong>13.0122</strong> bpw lossless BF16</span>
-        <span class="stat-pill"><strong>19</strong> zero-dep scientific demonstrators</span>
-        <span class="stat-pill"><strong>16</strong> public repositories</span>
+        <span class="stat-pill"><strong>Scale I:</strong> <code>47.29%</code> SmolLM2 skip &middot; <code>13.0122</code> bpw BF16</span>
+        <span class="stat-pill"><strong>Scale II:</strong> <code>19</code> demonstrators &middot; <code>101</code> audit suites</span>
+        <span class="stat-pill"><strong>Scale III:</strong> <code>147</code> Lean 4 theorems (bare <code>Init</code>)</span>
+        <span class="stat-pill"><strong>Scale IV:</strong> <code>6</code> infinite frontier repos</span>
       </div>
-      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern#headline-findings">All 12 Headline Findings</a> ·
-      <a href="https://github.com/TheCosmicPattern/relational-distinction">Research monograph</a> ·
-      <a href="https://github.com/TheCosmicPattern/kernels">C99 kernels</a> ·
-      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">5-minute guide</a> ·
+      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern#headline-findings--ordered-by-scale">All 16 Repos Ordered by Scale</a> &middot;
+      <a href="https://github.com/TheCosmicPattern/relational-distinction">Research monograph</a> &middot;
+      <a href="https://github.com/TheCosmicPattern/kernels">C99 kernels</a> &middot;
+      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">5-minute guide</a> &middot;
       <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md">Scene atlas</a>
     </header>
 
     <section class="card" id="headline-findings">
-      <h2>Headline Findings — Jump Straight to the Proof or Code</h2>
+      <h2>Headline Findings &mdash; Ordered From Scale I (Bits) to Scale IV (Frontiers)</h2>
       <p class="subtitle">
-        Every tile below links directly into a verified theorem, C99 header, or runnable check — or scroll down to test the underlying mechanisms live in your browser.
+        Each tile links straight to a verified theorem, C99 header, or runnable check in the 16-repository loop &mdash; or scroll below to test the same five mechanisms live in your browser.
       </p>
       <div class="findings-grid">
-        <a class="finding-tile" href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md">
-          <span class="tag">Lean 4 · Arb · Z3 · PARI/GP</span>
-          <span class="num">147 zero-sorry theorems (zero Mathlib)</span>
-          <p>Residual homotopy, Hilbert displacement duality, exact p-adic Honda valuations, fixed-tile Hankel breakdown (92/91), and a 7-way RH equivalence circuit.</p>
-        </a>
         <a class="finding-tile" href="https://github.com/TheCosmicPattern/kernels/blob/main/docs/argmax_prescreen.md">
-          <span class="tag">C99 · SmolLM2-135M</span>
-          <span class="num">47.29% exact-argmax skip · 13.0122 bpw</span>
+          <span class="tag">Scale I &middot; C99 &middot; SmolLM2-135M</span>
+          <span class="num">47.29% exact-argmax skip &middot; 13.0122 bpw</span>
           <p>Certified output-head screening skips 47.29% of products (256 states); lossless BF16 packs all 134.5M weights with O(1) row access and 0 order drift.</p>
         </a>
+        <a class="finding-tile" href="https://github.com/TheCosmicPattern/dossiers/blob/main/benchmarks/README.md">
+          <span class="tag">Scale II &middot; fMRI SVD &middot; Poles &middot; SLAM</span>
+          <span class="num">&minus;29.7% SVD MSE &middot; 0 pole &amp; SLAM smear</span>
+          <p>Exact rectangular BBP shrinkage, confluent Hankel inversion (0 vs. 397.21 Newton error), and 0-smearing cycle-syndrome SO(3,Q) fault localization.</p>
+        </a>
+        <a class="finding-tile" href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md">
+          <span class="tag">Scale III &middot; Lean 4 &middot; Arb &middot; Z3 &middot; PARI/GP</span>
+          <span class="num">147 zero-sorry theorems (zero Mathlib)</span>
+          <p>Residual homotopy, sharp Hilbert displacement duality, exact p-adic Honda valuations, fixed-tile Hankel breakdown (92/91), and 7-way RH equivalence.</p>
+        </a>
         <a class="finding-tile" href="https://github.com/TheCosmicPattern/p-vs-np/blob/main/examples/worked_run.py">
-          <span class="tag">P vs NP · Boolean Circuits</span>
-          <span class="num">1,048,576 states → ≤ 64 affine branches</span>
+          <span class="tag">Scale IV &middot; P vs NP &middot; Circuits</span>
+          <span class="num">1,048,576 states &rarr; &le; 64 affine branches</span>
           <p>Dense 20-variable circuit with 6 AND gates and unlimited XOR/NOT solves deterministically; quadratic AND complexity equals half polar rank.</p>
         </a>
         <a class="finding-tile" href="https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md">
-          <span class="tag">3D Navier–Stokes</span>
-          <span class="num">Homochiral transfer = 0 (−Π/2 each half)</span>
-          <p>Left and right helical halves receive exact equal nonlinear flux at every instant; controlling one chirality closes Prodi–Serrin smoothness.</p>
-        </a>
-        <a class="finding-tile" href="https://github.com/TheCosmicPattern/dossiers/blob/main/benchmarks/README.md">
-          <span class="tag">fMRI SVD · Poles · SLAM</span>
-          <span class="num">−29.7% SVD MSE · 0 pole &amp; SLAM smear</span>
-          <p>Exact rectangular BBP shrinkage, confluent Hankel inversion (0 vs 397.21 Newton error), and 0-smearing cycle-syndrome SO(3,Q) fault localization.</p>
+          <span class="tag">Scale IV &middot; 3D Navier&ndash;Stokes</span>
+          <span class="num">Homochiral transfer = 0 (&minus;&Pi;/2 each half)</span>
+          <p>Left and right helical halves receive exact equal nonlinear flux at every instant; controlling one chirality closes Prodi&ndash;Serrin smoothness.</p>
         </a>
         <a class="finding-tile" href="https://github.com/TheCosmicPattern/collatz/blob/main/COLLATZ_COMBINED_CLOSURE.md">
-          <span class="tag">Collatz · BSD · Hodge · YM</span>
-          <span class="num">99.139% C covering · 10⁻¹⁰⁰ BSD basis</span>
-          <p>All-map Collatz uniqueness (14,641 maps), rank-4 integral BSD basis on 234446a1, 141 Fermat Hodge types, and SU(N)-vs-U(1) confinement.</p>
+          <span class="tag">Scale IV &middot; Collatz &middot; BSD &middot; Hodge &middot; YM</span>
+          <span class="num">99.139% C covering &middot; 10<sup>&minus;100</sup> BSD match</span>
+          <p>All-map Collatz uniqueness (14,641 maps), rank-4 integral BSD basis on 234446a1 (10<sup>&minus;100</sup> L-match), 141 Fermat Hodge types, and SU(N) confinement.</p>
         </a>
       </div>
     </section>
 
     <nav class="toc" aria-label="Choose an experiment">
-      <a href="#headline-findings">Headline findings</a>
-      <a href="#simpson">1. Averages &amp; groups</a>
-      <a href="#trio">2. Joint compatibility</a>
-      <a href="#allReductions">3. Digits &amp; gaps</a>
-      <a href="#string">4. Motion &amp; echoes</a>
-      <a href="#twins">5. Symbols &amp; code</a>
+      <a href="#headline-findings">Scale I&ndash;IV Findings</a>
+      <a href="#simpson">1. Averages &amp; groups (Scale II)</a>
+      <a href="#trio">2. Joint compatibility (Scale II&rarr;III)</a>
+      <a href="#allReductions">3. Digits &amp; carries (Scale II)</a>
+      <a href="#string">4. Motion &amp; echoes (Scale II&rarr;IV)</a>
+      <a href="#twins">5. Symbols &amp; types (Scale I)</a>
     </nav>
 
     <!-- DEMO 1: SIMPSON REVERSAL -->
     <section class="card" id="simpson">
+      <span class="scale-pill">Scale II &middot; Data &amp; Aggregation &middot; exact-residuals</span>
       <h2>How can both programs come out ahead?</h2>
       <p class="subtitle">
         Program B beats Program A in <strong>Easy Cases</strong> (90% vs. 85%) <em>and</em> beats Program A in <strong>Hard Cases</strong> (55% vs. 50%).
@@ -528,6 +574,7 @@
 
     <!-- DEMO 2: 3-WAY FRUSTRATION -->
     <section class="card" id="trio">
+      <span class="scale-pill">Scale II &rarr; III &middot; Joint Compatibility &middot; relational-distinction &amp; axioms</span>
       <h2>Can the same target fit all three signals?</h2>
       <p class="subtitle">
         Standardized signals A, B and C have common correlation ρ. A proposed signal T has the same positive correlation with each. Its square is v₀².
@@ -608,6 +655,7 @@
     </section>
 
     <section class="card" id="allReductions">
+      <span class="scale-pill">Scale II &middot; Quotients, Gaps &amp; Carries &middot; dossiers, exact-residuals &amp; prismatic-lens</span>
       <h2>Which places are missing?</h2>
       <p>Divide 0, 10, 20, 30, 40, 50 and 60 by seven. Their whole parts leave three gaps among the digits. Keep the gap counts for every proper divisor of ten. Can you still tell which three places they were?</p>
       <div class="panel">
@@ -670,6 +718,7 @@
     </section>
 
     <section class="card" id="string">
+      <span class="scale-pill">Scale II &rarr; IV &middot; Boundary Echoes &amp; Moving Carriers &middot; dossiers &amp; navier-stokes</span>
       <h2>Can a moving string leave no echo?</h2>
       <p>A pulse travels to the right. The fixed left end feels no force for the entire first crossing. Change what the pulse meets on the right.</p>
       <label for="waveEnd">Right support</label>
@@ -701,6 +750,7 @@
 
     <!-- DEMO 3: FAKE TWINS & FALSE BINARIES -->
     <section class="card" id="twins">
+      <span class="scale-pill">Scale I &middot; Characters &amp; Typed Fibers &middot; mathlint &amp; axioms</span>
       <h2>Invisible Twins &amp; Collapsed Buckets</h2>
       <p class="subtitle">
         Which characters have the same normalized spelling? Which keys overwrite one another? Compare the original values with the rule used to identify them.

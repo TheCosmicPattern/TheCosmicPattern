@@ -1,19 +1,18 @@
 # Start here — five concrete traps that turn into working proofs and C99 kernels
 
-**Why do averages flip backwards, locally consistent sensors contradict each other, silent sensors hide moving boundaries, and look-alike strings corrupt code?** Each short scene below isolates one dropped piece of relational information — and links directly to the Lean 4 theorem, C99 kernel, or Python verifier built from it.
+> **Location:** [`TheCosmicPattern`](README.md) › **`START_HERE.md`** · **Resolution:** 5-Minute Guided Tour · **Mode:** Explore → Build/Prove · **Next:** [Interactive Playground](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Scene Atlas](ATLAS.md) · [Monograph](https://github.com/TheCosmicPattern/relational-distinction) · [Inquiries](RESEARCH.md)
 
-[Workshop overview & Headline Findings](README.md#headline-findings) · [Live interactive demos](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Scene atlas](ATLAS.md) · [Research monograph](https://github.com/TheCosmicPattern/relational-distinction) · [Research inquiries](RESEARCH.md)
+**Why do averages flip backwards, locally consistent sensors contradict each other, silent sensors hide moving boundaries, and look-alike strings corrupt code?** Every scene below isolates the same shared mechanism — a dropped remainder, carry, phase, or joint constraint — ascending from **Scale I (Characters & Bits)** through **Scale II (Tables, Graphs & Waves)** to **Scale III–IV (Lean 4 Theorems & PDE Clocks)**, linking directly to the library built from it.
 
-### What you will see in 5 minutes
+### Ordered by Scale & Resolution (5-Minute Map)
 
-| Scene | What breaks when information is dropped | Where this mechanism powers real proofs & code |
-|---|---|---|
-| [Delivery dispute](#which-parcel-went-where) | Complete pairwise logs leave **576** valid schedules (**144** per courier) — yet jointly rule out a 3-cycle with zero extra data. | [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) (0-smearing cycle-syndrome graph fault isolation) |
-| [1. Reversing averages](#1-how-can-both-programs-come-out-ahead) | Program B beats Program A in **every** category (`90%` vs `85%`, `55%` vs `50%`), yet A leads overall (`78%` vs `62%`). | [`benchmarks/real_world_audit.py`](https://github.com/TheCosmicPattern/exact-residuals/blob/main/benchmarks/real_world_audit.py) (UC Berkeley 1973 & Charig 1986) |
-| [2. Impossible joint signals](#2-can-all-four-signals-coexist) | Any two sensors leave `+9/25` residual variance; all three together demand `−7/25` (impossible), generalizing to arbitrary size $k+1$. | [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (147 zero-`sorry` Lean 4 theorems on joint compatibility) |
-| [3. `No` vs `Zero` vs `Missing` & silent motion](#3-why-no-zero-and-missing-are-not-the-same-thing) | Python `{False: ..., 0: ...}` erases keys; a matched damper hides boundary motion behind an exact `0` force trace until heating breaks the silence at order `7` (`−27t⁷/5`). | [`axioms`](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md) (`16` executable traps) · [`dossiers`](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md) |
-| [4. Invisible twins & wraparound](#4-invisible-text-tricks--silent-wrapping) | Latin `math` vs. Cyrillic `mаth` look identical; `−(-128)` stays `−128` in signed 8-bit arithmetic; spacing alone forces radix `3` and digits `2, 1, 2`. | [`mathlint`](https://github.com/TheCosmicPattern/mathlint) (PEP-3131 & `10⁹×` SI prefix audit) · [`kernels`](https://github.com/TheCosmicPattern/kernels) (exact C99 arithmetic & BF16 packing) |
-| [5. Missing parts & shifted clocks](#can-the-missing-part-of-a-calculation-do-useful-work) | Five switches hide full parity from every 4-switch projection; doubling fluid frequency quadruples viscous decay at identical critical norm. | [`navier-stokes`](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md) · [`axioms/residual_closure.md`](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md) |
+| Scale | Scene | What breaks when information is dropped | Where this mechanism powers real proofs & code |
+|---|---|---|---|
+| **Scale I · Symbol & Bit** | [4. Invisible twins & wraparound](#4-invisible-text-tricks--silent-wrapping) | Latin `math` vs. Cyrillic `mаth` look identical; `−(-128)` wraps to `−128` in 8-bit arithmetic; spacing alone forces radix `3` and digits `2, 1, 2`. | [`mathlint`](https://github.com/TheCosmicPattern/mathlint) (`10⁹×` SI & PEP-3131) · [`kernels`](https://github.com/TheCosmicPattern/kernels) (`13.0122` bpw BF16 & exact dots) |
+| **Scale II · Logs & Tables** | [Delivery dispute](#which-parcel-went-where) & [1. Reversing averages](#1-how-can-both-programs-come-out-ahead) | Complete pairwise logs leave **576** schedules (**144** per courier) yet exclude every 3-cycle; Program B wins **every** category (`90%`/`55%`) while losing overall (`62%` vs. `78%`). | [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) (`0`-smearing graph faults & UC Berkeley 1973 / Charig 1986 reversals) |
+| **Scale II → III · Joint Signals** | [2. Impossible joint signals](#2-can-all-four-signals-coexist) | Any two sensors leave `+9/25` residual variance; all three together demand `−7/25` (impossible), generalizing to arbitrary size $k+1$. | [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`147` zero-`sorry` Lean 4 theorems on joint compatibility) |
+| **Scale II → III · Absence & Echoes** | [3. `No` vs `Zero` vs `Missing` & silent motion](#3-why-no-zero-and-missing-are-not-the-same-thing) | Python `{False: ..., 0: ...}` erases keys; a matched damper hides boundary motion behind an exact `0` force trace until heating breaks silence at order `7` (`−27t⁷/5`). | [`axioms`](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md) (`16` executable traps) · [`dossiers`](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md) |
+| **Scale III → IV · Arity & Clocks** | [5. Missing parts & shifted clocks](#can-the-missing-part-of-a-calculation-do-useful-work) | Five switches hide full parity from every 4-switch projection; doubling fluid frequency quadruples viscous decay at identical critical norm. | [`axioms/residual_closure.md`](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md) · [`navier-stokes`](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md) |
 
 In a [kitchen schedule](ATLAS.md#who-should-get-the-two-training-places), knowing who works with whom is enough to decide who needs training. Try relying on the same kind of pairwise information below.
 
@@ -157,15 +156,10 @@ Double a frequency and its viscous decay rate quadruples. Two flows can therefor
 
 You can see the distinction between an endpoint and its history in ordinary division. Dividing 17 successively by 2 and 3, or by 3 and 2, leaves the same final quotient of 2. The first remainders are 1 and 2. The atlas also shows how a changing width affects the apparent displacement along an integer trajectory. [Compare the worked examples](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
 
-## Where to Go Next
+## Where to Go Next (Escalating Resolution)
 
-Each trap above is a small window into a larger verified library:
-
-- **See all 12 verified breakthroughs at a glance:** [Headline Findings in `README.md`](README.md#headline-findings)
-- **Play with all 5 interactive demos in your browser (zero install):** [thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/)
-- **Run 16 executable "things code quietly lies about" traps:** [`axioms/shipping_pack/F1_16_LIES.md`](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md)
-- **Inspect real-checkpoint C99 ML/numerical headers (`47.29%` argmax skip, `13.0122` bpw lossless BF16, exact dot products):** [`kernels`](https://github.com/TheCosmicPattern/kernels)
-- **Explore 19 zero-dependency scientific demonstrators & 10 benchmarks:** [`dossiers`](https://github.com/TheCosmicPattern/dossiers)
-- **Audit real datasets, graphs, and integer lattices with zero external dependencies:** [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals)
-- **Read the formal 147-theorem Lean 4 monograph & 8 connected papers:** [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) ([reviewer's guide to the eight vignettes](https://github.com/TheCosmicPattern/relational-distinction/blob/main/FOR_REVIEWERS.md#how-the-eight-vignettes-connect))
-- **Follow the shared structural question and open scale-crossing boundaries:** [Where to check any claim](ATLAS.md#where-can-i-check-a-claim) · [Where arguments still cross scales](ATLAS.md#where-does-the-argument-still-have-to-cross-scales)
+- **1-Minute Workshop Map (all 16 repos ordered by Scale):** [Headline Findings by Scale in `README.md`](README.md#headline-findings--ordered-by-scale)
+- **5-Minute Live Demos (zero install):** [thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/)
+- **10-Minute Code Traps (`16` executable Python counterexamples):** [`axioms/shipping_pack/F1_16_LIES.md`](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md)
+- **Scale I–II Applied Engines:** [`kernels`](https://github.com/TheCosmicPattern/kernels) (C99 `SmolLM2-135M` screening & lossless BF16) · [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) (`101` exact audit suites) · [`dossiers`](https://github.com/TheCosmicPattern/dossiers) (`19` standalone scientific demonstrators)
+- **Scale III–IV Proofs & Open Frontiers:** [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`147` Lean 4 theorems · [8-vignette reviewer guide](https://github.com/TheCosmicPattern/relational-distinction/blob/main/FOR_REVIEWERS.md#how-the-eight-vignettes-connect)) · [Atlas: Where to check any claim](ATLAS.md#where-can-i-check-a-claim) · [Atlas: Crossing scales](ATLAS.md#where-does-the-argument-still-have-to-cross-scales)
