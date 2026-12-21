@@ -317,27 +317,149 @@
       justify-content: space-between;
       gap: 1rem;
     }
+
+    .stat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .stat-pill {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .stat-pill strong { color: var(--accent); }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.85rem;
+    }
+
+    .finding-tile {
+      display: block;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+
+    .finding-tile:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .finding-tile .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .finding-tile .num {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .finding-tile p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .card-foot {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
       <div class="eyebrow">TheCosmicPattern · Relational Distinction</div>
-      <h1>Change the scene. Discover what the reading can tell you.</h1>
+      <h1>Keep the remainder. See what silently failed — and what becomes solvable.</h1>
       <p class="lead">
-        Vary the mix behind an average, test jointly compatible signals, rearrange digits and gaps, or change the support on a moving string. Each experiment reveals a different way relationships determine what is possible.
+        Interactive experiments paired directly with 147 zero-<code>sorry</code> Lean 4 theorems (zero Mathlib), zero-dependency C99 ML kernels, exact graph and causal verifiers, and structural footholds across six open mathematical problems.
       </p>
-      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">Read the guide</a> ·
-      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md">Scene atlas</a> ·
-      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern">Research and tools</a>
+      <div class="stat-bar" aria-label="Verified repository metrics">
+        <span class="stat-pill"><strong>147</strong> Lean 4 theorems (bare <code>Init</code>)</span>
+        <span class="stat-pill"><strong>47.29%</strong> SmolLM2 exact-argmax product skip</span>
+        <span class="stat-pill"><strong>13.0122</strong> bpw lossless BF16</span>
+        <span class="stat-pill"><strong>19</strong> zero-dep scientific demonstrators</span>
+        <span class="stat-pill"><strong>16</strong> public repositories</span>
+      </div>
+      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern#headline-findings">All 12 Headline Findings</a> ·
+      <a href="https://github.com/TheCosmicPattern/relational-distinction">Research monograph</a> ·
+      <a href="https://github.com/TheCosmicPattern/kernels">C99 kernels</a> ·
+      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">5-minute guide</a> ·
+      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md">Scene atlas</a>
     </header>
 
+    <section class="card" id="headline-findings">
+      <h2>Headline Findings — Jump Straight to the Proof or Code</h2>
+      <p class="subtitle">
+        Every tile below links directly into a verified theorem, C99 header, or runnable check — or scroll down to test the underlying mechanisms live in your browser.
+      </p>
+      <div class="findings-grid">
+        <a class="finding-tile" href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md">
+          <span class="tag">Lean 4 · Arb · Z3 · PARI/GP</span>
+          <span class="num">147 zero-sorry theorems (zero Mathlib)</span>
+          <p>Residual homotopy, Hilbert displacement duality, exact p-adic Honda valuations, fixed-tile Hankel breakdown (92/91), and a 7-way RH equivalence circuit.</p>
+        </a>
+        <a class="finding-tile" href="https://github.com/TheCosmicPattern/kernels/blob/main/docs/argmax_prescreen.md">
+          <span class="tag">C99 · SmolLM2-135M</span>
+          <span class="num">47.29% exact-argmax skip · 13.0122 bpw</span>
+          <p>Certified output-head screening skips 47.29% of products (256 states); lossless BF16 packs all 134.5M weights with O(1) row access and 0 order drift.</p>
+        </a>
+        <a class="finding-tile" href="https://github.com/TheCosmicPattern/p-vs-np/blob/main/examples/worked_run.py">
+          <span class="tag">P vs NP · Boolean Circuits</span>
+          <span class="num">1,048,576 states → ≤ 64 affine branches</span>
+          <p>Dense 20-variable circuit with 6 AND gates and unlimited XOR/NOT solves deterministically; quadratic AND complexity equals half polar rank.</p>
+        </a>
+        <a class="finding-tile" href="https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md">
+          <span class="tag">3D Navier–Stokes</span>
+          <span class="num">Homochiral transfer = 0 (−Π/2 each half)</span>
+          <p>Left and right helical halves receive exact equal nonlinear flux at every instant; controlling one chirality closes Prodi–Serrin smoothness.</p>
+        </a>
+        <a class="finding-tile" href="https://github.com/TheCosmicPattern/dossiers/blob/main/benchmarks/README.md">
+          <span class="tag">fMRI SVD · Poles · SLAM</span>
+          <span class="num">−29.7% SVD MSE · 0 pole &amp; SLAM smear</span>
+          <p>Exact rectangular BBP shrinkage, confluent Hankel inversion (0 vs 397.21 Newton error), and 0-smearing cycle-syndrome SO(3,Q) fault localization.</p>
+        </a>
+        <a class="finding-tile" href="https://github.com/TheCosmicPattern/collatz/blob/main/COLLATZ_COMBINED_CLOSURE.md">
+          <span class="tag">Collatz · BSD · Hodge · YM</span>
+          <span class="num">99.139% C covering · 10⁻¹⁰⁰ BSD basis</span>
+          <p>All-map Collatz uniqueness (14,641 maps), rank-4 integral BSD basis on 234446a1, 141 Fermat Hodge types, and SU(N)-vs-U(1) confinement.</p>
+        </a>
+      </div>
+    </section>
+
     <nav class="toc" aria-label="Choose an experiment">
-      <a href="#simpson">Averages &amp; groups</a>
-      <a href="#trio">Joint compatibility</a>
-      <a href="#allReductions">Digits &amp; gaps</a>
-      <a href="#string">Motion &amp; echoes</a>
-      <a href="#twins">Symbols &amp; code</a>
+      <a href="#headline-findings">Headline findings</a>
+      <a href="#simpson">1. Averages &amp; groups</a>
+      <a href="#trio">2. Joint compatibility</a>
+      <a href="#allReductions">3. Digits &amp; gaps</a>
+      <a href="#string">4. Motion &amp; echoes</a>
+      <a href="#twins">5. Symbols &amp; code</a>
     </nav>
 
     <!-- DEMO 1: SIMPSON REVERSAL -->
@@ -399,6 +521,9 @@
       </div>
 
       <div class="banner bad" id="simpsonExplain"></div>
+      <div class="card-foot">
+        <strong>Go deeper:</strong> Run the same exact audit on historical datasets (UC Berkeley 1973 <code>+14.16 → −4.26</code> pp &amp; Charig 1986 <code>−4.57 → +5.37</code> pp) in <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/benchmarks/real_world_audit.py"><code>exact-residuals/benchmarks/real_world_audit.py</code></a>.
+      </div>
     </section>
 
     <!-- DEMO 2: 3-WAY FRUSTRATION -->
@@ -476,6 +601,9 @@
         <p id="familyInputs"></p>
         <div id="familyReadings" role="status"></div>
         <p>A negative residual rules out the full proposal. Every smaller test works. <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md#2-can-all-four-signals-coexist">Check the formula at any size</a>.</p>
+      </div>
+      <div class="card-foot">
+        <strong>Go deeper:</strong> See how this exact joint-compatibility mechanism scales to 147 zero-<code>sorry</code> Lean 4 theorems and fixed prime-tile Hankel breakdown (<code>92/91</code>) in <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md"><code>relational-distinction/RESULTS.md</code></a>.
       </div>
     </section>
 
@@ -622,6 +750,9 @@
             <ul class="bucket-list" id="typedList"></ul>
           </div>
         </div>
+      </div>
+      <div class="card-foot">
+        <strong>Go deeper:</strong> Audit entire codebases for PEP-3131 collisions and <code>10⁹×</code> SI prefix bugs with <a href="https://github.com/TheCosmicPattern/mathlint"><code>mathlint</code></a>, or run all 16 silent-trap demos in <a href="https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md"><code>F1_16_LIES.md</code></a>.
       </div>
     </section>
 
