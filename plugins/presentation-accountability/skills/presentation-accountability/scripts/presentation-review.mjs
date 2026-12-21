@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 
 export function review(sources, occurrences, groups){
   const fail=m=>{throw new Error(m)};
+  if (!isSourceMap(sources)) fail('Expected a sources object');
   const ids=new Map(), gs=new Set(), linked=new Set(), changes=[], gaps=[], affected=new Set(), impacted=new Set();
   const coverage=new Map();
   for(const [name,s] of Object.entries(sources)){
@@ -53,6 +54,20 @@ export function review(sources, occurrences, groups){
   }
   return {inspectionOnly:true,uncovered:gaps,changes,relatedOccurrences:[...impacted],affectedGroups:groups.filter(g=>affected.has(g.id)),unlinkedOccurrences:[...ids.keys()].filter(x=>!linked.has(x)),otherOccurrences:[...ids.keys()].filter(x=>!impacted.has(x))};
 }
+
+function isSourceMap(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function sourceReport(sources, declared) {
+  return Object.entries(sources).map(([name, snapshots]) => {
+    const side = key => ({
+      revision: declared[name][key + 'Revision'],
+      bytes: snapshots[key] === null ? null : snapshots[key].byteLength
+    });
+    return { name, before: side('before'), after: side('after') };
+  });
+}
 function check(review){
  const B=s=>Uint8Array.from(s.split('').map(c=>c.charCodeAt(0)));
  const a={a:{before:B('A B'),after:B('AB ')},b:{before:B('same'),after:B('same')},c:{before:Uint8Array.of(0xc2,0xa0,10),after:Uint8Array.of(0x20,10)}};
@@ -66,8 +81,11 @@ function check(review){
  eq(r.unlinkedOccurrences.includes('NBSP'),'unlinked not ignored');
  r=review(a,os.filter(o=>o.id!=='NBSP'),edges);eq(r.uncovered.length===2,'unread bytes not zero');
  const zero={x:{before:null,after:B('')}};r=review(zero,[],[]);eq(r.uncovered.length===0,'empty file');
+ const [entry]=sourceReport(zero,{x:{beforeRevision:'v1',afterRevision:'v2'}});
+ eq(entry.before.bytes===null && entry.after.bytes===0 && entry.before.revision==='v1' && entry.after.revision==='v2','absent and present empty sources retain their revision labels');
  const growth={x:{before:B('a'),after:B('abc')}};r=review(growth,[{id:'whole',source:'x',before:[0,1],after:[0,3]},{id:'new',source:'x',before:null,after:[1,3]}],[]);eq(r.uncovered.length===0&&r.changes.length===2,'overlap and new occurrence');
  for(const bad of [
+  ()=>review(42,[],[]),
   ()=>review(a,[...os,os[0]],edges),
   ()=>review(a,[{id:'x',source:'no',before:null,after:[0,1]}],[]),
   ()=>review(a,[{id:'x',source:'a',before:[0,9],after:null}],[]),
@@ -99,12 +117,12 @@ return cases
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   try {
     const arg=process.argv[2];
-    if(arg==='--self-test'){
+    if(arg==='--self-test' && process.argv.length===3){
       console.log(JSON.stringify({mechanicalChecks:check(review),spacingContexts:spacingTest()}));
     } else {
       if(!arg||process.argv.length!==3)throw new Error('Usage: presentation-review.mjs MANIFEST.json | --self-test');
       const p=resolve(arg), m=JSON.parse(readFileSync(p,'utf8'));
-      if(!m.sources||Array.isArray(m.sources)||!Array.isArray(m.occurrences)||!Array.isArray(m.groups))throw new Error('Expected sources object, occurrences array, groups array');
+      if(!isSourceMap(m.sources)||!Array.isArray(m.occurrences)||!Array.isArray(m.groups))throw new Error('Expected sources object, occurrences array, groups array');
       const sources=Object.create(null);
       for(const [id,s] of Object.entries(m.sources)){
         const source={};
@@ -117,7 +135,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
         sources[id]=source;
       }
       const r=review(sources,m.occurrences,m.groups);
-      console.log(JSON.stringify(r,null,2));
+      console.log(JSON.stringify({...r,sources:sourceReport(sources,m.sources)},null,2));
       if(r.uncovered.length)process.exitCode=1;
     }
   } catch(e) { console.error(e.message); process.exitCode=2; }

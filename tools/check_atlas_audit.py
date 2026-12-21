@@ -43,8 +43,13 @@ def check(source, ledger, revision=REV, blob=BLOB, first=1, last=None):
         require(m is not None, "bad source anchor: " + line[:100])
         a,b,c,d = map(int,m.groups())
         require((a,b)==(c,d) and a==next_line and b>=a, "gap, overlap, or mismatched range")
-        matches = re.findall(r"\[#(\d+)\]\(https://github\.com/TheCosmicPattern/TheCosmicPattern/issues/(\d+)\)",line)
-        require(matches and all(a == b for a,b in matches), "missing or mismatched inquiry link")
+        issues = list(re.finditer(r"\[#(\d+)\]", line))
+        require(issues, f"missing inquiry link at Atlas lines {a}–{b}")
+        for issue in issues:
+            number = issue[1]
+            target = f"(https://github.com/TheCosmicPattern/TheCosmicPattern/issues/{number})"
+            require(line.startswith(target, issue.end()),
+                    f"wrong destination for inquiry #{number} at Atlas lines {a}–{b}")
         next_line = b+1
         count += 1
     require(next_line-1 == (last or len(source.splitlines())), "not all source lines covered")
@@ -84,19 +89,40 @@ if __name__ == "__main__":
     require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
-            == "7d28ad33370b91bc31dc8729b06b74949a3897fc",
-            "STALE: current Atlas differs from the assessed attention example.")
-    require("54ac8f905abe3377d2e932b1f4ccda8ff9fd4cfb/ATLAS.md#L853-L856" in ledger,
-            "missing attention example assessment")
-    attention_parts = updated.splitlines(keepends=True)
-    updated = b"".join(attention_parts[:852] + attention_parts[856:])
+            == "1e1da80f0cfc939e1bbde33f41b0337efcb5360a", "STALE: reassess the current Atlas")
+    require("https://github.com/TheCosmicPattern/dossiers/pull/6" in ledger,
+            "missing attention proof and test reference")
+    parts = updated.splitlines(keepends=True)
+    updated = b"".join(parts[:852] + parts[856:])
+    require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
+            == "39a0ae6aad67d62a698a429957bcb6de314b82b9",
+            "STALE: current Atlas differs from the assessed support-speed example.")
+    require("84d0d54" in ledger and "can-the-returning-waves-fix-a-moving-reference" in ledger,
+            "missing support-speed derivation in the Atlas audit")
+    lines = updated.splitlines(keepends=True)
+    updated = b"".join(lines[:887] + lines[889:])
+    require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
+            == "9b00f37614e72109682873dc5db13fbd4379efdf", "STALE: current Atlas differs from the audited version; reassess changed passages.")
+    prior_grammar = subprocess.check_output(["git","show","aaec9fb1f35b359ef4c9d2937f7f054e29e42244:ATLAS.md"],cwd=ROOT)
+    grammar_parts, old_grammar = updated.splitlines(keepends=True), prior_grammar.splitlines(keepends=True)
+    require(len(grammar_parts)==len(old_grammar)==930 and grammar_parts[:21]==old_grammar[:21]
+            and grammar_parts[22:]==old_grammar[22:] and grammar_parts[21]!=old_grammar[21],
+            "change outside reassessed grammar passage at 22")
+    require("proof/PROOF.md#classification-of-the-fifteen-expression-grammar" in ledger,
+            "missing grammar reassessment")
+    updated = prior_grammar
     trace_parts = updated.splitlines(keepends=True)
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
-            == "e426cb088a438280ca42c3ecb7b574935bb8658c", "STALE: current Atlas differs from the audited version; reassess changed passages.")
+            == "ce65180bfa43abb2c4a6eb74cbdb15046c2739ce", "wrong prior Atlas revision")
     require(len(trace_parts) == 930, "unexpected trace return length")
     require("blob/0ca6aa2804e37231af3e728f09bffc061ed1b95e/ATLAS.md#L36-L37" in ledger,
             "missing trace return source anchor")
-    updated = b"".join(trace_parts[:35] + trace_parts[37:])
+    prior_atlas = subprocess.check_output(["git","show","d15571934f2937de4f58e118c3b4e96bbdb91c3d:ATLAS.md"],cwd=ROOT)
+    prior_parts = prior_atlas.splitlines(keepends=True)
+    require(trace_parts[:808] == prior_parts[:808] and trace_parts[809:] == prior_parts[809:],
+            "change outside reassessed observation paragraph")
+    require("ATLAS.md#how-far-does-that-distinction-extend" in ledger, "missing observation reassessment")
+    updated = b"".join(prior_parts[:35] + prior_parts[37:])
     print("Joint trace return at 36–37 verified; remaining 928 lines reassessed through their prior revision")
     digest = hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
     require(digest == SEVENTHS_BLOB, "changed outside the assessed trace return")

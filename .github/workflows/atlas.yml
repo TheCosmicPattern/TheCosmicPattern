@@ -5,12 +5,15 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '35 6 * * *'
 
 permissions:
   contents: read
 
 jobs:
   verify:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -22,8 +25,27 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
+      - name: Verify presentation-review source coverage and spacing checks
+        run: node plugins/presentation-accountability/skills/presentation-accountability/scripts/presentation-review.mjs --self-test
       - name: "Atlas revisions and issue links (#8)"
-        run: python -B tools/check_atlas_audit.py
+        run: |
+          python -B tools/check_atlas_audit.py
+          python -B - <<'PY'
+          from pathlib import Path
+          import runpy, subprocess
+          audit = runpy.run_path("tools/check_atlas_audit.py")
+          source = subprocess.check_output(["git", "show", audit["REV"] + ":ATLAS.md"])
+          ledger = Path("ATLAS_AUDIT.md").read_text().split("## Original assessment", 1)[1]
+          correct = "[#4](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/4)"
+          wrong = "[#4](https://github.com/TheCosmicPattern/notes/issues/4)"
+          try:
+              audit["check"](source, ledger.replace(correct, wrong, 1))
+          except SystemExit as exc:
+              if str(exc) != "wrong destination for inquiry #4 at Atlas lines 1–8":
+                  raise
+          else:
+              raise SystemExit("A valid second link concealed a misdirected first link")
+          PY
       - name: "Shared assignments and placement conflicts (#1, #5)"
         if: always() && !cancelled()
         run: python -BO tools/check_interface_join.py
@@ -111,3 +133,62 @@ jobs:
               else:
                   raise AssertionError("stale revision accepted")
           PY
+
+  shared-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TheCosmicPattern/notes
+          path: siblings/notes
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TheCosmicPattern/dossiers
+          path: siblings/dossiers
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TheCosmicPattern/collatz
+          path: siblings/collatz
+          persist-credentials: false
+      - name: Compare shared letters, briefs and examples
+        run: |
+          status=0
+          cmp siblings/notes/notes/E2_BOSE_FERMI_LETTER_BRIEF.md siblings/dossiers/shipping_pack/E2_BOSE_FERMI_LETTER_BRIEF.md || status=1
+          cmp siblings/notes/tex/E2_Bose_Fermi_QEC_Letter.tex siblings/dossiers/shipping_pack/E2_Bose_Fermi_QEC_Letter.tex || status=1
+          cmp siblings/notes/tex/E3_Cographic_Holonomy_SLAM_Letter.tex siblings/dossiers/shipping_pack/E3_Cographic_Holonomy_SLAM_Letter.tex || status=1
+          cmp siblings/notes/notes/E3_SLAM_HOLONOMY_BRIEF.md siblings/dossiers/shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md || status=1
+          cmp siblings/notes/verify/boson_fermion_stabilizer_and_symplectic_pauli.py siblings/dossiers/demonstrators/boson_fermion_stabilizer_and_symplectic_pauli.py || status=1
+          cmp siblings/notes/verify/nonabelian_gauge_holonomy_and_cographic_faults.py siblings/dossiers/demonstrators/nonabelian_gauge_holonomy_and_cographic_faults.py || status=1
+          cmp siblings/notes/verify/coalescing_nodes_divided_differences.py siblings/dossiers/demonstrators/coalescing_nodes_divided_differences.py || status=1
+          cmp siblings/notes/notes/nordic_rectangular_bbp_shrink.m siblings/dossiers/shipping_pack/nordic_rectangular_bbp_shrink.m || status=1
+          cmp siblings/notes/notes/test_nordic_rectangular_bbp_shrink.m siblings/dossiers/shipping_pack/test_nordic_rectangular_bbp_shrink.m || status=1
+          cmp siblings/notes/tex/D2_Carrier_Bias_Order_Note.tex siblings/collatz/shipping_pack/D2_Carrier_Bias_Order_Note.tex || status=1
+          cmp siblings/notes/verify/verify_two_sided_ladder.py siblings/collatz/explore/verification/verify_two_sided_ladder.py || status=1
+          exit "$status"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Recheck the independently executable Notes evidence
+        working-directory: siblings/notes
+        run: make check
+
+  lean-kernel:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TheCosmicPattern/relational-distinction
+          path: siblings/relational-distinction
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: siblings/relational-distinction/lean
+          build: false
+      - name: Recompile the public formal kernel
+        working-directory: siblings/relational-distinction/lean
+        run: lake build && lake exe check

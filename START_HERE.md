@@ -29,7 +29,7 @@ In Sheet I, the last two couriers can split C and D across lockers 1 and 2 in ei
 **Here is a claim you can reject without finding the sheet.** The individual matches 1 to 2, 2 to 3 and 3 to 1 each appear in the records of some possible sheet. No single sheet admits all three. After two matches you are back at the same locker on exactly 288 sheets. On the other 288 you are elsewhere. [Check every sheet](tools/check_relational_returns.py).
 </details>
 
-The [signal test](#2-can-all-four-signals-coexist) also rejects a joint report using information spread across its parts. The [eight research examples](https://github.com/TheCosmicPattern/relational-distinction/blob/main/FOR_REVIEWERS.md#how-the-eight-vignettes-connect) follow what counts as evidence in each subject. First, see how a change of workload can reverse a decision even when the recorded rates are right.
+The dispatch logs lost track of which three facts belonged to one delivery. A workload report can lose something simpler. If it records only the overall success rate, can you tell which program would do better on the same workload?
 
 ---
 
@@ -66,9 +66,7 @@ Take any $k+1$ predictors with common correlation $r=(1-k)/(k^2+1)$ and equal po
 
 ## 3. Why `No`, `Zero`, and `Missing` Are Not the Same Thing
 
-[Send a pulse along a string](https://thecosmicpattern.github.io/TheCosmicPattern/#string). The force at the left end stays zero as the pulse travels away. A fixed far end sends the pulse back. A matched damper absorbs it. In the latter case even a perfect record at the left end agrees with a string at rest. The far end moved. [Which observations distinguish the releases?](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#can-the-return-distinguish-motion)
-
-In some programming languages and data workflows, `False` and `0` are treated as equal — and missing answers are quietly filled in with `0` or blank text.
+A completed survey can record zero complaints. An empty survey file leaves open whether anyone collected responses. If the database writes `0` in both cases, the stored count alone cannot settle which happened.
 
 - Did **0 people** report a problem, or did **nobody collect data**?
 - Did someone answer **No (`False`)**, or did they leave the question **blank**?
@@ -76,7 +74,11 @@ In some programming languages and data workflows, `False` and `0` are treated as
 
 **Try following the labels.** One rule exchanges `False` and the integer `0`. Another leaves both in place. List the destinations from each start. Each start has one missing destination and one extra, four differences in all. Compare the swaps again with both positions labelled zero. The destinations now agree. Remove just one departure and the distinction returns, even though the only label is still zero. [See the proof and the corrected comparison](https://github.com/TheCosmicPattern/exact-residuals/blob/f45f9a143762d13cc7849c3ef17473fadb14a85d/docs/PROOFS_AND_PLAYBOOKS.md#L83-L93).
 
-Keep the question, the conditions and whether a measurement took place. A type label alone cannot distinguish two genuine readings of zero. On the string, [allow the damper to heat up](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-motion-itself-changes-the-damping) and that same motion can break the silence.
+### What can a measured zero tell you about motion?
+
+Suppose you know the instrument worked and really measured zero force. Could the far end of a string still have moved? [Send a pulse along the string](https://thecosmicpattern.github.io/TheCosmicPattern/#string). The force at the left end stays zero as the pulse travels away. A fixed far end sends the pulse back. A matched damper absorbs it. With the matched damper, even a perfect force record at the left end agrees with rest while the far end moves. [Compare the two releases](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#can-the-return-distinguish-motion).
+
+Now [allow the damper to heat up](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-motion-itself-changes-the-damping). Its damping changes during motion, so a contact that initially absorbs the pulse can later produce an echo. How early can the force record distinguish motion from rest?
 
 ### Can every derivative vanish and the support still move?
 
@@ -120,27 +122,33 @@ Two words can look pixel-for-pixel identical on your screen while being complete
 - `math` (all Latin letters) vs. `mаth` (uses Cyrillic `а`, Unicode `U+0430`)
 - Hidden zero-width spaces or directional control marks tucked inside pasted text
 
-In signed eight-bit arithmetic with modular wraparound, negating `−128` returns `−128`. The mathematical answer `+128` exceeds the largest signed value, `+127`. Widen before negating to keep the value, or record signed overflow to detect the exception.
+Try the look-alike words in [Demo 3](https://thecosmicpattern.github.io/TheCosmicPattern/#twins), or inspect the [source checks in mathlint](https://github.com/TheCosmicPattern/mathlint/blob/main/mathlint.py). Knowing the spelling settles which alphabet was used. Even a complete list of spellings can leave [two occurrences of the same letter indistinguishable](https://github.com/TheCosmicPattern/dossiers/blob/main/CONCEPTS/SCENE_DOSSIER.md#when-can-a-redundant-observation-become-essential).
 
-Compare the [source checks in mathlint](https://github.com/TheCosmicPattern/mathlint/blob/main/mathlint.py) with the arithmetic checks in [Exact Residuals](https://github.com/TheCosmicPattern/exact-residuals) and [Kernels](https://github.com/TheCosmicPattern/kernels). Each covers particular operations. Even a complete list of spellings can leave [two occurrences of the same letter indistinguishable](https://github.com/TheCosmicPattern/dossiers/blob/main/CONCEPTS/SCENE_DOSSIER.md#when-can-a-redundant-observation-become-essential).
+Not every consequential space is invisible. Three hidden digits give 9 when only the first gap is joined, and 7 when only the last gap is joined. Their difference 2 permits just radices 2 and 3; radix 2 cannot produce 9. In radix 3 the two readings force digits 2, 1, 2. No all-spaced or all-joined reading was needed. [The full spacing theorem](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#can-irregular-spacing-observations-discern-the-radix-itself) calculates all admissible digit assignments for arbitrary recorded arrangements; if every sum agrees, all sufficiently large radices remain possible. The spaces and marks together determine which conclusions are available.
 
-**Try it live:** Paste or click the look-alike words in Demo 3 at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/#twins)**.
+### When can the calculation itself hide a change?
+
+Read the digits of `−128` exactly and negate the value in signed eight-bit arithmetic with modular wraparound. The result still reads `−128`. The mathematical answer `+128` exceeds the largest signed value, `+127`. Widen before negating to retain the answer, or record signed overflow to detect the exception. [Exact Residuals](https://github.com/TheCosmicPattern/exact-residuals) and [Kernels](https://github.com/TheCosmicPattern/kernels) cover the arithmetic.
 
 ---
 
 ## Can the missing part of a calculation do useful work?
 
-Five switches can jointly control one light: the output fits in one bit, but the relation still depends on every switch. In a fluid calculation, each of arbitrarily many separated packets can evolve through its entire nonlinear equation. Their collective interaction becomes the next calculation: an explicit bound on critical amplification for every larger computational cutoff. [Follow the two proofs and the exact nonlinear example](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
+Five switches control a light. Flipping any one switch changes the light. Knowing its state leaves 16 possible switch settings. Knowing any four switch settings still leaves both light states possible. What is missing depends on the question you want to answer. [Check the switch argument for any number of switches](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return).
+
+In a fluid simulation you can ask a question the light alone cannot answer. **How much could the omitted detail change the calculation?** A simulation follows finitely many frequencies. Even when each packet solves its own equation exactly, interactions between packets can produce frequencies outside that selection. Substituting the computed flow into the full equation reveals those missing terms. When their contribution fits the paper’s error bound, the same estimate covers every larger cutoff. The paper gives examples with arbitrarily many separated packets, each with its own nonlinear motion.
 
 ### Can a measurement stay the same while its clock changes?
 
-A fluid mode at twice the frequency diffuses four times as fast. Swapping frequency-normalized Fourier coefficients can therefore retain the same entire critical Fourier norm while changing the clock. In fact every smooth datum has a reversible regular carrier obtained this way. This does not say that its original evolution is regular. The original flow, without moving its data, also has a uniform weighted chiral trajectory bound when the changing coordinate is kept in the conservation law.
+Double a frequency and its viscous decay rate quadruples. Two flows can therefore have exactly the same critical Fourier norm and different decay rates. The paper constructs a regular flow by reversibly exchanging normalized Fourier coefficients of smooth initial data. Undoing the exchange restores the data, but the exchanged frequencies evolved at different rates. Regularity of the constructed flow leaves regularity of the original flow unsettled. For the original flow, a separate estimate bounds the variation of two weighted quantities by tracking the changing enstrophy, a measure of the strength of rotation. [Read the hypotheses and proofs](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md#5-multiplicity-of-scenes-return-without-a-small-amplitude-assumption).
 
-The same possibility appears with whole-number trajectories and changing radices: an endpoint can agree while intermediate states differ. [Follow the three exact scenes in the atlas](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
+You can see the distinction between an endpoint and its history in ordinary division. Dividing 17 successively by 2 and 3, or by 3 and 2, leaves the same final quotient of 2. The first remainders are 1 and 2. The atlas also shows how a changing width affects the apparent displacement along an integer trajectory. [Compare the worked examples](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
 
 ## Where to Go Next
 
 [Follow the shared question through the workshop](ATLAS.md#where-can-i-check-a-claim) · [See what remains open](ATLAS.md#where-does-the-argument-still-have-to-cross-scales)
+
+For a worked proof, start with the [signal test](#2-can-all-four-signals-coexist). You can see exactly which correlations exclude a shared recording. The [reviewer's guide to eight examples](https://github.com/TheCosmicPattern/relational-distinction/blob/main/FOR_REVIEWERS.md#how-the-eight-vignettes-connect) identifies what changes in each paper and which evidence supports its conclusion.
 
 - **Play with the interactive demos (no installs):** [thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/)
 - **Want 16 short, runnable "things code quietly lies about" examples?** Read [`F1_16_LIES.md`](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md)
