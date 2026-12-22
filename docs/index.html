@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TheCosmicPattern · Relational Distinction — Live Mathematical Instrument</title>
-  <meta name="description" content="Interactive research laboratory for all 16 TheCosmicPattern repositories: marginal-projection reversals, Schur-complement holonomy, quotient/seked carry transport, Mask 61 &amp; binary Plane-A de-centering, constitutive boundary echoes, typed fibers, and 190 bare-Init Lean 4 theorems." />
+  <meta name="description" content="Vanguard interactive laboratory anchored on relational-distinction v7.3.77 (190 headline / 236 total bare-Init Lean 4 theorems): 3/5 square sign flip (-11/25 vs +49/625), 4/7 three-instrument challenge, sparse moment order-gap (-2), congruence positivity failure, prime-tile cavitation (7..92/91), 3-site Jacobi chain cut, heat-plane -8/d^2 fold, Honda p^h valuation, Collatz 3 vs 19 &amp; -2 carry defect, Mask 61, and all 16 repos." />
   <meta property="og:title" content="TheCosmicPattern · Relational Distinction — Live Mathematical Instrument" />
-  <meta property="og:description" content="Explore six live mathematical laboratories, 16 peer repositories, 7 standalone papers, and 190 headline (236 total) bare-Init Lean 4 theorems." />
+  <meta property="og:description" content="Explore nine live mathematical laboratories led by relational-distinction v7.3.77 theorems, 16 peer repositories, 7 standalone papers, and 190 headline (236 total) bare-Init Lean 4 theorems." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thecosmicpattern.github.io/TheCosmicPattern/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Ccircle cx='16' cy='7' r='3' fill='%2358a6ff'/%3E%3Ccircle cx='7' cy='23' r='3' fill='%233fb950'/%3E%3Ccircle cx='25' cy='23' r='3' fill='%23d29922'/%3E%3Cpath d='M16 7L7 23h18z' fill='none' stroke='%2358a6ff' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='17.5' r='4.5' fill='none' stroke='%23f85149' stroke-width='1.8'/%3E%3C/svg%3E" />
@@ -766,6 +766,123 @@
       justify-content: space-between;
       gap: 1rem;
     }
+
+    /* Vanguard interactive lab additions */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-bar button {
+      font-size: 0.82rem;
+      padding: 0.42rem 0.78rem;
+    }
+    .tab-bar button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .section-divider {
+      margin: 2.2rem 0 1.3rem;
+      padding: 0.6rem 0.9rem;
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-divider .div-title {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .section-divider .div-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .vg-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .edge-click {
+      cursor: pointer;
+    }
+    .edge-click:hover {
+      filter: brightness(1.2);
+    }
+    .matrix-box {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.5;
+    }
+    select.vg-select {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      padding: 0.42rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    input[type="number"].vg-num {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      padding: 0.36rem 0.55rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      width: 96px;
+    }
+    .rival-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+    .rival-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.58rem 0.7rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .rival-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .rival-card strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+    .trace-table th, .trace-table td {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 0.34rem 0.42rem;
+    }
   </style>
 </head>
 <body>
@@ -774,19 +891,22 @@
       <div class="crumbs">
         <a href="https://github.com/TheCosmicPattern/TheCosmicPattern">TheCosmicPattern</a>
         <span aria-hidden="true">&rsaquo;</span>
-        <strong>Live Laboratory</strong>
+        <a href="https://github.com/TheCosmicPattern/relational-distinction">relational-distinction</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <strong>Vanguard Lab</strong>
         <span id="activeCrumb">#framework</span>
       </div>
       <div class="topbar-right">
         <div class="topbar-links">
-          <a href="https://github.com/TheCosmicPattern/TheCosmicPattern#outstanding-findings">Findings</a>
-          <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">5-Min Guide</a>
-          <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md">Scene Atlas</a>
-          <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/RESEARCH.md">Research</a>
+          <a href="#trio">Square &amp; 4/7</a>
+          <a href="#moments">Moments &amp; Positivity</a>
+          <a href="#zeta-chain">Tiles &amp; Jacobi</a>
+          <a href="#arithmetic-vanguard">Honda &amp; Collatz</a>
+          <a href="#spectral">Mask 61</a>
           <a href="https://thecosmicpattern.github.io/relational-distinction/">Monograph Reader</a>
           <a href="#ecosystem">All 16 Repos</a>
         </div>
-        <button type="button" class="tiny-btn" onclick="focusRepoSearch()" title="Shortcut: /">Filter Repos (/)</button>
+        <button type="button" class="tiny-btn" onclick="focusRepoSearch()" title="Shortcut: /">Filter (/)</button>
         <button type="button" id="themeBtn" class="tiny-btn" onclick="toggleTheme()" aria-label="Toggle color theme">Theme: Dark</button>
       </div>
     </nav>
@@ -794,38 +914,40 @@
 
   <div class="wrap">
     <header class="hero">
-      <div class="eyebrow">TheCosmicPattern &middot; 16-Repository Relational Distinction Workshop</div>
-      <h1>Keep the Remainder Inside the Scene.</h1>
+      <div class="eyebrow">TheCosmicPattern &middot; Vanguard: relational-distinction v7.3.77 (main @ 9f06709)</div>
+      <h1>Every Live Proof Witness &mdash; Front and Center.</h1>
       <p class="lead">
-        Every calculation leaves something outside its displayed total: a case-mix weight, a cyclic carry, an antisymmetric coboundary, a binary radix lock, a heating rate, or an unread field. Measuring collapsed outputs first &mdash; the <strong>Great Inversion</strong> &mdash; turns exact algebra into apparent paradox. Retain the omitted channel inside the whole scene, test six live interactive mechanisms below, and jump straight into any of the <strong>16 verified repositories</strong>.
+        Flip one sign on a <code>3/5</code> square and watch every proper submatrix stay invariant while <code>det</code> flips <strong>&minus;11/25 &harr; +49/625</strong>. Expose a negative moment at order <code>2</code> behind a rank-<code>1</code> positive prefix. Break positivity reflection at <code>t = 3/2</code>. Step across prime-tile cavitation orders <strong>7 &rarr; 16 &rarr; 26 &rarr; 92/91</strong>, a 3-site Jacobi chain cut, the heat-plane <code>&minus;8/d&sup2;</code> fold, Honda valuation <code>v<sub>2</sub>(c<sub>16</sub>) = 10</code> vs <code>13</code>, Collatz <code>3</code> vs <code>19</code>, and Mask 61 &mdash; all verified directly against <strong><code>relational-distinction</code></strong> and connected laterally to all <strong>16 repositories</strong>.
       </p>
       <div class="formula-strip">
-        <span><strong>Spectral Conservation:</strong> Visible (d<sub>j</sub>, &Sigma;) &oplus; Relocated (c<sub>j</sub>, &Delta;, z) = Exact State (U<sub>j</sub>, r, s)</span>
+        <span><strong>Spectral Conservation:</strong> (d<sub>j</sub>, &Sigma;) &oplus; (c<sub>j</sub>, &Delta;, z) = (U<sub>j</sub>, r, s)</span>
         <span>&middot;</span>
-        <span><strong>Schur Packing:</strong> S<sub>V</sub>(r) = &Vert;P<sub>&minus;</sub> r&Vert;&sup2;</span>
+        <span><strong>Loop Threshold:</strong> r &le; 1/2 (Thm 6B.2)</span>
+        <span>&middot;</span>
+        <span><strong>Honda:</strong> v<sub>p</sub>(c<sub>1+mq</sub>) = m(p<sup>h</sup>&minus;p)/(p&minus;1)</span>
       </div>
       <div class="stat-bar" aria-label="Verified workshop metrics">
-        <span class="stat-pill"><strong>190</strong> headline / <strong>236</strong> total Lean 4 theorems (bare <code>Init</code>)</span>
-        <span class="stat-pill"><strong>16</strong> interconnected repositories &middot; <strong>7</strong> live Pages &amp; PDFs</span>
-        <span class="stat-pill"><strong>19</strong> stdlib demonstrators &middot; <strong>8</strong> C99 headers</span>
-        <span class="stat-pill"><strong>101</strong> exact audit suites &middot; <strong>33/33</strong> zero-float probes</span>
+        <span class="stat-pill"><strong>190</strong> headline / <strong>236</strong> total bare-<code>Init</code> Lean 4 theorems</span>
+        <span class="stat-pill"><strong>7</strong> standalone <code>.tex</code> papers &middot; <strong>8</strong> stdlib suites</span>
+        <span class="stat-pill"><strong>92/91</strong> Arb-enclosed Euler {2,3,5,7} break</span>
+        <span class="stat-pill"><strong>16</strong> repos &middot; <strong>8</strong> live Pages/PDFs &middot; <strong>19</strong> demonstrators</span>
       </div>
 
       <div class="mode-box">
         <div class="mode-header">
           <div class="btn-row" style="margin-bottom:0;" id="modeButtons">
-            <button type="button" class="active" data-mode="explore" onclick="setWorkshopMode('explore', this)">1. 5-Min Explorer</button>
-            <button type="button" data-mode="verify" onclick="setWorkshopMode('verify', this)">2. Builder &amp; Verifier (CLI)</button>
+            <button type="button" class="active" data-mode="explore" onclick="setWorkshopMode('explore', this)">1. Vanguard Labs (rd v7.3.77)</button>
+            <button type="button" data-mode="verify" onclick="setWorkshopMode('verify', this)">2. Verifiers &amp; CLI</button>
             <button type="button" data-mode="proof" onclick="setWorkshopMode('proof', this)">3. Formal Core (Lean 4 / TeX)</button>
             <button type="button" data-mode="frontier" onclick="setWorkshopMode('frontier', this)">4. Open Frontiers (7 Targets)</button>
           </div>
-          <span class="badge exact" id="modeScaleTag">Scale: Interactive Labs 1&ndash;6</span>
+          <span class="badge exact" id="modeScaleTag">Scale: Labs 1&ndash;5 (Vanguard) + 6&ndash;9 (Companion)</span>
         </div>
         <div class="mode-detail" id="modeDetail">
-          <div><strong>Start in 60 seconds:</strong> Test the six interactive mechanisms below (#simpson through #twins), then click any tile to inspect its Python/Lean proof on GitHub.</div>
+          <div><strong>Start at the vanguard:</strong> Test the exact witnesses straight from <code>relational-distinction/FOR_REVIEWERS.md</code> and <code>RESULTS.md</code> (Labs 1&ndash;5), then explore companion cross-repo audits (Labs 6&ndash;9).</div>
           <div class="mode-actions">
-            <a href="#spectral">Jump to Mask 61 &amp; Plane-A Lab</a>
-            <button type="button" class="copy-btn" onclick="copyText(this, 'git clone https://github.com/TheCosmicPattern/relational-distinction.git && cd relational-distinction && python3 verify.py --exact')">Copy Quick Verify</button>
+            <a href="#trio">Jump to 3/5 Square &amp; 4/7 Lab</a>
+            <button type="button" class="copy-btn" onclick="copyText(this, 'git clone https://github.com/TheCosmicPattern/relational-distinction.git && cd relational-distinction && python3 verify.py --exact')">Copy rd verify</button>
           </div>
         </div>
       </div>
@@ -834,30 +956,34 @@
     <div class="shell">
       <aside class="rail" aria-label="Workshop Sections and Contribution Loop">
         <div class="rail-card">
-          <div class="rail-title">Navigation by Scale</div>
+          <div class="rail-title">Vanguard: relational-distinction</div>
           <nav class="rail-nav" id="railNav">
             <a href="#framework" data-sec="framework"><span>0. Core Synthesis</span><span class="rail-tag">Laws</span></a>
             <a href="#headline-findings" data-sec="headline-findings"><span>0b. Findings</span><span class="rail-tag">BLUF</span></a>
-            <a href="#simpson" data-sec="simpson"><span>1. Stratified Mix</span><span class="rail-tag">Lab 1</span></a>
-            <a href="#trio" data-sec="trio"><span>2. Schur Holonomy</span><span class="rail-tag">Lab 2</span></a>
-            <a href="#allReductions" data-sec="allReductions"><span>3. Quotients &amp; Seked</span><span class="rail-tag">Lab 3</span></a>
-            <a href="#spectral" data-sec="spectral"><span>4. Mask 61 &amp; Plane A</span><span class="rail-tag">Lab 4</span></a>
-            <a href="#string" data-sec="string"><span>5. Moving Echoes</span><span class="rail-tag">Lab 5</span></a>
-            <a href="#twins" data-sec="twins"><span>6. Typed Fibers</span><span class="rail-tag">Lab 6</span></a>
-            <a href="#ecosystem" data-sec="ecosystem"><span>7. 16 Repos &amp; Pages</span><span class="rail-tag">Census</span></a>
+            <a href="#trio" data-sec="trio"><span>1. Square &amp; 4/7 Loop</span><span class="rail-tag">§6B</span></a>
+            <a href="#moments" data-sec="moments"><span>2. Moments &amp; Positivity</span><span class="rail-tag">§5.3</span></a>
+            <a href="#zeta-chain" data-sec="zeta-chain"><span>3. Tiles, Jacobi &amp; Heat</span><span class="rail-tag">§5</span></a>
+            <a href="#arithmetic-vanguard" data-sec="arithmetic-vanguard"><span>4. Honda &amp; Collatz</span><span class="rail-tag">§§4,6</span></a>
+            <a href="#spectral" data-sec="spectral"><span>5. Mask 61 &amp; Plane A</span><span class="rail-tag">Core</span></a>
+            <a href="#allReductions" data-sec="allReductions"><span>6. Quotients &amp; Seked</span><span class="rail-tag">Peer</span></a>
+            <a href="#simpson" data-sec="simpson"><span>7. Stratified Mix</span><span class="rail-tag">Peer</span></a>
+            <a href="#string" data-sec="string"><span>8. Moving Echoes</span><span class="rail-tag">Peer</span></a>
+            <a href="#twins" data-sec="twins"><span>9. Typed Fibers</span><span class="rail-tag">Peer</span></a>
+            <a href="#ecosystem" data-sec="ecosystem"><span>10. 16 Repos &amp; Pages</span><span class="rail-tag">Census</span></a>
           </nav>
         </div>
 
         <div class="rail-card">
           <div class="rail-title">Feed Back Into Workshop</div>
           <p style="margin:0 0 0.55rem; font-size:0.81rem; color:var(--muted);">
-            Every claim carries an explicit scope and failing twin. Found a counterexample or edge case in a lab?
+            Every claim carries an explicit scope and failing twin. Found a counterexample or edge case in a witness?
           </p>
           <div style="display:flex; flex-direction:column; gap:0.4rem; font-size:0.81rem;">
-            <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/issues/16">Issue #16 &middot; Explain two zero remainders &rarr;</a>
-            <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/issues/14">Issue #14 &middot; Missing measurement change &rarr;</a>
-            <a href="https://github.com/users/TheCosmicPattern/projects/2/views/3">Project Board &middot; Work in Motion &rarr;</a>
-            <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/CONTRIBUTING.md">Contribution Standard &rarr;</a>
+            <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/FOR_REVIEWERS.md">rd FOR_REVIEWERS.md (8 Vignettes) &rarr;</a>
+            <a href="https://github.com/TheCosmicPattern/relational-distinction/issues/new">Report a defect in rd &rarr;</a>
+            <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/issues/16">Issue #16 &middot; Two zero remainders &rarr;</a>
+            <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/issues/14">Issue #14 &middot; Missing measurement &rarr;</a>
+            <a href="https://github.com/users/TheCosmicPattern/projects/2/views/3">Project Board &middot; In Motion &rarr;</a>
           </div>
         </div>
       </aside>
@@ -920,19 +1046,19 @@
                     <td>Symmetric sum <code>&Sigma; = q<sub>u</sub> + q<sub>v</sub></code> (no <code>14</code>)</td>
                     <td>Zero-carry coboundary <code>&Delta; = q<sub>v</sub> &minus; q<sub>u</sub></code></td>
                     <td>Unique <code>(2q<sub>u</sub>, 2q<sub>v</sub>)</code> across all <code>42</code> directed edges</td>
-                    <td><a href="https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md">prismatic-lens</a> &middot; <a href="#spectral">Lab 4C</a></td>
+                    <td><a href="https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md">prismatic-lens</a> &middot; <a href="#spectral">Lab 5C</a></td>
                   </tr>
                   <tr>
                     <td>Reptend tap <code>f = (1,4,2,8,5,7)</code> (rank 4)</td>
                     <td>Reciprocal <code>280/f<sub>j</sub></code> or <code>x<sup>2</sup></code> (blocked at <code>b=2</code>)</td>
                     <td>Full-rank 6 B&eacute;zout kernel (<code>det C(g) = 729 D</code>)</td>
-                    <td><a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/ResidualObstruction/SceneClosureCommon.lean">Lean 4</a> &middot; <a href="#spectral">Lab 4B</a></td>
+                    <td><a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/ResidualObstruction/SceneClosureCommon.lean">Lean 4</a> &middot; <a href="#spectral">Lab 5B</a></td>
                   </tr>
                   <tr>
                     <td>Binary/hex shifts <code>2<sup>k</sup> mod 7 &isin; A</code></td>
                     <td>Complementary Fano Plane <code>B = {3,5,6}</code></td>
                     <td>Decimal <code>10 &equiv; 3</code> exchanges <code>A &harr; B</code> (<code>A &cap; B = {0,127}</code>)</td>
-                    <td><a href="https://github.com/TheCosmicPattern/Rubicon/blob/main/CHECKED.md">Rubicon</a> &middot; <a href="#spectral">Lab 4B</a></td>
+                    <td><a href="https://github.com/TheCosmicPattern/Rubicon/blob/main/CHECKED.md">Rubicon</a> &middot; <a href="#spectral">Lab 5B</a></td>
                   </tr>
                   <tr>
                     <td>Composite quotients &amp; Euler <code>&phi;(n)</code></td>
@@ -950,7 +1076,7 @@
                     <td>Measured <code>0</code> vs. unread / rounded float</td>
                     <td><code>comparison_rows()</code>, unread marks (<code>4</code> vs <code>2</code>), <code>&Zopf;/&Qopf;</code></td>
                     <td><code>scoped_not</code> preserves open vs. excluded, <code>&gt; 2<sup>942</sup></code> fiber</td>
-                    <td><a href="https://github.com/TheCosmicPattern/axioms">axioms</a> &middot; <a href="#twins">Lab 6</a></td>
+                    <td><a href="https://github.com/TheCosmicPattern/axioms">axioms</a> &middot; <a href="#twins">Lab 9</a></td>
                   </tr>
                 </tbody>
               </table>
@@ -1012,214 +1138,607 @@
           </div>
         </section>
 
-        <!-- LAB 1: SIMPSON & STRATIFIED KERNEL REVERSAL -->
-        <section class="card" id="simpson">
-          <div class="card-top">
-            <span class="scale-pill">Lab 1 &middot; Aggregation, Case-Mix Kernel &amp; Exact Causation &middot; exact-residuals</span>
-            <span class="badge exact">Join Before Projecting</span>
-          </div>
-          <h2>1. Marginal-Projection Reversal &amp; Retained Stratification</h2>
-          <p class="subtitle">
-            Collapsing a stratified table into a single pooled average drops the <strong>case-mix weight</strong> from the scene. Program B outperforms Program A inside <em>both</em> strata (Easy and Hard), yet marginalizing first can reverse the overall winner. Load either synthetic case weights or the two classical historical reversals verified in <code>exact-residuals</code>.
-          </p>
-
-          <div class="btn-row">
-            <button type="button" class="primary" onclick="setSimpsonPreset(80, 20)">Skewed Case Mix (80/20 Reversal)</button>
-            <button type="button" onclick="setSimpsonPreset(50, 50)">Matched Strata (50/50 No Reversal)</button>
-            <button type="button" onclick="loadHistoricalAudit('berkeley')">Historical: UC Berkeley 1973 (N=4,526)</button>
-            <button type="button" onclick="loadHistoricalAudit('charig')">Historical: Charig 1986 Stones (N=700)</button>
-          </div>
-
-          <div id="historicalPanel" class="panel" style="margin-bottom:1rem;" hidden>
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">
-              <strong id="histTitle">Historical Audit</strong>
-              <button type="button" class="tiny-btn" onclick="document.getElementById('historicalPanel').hidden=true">Hide Historical Table</button>
-            </div>
-            <p id="histSummary" style="margin:0 0 0.55rem; font-size:0.86rem; color:var(--muted);"></p>
-            <div id="histTable" class="table-wrap"></div>
-          </div>
-
-          <div class="grid-2">
-            <div class="panel">
-              <div class="slider-group">
-                <div class="slider-label">
-                  <label for="aEasy">Program A &middot; Easy-case share</label>
-                  <span class="tnum" id="aShareVal">80% Easy / 20% Hard</span>
-                </div>
-                <input type="range" id="aEasy" min="5" max="95" value="80" oninput="updateSimpson()" />
-                <div class="mix-bar-wrap">
-                  <div class="mix-bar" id="mixBarA"><div class="mix-easy" id="mixBarAEasy" style="width:80%"></div><div class="mix-hard" id="mixBarAHard" style="width:20%"></div></div>
-                </div>
-              </div>
-              <div class="slider-group" style="margin-bottom:0;">
-                <div class="slider-label">
-                  <label for="bEasy">Program B &middot; Easy-case share</label>
-                  <span class="tnum" id="bShareVal">20% Easy / 80% Hard</span>
-                </div>
-                <input type="range" id="bEasy" min="5" max="95" value="20" oninput="updateSimpson()" />
-                <div class="mix-bar-wrap">
-                  <div class="mix-bar" id="mixBarB"><div class="mix-easy" id="mixBarBEasy" style="width:20%"></div><div class="mix-hard" id="mixBarBHard" style="width:80%"></div></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="panel">
-              <div style="font-size:0.84rem; color:var(--muted); margin-bottom:0.45rem;">Within-Stratum Rates (held invariant across every mix):</div>
-              <div style="font-family:var(--mono); font-size:0.86rem; line-height:1.75;">
-                Easy stratum: &nbsp;A = 85% (<code>17/20</code>) &nbsp;|&nbsp; <strong>B = 90% (<code>9/10</code>)</strong> &nbsp;<span class="badge ok">B +5 pp</span><br />
-                Hard stratum: &nbsp;A = 50% (<code>1/2</code>) &nbsp;&nbsp;|&nbsp; <strong>B = 55% (<code>11/20</code>)</strong> &nbsp;<span class="badge ok">B +5 pp</span><br />
-                <span style="color:var(--muted); font-size:0.8rem;">Pooled Mix Bias Residual (<code>W<sub>A</sub> &minus; W<sub>B</sub></code>): <strong id="mixGapReadout" style="color:var(--text);">+60 pp easy skew</strong></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="metric-row">
-            <div class="metric">
-              <div class="k">Program A Pooled</div>
-              <div class="v" id="aTotal">78.00%</div>
-              <div class="sub" id="aBreakdown">68.00 easy + 10.00 hard</div>
-            </div>
-            <div class="metric">
-              <div class="k">Program B Pooled</div>
-              <div class="v" id="bTotal">62.00%</div>
-              <div class="sub" id="bBreakdown">18.00 easy + 44.00 hard</div>
-            </div>
-            <div class="metric">
-              <div class="k">Pooled Lead (Omitted Mix)</div>
-              <div class="v" id="simpsonWinner">A by 16.00 points</div>
-              <span class="badge bad" id="simpsonBadge">REVERSAL ACTIVE</span>
-            </div>
-            <div class="metric">
-              <div class="k">Stratified Matched Lead</div>
-              <div class="v" id="simpsonTrue">B by +5.00 pp</div>
-              <span class="badge ok">EXACT KERNEL</span>
-            </div>
-          </div>
-
-          <div class="banner bad" id="simpsonExplain"></div>
-
-          <div class="repo-bridge">
-            <div class="repo-bridge-links">
-              <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/benchmarks/real_world_audit.py">exact-residuals &middot; real_world_audit.py</a> &middot;
-              <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md#which-parcel-went-where">576 Courier Dispatch Sheets (START_HERE)</a> &middot;
-              <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/issues/14">Challenge missing weights (#14)</a>
-            </div>
-            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 -B benchmarks/real_world_audit.py')">Copy exact audit</button>
-              <button type="button" class="copy-btn" onclick="copyPermalink(this, 'simpson')">Copy lab URL</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- LAB 2: SCHUR HOLONOMY & JOINT COMPATIBILITY -->
+        <div class="section-divider">
+          <span class="div-title">Vanguard Laboratories &middot; relational-distinction v7.3.77 (9f06709)</span>
+          <span class="div-sub">Exact rational &amp; Arb-enclosed witnesses from <code>FOR_REVIEWERS.md</code>, <code>RESULTS.md</code>, and <code>scripts/*.py</code></span>
+        </div>
+        <!-- VANGUARD LAB 1: JOINT IMPOSSIBILITY, SIGN FLIP & LOOP HOLONOMY -->
         <section class="card" id="trio">
           <div class="card-top">
-            <span class="scale-pill">Lab 2 &middot; Schur Complement &amp; 3-of-4 Obstructions &middot; relational-distinction &middot; axioms</span>
-            <span class="badge proved">Lean 4 + 7-Way RH Core</span>
+            <span class="scale-pill">Vanguard Lab 1 &middot; §6B Loop Holonomy &amp; Sign Reversal &middot; relational-distinction</span>
+            <span class="badge proved">verify_notes_exact.py (62/62) &middot; Thms 6B.2&ndash;6B.4</span>
           </div>
-          <h2>2. Every Proper Subset Passes While the Full Scene Goes Negative</h2>
+          <h2>1. Joint Impossibility: <code>3/5</code> Square Sign Flip, <code>4/7</code> Challenge &amp; Loop Holonomy</h2>
           <p class="subtitle">
-            Three standardized readings A, B, C have common pairwise correlation <code>&rho;</code>; a fourth target T claims equal squared correlation <code>v<sub>0</sub>&sup2;</code> with each. Computing any two-sensor regression before joining all four variables leaves positive residual variance on every edge while demanding a strictly negative global Schur complement <code>S<sub>V</sub>(T) &lt; 0</code>. Compare also the <strong>3-reader loop holonomy matrix</strong> (<code>det = (1+r)&sup2;(1&minus;2r)</code> crossing zero at <code>r = 1/2</code>).
+            Every proper submatrix can stay completely unchanged while flipping a single edge sign flips a whole recording from <strong>impossible</strong> to <strong>realizable</strong>. Test the three exact witnesses from <code>FOR_REVIEWERS.md</code> and <code>scripts/verify_notes_exact.py</code> (<code>G1&ndash;G4</code>).
           </p>
 
-          <div class="btn-row">
-            <button type="button" class="primary" onclick="setTrioPreset(-0.20, 0.256)">Monograph Witness (+9/25 vs &minus;7/25)</button>
-            <button type="button" onclick="setTrioPreset(-0.20, 0.200)">Exact Prediction Boundary (+1/2 vs 0)</button>
-            <button type="button" onclick="setTrioPreset(0.10, 0.256)">Globally Consistent (&rho; = +0.10)</button>
-            <button type="button" onclick="setTrioPreset(-0.33, 0.250)">Near Pairwise Collapse</button>
+          <div class="tab-bar" id="trioTabs">
+            <button type="button" id="trioTabSq" class="active" onclick="switchTrioTab('sq')">A. 3/5 Square Sign Flip (&minus;11/25 &harr; +49/625)</button>
+            <button type="button" id="trioTab47" onclick="switchTrioTab('47')">B. 4/7, 4/7, &minus;4/7 Three-Instrument Challenge</button>
+            <button type="button" id="trioTabSchur" onclick="switchTrioTab('schur')">C. Loop Matrix G (r &le; 1/2), Schur &amp; V<sub>k</sub> Arity</button>
           </div>
 
-          <div class="grid-2">
-            <div class="panel">
-              <div class="slider-group">
-                <div class="slider-label">
-                  <label for="rhoSlider">Sensor pair correlation (<code>&rho;</code>)</label>
-                  <span class="tnum" id="rhoVal">-0.20</span>
-                </div>
-                <input type="range" id="rhoSlider" min="-0.45" max="0.50" step="0.01" value="-0.20" oninput="updateTrio()" />
+          <!-- TAB 1A: 3/5 SQUARE SIGN FLIP -->
+          <div id="trioPaneSq">
+            <div class="btn-row">
+              <button type="button" class="primary" onclick="setSquareSigns([1,1,1,1])">All +3/5 (det = &minus;11/25, IMPOSSIBLE)</button>
+              <button type="button" onclick="setSquareSigns([1,1,1,-1])">Flip One Edge (det = +49/625, POSSIBLE)</button>
+              <button type="button" onclick="setSquareSigns([1,-1,1,-1])">Flip Two Edges (product +1, IMPOSSIBLE)</button>
+              <button type="button" onclick="setSquareSigns([-1,-1,-1,1])">Three Negative (product &minus;1, POSSIBLE)</button>
+            </div>
+            <div class="grid-2" style="align-items:center;">
+              <div class="panel">
+                <div style="font-size:0.83rem; color:var(--muted); margin-bottom:0.45rem;">Click any edge of the 4-vertex square (opposite pairs fixed at <code>0</code>, magnitudes fixed at <code>3/5</code>):</div>
+                <svg id="sqSvg" class="vg-svg" viewBox="0 0 320 240" aria-label="4-vertex correlation square with clickable edge signs"></svg>
+                <div id="sqEdgeBtns" class="btn-row" style="justify-content:center; margin-top:0.5rem; margin-bottom:0;"></div>
               </div>
-
-              <div class="slider-group">
-                <div class="slider-label">
-                  <label for="v0Slider">Claimed target square (<code>v<sub>0</sub>&sup2;</code>)</label>
-                  <span class="tnum" id="v0Val">0.256</span>
-                </div>
-                <input type="range" id="v0Slider" min="0.05" max="0.45" step="0.002" value="0.256" oninput="updateTrio()" />
-              </div>
-
-              <div style="font-family:var(--mono); font-size:0.84rem; line-height:1.75; margin-top:0.65rem;">
-                2-of-3 Schur residual: <strong id="schur2Text">+0.360</strong> <span id="schur2Frac" style="color:var(--muted);">(9/25)</span> <span id="schur2Badge" class="badge ok">PASS</span><br />
-                3-of-3 joint Schur residual: <strong id="schur3Text">-0.280</strong> <span id="schur3Frac" style="color:var(--muted);">(&minus;7/25)</span> <span id="schur3Badge" class="badge bad">FAIL</span><br />
-                Minimal eigenvalue &lambda;<sub>min</sub>(G<sub>4</sub>): <strong id="trioEigMin">&minus;0.087</strong>
+              <div class="panel">
+                <div style="font-family:var(--mono); font-size:0.84rem; line-height:1.75;" id="sqReadout"></div>
+                <div class="matrix-box" id="sqMatrix" style="margin-top:0.65rem;"></div>
               </div>
             </div>
-
-            <div class="panel" style="display:flex; align-items:center; justify-content:center;">
-              <svg class="trio-svg" viewBox="0 0 320 230" aria-label="3-way consistency triangle">
-                <line id="edgeAB" x1="160" y1="34" x2="54" y2="192" stroke="#3fb950" stroke-width="3.5" />
-                <line id="edgeBC" x1="54" y1="192" x2="266" y2="192" stroke="#3fb950" stroke-width="3.5" />
-                <line id="edgeAC" x1="160" y1="34" x2="266" y2="192" stroke="#3fb950" stroke-width="3.5" />
-
-                <circle id="centerZone" cx="160" cy="138" r="44" fill="rgba(248,81,73,0.18)" stroke="#f85149" stroke-width="2" />
-                <text x="160" y="133" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700" font-family="monospace">3-WAY SCHUR</text>
-                <text id="centerVal" x="160" y="151" text-anchor="middle" fill="#f85149" font-size="13" font-weight="700" font-family="monospace">-0.280</text>
-
-                <circle cx="160" cy="34" r="18" fill="#161b22" stroke="#58a6ff" stroke-width="2.5" />
-                <text x="160" y="39" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">A</text>
-
-                <circle cx="54" cy="192" r="18" fill="#161b22" stroke="#58a6ff" stroke-width="2.5" />
-                <text x="54" y="197" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">B</text>
-
-                <circle cx="266" cy="192" r="18" fill="#161b22" stroke="#58a6ff" stroke-width="2.5" />
-                <text x="266" y="197" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">C</text>
-
-                <text id="edgeLabel" x="160" y="216" text-anchor="middle" fill="#3fb950" font-size="11" font-family="monospace">T with two: +0.360 (PASS)</text>
-              </svg>
-            </div>
+            <div class="banner bad" id="sqExplain"></div>
           </div>
 
-          <div class="banner bad" id="trioExplain"></div>
+          <!-- TAB 1B: 4/7, 4/7, -4/7 THREE-INSTRUMENT CHALLENGE -->
+          <div id="trioPane47" style="display:none;">
+            <p style="font-size:0.86rem; color:var(--muted); margin:0 0 0.7rem;">
+              Three instruments report correlations <code>4/7, 4/7, &minus;4/7</code> (every pair has <code>det = 33/49 &gt; 0</code>). Try <strong>reversing an instrument</strong> (flips two signs at once &mdash; gauge move) versus <strong>correcting one reported sign</strong> (flips one sign &mdash; repairs the loop):
+            </p>
+            <div class="btn-row">
+              <button type="button" onclick="flipInstrument(0)">Reverse Instrument X (flips XY &amp; ZX)</button>
+              <button type="button" onclick="flipInstrument(1)">Reverse Instrument Y (flips XY &amp; YZ)</button>
+              <button type="button" onclick="flipInstrument(2)">Reverse Instrument Z (flips YZ &amp; ZX)</button>
+              <button type="button" class="primary" onclick="correctEdge47(2)">Correct One Edge (ZX &rarr; +4/7)</button>
+              <button type="button" onclick="reset47()">Reset (4/7, 4/7, &minus;4/7)</button>
+            </div>
+            <div class="grid-2" style="align-items:center;">
+              <div class="panel">
+                <svg id="tri47Svg" class="vg-svg" viewBox="0 0 320 220" aria-label="3-instrument correlation triangle 4/7"></svg>
+                <div class="btn-row" style="justify-content:center; margin:0.4rem 0 0;">
+                  <button type="button" class="tiny-btn" onclick="correctEdge47(0)">Flip XY</button>
+                  <button type="button" class="tiny-btn" onclick="correctEdge47(1)">Flip YZ</button>
+                  <button type="button" class="tiny-btn" onclick="correctEdge47(2)">Flip ZX</button>
+                </div>
+              </div>
+              <div class="panel">
+                <div id="tri47Readout" style="font-family:var(--mono); font-size:0.84rem; line-height:1.75;"></div>
+                <div class="matrix-box" id="tri47Matrix" style="margin-top:0.65rem;"></div>
+              </div>
+            </div>
+            <div class="banner bad" id="tri47Explain"></div>
+          </div>
 
-          <div class="panel" style="margin-top:1rem;">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
-              <strong>Arity Scaling Witness: V<sub>k</sub> Predictor-Count Invariance</strong>
-              <span class="badge exact">SceneClosureCommon &middot; arbitrary arity</span>
+          <!-- TAB 1C: LOOP MATRIX G, SCHUR (rho, v0^2) & VK ARITY -->
+          <div id="trioPaneSchur" style="display:none;">
+            <div class="panel" style="margin-bottom:1rem;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <strong>3-Reader Loop Matrix G<sub>n</sub>(r, &theta;=&pi;) &mdash; Theorem 6B.2 (Universal Threshold r &le; 1/2)</strong>
+                <span class="badge exact">det = 2r<sup>n</sup>[T<sub>n</sub>(1/(2r)) &minus; (&minus;1)<sup>n</sup> cos &theta;]</span>
+              </div>
+              <div class="btn-row" style="margin-top:0.55rem;">
+                <button type="button" class="tiny-btn" onclick="setLoopPreset(3, 0.50)">n=3, r=1/2 (Exact Boundary 0)</button>
+                <button type="button" class="tiny-btn" onclick="setLoopPreset(3, 4/7)">n=3, r=4/7 (&minus;121/343)</button>
+                <button type="button" class="tiny-btn primary" onclick="setLoopPreset(3, 0.75)">n=3, r=3/4 (7/16 vs &minus;49/32)</button>
+                <button type="button" class="tiny-btn" onclick="setLoopPreset(4, 0.60)">n=4, r=3/5 (&minus;11/25)</button>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="slider-label"><label for="loopN">Loop length (<code>n</code>)</label><span class="tnum" id="loopNVal">3</span></div>
+                  <input type="range" id="loopN" min="3" max="8" step="1" value="3" oninput="updateLoopG()" />
+                  <div class="slider-label" style="margin-top:0.5rem;"><label for="loopR">Neighbor correlation (<code>r</code>)</label><span class="tnum" id="loopRVal">0.750</span></div>
+                  <input type="range" id="loopR" min="0.10" max="0.90" step="0.01" value="0.75" oninput="updateLoopG()" />
+                </div>
+                <div id="loopGReadout" style="font-family:var(--mono); font-size:0.84rem; line-height:1.75;"></div>
+              </div>
             </div>
-            <p style="font-size:0.86rem; color:var(--muted); margin:0.4rem 0 0.7rem;">
-              Vary total predictors <code>n = k + 1</code>. Notice the <strong>Great Inversion trap</strong>: any <code>k</code>-of-<code>n</code> regression stays locked at <code>+9/25 = +0.3600</code> and all <code>n</code> together stay locked at <code>&minus;7/25 = &minus;0.2800</code>, while the single-predictor residual shifts upward toward <code>1</code>.
-            </p>
-            <div class="slider-label">
-              <label for="countSlider">Total predictors (<code>n = k + 1</code>)</label>
-              <output class="tnum" id="countVal" for="countSlider">3</output>
+
+            <div class="btn-row">
+              <button type="button" class="primary" onclick="setTrioPreset(-0.20, 0.256)">Schur Witness (+9/25 vs &minus;7/25)</button>
+              <button type="button" onclick="setTrioPreset(-0.20, 0.200)">Exact Prediction (+1/2 vs 0)</button>
+              <button type="button" onclick="setTrioPreset(0.10, 0.256)">Consistent (&rho; = +0.10)</button>
+              <button type="button" onclick="setTrioPreset(-0.33, 0.250)">Near Pairwise Collapse</button>
             </div>
-            <input type="range" min="2" max="13" step="1" value="3" id="countSlider" oninput="updateFamily()">
-            <p class="tnum" id="familyInputs" style="font-size:0.84rem; color:var(--muted); margin:0.5rem 0;"></p>
-            <div id="familyReadings" role="status" style="font-family:var(--mono); font-size:0.86rem; line-height:1.7;"></div>
-            <p style="font-size:0.84rem; margin:0.5rem 0 0; color:var(--muted);">
-              Check formula derivation in <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md#2-can-all-four-signals-coexist"><code>START_HERE.md §2</code></a> &middot; See the Boolean counterpart (every 3-of-4 incidence non-affine) in <a href="https://github.com/TheCosmicPattern/p-vs-np"><code>p-vs-np</code></a>.
-            </p>
+            <div class="grid-2">
+              <div class="panel">
+                <div class="slider-group">
+                  <div class="slider-label"><label for="rhoSlider">Sensor pair correlation (<code>&rho;</code>)</label><span class="tnum" id="rhoVal">-0.20</span></div>
+                  <input type="range" id="rhoSlider" min="-0.45" max="0.50" step="0.01" value="-0.20" oninput="updateTrio()" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-label"><label for="v0Slider">Claimed target square (<code>v<sub>0</sub>&sup2;</code>)</label><span class="tnum" id="v0Val">0.256</span></div>
+                  <input type="range" id="v0Slider" min="0.05" max="0.45" step="0.002" value="0.256" oninput="updateTrio()" />
+                </div>
+                <div style="font-family:var(--mono); font-size:0.84rem; line-height:1.75; margin-top:0.65rem;">
+                  2-of-3 Schur residual: <strong id="schur2Text">+0.360</strong> <span id="schur2Frac" style="color:var(--muted);">(9/25)</span> <span id="schur2Badge" class="badge ok">PASS</span><br />
+                  3-of-3 joint Schur residual: <strong id="schur3Text">-0.280</strong> <span id="schur3Frac" style="color:var(--muted);">(&minus;7/25)</span> <span id="schur3Badge" class="badge bad">FAIL</span><br />
+                  Minimal eigenvalue &lambda;<sub>min</sub>(G<sub>4</sub>): <strong id="trioEigMin">&minus;0.087</strong>
+                </div>
+              </div>
+              <div class="panel" style="display:flex; align-items:center; justify-content:center;">
+                <svg class="trio-svg" viewBox="0 0 320 230" aria-label="3-way consistency triangle">
+                  <line id="edgeAB" x1="160" y1="34" x2="54" y2="192" stroke="#3fb950" stroke-width="3.5" />
+                  <line id="edgeBC" x1="54" y1="192" x2="266" y2="192" stroke="#3fb950" stroke-width="3.5" />
+                  <line id="edgeAC" x1="160" y1="34" x2="266" y2="192" stroke="#3fb950" stroke-width="3.5" />
+                  <circle id="centerZone" cx="160" cy="138" r="44" fill="rgba(248,81,73,0.18)" stroke="#f85149" stroke-width="2" />
+                  <text x="160" y="133" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700" font-family="monospace">3-WAY SCHUR</text>
+                  <text id="centerVal" x="160" y="151" text-anchor="middle" fill="#f85149" font-size="13" font-weight="700" font-family="monospace">-0.280</text>
+                  <circle cx="160" cy="34" r="18" fill="#161b22" stroke="#58a6ff" stroke-width="2.5" />
+                  <text x="160" y="39" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">A</text>
+                  <circle cx="54" cy="192" r="18" fill="#161b22" stroke="#58a6ff" stroke-width="2.5" />
+                  <text x="54" y="197" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">B</text>
+                  <circle cx="266" cy="192" r="18" fill="#161b22" stroke="#58a6ff" stroke-width="2.5" />
+                  <text x="266" y="197" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">C</text>
+                  <text id="edgeLabel" x="160" y="216" text-anchor="middle" fill="#3fb950" font-size="11" font-family="monospace">T with two: +0.360 (PASS)</text>
+                </svg>
+              </div>
+            </div>
+            <div class="banner bad" id="trioExplain"></div>
+            <div class="panel" style="margin-top:1rem;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <strong>Arity Scaling Witness: V<sub>k</sub> Predictor-Count Invariance</strong>
+                <span class="badge exact">arbitrary arity</span>
+              </div>
+              <div class="slider-label" style="margin-top:0.5rem;">
+                <label for="countSlider">Total predictors (<code>n = k + 1</code>)</label>
+                <output class="tnum" id="countVal" for="countSlider">3</output>
+              </div>
+              <input type="range" min="2" max="13" step="1" value="3" id="countSlider" oninput="updateFamily()">
+              <p class="tnum" id="familyInputs" style="font-size:0.84rem; color:var(--muted); margin:0.5rem 0;"></p>
+              <div id="familyReadings" role="status" style="font-family:var(--mono); font-size:0.86rem; line-height:1.7;"></div>
+            </div>
           </div>
 
           <div class="repo-bridge">
             <div class="repo-bridge-links">
-              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md">relational-distinction &middot; RESULTS.md</a> &middot;
-              <a href="https://thecosmicpattern.github.io/relational-distinction/#scene">3-Reader Loop Matrix (r &le; 1/2)</a> &middot;
-              <a href="https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return">Arbitrary-arity 1-bit proof</a>
+              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/FOR_REVIEWERS.md">FOR_REVIEWERS.md</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/scripts/verify_notes_exact.py">verify_notes_exact.py (G1&ndash;G6)</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/shipping_pack/obstruction_persistence_and_gram_phase.tex">Paper: Loop Holonomy &amp; Gram Phase</a>
             </div>
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 verify.py --exact')">Copy monograph verify</button>
+              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 -B scripts/verify_notes_exact.py')">Copy G3 verify</button>
               <button type="button" class="copy-btn" onclick="copyPermalink(this, 'trio')">Copy lab URL</button>
             </div>
           </div>
         </section>
+        <!-- VANGUARD LAB 2: SPARSE MOMENTS, POSITIVITY REFLECTION & STABILITY MARGIN -->
+        <section class="card" id="moments">
+          <div class="card-top">
+            <span class="scale-pill">Vanguard Lab 2 &middot; Moments, Positivity Reflection &amp; Displacement &middot; relational-distinction</span>
+            <span class="badge proved">RESULTS.md &middot; Thms 2G, T &amp; RelationalDifference.lean</span>
+          </div>
+          <h2>2. Sparse Moment Order-Gap, Congruence Positivity Failure &amp; Skew Mode Energy</h2>
+          <p class="subtitle">
+            Exactness on too few orders or without a stability margin conceals strict negativity. Inspect three live instruments directly from <code>relational-distinction/RESULTS.md</code>: (<strong>A</strong>) the <code>(1,2,3)/(1,&minus;2,1)</code> order-gap witness, (<strong>B</strong>) <code>A(B) = I<sup>T</sup>BI + S<sup>T</sup>BS</code> failing to reflect negativity of <code>B = I &minus; tyy<sup>T</sup></code>, and (<strong>C</strong>) skew exponential energy with <code>M<sub>&epsilon;</sub></code> and <code>0.1<sup>k</sup></code> defect composition.
+          </p>
 
+          <div class="tab-bar" id="momTabs">
+            <button type="button" id="momTabGap" class="active" onclick="switchMomTab('gap')">A. Moment Order-Gap (1,2,3) / (1,&minus;2,1) &rarr; &minus;2</button>
+            <button type="button" id="momTabCong" onclick="switchMomTab('cong')">B. Congruence Failure B = I &minus; tyy<sup>T</sup></button>
+            <button type="button" id="momTabSkew" onclick="switchMomTab('skew')">C. Skew Mode Energy, M<sub>&epsilon;</sub> &amp; 0.1<sup>k</sup> Defect</button>
+          </div>
+
+          <!-- TAB 2A: SPARSE MOMENT ORDER-GAP -->
+          <div id="momPaneGap">
+            <div class="btn-row">
+              <button type="button" id="momOrdBtn1" onclick="setMomentOrder(2)">Orders {0, 1} Only &rarr; diag(0, 2) (Rank 1, PSD)</button>
+              <button type="button" id="momOrdBtn2" class="primary" onclick="setMomentOrder(3)">Add Order 2 &rarr; v = (3, &minus;4, 1) (&minus;2 &lt; 0!)</button>
+              <button type="button" onclick="setMomentW2(-2)">Reset w<sub>2</sub> = &minus;2</button>
+              <button type="button" onclick="setMomentW2(1)">Positive Control (w<sub>2</sub> = +1)</button>
+            </div>
+            <div class="grid-2" style="align-items:center;">
+              <div class="panel">
+                <div class="slider-label">
+                  <label for="momW2">Middle weight <code>w<sub>2</sub></code> at location <code>x = 2</code> (with <code>w<sub>1</sub> = w<sub>3</sub> = +1</code>)</label>
+                  <span class="tnum" id="momW2Val">&minus;2.0</span>
+                </div>
+                <input type="range" id="momW2" min="-4" max="3" step="0.5" value="-2" oninput="renderMomentLab()" />
+                <div id="momReadout" style="font-family:var(--mono); font-size:0.83rem; line-height:1.7; margin-top:0.55rem;"></div>
+                <div class="matrix-box" id="momMatrix" style="margin-top:0.55rem;"></div>
+              </div>
+              <div class="panel">
+                <svg id="momSvg" class="vg-svg" viewBox="0 0 360 220" aria-label="Test polynomial p(x) = (x-1)(x-3) isolating x=2"></svg>
+                <div style="font-size:0.78rem; color:var(--muted); text-align:center; margin-top:0.35rem;">
+                  <code>p(x) = (x&minus;1)(x&minus;3) = 3 &minus; 4x + x&sup2;</code> kills <code>x=1,3</code> and lands at <code>p(2) = &minus;1</code>.
+                </div>
+              </div>
+            </div>
+            <div class="banner bad" id="momExplain"></div>
+          </div>
+
+          <!-- TAB 2B: CONGRUENCE POSITIVITY FAILURE -->
+          <div id="momPaneCong" style="display:none;">
+            <div class="btn-row">
+              <button type="button" class="primary" onclick="setCongPreset(1.5, 0)">Witness: y=(1,0), t=3/2 (Fails Reflection!)</button>
+              <button type="button" onclick="setCongPreset(0.8, 0)">t=0.8 (Both Positive)</button>
+              <button type="button" onclick="setCongPreset(2.2, 0)">t=2.2 (Both Catch Negativity)</button>
+              <button type="button" onclick="setCongPreset(1.5, 45)">y=(1,1)/&radic;2 (Collinear Fix, q<sub>max</sub>=1)</button>
+            </div>
+            <div class="grid-2" style="align-items:center;">
+              <div class="panel">
+                <div class="slider-label">
+                  <label for="congT">Obstruction strength <code>t</code> in <code>B = I &minus; tyy<sup>T</sup></code></label>
+                  <span class="tnum" id="congTVal">1.50</span>
+                </div>
+                <input type="range" id="congT" min="0.40" max="2.40" step="0.05" value="1.50" oninput="renderCongLab()" />
+                <div class="slider-label" style="margin-top:0.55rem;">
+                  <label for="congAng">Target direction angle <code>&theta;</code> (<code>0&deg;=(1,0)</code>, <code>45&deg;=(1,1)/&radic;2</code>)</label>
+                  <span class="tnum" id="congAngVal">0&deg;</span>
+                </div>
+                <input type="range" id="congAng" min="0" max="45" step="1" value="0" oninput="renderCongLab()" />
+                <div id="congReadout" style="font-family:var(--mono); font-size:0.83rem; line-height:1.72; margin-top:0.65rem;"></div>
+              </div>
+              <div class="panel">
+                <svg id="congSvg" class="vg-svg" viewBox="0 0 360 220" aria-label="Collinearity ratio q(x) over unit circle"></svg>
+                <div style="font-size:0.78rem; color:var(--muted); text-align:center; margin-top:0.35rem;">
+                  <code>q(x) = (&langle;y,x&rangle;&sup2; + &langle;y,Sx&rangle;&sup2;) / (2&Vert;x&Vert;&sup2;)</code> &middot; blind zone is <code>1 &lt; t &le; 1/q<sub>max</sub></code>.
+                </div>
+              </div>
+            </div>
+            <div class="banner bad" id="congExplain"></div>
+          </div>
+
+          <!-- TAB 2C: SKEW EXPONENTIAL ENERGY + M_EPS + DEFECT PRODUCT -->
+          <div id="momPaneSkew" style="display:none;">
+            <div class="grid-2">
+              <div class="panel">
+                <strong>Skew Exponential Mode Energy (<code>RelationalDifference.lean</code>)</strong>
+                <div class="btn-row" style="margin-top:0.45rem;">
+                  <button type="button" class="tiny-btn primary" onclick="setSkewPreset(1, 2, 0)">k=2h, Re(w)=0</button>
+                  <button type="button" class="tiny-btn" onclick="setSkewPreset(1, 2, 0.35)">k=2h, &alpha;=+0.35</button>
+                  <button type="button" class="tiny-btn" onclick="setSkewPreset(1, 3.5, 0.2)">k=3.5h, &alpha;=+0.20</button>
+                </div>
+                <div class="slider-label"><label for="skewH">Step <code>h</code></label><span class="tnum" id="skewHVal">1.0</span></div>
+                <input type="range" id="skewH" min="0.4" max="2.5" step="0.1" value="1.0" oninput="renderSkewLab()" />
+                <div class="slider-label"><label for="skewK">Step <code>k</code></label><span class="tnum" id="skewKVal">2.0</span></div>
+                <input type="range" id="skewK" min="0.4" max="4.0" step="0.1" value="2.0" oninput="renderSkewLab()" />
+                <div class="slider-label"><label for="skewAlpha">Mode real part <code>&alpha; = Re(w)</code></label><span class="tnum" id="skewAlphaVal">0.00</span></div>
+                <input type="range" id="skewAlpha" min="-0.8" max="0.8" step="0.05" value="0.00" oninput="renderSkewLab()" />
+                <div id="skewReadout" style="font-family:var(--mono); font-size:0.81rem; line-height:1.68; margin-top:0.55rem;"></div>
+              </div>
+              <div class="panel">
+                <strong>Stability Margin <code>M<sub>&epsilon;</sub></code> &amp; Defect Product <code>E<sub>k</sub>&cdots;E<sub>1</sub></code></strong>
+                <div class="slider-label" style="margin-top:0.55rem;">
+                  <label for="mepsVal">Margin parameter <code>&epsilon;</code> in <code>[[1, 1+&epsilon;], [1+&epsilon;, 1]]</code></label>
+                  <span class="tnum" id="mepsOut">0.05</span>
+                </div>
+                <input type="range" id="mepsVal" min="-0.30" max="0.30" step="0.01" value="0.05" oninput="renderSkewLab()" />
+                <div class="slider-label" style="margin-top:0.55rem;">
+                  <label for="defSteps">Composed steps <code>k</code> (each residual <code>1/10</code>)</label>
+                  <span class="tnum" id="defStepsOut">2</span>
+                </div>
+                <input type="range" id="defSteps" min="1" max="5" step="1" value="2" oninput="renderSkewLab()" />
+                <div id="mepsReadout" style="font-family:var(--mono); font-size:0.82rem; line-height:1.72; margin-top:0.65rem;"></div>
+              </div>
+            </div>
+            <div class="banner ok" id="skewExplain"></div>
+          </div>
+
+          <div class="repo-bridge">
+            <div class="repo-bridge-links">
+              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#sparse-moment-observations-when-order-gaps-leave-no-ambiguity">RESULTS.md &middot; Sparse Moments</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#when-can-a-family-of-congruences-reflect-positivity">Positivity Reflection</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md#let-the-energy-readings-discern-how-many-shells-are-occupied">navier-stokes Shell Rank</a>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 -B scripts/verify_obstruction_transfer_exact.py')">Copy transfer verify</button>
+              <button type="button" class="copy-btn" onclick="copyPermalink(this, 'moments')">Copy lab URL</button>
+            </div>
+          </div>
+        </section>
+        <!-- VANGUARD LAB 3: PRIME-TILE CAVITATION, 3-SITE JACOBI CUT & HEAT-PLANE FOLD -->
+        <section class="card" id="zeta-chain">
+          <div class="card-top">
+            <span class="scale-pill">Vanguard Lab 3 &middot; §§5.1, 5.4, 5.5 &middot; Tiles, Jacobi Chain &amp; Heat Plane</span>
+            <span class="badge meas">Arb-Enclosed + Exact Chain</span>
+          </div>
+          <h2>3. Prime-Tile Cavitation (<code>7 &rarr; 92/91</code>), 3-Site Jacobi Cut &amp; Heat-Plane <code>&minus;8/d&sup2;</code></h2>
+          <p class="subtitle">
+            Test why a finite prime tile failing positivity is <em>expected</em> (Theorem A), why restoring one cut middle site creates an eigenvalue above <code>1</code> iff <code>b<sub>1</sub>&sup2; + b<sub>2</sub>&sup2; &gt; 1</code>, and why cubic curvature <code>g&Prime; = &minus;8/d&sup2;</code> detects a third zero's distance <code>|d|</code> while leaving <code>sgn(d)</code> open.
+          </p>
+
+          <div class="tab-bar" id="zcTabs">
+            <button type="button" id="zcTabTile" class="active" onclick="switchZcTab('tile')">A. Prime-Tile Cavitation (7 &rarr; 92/91) &amp; (F1)&ndash;(F4)</button>
+            <button type="button" id="zcTabJacobi" onclick="switchZcTab('jacobi')">B. 3-Site Stieltjes&ndash;Jacobi Chain Cut</button>
+            <button type="button" id="zcTabHeat" onclick="switchZcTab('heat')">C. Heat-Plane Fold &amp; Cubic &minus;8/d&sup2;</button>
+          </div>
+
+          <!-- TAB 3A: PRIME-TILE CAVITATION -->
+          <div id="zcPaneTile">
+            <div class="grid-2" style="align-items:start;">
+              <div class="panel">
+                <label for="tileSel" style="font-size:0.83rem; color:var(--muted); display:block; margin-bottom:0.35rem;">Choose an Arb-enclosed Euler / square-free prime tile (<code>RH_UNIFIED_MANUSCRIPT.md</code> §5.1):</label>
+                <select id="tileSel" class="vg-select" style="width:100%;" onchange="renderTileLab()"></select>
+                <div id="tileReadout" style="font-family:var(--mono); font-size:0.83rem; line-height:1.72; margin-top:0.75rem;"></div>
+              </div>
+              <div class="panel">
+                <svg id="tileSvg" class="vg-svg" viewBox="0 0 380 215" aria-label="Arb-enclosed tile failure orders vs shifted Chebyshev bounds"></svg>
+                <div style="font-size:0.78rem; color:var(--muted); text-align:center; margin-top:0.3rem;">
+                  Solid bar: Arb-enclosed first failing order <code>N<sub>jump</sub></code> &middot; marker: shifted <code>[b, a<sub>r</sub>]</code> bound.
+                </div>
+              </div>
+            </div>
+            <div class="rival-grid" id="rivalGrid"></div>
+            <div class="banner warn" id="tileExplain"></div>
+          </div>
+
+          <!-- TAB 3B: 3-SITE JACOBI CHAIN CUT -->
+          <div id="zcPaneJacobi" style="display:none;">
+            <div class="btn-row">
+              <button type="button" class="primary" onclick="setJacobiPreset(0.60, 0.80)">(3/5, 4/5) &rarr; b<sub>1</sub>&sup2;+b<sub>2</sub>&sup2; = 1 (Boundary)</button>
+              <button type="button" onclick="setJacobiPreset(5/13, 12/13)">(5/13, 12/13) &rarr; Isospectral 1, Diff Left Block!</button>
+              <button type="button" onclick="setJacobiPreset(0.75, 0.75)">(3/4, 3/4) &rarr; 9/8 &gt; 1 (Exceeds 1)</button>
+              <button type="button" onclick="setJacobiPreset(0.50, 0.50)">(1/2, 1/2) &rarr; 1/2 &lt; 1 (Below 1)</button>
+              <button type="button" id="jacCutBtn" onclick="toggleJacobiCut()">Remove Middle Site</button>
+            </div>
+            <div class="grid-2" style="align-items:center;">
+              <div class="panel">
+                <div class="slider-label"><label for="jacB1">Left bond <code>b<sub>1</sub></code></label><span class="tnum" id="jacB1Val">0.600</span></div>
+                <input type="range" id="jacB1" min="0.10" max="1.05" step="0.01" value="0.60" oninput="renderJacobiLab()" />
+                <div class="slider-label" style="margin-top:0.5rem;"><label for="jacB2">Right bond <code>b<sub>2</sub></code></label><span class="tnum" id="jacB2Val">0.800</span></div>
+                <input type="range" id="jacB2" min="0.10" max="1.05" step="0.01" value="0.80" oninput="renderJacobiLab()" />
+                <div id="jacReadout" style="font-family:var(--mono); font-size:0.83rem; line-height:1.72; margin-top:0.65rem;"></div>
+              </div>
+              <div class="panel">
+                <svg id="jacSvg" class="vg-svg" viewBox="0 0 340 190" aria-label="Three-site Stieltjes-Jacobi chain"></svg>
+              </div>
+            </div>
+            <div class="banner ok" id="jacExplain"></div>
+          </div>
+
+          <!-- TAB 3C: HEAT-PLANE FOLD & CUBIC -8/d^2 -->
+          <div id="zcPaneHeat" style="display:none;">
+            <div class="btn-row">
+              <button type="button" class="primary" onclick="setHeatPreset(2.0, 0.25)">d = +2.0, &tau; = +0.25 (Real Pair)</button>
+              <button type="button" onclick="setHeatPreset(-2.0, 0.25)">d = &minus;2.0 (Same &minus;8/d&sup2; = &minus;2!)</button>
+              <button type="button" onclick="setHeatPreset(2.0, -0.25)">&tau; = &minus;0.25 (Conjugate Pair Below Fold)</button>
+              <button type="button" onclick="setHeatPreset(4.0, 0.25)">d = +4.0 (&minus;8/d&sup2; = &minus;0.5)</button>
+            </div>
+            <div class="grid-2" style="align-items:center;">
+              <div class="panel">
+                <div class="slider-label"><label for="heatD">Signed third-zero distance <code>d</code></label><span class="tnum" id="heatDVal">+2.00</span></div>
+                <input type="range" id="heatD" min="-4.5" max="4.5" step="0.25" value="2.0" oninput="renderHeatLab()" />
+                <div class="slider-label" style="margin-top:0.5rem;"><label for="heatTau">Heat time <code>&tau;</code> around fold (<code>0</code>)</label><span class="tnum" id="heatTauVal">+0.25</span></div>
+                <input type="range" id="heatTau" min="-0.50" max="0.50" step="0.05" value="0.25" oninput="renderHeatLab()" />
+                <div id="heatReadout" style="font-family:var(--mono); font-size:0.83rem; line-height:1.72; margin-top:0.65rem;"></div>
+              </div>
+              <div class="panel">
+                <svg id="heatSvg" class="vg-svg" viewBox="0 0 360 220" aria-label="Double zero unfolding under heat flow"></svg>
+              </div>
+            </div>
+            <div class="banner ok" id="heatExplain"></div>
+          </div>
+
+          <div class="repo-bridge">
+            <div class="repo-bridge-links">
+              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/scripts/verify_chain_identities_exact.py">verify_chain_identities_exact.py (34/34)</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/scripts/tiles.py">tiles.py</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/scripts/heat_plane.py">heat_plane.py</a>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 -B scripts/verify_chain_identities_exact.py')">Copy chain verify</button>
+              <button type="button" class="copy-btn" onclick="copyPermalink(this, 'zeta-chain')">Copy lab URL</button>
+            </div>
+          </div>
+        </section>
+        <!-- VANGUARD LAB 4: HONDA VALUATION p^h, COLLATZ 3 vs 19 & -2 MIRROR DEFECT -->
+        <section class="card" id="arithmetic-vanguard">
+          <div class="card-top">
+            <span class="scale-pill">Vanguard Lab 4 &middot; §§4 &amp; 6 &middot; Honda Formal Groups &amp; Collatz Order</span>
+            <span class="badge proved">honda_height_h_exact &amp; CollatzOrder.lean</span>
+          </div>
+          <h2>4. Height-<code>h</code> Honda Valuation (<code>p<sup>h</sup></code>), Collatz <code>3 vs 19</code> &amp; <code>&minus;2</code> Carry Defect</h2>
+          <p class="subtitle">
+            Exact integer arithmetic explaining two flagship theorems of <code>relational-distinction</code>: (<strong>A</strong>) why ordinary formal groups (<code>h = 1</code>) stall at valuation <code>0</code> while height <code>h &ge; 2</code> produces exact linear gain (with degree-<code>16</code> rival separation <code>10</code> vs <code>13</code>), and (<strong>B</strong>) identical parity words <code>3</code> vs <code>19</code> plus the exact <code>4096/4096</code> vs <code>0/4096</code> mirror defect.
+          </p>
+
+          <div class="tab-bar" id="arithTabs">
+            <button type="button" id="arithTabHonda" class="active" onclick="switchArithTab('honda')">A. Honda Valuation v<sub>p</sub>(c<sub>1+mq</sub>) = m(p<sup>h</sup>&minus;p)/(p&minus;1)</button>
+            <button type="button" id="arithTabCollatz" onclick="switchArithTab('collatz')">B. Collatz 3 vs 19 &amp; Two's-Complement &minus;2 Defect</button>
+          </div>
+
+          <!-- TAB 4A: HONDA HEIGHT-H VALUATION -->
+          <div id="arithPaneHonda">
+            <div class="btn-row">
+              <button type="button" class="primary" onclick="setHondaPreset(2, 2, 5)">Anchor: p=2, h=2, m=5 (a=16: 10 vs 13!)</button>
+              <button type="button" onclick="setHondaPreset(2, 1, 5)">Ordinary Stall: p=2, h=1, m=5 (v<sub>2</sub>=0)</button>
+              <button type="button" onclick="setHondaPreset(2, 3, 1)">Anchor: p=2, h=3, m=1 (a=8: v<sub>2</sub>=6)</button>
+              <button type="button" onclick="setHondaPreset(3, 2, 3)">p=3, h=2, m=3 (q=8, v<sub>3</sub>=9)</button>
+              <button type="button" onclick="setHondaPreset(5, 2, 2)">p=5, h=2, m=2 (q=24, v<sub>5</sub>=10)</button>
+            </div>
+            <div class="grid-2">
+              <div class="panel">
+                <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center; margin-bottom:0.8rem;">
+                  <label>Prime <code>p</code>:
+                    <select id="hondaP" class="vg-select" onchange="renderHondaLab()">
+                      <option value="2" selected>2</option>
+                      <option value="3">3</option>
+                      <option value="5">5</option>
+                      <option value="7">7</option>
+                    </select>
+                  </label>
+                  <label>Height <code>h</code>:
+                    <select id="hondaH" class="vg-select" onchange="renderHondaLab()">
+                      <option value="1">1</option>
+                      <option value="2" selected>2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                    </select>
+                  </label>
+                  <label>Block <code>m</code>:
+                    <input type="number" id="hondaM" class="vg-num" min="0" max="12" value="5" oninput="renderHondaLab()" />
+                  </label>
+                </div>
+                <div id="hondaReadout" style="font-family:var(--mono); font-size:0.84rem; line-height:1.75;"></div>
+              </div>
+              <div class="panel">
+                <strong style="font-size:0.88rem; display:block; margin-bottom:0.45rem;">Height Comparison (Same <code>p</code>, Same <code>m</code>) &amp; Lagrange&ndash;B&uuml;rmann Race</strong>
+                <div id="hondaTable" class="table-wrap"></div>
+              </div>
+            </div>
+            <div class="banner ok" id="hondaExplain"></div>
+          </div>
+
+          <!-- TAB 4B: COLLATZ 3 VS 19 & -2 MIRROR DEFECT -->
+          <div id="arithPaneCollatz" style="display:none;">
+            <div class="btn-row">
+              <button type="button" class="primary" onclick="setCollatzPreset(3, 19, 4)">3 vs 19 (odd, odd, even, even)</button>
+              <button type="button" onclick="setCollatzPreset(5, 13, 3)">5 vs 13 (odd, even, even &rarr; 2 vs 5)</button>
+              <button type="button" onclick="setCollatzPreset(27, 43, 6)">27 vs 43 (offset 16 = 2<sup>4</sup>)</button>
+              <button type="button" onclick="setCollatzPreset(1, 17, 4)">1 vs 17 (4-step cycle return)</button>
+            </div>
+            <div class="grid-2">
+              <div class="panel">
+                <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; margin-bottom:0.65rem;">
+                  <label>Start A: <input type="number" id="colA" class="vg-num" value="3" min="1" max="999" oninput="renderCollatzLab()" /></label>
+                  <label>Start B: <input type="number" id="colB" class="vg-num" value="19" min="1" max="999" oninput="renderCollatzLab()" /></label>
+                  <label>Steps: <input type="number" id="colL" class="vg-num" value="4" min="1" max="10" style="width:68px;" oninput="renderCollatzLab()" /></label>
+                </div>
+                <div id="colTraceTable" class="table-wrap"></div>
+                <div id="colAffineReadout" style="font-family:var(--mono); font-size:0.82rem; line-height:1.68; margin-top:0.55rem;"></div>
+              </div>
+              <div class="panel">
+                <strong style="font-size:0.88rem; display:block; margin-bottom:0.4rem;">Exact Mirror &amp; Complement-Pair Check (<code>CollatzOrder.lean</code>)</strong>
+                <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; margin-bottom:0.55rem; font-size:0.83rem;">
+                  <label>Test <code>x</code>: <input type="number" id="mirX" class="vg-num" value="5" min="0" max="200" style="width:74px;" oninput="renderCollatzLab()" /></label>
+                  <label><code>q</code>:
+                    <select id="mirQ" class="vg-select" onchange="renderCollatzLab()">
+                      <option value="1" selected>1 (3x+1)</option>
+                      <option value="3">3 (3x+3)</option>
+                      <option value="5">5 (3x+5)</option>
+                      <option value="-1">&minus;1 (3x&minus;1)</option>
+                    </select>
+                  </label>
+                </div>
+                <div id="mirReadout" style="font-family:var(--mono); font-size:0.81rem; line-height:1.7;"></div>
+              </div>
+            </div>
+            <div class="banner ok" id="colExplain"></div>
+          </div>
+
+          <div class="repo-bridge">
+            <div class="repo-bridge-links">
+              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/scripts/honda_height_h_exact.py">honda_height_h_exact.py</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/scripts/verify_collatz_duality_and_order_exact.py">verify_collatz_duality (31/31)</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/collatz">collatz (14,641 maps)</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/bsd">bsd (height walls)</a>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 -B scripts/honda_height_h_exact.py && python3 -B scripts/verify_collatz_duality_and_order_exact.py')">Copy Honda+Collatz verify</button>
+              <button type="button" class="copy-btn" onclick="copyPermalink(this, 'arithmetic-vanguard')">Copy lab URL</button>
+            </div>
+          </div>
+        </section>
+        <!-- LAB 4 (NEW): SPECTRAL CONSERVATION, MASK 61, PLANE-A TRAP & STEREOSCOPIC (SIGMA, DELTA) -->
+        <section class="card" id="spectral">
+          <div class="card-top">
+            <span class="scale-pill">Vanguard Lab 5 &middot; Spectral Conservation, Binary Plane-A Trap &amp; (&Sigma;, &Delta;) Split &middot; Wave 2 Core</span>
+            <span class="badge proved">Lean 4 &middot; SceneClosureCommon.lean</span>
+          </div>
+          <h2>5. Spectral Conservation (Mask 61), Binary/Hex Plane-A Trap &amp; Stereoscopic (&Sigma;, &Delta;)</h2>
+          <p class="subtitle">
+            Explore three Wave 2 theorems proved in bare-<code>Init</code> Lean 4 and verified in <code>dossiers</code>, <code>prismatic-lens</code>, and <code>Rubicon</code>: (<strong>A</strong>) exact 5-component involution <code>J</code> where Mask 61 puts 100% of the state into the hidden carry vector, (<strong>B</strong>) why power-of-two radices <code>2<sup>k</sup></code> are structurally trapped on Fano Plane <code>A</code> and blocked from base-2 affine Midy deconvolution while <code>10 &equiv; 3</code> swaps <code>A &harr; B</code> and <code>280/f</code> restores rank <code>4 &rarr; 6</code>, and (<strong>C</strong>) <code>O(1)</code> edge recovery from <code>(&Sigma;, &Delta;)</code>.
+          </p>
+
+          <div class="btn-row" id="spectralTabs">
+            <button type="button" id="specTabMask" class="active" onclick="switchSpectralTab('mask')">A. Mask 61 &amp; 5-Component Involution J</button>
+            <button type="button" id="specTabPlane" onclick="switchSpectralTab('plane')">B. Binary/Hex Plane-A Trap &amp; B&eacute;zout 280/f</button>
+            <button type="button" id="specTabSplit" onclick="switchSpectralTab('split')">C. Stereoscopic (&Sigma;, &Delta;) &amp; Excised &Sigma;=14</button>
+          </div>
+
+          <!-- TAB 4A -->
+          <div id="specPaneMask">
+            <div class="btn-row">
+              <button type="button" class="primary" onclick="setMaskBits(61)">Mask 61 (Visible = 000000, Full Carry)</button>
+              <button type="button" onclick="setMaskBits(66)">Involution Dual J(61) = Mask 66 (999999)</button>
+              <button type="button" onclick="setMaskBits(21)">Generator Subset {0, 2, 4} (Mask 21)</button>
+              <button type="button" onclick="setMaskBits(127)">Full Universe Mask 127</button>
+            </div>
+            <div class="grid-2">
+              <div class="panel">
+                <div style="font-size:0.84rem; color:var(--muted);">Toggle subset bits in <code>S &sube; &Zopf;<sub>7</sub></code> (alphabet weights <code>q = [0,1,2,4,5,7,8]</code>, sum <code>27</code>):</div>
+                <div class="bit-toggle-grid" id="maskBitGrid"></div>
+                <div style="font-family:var(--mono); font-size:0.84rem; line-height:1.75;" id="maskSummary"></div>
+              </div>
+              <div class="panel">
+                <div style="font-size:0.84rem; color:var(--muted); margin-bottom:0.45rem;">Conservative Splitting &amp; Exact <code>J</code>-Dual:</div>
+                <div id="maskVectors" style="font-family:var(--mono); font-size:0.82rem; line-height:1.75;"></div>
+              </div>
+            </div>
+            <div class="banner warn" id="maskExplain"></div>
+          </div>
+
+          <!-- TAB 4B -->
+          <div id="specPanePlane" style="display:none;">
+            <div class="btn-row">
+              <button type="button" class="primary" onclick="setBaseProbe(2)">Base 2 (Binary &middot; Plane A Trap)</button>
+              <button type="button" onclick="setBaseProbe(4)">Base 4 (Plane A Trap)</button>
+              <button type="button" onclick="setBaseProbe(8)">Base 8 (1-Cycle Fixed Trap)</button>
+              <button type="button" onclick="setBaseProbe(16)">Base 16 (Hex &middot; Plane A Trap)</button>
+              <button type="button" onclick="setBaseProbe(10)">Base 10 (Decimal &middot; Swaps A &harr; B)</button>
+              <button type="button" onclick="setBaseProbe(3)">Base 3 (Swaps A &harr; B)</button>
+              <button type="button" onclick="setBaseProbe(5)">Base 5 (Swaps A &harr; B)</button>
+            </div>
+            <div class="grid-2">
+              <div class="panel">
+                <div id="planeInfo" style="font-family:var(--mono); font-size:0.84rem; line-height:1.75;"></div>
+                <div style="margin-top:0.8rem; padding-top:0.75rem; border-top:1px solid var(--border); font-size:0.82rem;">
+                  <strong>Evaluation-Order Rank Restoration:</strong><br />
+                  <code>f = (1, 4, 2, 8, 5, 7)</code>: DFT modes <code>{2, 4}</code> vanish &rarr; <strong>rank 4</strong>.<br />
+                  Pointwise reciprocal <code>g = 280/f = (280, 70, 140, 35, 56, 40)</code> &rarr; <strong>rank 6</strong> (<code>det C(g) = 295,421,079,335,031 = 729 &middot; 405,241,535,439</code>).<br />
+                  Squaring <code>x &rarr; x&sup2;</code> works for every base <code>b &ge; 3</code>, while base <code>b = 2</code> hits the pointwise affine barrier for every half-period <code>h &ge; 2</code>.
+                </div>
+              </div>
+              <div class="panel" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                <svg id="fanoSvg" viewBox="0 0 340 185" style="width:100%; max-width:340px; height:auto;" aria-label="Dual Fano Planes A and B"></svg>
+                <div id="planeBadgeRow" style="margin-top:0.5rem;"></div>
+              </div>
+            </div>
+            <div class="banner" id="planeExplain"></div>
+          </div>
+
+          <!-- TAB 4C -->
+          <div id="specPaneSplit" style="display:none;">
+            <div class="grid-2">
+              <div class="panel">
+                <div style="font-size:0.83rem; color:var(--muted); margin-bottom:0.45rem;">
+                  Select any directed edge <code>(u, v)</code> with <code>u &ne; v</code> (<code>42</code> edges; <code>q = [0,1,2,4,5,7,8]</code>). Diagonal <code>u = v</code> is excised (creating the missing <code>&Sigma; = 14</code> hole):
+                </div>
+                <div class="edge-matrix" id="edgeMatrix"></div>
+              </div>
+              <div class="panel">
+                <div id="splitReadout" style="font-family:var(--mono); font-size:0.85rem; line-height:1.75;"></div>
+              </div>
+            </div>
+            <div class="banner ok" id="splitExplain"></div>
+          </div>
+
+          <div class="repo-bridge">
+            <div class="repo-bridge-links">
+              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/ResidualObstruction/SceneClosureCommon.lean">Lean 4 &middot; SceneClosureCommon.lean</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/spectral_deconvolution_and_secded_stream.py">dossiers &middot; spectral_deconvolution</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/Rubicon/blob/main/verify_rubicon.py">Rubicon &middot; 16/128 &rarr; 128/128 charts</a>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 -B demonstrators/spectral_deconvolution_and_secded_stream.py')">Copy spectral demo</button>
+              <button type="button" class="copy-btn" onclick="copyPermalink(this, 'spectral')">Copy lab URL</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-divider">
+          <span class="div-title">Companion Cross-Repository Laboratories &middot; CI-Verified Peer Checks</span>
+          <span class="div-sub">Supporting checks across <code>dossiers</code>, <code>exact-residuals</code>, <code>mathlint</code>, <code>axioms</code>, and <code>prismatic-lens</code></span>
+        </div>
         <!-- LAB 3: QUOTIENTS, GAPS, SEKED & CARRIES -->
         <section class="card" id="allReductions">
           <div class="card-top">
-            <span class="scale-pill">Lab 3 &middot; Quotient Gaps, Seked Division &amp; Carry Transport &middot; dossiers &middot; exact-residuals &middot; prismatic-lens</span>
+            <span class="scale-pill">Companion Lab 6 &middot; Quotient Gaps, Seked Division &amp; Carry Transport &middot; dossiers &middot; exact-residuals &middot; prismatic-lens</span>
             <span class="badge exact">60 Iso-Marginal Checks</span>
           </div>
-          <h2>3. Quotient Gaps, <em>Seked</em> Reciprocal Remainders &amp; Multi-Base Carry Reversals</h2>
+          <h2>6. Quotient Gaps, <em>Seked</em> Reciprocal Remainders &amp; Multi-Base Carry Reversals</h2>
           <p class="subtitle">
             Divide <code>0, 10, 20, 30, 40, 50, 60</code> by <code>7</code>. Their integer quotients omit three digits among <code>0..9</code>. All three candidate rows below share identical mod-2 and mod-5 marginals &mdash; only <strong>absence of adjacent gap contacts</strong> recovers the division row. Below that, keep exact remainders across sign reversals (<em>seked</em> <code>m/r</code>), parity flips, and multi-column carries (<code>B + D</code> vs. <code>C + C</code>).
           </p>
@@ -1332,99 +1851,101 @@
           </div>
         </section>
 
-        <!-- LAB 4 (NEW): SPECTRAL CONSERVATION, MASK 61, PLANE-A TRAP & STEREOSCOPIC (SIGMA, DELTA) -->
-        <section class="card" id="spectral">
+        <!-- LAB 1: SIMPSON & STRATIFIED KERNEL REVERSAL -->
+        <section class="card" id="simpson">
           <div class="card-top">
-            <span class="scale-pill">Lab 4 &middot; Spectral Conservation, Binary Plane-A Trap &amp; (&Sigma;, &Delta;) Split &middot; Wave 2 Core</span>
-            <span class="badge proved">Lean 4 &middot; SceneClosureCommon.lean</span>
+            <span class="scale-pill">Companion Lab 7 &middot; Aggregation, Case-Mix Kernel &amp; Exact Causation &middot; exact-residuals</span>
+            <span class="badge exact">Join Before Projecting</span>
           </div>
-          <h2>4. Spectral Conservation (Mask 61), Binary/Hex Plane-A Trap &amp; Stereoscopic (&Sigma;, &Delta;)</h2>
+          <h2>7. Marginal-Projection Reversal &amp; Retained Stratification</h2>
           <p class="subtitle">
-            Explore three Wave 2 theorems proved in bare-<code>Init</code> Lean 4 and verified in <code>dossiers</code>, <code>prismatic-lens</code>, and <code>Rubicon</code>: (<strong>A</strong>) exact 5-component involution <code>J</code> where Mask 61 puts 100% of the state into the hidden carry vector, (<strong>B</strong>) why power-of-two radices <code>2<sup>k</sup></code> are structurally trapped on Fano Plane <code>A</code> and blocked from base-2 affine Midy deconvolution while <code>10 &equiv; 3</code> swaps <code>A &harr; B</code> and <code>280/f</code> restores rank <code>4 &rarr; 6</code>, and (<strong>C</strong>) <code>O(1)</code> edge recovery from <code>(&Sigma;, &Delta;)</code>.
+            Collapsing a stratified table into a single pooled average drops the <strong>case-mix weight</strong> from the scene. Program B outperforms Program A inside <em>both</em> strata (Easy and Hard), yet marginalizing first can reverse the overall winner. Load either synthetic case weights or the two classical historical reversals verified in <code>exact-residuals</code>.
           </p>
 
-          <div class="btn-row" id="spectralTabs">
-            <button type="button" id="specTabMask" class="active" onclick="switchSpectralTab('mask')">A. Mask 61 &amp; 5-Component Involution J</button>
-            <button type="button" id="specTabPlane" onclick="switchSpectralTab('plane')">B. Binary/Hex Plane-A Trap &amp; B&eacute;zout 280/f</button>
-            <button type="button" id="specTabSplit" onclick="switchSpectralTab('split')">C. Stereoscopic (&Sigma;, &Delta;) &amp; Excised &Sigma;=14</button>
+          <div class="btn-row">
+            <button type="button" class="primary" onclick="setSimpsonPreset(80, 20)">Skewed Case Mix (80/20 Reversal)</button>
+            <button type="button" onclick="setSimpsonPreset(50, 50)">Matched Strata (50/50 No Reversal)</button>
+            <button type="button" onclick="loadHistoricalAudit('berkeley')">Historical: UC Berkeley 1973 (N=4,526)</button>
+            <button type="button" onclick="loadHistoricalAudit('charig')">Historical: Charig 1986 Stones (N=700)</button>
           </div>
 
-          <!-- TAB 4A -->
-          <div id="specPaneMask">
-            <div class="btn-row">
-              <button type="button" class="primary" onclick="setMaskBits(61)">Mask 61 (Visible = 000000, Full Carry)</button>
-              <button type="button" onclick="setMaskBits(66)">Involution Dual J(61) = Mask 66 (999999)</button>
-              <button type="button" onclick="setMaskBits(21)">Generator Subset {0, 2, 4} (Mask 21)</button>
-              <button type="button" onclick="setMaskBits(127)">Full Universe Mask 127</button>
+          <div id="historicalPanel" class="panel" style="margin-bottom:1rem;" hidden>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">
+              <strong id="histTitle">Historical Audit</strong>
+              <button type="button" class="tiny-btn" onclick="document.getElementById('historicalPanel').hidden=true">Hide Historical Table</button>
             </div>
-            <div class="grid-2">
-              <div class="panel">
-                <div style="font-size:0.84rem; color:var(--muted);">Toggle subset bits in <code>S &sube; &Zopf;<sub>7</sub></code> (alphabet weights <code>q = [0,1,2,4,5,7,8]</code>, sum <code>27</code>):</div>
-                <div class="bit-toggle-grid" id="maskBitGrid"></div>
-                <div style="font-family:var(--mono); font-size:0.84rem; line-height:1.75;" id="maskSummary"></div>
-              </div>
-              <div class="panel">
-                <div style="font-size:0.84rem; color:var(--muted); margin-bottom:0.45rem;">Conservative Splitting &amp; Exact <code>J</code>-Dual:</div>
-                <div id="maskVectors" style="font-family:var(--mono); font-size:0.82rem; line-height:1.75;"></div>
-              </div>
-            </div>
-            <div class="banner warn" id="maskExplain"></div>
+            <p id="histSummary" style="margin:0 0 0.55rem; font-size:0.86rem; color:var(--muted);"></p>
+            <div id="histTable" class="table-wrap"></div>
           </div>
 
-          <!-- TAB 4B -->
-          <div id="specPanePlane" style="display:none;">
-            <div class="btn-row">
-              <button type="button" class="primary" onclick="setBaseProbe(2)">Base 2 (Binary &middot; Plane A Trap)</button>
-              <button type="button" onclick="setBaseProbe(4)">Base 4 (Plane A Trap)</button>
-              <button type="button" onclick="setBaseProbe(8)">Base 8 (1-Cycle Fixed Trap)</button>
-              <button type="button" onclick="setBaseProbe(16)">Base 16 (Hex &middot; Plane A Trap)</button>
-              <button type="button" onclick="setBaseProbe(10)">Base 10 (Decimal &middot; Swaps A &harr; B)</button>
-              <button type="button" onclick="setBaseProbe(3)">Base 3 (Swaps A &harr; B)</button>
-              <button type="button" onclick="setBaseProbe(5)">Base 5 (Swaps A &harr; B)</button>
-            </div>
-            <div class="grid-2">
-              <div class="panel">
-                <div id="planeInfo" style="font-family:var(--mono); font-size:0.84rem; line-height:1.75;"></div>
-                <div style="margin-top:0.8rem; padding-top:0.75rem; border-top:1px solid var(--border); font-size:0.82rem;">
-                  <strong>Evaluation-Order Rank Restoration:</strong><br />
-                  <code>f = (1, 4, 2, 8, 5, 7)</code>: DFT modes <code>{2, 4}</code> vanish &rarr; <strong>rank 4</strong>.<br />
-                  Pointwise reciprocal <code>g = 280/f = (280, 70, 140, 35, 56, 40)</code> &rarr; <strong>rank 6</strong> (<code>det C(g) = 295,421,079,335,031 = 729 &middot; 405,241,535,439</code>).<br />
-                  Squaring <code>x &rarr; x&sup2;</code> works for every base <code>b &ge; 3</code>, while base <code>b = 2</code> hits the pointwise affine barrier for every half-period <code>h &ge; 2</code>.
+          <div class="grid-2">
+            <div class="panel">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <label for="aEasy">Program A &middot; Easy-case share</label>
+                  <span class="tnum" id="aShareVal">80% Easy / 20% Hard</span>
+                </div>
+                <input type="range" id="aEasy" min="5" max="95" value="80" oninput="updateSimpson()" />
+                <div class="mix-bar-wrap">
+                  <div class="mix-bar" id="mixBarA"><div class="mix-easy" id="mixBarAEasy" style="width:80%"></div><div class="mix-hard" id="mixBarAHard" style="width:20%"></div></div>
                 </div>
               </div>
-              <div class="panel" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                <svg id="fanoSvg" viewBox="0 0 340 185" style="width:100%; max-width:340px; height:auto;" aria-label="Dual Fano Planes A and B"></svg>
-                <div id="planeBadgeRow" style="margin-top:0.5rem;"></div>
+              <div class="slider-group" style="margin-bottom:0;">
+                <div class="slider-label">
+                  <label for="bEasy">Program B &middot; Easy-case share</label>
+                  <span class="tnum" id="bShareVal">20% Easy / 80% Hard</span>
+                </div>
+                <input type="range" id="bEasy" min="5" max="95" value="20" oninput="updateSimpson()" />
+                <div class="mix-bar-wrap">
+                  <div class="mix-bar" id="mixBarB"><div class="mix-easy" id="mixBarBEasy" style="width:20%"></div><div class="mix-hard" id="mixBarBHard" style="width:80%"></div></div>
+                </div>
               </div>
             </div>
-            <div class="banner" id="planeExplain"></div>
+
+            <div class="panel">
+              <div style="font-size:0.84rem; color:var(--muted); margin-bottom:0.45rem;">Within-Stratum Rates (held invariant across every mix):</div>
+              <div style="font-family:var(--mono); font-size:0.86rem; line-height:1.75;">
+                Easy stratum: &nbsp;A = 85% (<code>17/20</code>) &nbsp;|&nbsp; <strong>B = 90% (<code>9/10</code>)</strong> &nbsp;<span class="badge ok">B +5 pp</span><br />
+                Hard stratum: &nbsp;A = 50% (<code>1/2</code>) &nbsp;&nbsp;|&nbsp; <strong>B = 55% (<code>11/20</code>)</strong> &nbsp;<span class="badge ok">B +5 pp</span><br />
+                <span style="color:var(--muted); font-size:0.8rem;">Pooled Mix Bias Residual (<code>W<sub>A</sub> &minus; W<sub>B</sub></code>): <strong id="mixGapReadout" style="color:var(--text);">+60 pp easy skew</strong></span>
+              </div>
+            </div>
           </div>
 
-          <!-- TAB 4C -->
-          <div id="specPaneSplit" style="display:none;">
-            <div class="grid-2">
-              <div class="panel">
-                <div style="font-size:0.83rem; color:var(--muted); margin-bottom:0.45rem;">
-                  Select any directed edge <code>(u, v)</code> with <code>u &ne; v</code> (<code>42</code> edges; <code>q = [0,1,2,4,5,7,8]</code>). Diagonal <code>u = v</code> is excised (creating the missing <code>&Sigma; = 14</code> hole):
-                </div>
-                <div class="edge-matrix" id="edgeMatrix"></div>
-              </div>
-              <div class="panel">
-                <div id="splitReadout" style="font-family:var(--mono); font-size:0.85rem; line-height:1.75;"></div>
-              </div>
+          <div class="metric-row">
+            <div class="metric">
+              <div class="k">Program A Pooled</div>
+              <div class="v" id="aTotal">78.00%</div>
+              <div class="sub" id="aBreakdown">68.00 easy + 10.00 hard</div>
             </div>
-            <div class="banner ok" id="splitExplain"></div>
+            <div class="metric">
+              <div class="k">Program B Pooled</div>
+              <div class="v" id="bTotal">62.00%</div>
+              <div class="sub" id="bBreakdown">18.00 easy + 44.00 hard</div>
+            </div>
+            <div class="metric">
+              <div class="k">Pooled Lead (Omitted Mix)</div>
+              <div class="v" id="simpsonWinner">A by 16.00 points</div>
+              <span class="badge bad" id="simpsonBadge">REVERSAL ACTIVE</span>
+            </div>
+            <div class="metric">
+              <div class="k">Stratified Matched Lead</div>
+              <div class="v" id="simpsonTrue">B by +5.00 pp</div>
+              <span class="badge ok">EXACT KERNEL</span>
+            </div>
           </div>
+
+          <div class="banner bad" id="simpsonExplain"></div>
 
           <div class="repo-bridge">
             <div class="repo-bridge-links">
-              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/ResidualObstruction/SceneClosureCommon.lean">Lean 4 &middot; SceneClosureCommon.lean</a> &middot;
-              <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/spectral_deconvolution_and_secded_stream.py">dossiers &middot; spectral_deconvolution</a> &middot;
-              <a href="https://github.com/TheCosmicPattern/Rubicon/blob/main/verify_rubicon.py">Rubicon &middot; 16/128 &rarr; 128/128 charts</a>
+              <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/benchmarks/real_world_audit.py">exact-residuals &middot; real_world_audit.py</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md#which-parcel-went-where">576 Courier Dispatch Sheets (START_HERE)</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/issues/14">Challenge missing weights (#14)</a>
             </div>
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 -B demonstrators/spectral_deconvolution_and_secded_stream.py')">Copy spectral demo</button>
-              <button type="button" class="copy-btn" onclick="copyPermalink(this, 'spectral')">Copy lab URL</button>
+              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 -B benchmarks/real_world_audit.py')">Copy exact audit</button>
+              <button type="button" class="copy-btn" onclick="copyPermalink(this, 'simpson')">Copy lab URL</button>
             </div>
           </div>
         </section>
@@ -1432,10 +1953,10 @@
         <!-- LAB 5: MOVING STRING, CONSTITUTIVE INVERSION & IMPEDANCE FLIP -->
         <section class="card" id="string">
           <div class="card-top">
-            <span class="scale-pill">Lab 5 &middot; Constitutive Laws, Boundary Echoes &amp; Impedance Reversal &middot; dossiers &middot; navier-stokes</span>
+            <span class="scale-pill">Companion Lab 8 &middot; Constitutive Laws, Boundary Echoes &amp; Impedance Reversal &middot; dossiers &middot; navier-stokes</span>
             <span class="badge exact">Field-of-Fields Proof</span>
           </div>
-          <h2>5. Boundary Echoes, Constitutive Inversion &amp; Three-String Heat Conservation</h2>
+          <h2>8. Boundary Echoes, Constitutive Inversion &amp; Three-String Heat Conservation</h2>
           <p class="subtitle">
             An identical zero force reading means completely opposite things depending on the contact's constitutive law: a fixed matched damper (<code>D = 1</code>) hides arbitrary motion behind an exact zero echo, whereas a heating damper (<code>D(t) = e<sup>&int; V&sup2;</sup></code>) breaks silence at Taylor order 7 (<code>&minus;27s<sup>7</sup>/5</code>) &mdash; and for smooth <code>V(t) = e<sup>&minus;1/t&sup2;</sup></code> every derivative at 0 still vanishes while the support moves for every <code>t &gt; 0</code>.
           </p>
@@ -1521,10 +2042,10 @@
         <!-- LAB 6: UNICODE CONFUSABLES, TYPED ABSENCE & COMPARISON_ROWS -->
         <section class="card" id="twins">
           <div class="card-top">
-            <span class="scale-pill">Lab 6 &middot; Source-vs-Identifier Linting, Typed Fibers &amp; Unread vs. Zero &middot; mathlint &middot; axioms</span>
+            <span class="scale-pill">Companion Lab 9 &middot; Source-vs-Identifier Linting, Typed Fibers &amp; Unread vs. Zero &middot; mathlint &middot; axioms</span>
             <span class="badge exact">33/33 Probes &middot; 24/24 Tests</span>
           </div>
-          <h2>6. Invisible Twins (<code>ML000&ndash;ML004</code>), Typed Absences &amp; <code>comparison_rows()</code></h2>
+          <h2>9. Invisible Twins (<code>ML000&ndash;ML004</code>), Typed Absences &amp; <code>comparison_rows()</code></h2>
           <p class="subtitle">
             Raw glyphs lie across two unrelated axes: (<strong>A</strong>) identical-looking Unicode spellings (<code>mathlint</code> PEP-3131 <code>&phi;/&varphi;</code> and <code>10<sup>9</sup>&times;</code> SI slips), and (<strong>B</strong>) collapsing distinct absence types (<code>False</code>, <code>0</code>, <code>""</code>, one-sided bounds <code>AtLeast(3)</code>, and unread <code>VOID</code>) into one bucket &mdash; which destroys the Wave 2 <code>Whole.comparison_rows()</code> partition into <code>hit</code>, <code>excluded</code>, and <code>open</code>.
           </p>
@@ -1597,7 +2118,7 @@
             <span class="scale-pill">Live Census Directory &middot; 16 Repositories &middot; 29 Edges</span>
             <span class="badge ok">Synced to Wave 2 main SHAs</span>
           </div>
-          <h2>7. Explore All 16 Repositories, 7 Live Pages &amp; Exact Verifiers</h2>
+          <h2>10. Explore All 16 Repositories, 7 Live Pages &amp; Exact Verifiers</h2>
           <p class="subtitle">
             Filter the entire workshop by role, search any topic or theorem, open any repository's live GitHub Pages PDF/DAG reader, or copy its standalone local verification command.
           </p>
@@ -1627,12 +2148,12 @@
       <strong>TheCosmicPattern</strong> &middot; Relational Distinction Open-Source Workshop &middot; Zero-dependency static site
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
+      <a href="https://github.com/TheCosmicPattern/relational-distinction">relational-distinction</a>
+      <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/FOR_REVIEWERS.md">FOR_REVIEWERS</a>
       <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">5-Minute Tour</a>
       <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md">Scene Atlas</a>
       <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/CENSUS.json">CENSUS.json</a>
-      <a href="https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md">16 Code Traps</a>
       <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/issues">Open Inquiries</a>
-      <a href="https://github.com/TheCosmicPattern">GitHub Profile</a>
     </div>
   </footer>
 
@@ -1678,6 +2199,15 @@
       } else if (sec === 'spectral') {
         params.set('mask', String(maskState));
         params.set('base', String(planeBase));
+      } else if (sec === 'moments') {
+        params.set('w2', document.getElementById('momW2').value);
+        params.set('congT', document.getElementById('congT').value);
+      } else if (sec === 'zeta-chain') {
+        params.set('tile', document.getElementById('tileSel').value);
+      } else if (sec === 'arithmetic-vanguard') {
+        params.set('hp', document.getElementById('hondaP').value);
+        params.set('hh', document.getElementById('hondaH').value);
+        params.set('hm', document.getElementById('hondaM').value);
       } else if (sec === 'string') {
         params.set('wave', document.getElementById('waveEnd').value);
       }
@@ -1706,8 +2236,8 @@
       const detail = document.getElementById('modeDetail');
       const map = {
         explore: {
-          tag: 'Scale: Interactive Labs 1\u20136',
-          html: '<div><strong>Start in 60 seconds:</strong> Test the six interactive mechanisms below (#simpson through #twins), then click any tile to inspect its Python/Lean proof on GitHub.</div><div class="mode-actions"><a href="#spectral">Jump to Mask 61 &amp; Plane-A Lab</a><button type="button" class="copy-btn" onclick="copyText(this, \'git clone https://github.com/TheCosmicPattern/relational-distinction.git && cd relational-distinction && python3 verify.py --exact\')">Copy Quick Verify</button></div>'
+          tag: 'Scale: Labs 1\u20135 (Vanguard) + 6\u20139 (Companion)',
+          html: '<div><strong>Start at the vanguard:</strong> Test the exact witnesses straight from <code>relational-distinction/FOR_REVIEWERS.md</code> and <code>RESULTS.md</code> (Labs 1&ndash;5), then explore companion cross-repo audits (Labs 6&ndash;9).</div><div class="mode-actions"><a href="#trio">Jump to 3/5 Square &amp; 4/7 Lab</a><button type="button" class="copy-btn" onclick="copyText(this, \'git clone https://github.com/TheCosmicPattern/relational-distinction.git && cd relational-distinction && python3 verify.py --exact\')">Copy Quick Verify</button></div>'
         },
         verify: {
           tag: 'Scale: Reproducible Engines & CLI',
@@ -2459,7 +2989,7 @@
     const REPOS = [
       {
         name: 'TheCosmicPattern',
-        sha: '5162618',
+        sha: '550f560',
         cat: 'core',
         pages: 'https://thecosmicpattern.github.io/TheCosmicPattern/',
         entry: 'README.md',
@@ -2701,7 +3231,7 @@
         const matchQuery = !q || `${r.name} ${r.bluf} ${r.entry} ${r.cmd}`.toLowerCase().includes(q);
         return matchRole && matchQuery;
       });
-      document.getElementById('ecoCount').textContent = `Showing ${filtered.length} of ${REPOS.length} repositories (live Wave 2 main SHAs)`;
+      document.getElementById('ecoCount').textContent = `Showing ${filtered.length} of ${REPOS.length} repositories (synced to relational-distinction @ 9f06709)`;
       const grid = document.getElementById('repoGrid');
       grid.innerHTML = filtered.map(r => {
         const baseUrl = `https://github.com/TheCosmicPattern/${r.name}`;
@@ -2729,6 +3259,637 @@
           </article>
         `;
       }).join('');
+    }
+
+
+    // =========================================================================
+    // VANGUARD LAB 1: 3/5 SQUARE (G3), 4/7 CHALLENGE, LOOP G (r <= 1/2)
+    // =========================================================================
+    let sqSigns = [1, 1, 1, 1];
+    let tri47Signs = [1, 1, -1]; // XY, YZ, ZX
+
+    function switchTrioTab(tab) {
+      document.getElementById('trioPaneSq').style.display = tab === 'sq' ? '' : 'none';
+      document.getElementById('trioPane47').style.display = tab === '47' ? '' : 'none';
+      document.getElementById('trioPaneSchur').style.display = tab === 'schur' ? '' : 'none';
+      document.getElementById('trioTabSq').classList.toggle('active', tab === 'sq');
+      document.getElementById('trioTab47').classList.toggle('active', tab === '47');
+      document.getElementById('trioTabSchur').classList.toggle('active', tab === 'schur');
+    }
+
+    function setSquareSigns(arr) {
+      sqSigns = arr.slice();
+      renderSquareLab();
+    }
+    function toggleSquareEdge(idx) {
+      sqSigns[idx] *= -1;
+      renderSquareLab();
+    }
+
+    function renderSquareLab() {
+      const prod = sqSigns[0] * sqSigns[1] * sqSigns[2] * sqSigns[3];
+      const r = 0.6;
+      const eigs = prod === 1
+        ? [-0.2, 1.0, 1.0, 2.2]
+        : [1 - Math.SQRT2 * r, 1 - Math.SQRT2 * r, 1 + Math.SQRT2 * r, 1 + Math.SQRT2 * r];
+      const detStr = prod === 1 ? '&minus;11/25 (&minus;0.4400)' : '+49/625 (+0.0784)';
+      const ok = prod === -1;
+
+      const sLabel = s => s > 0 ? '+3/5' : '&minus;3/5';
+      const sPlain = s => s > 0 ? '+3/5' : '-3/5';
+      const edgeNames = ['AB', 'BC', 'CD', 'DA'];
+      const coords = [
+        [70, 50, 250, 50, 160, 34],
+        [250, 50, 250, 190, 282, 124],
+        [250, 190, 70, 190, 160, 212],
+        [70, 190, 70, 50, 38, 124]
+      ];
+      let svg = '<line x1="70" y1="50" x2="250" y2="190" stroke="#657589" stroke-dasharray="4 4" stroke-width="1.4"/>';
+      svg += '<line x1="250" y1="50" x2="70" y2="190" stroke="#657589" stroke-dasharray="4 4" stroke-width="1.4"/>';
+      svg += '<text x="160" y="109" text-anchor="middle" fill="#93a0b2" font-size="10.5" font-family="monospace">diagonals = 0</text>';
+      svg += `<text x="160" y="131" text-anchor="middle" fill="${ok ? '#3fb950' : '#f85149'}" font-size="13" font-weight="700" font-family="monospace">det = ${ok ? '+49/625' : '-11/25'}</text>`;
+      for (let i = 0; i < 4; i++) {
+        const [x1, y1, x2, y2, lx, ly] = coords[i];
+        const col = sqSigns[i] > 0 ? '#58a6ff' : '#d29922';
+        svg += `<line class="edge-click" onclick="toggleSquareEdge(${i})" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="5"/>`;
+        svg += `<text class="edge-click" onclick="toggleSquareEdge(${i})" x="${lx}" y="${ly}" text-anchor="middle" fill="${col}" font-size="12" font-weight="700" font-family="monospace">${sPlain(sqSigns[i])}</text>`;
+      }
+      const verts = [[70,50,'A'],[250,50,'B'],[250,190,'C'],[70,190,'D']];
+      for (const [vx, vy, lbl] of verts) {
+        svg += `<circle cx="${vx}" cy="${vy}" r="16" fill="#161b22" stroke="#58a6ff" stroke-width="2.2"/>`;
+        svg += `<text x="${vx}" y="${vy+5}" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="700">${lbl}</text>`;
+      }
+      document.getElementById('sqSvg').innerHTML = svg;
+      document.getElementById('sqEdgeBtns').innerHTML = edgeNames.map((nm, i) =>
+        `<button type="button" class="tiny-btn ${sqSigns[i] < 0 ? 'active' : ''}" onclick="toggleSquareEdge(${i})">${nm}: ${sLabel(sqSigns[i])}</button>`
+      ).join('');
+
+      document.getElementById('sqReadout').innerHTML =
+        `Loop sign product <code>&prod; s<sub>i</sub></code>: <strong style="color:${ok?'var(--ok)':'var(--bad)'}">${prod > 0 ? '+1' : '&minus;1'}</strong><br>` +
+        `Every <code>3&times;3</code> submatrix (all 4 deletions): <strong>det = +7/25</strong><br>` +
+        `Every <code>3&times;3</code> eigenvalues: <code>0.1515, 1.0000, 1.8485</code> <span class="badge ok">IDENTICAL</span><br>` +
+        `Full <code>4&times;4</code> determinant: <strong style="color:${ok?'var(--ok)':'var(--bad)'}">${detStr}</strong><br>` +
+        `Full eigenvalues: <code>[${eigs.map(v => v.toFixed(4)).join(', ')}]</code>`;
+
+      const row = (lbl, a, b, c, d) => `${lbl} [ ${a.padStart(4)}  ${b.padStart(4)}  ${c.padStart(4)}  ${d.padStart(4)} ]`;
+      const sf = s => s > 0 ? '+3/5' : '-3/5';
+      document.getElementById('sqMatrix').textContent = [
+        row('A', '1', sf(sqSigns[0]), '0', sf(sqSigns[3])),
+        row('B', sf(sqSigns[0]), '1', sf(sqSigns[1]), '0'),
+        row('C', '0', sf(sqSigns[1]), '1', sf(sqSigns[2])),
+        row('D', sf(sqSigns[3]), '0', sf(sqSigns[2]), '1'),
+      ].join('\n');
+
+      const ex = document.getElementById('sqExplain');
+      ex.className = 'banner ' + (ok ? 'ok' : 'bad');
+      ex.innerHTML = ok
+        ? '<strong>Realizable (Product = &minus;1):</strong> Every <code>3&times;3</code> deletion has identical positive eigenvalues AND the full <code>4&times;4</code> Gram matrix is strictly positive definite (<code>det = +49/625</code>, <code>&lambda;<sub>min</sub> = 1 &minus; 3&radic;2/5 &approx; +0.1515</code>).'
+        : '<strong>Impossible (Product = +1):</strong> Every single <code>3&times;3</code> deletion is strictly positive definite with <code>det = 7/25</code> and identical eigenvalues — yet the closed 4-vertex recording fails with <code>det = &minus;11/25</code> and <code>&lambda;<sub>min</sub> = &minus;1/5 = &minus;0.2</code>. Flip any single edge sign to make it realizable.';
+    }
+
+    function flipInstrument(v) {
+      // Reversing vertex v flips its two incident edges: X->(0,2), Y->(0,1), Z->(1,2)
+      const pairs = [[0, 2], [0, 1], [1, 2]];
+      for (const e of pairs[v]) tri47Signs[e] *= -1;
+      renderTri47Lab();
+    }
+    function correctEdge47(e) {
+      tri47Signs[e] *= -1;
+      renderTri47Lab();
+    }
+    function reset47() {
+      tri47Signs = [1, 1, -1];
+      renderTri47Lab();
+    }
+
+    function renderTri47Lab() {
+      const [a, b, c] = tri47Signs; // XY, YZ, ZX
+      const prod = a * b * c;
+      const ok = prod === 1;
+      const detStr = ok ? '+315/343 = +45/49' : '&minus;121/343';
+      const eigs = ok ? '3/7, 3/7, 15/7' : '&minus;1/7, 11/7, 11/7';
+      const v = [1, -a, a * b]; // witness vector: v^T G v = 3 - 24/7 = -3/7 when prod == -1
+      const vLabel = `${v[0] > 0 ? '' : '&minus;'}X ${v[1] > 0 ? '+ Y' : '&minus; Y'} ${v[2] > 0 ? '+ Z' : '&minus; Z'}`;
+      const vVar = ok ? '21/7 &minus; 24/7 = ... (all v &ge; 3/7)' : '3 &minus; 24/7 = &minus;3/7';
+
+      const sf = s => s > 0 ? '+4/7' : '-4/7';
+      let svg = '';
+      const edges = [[160,34,62,182,a,'XY',92,102],[62,182,258,182,b,'YZ',160,204],[258,182,160,34,c,'ZX',228,102]];
+      edges.forEach(([x1,y1,x2,y2,s,nm,lx,ly], i) => {
+        const col = s > 0 ? '#58a6ff' : '#d29922';
+        svg += `<line class="edge-click" onclick="correctEdge47(${i})" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="5"/>`;
+        svg += `<text class="edge-click" onclick="correctEdge47(${i})" x="${lx}" y="${ly}" text-anchor="middle" fill="${col}" font-size="11.5" font-weight="700" font-family="monospace">${nm}: ${sf(s)}</text>`;
+      });
+      svg += `<text x="160" y="132" text-anchor="middle" fill="${ok ? '#3fb950' : '#f85149'}" font-size="13" font-weight="700" font-family="monospace">${ok ? 'REALIZABLE' : 'Var = -3/7!'}</text>`;
+      for (const [cx, cy, lbl] of [[160,34,'X'],[62,182,'Y'],[258,182,'Z']]) {
+        svg += `<circle cx="${cx}" cy="${cy}" r="17" fill="#161b22" stroke="#58a6ff" stroke-width="2.2"/>`;
+        svg += `<text x="${cx}" y="${cy+5}" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="700">${lbl}</text>`;
+      }
+      document.getElementById('tri47Svg').innerHTML = svg;
+
+      document.getElementById('tri47Readout').innerHTML =
+        `Reported signs <code>(XY, YZ, ZX)</code>: <strong>(${sf(a)}, ${sf(b)}, ${sf(c)})</strong><br>` +
+        `Sign product <code>a&middot;b&middot;c</code>: <strong style="color:${ok?'var(--ok)':'var(--bad)'}">${prod > 0 ? '+1' : '&minus;1'}</strong><br>` +
+        `Every <code>2&times;2</code> minor: <strong>33/49 &gt; 0</strong> (all pairs valid)<br>` +
+        `Full <code>3&times;3</code> det: <strong style="color:${ok?'var(--ok)':'var(--bad)'}">${detStr}</strong><br>` +
+        `Eigenvalues: <code>${eigs}</code><br>` +
+        (ok ? 'Minimum quadratic value: <code>3/7 &gt; 0</code> (every combination valid).' : `Negative-variance witness: <code>Var(${vLabel}) = ${vVar}</code>`);
+
+      document.getElementById('tri47Matrix').textContent = [
+        `X [  1    ${sf(a)}  ${sf(c)} ]`,
+        `Y [ ${sf(a)}   1    ${sf(b)} ]`,
+        `Z [ ${sf(c)}  ${sf(b)}   1   ]`,
+      ].join('\n');
+
+      const ex = document.getElementById('tri47Explain');
+      ex.className = 'banner ' + (ok ? 'ok' : 'bad');
+      ex.innerHTML = ok
+        ? '<strong>Repaired (Product = +1):</strong> Changing one reported sign broke the negative loop product. All three eigenvalues are strictly positive (<code>3/7, 3/7, 15/7</code>).'
+        : '<strong>Contradiction Preserved (Product = &minus;1):</strong> Reversing an instrument flips <em>two</em> signs, leaving the loop product <code>&minus;1</code> and negative variance <code>&minus;3/7</code> untouched. Only changing an odd number of edge signs repairs the recording — proving the defect lives on the cycle, not in a single sign convention.';
+    }
+
+    function chebT(n, x) {
+      let a = 1, b = x;
+      for (let i = 1; i < n; i++) { const c = 2 * x * b - a; a = b; b = c; }
+      return n === 0 ? a : b;
+    }
+    function setLoopPreset(n, r) {
+      document.getElementById('loopN').value = n;
+      document.getElementById('loopR').value = r.toFixed(2);
+      if (Math.abs(r - 4/7) < 0.01) document.getElementById('loopR').dataset.exact = '4/7';
+      else delete document.getElementById('loopR').dataset.exact;
+      updateLoopG();
+    }
+    function updateLoopG() {
+      const n = Number(document.getElementById('loopN').value);
+      const rEl = document.getElementById('loopR');
+      const r = rEl.dataset.exact === '4/7' && Math.abs(Number(rEl.value) - 0.57) < 0.005 ? 4 / 7 : Number(rEl.value);
+      document.getElementById('loopNVal').textContent = n;
+      document.getElementById('loopRVal').textContent = rEl.dataset.exact === '4/7' && Math.abs(r - 4/7) < 1e-6 ? '4/7 (0.5714)' : r.toFixed(3);
+      // Worst phase cos(theta) = (-1)^n => T_n(1/(2r)) - 1
+      const det = 2 * (r ** n) * (chebT(n, 1 / (2 * r)) - 1);
+      const bestChain = 1 / (2 * Math.cos(Math.PI / n));
+      const minor2 = 1 - r * r;
+      const ok = r <= 0.5 + 1e-9;
+      let extra = '';
+      if (n === 3 && Math.abs(r - 0.75) < 1e-6) extra = ' (exact <code>7/16</code> vs <code>&minus;49/32</code>)';
+      if (n === 3 && Math.abs(r - 4/7) < 1e-6) extra = ' (exact <code>33/49</code> vs <code>&minus;121/343</code>)';
+      if (n === 4 && Math.abs(r - 0.6) < 1e-6) extra = ' (exact <code>&minus;11/25</code>)';
+      document.getElementById('loopGReadout').innerHTML =
+        `2&times;2 minor <code>1&minus;r&sup2;</code>: <strong>${minor2.toFixed(4)}</strong><br>` +
+        `Worst-phase <code>det G<sub>${n}</sub></code>: <strong style="color:${det < -1e-9 ? 'var(--bad)' : 'var(--ok)'}">${det.toFixed(5)}</strong>${extra}<br>` +
+        `Worst-phase threshold: <code>r &le; 1/2</code> &rarr; <span class="badge ${ok?'ok':'bad'}">${ok?'PSD FOR ALL PHASES':'INDEFINITE'}</span><br>` +
+        `Best-phase PD threshold: <code>r &lt; 1/(2 cos(&pi;/${n})) = ${bestChain.toFixed(4)}</code>`;
+    }
+
+    // =========================================================================
+    // VANGUARD LAB 2: SPARSE MOMENTS, CONGRUENCE A(B), SKEW ENERGY & M_EPS
+    // =========================================================================
+    let momOrder = 3;
+    function switchMomTab(tab) {
+      document.getElementById('momPaneGap').style.display = tab === 'gap' ? '' : 'none';
+      document.getElementById('momPaneCong').style.display = tab === 'cong' ? '' : 'none';
+      document.getElementById('momPaneSkew').style.display = tab === 'skew' ? '' : 'none';
+      document.getElementById('momTabGap').classList.toggle('active', tab === 'gap');
+      document.getElementById('momTabCong').classList.toggle('active', tab === 'cong');
+      document.getElementById('momTabSkew').classList.toggle('active', tab === 'skew');
+    }
+    function setMomentOrder(ord) {
+      momOrder = ord;
+      document.getElementById('momOrdBtn1').classList.toggle('primary', ord === 2);
+      document.getElementById('momOrdBtn2').classList.toggle('primary', ord === 3);
+      renderMomentLab();
+    }
+    function setMomentW2(w) {
+      document.getElementById('momW2').value = w;
+      renderMomentLab();
+    }
+    function renderMomentLab() {
+      const w2 = Number(document.getElementById('momW2').value);
+      document.getElementById('momW2Val').textContent = (w2 >= 0 ? '+' : '') + w2.toFixed(1);
+      const pts = [1, 2, 3], wts = [1, w2, 1];
+      const M = [0, 1, 2, 3, 4].map(j => pts.reduce((s, a, i) => s + wts[i] * (a ** j), 0));
+      const vQuad = 1 * 0 + w2 * 1 + 1 * 0; // v=(3,-4,1), p(1)=0, p(2)=-1, p(3)=0 => v^T H3 v = w2
+      const h2Det = M[0] * M[2] - M[1] * M[1];
+      document.getElementById('momReadout').innerHTML =
+        `Locations <code>(1, 2, 3)</code>, weights <code>(1, ${w2}, 1)</code><br>` +
+        `Moments <code>M<sub>0..4</sub></code>: <code>[${M.map(v => Number(v.toFixed(2))).join(', ')}]</code><br>` +
+        `Active window: <strong>${momOrder === 2 ? 'Orders {0, 1} (2&times;2 H<sub>2</sub>)' : 'Orders {0, 1, 2} (3&times;3 H<sub>3</sub>)'}</strong><br>` +
+        (momOrder === 2
+          ? `<code>det H<sub>2</sub> = ${h2Det.toFixed(2)}</code> &middot; diag <code>(${M[0]}, ${M[2]})</code>`
+          : `Test vector <code>v = (3, &minus;4, 1)</code> &rarr; <code>v<sup>T</sup>H<sub>3</sub>v = <strong>${vQuad.toFixed(2)}</strong></code>`);
+      if (momOrder === 2) {
+        document.getElementById('momMatrix').textContent =
+          `H2 = [ ${String(M[0]).padStart(5)}  ${String(M[1]).padStart(5)} ]\n     [ ${String(M[1]).padStart(5)}  ${String(M[2]).padStart(5)} ]`;
+      } else {
+        document.getElementById('momMatrix').textContent =
+          `H3 = [ ${String(M[0]).padStart(5)}  ${String(M[1]).padStart(5)}  ${String(M[2]).padStart(5)} ]\n` +
+          `     [ ${String(M[1]).padStart(5)}  ${String(M[2]).padStart(5)}  ${String(M[3]).padStart(5)} ]\n` +
+          `     [ ${String(M[2]).padStart(5)}  ${String(M[3]).padStart(5)}  ${String(M[4]).padStart(5)} ]`;
+      }
+      // Plot p(x) = (x-1)(x-3)
+      const mapX = x => 38 + (x - 0.5) * 98;
+      const mapY = y => 122 - y * 48;
+      let path = '';
+      for (let i = 0; i <= 100; i++) {
+        const x = 0.5 + i * 0.03;
+        const y = (x - 1) * (x - 3);
+        path += (i === 0 ? 'M' : 'L') + mapX(x).toFixed(1) + ' ' + mapY(y).toFixed(1) + ' ';
+      }
+      let svg = `<line x1="32" y1="${mapY(0)}" x2="342" y2="${mapY(0)}" stroke="#657589" stroke-width="1.2"/>`;
+      if (momOrder === 3) {
+        svg += `<path d="${path}" fill="none" stroke="#58a6ff" stroke-width="2.5"/>`;
+      } else {
+        svg += `<line x1="${mapX(0.6)}" y1="${mapY(0.1)}" x2="${mapX(3.4)}" y2="${mapY(0.1)}" stroke="#d29922" stroke-width="2" stroke-dasharray="5 4"/>`;
+        svg += `<text x="190" y="34" text-anchor="middle" fill="#d29922" font-size="11" font-family="monospace">Linear span cannot isolate x=2</text>`;
+      }
+      pts.forEach((x, i) => {
+        const y = momOrder === 3 ? (x - 1) * (x - 3) : 0;
+        const col = wts[i] < 0 ? '#f85149' : '#3fb950';
+        svg += `<circle cx="${mapX(x)}" cy="${mapY(y)}" r="7.5" fill="${col}"/>`;
+        svg += `<text x="${mapX(x)}" y="${mapY(0) + 22}" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">x=${x}</text>`;
+        svg += `<text x="${mapX(x)}" y="${mapY(0) + 37}" text-anchor="middle" fill="${col}" font-size="10.5" font-family="monospace">w=${wts[i]}</text>`;
+      });
+      document.getElementById('momSvg').innerHTML = svg;
+
+      const ex = document.getElementById('momExplain');
+      if (w2 < 0 && momOrder === 2) {
+        ex.className = 'banner warn';
+        ex.innerHTML = `<strong>Negative Weight Hidden!</strong> At orders <code>{0, 1}</code>, <code>H<sub>2</sub></code> stays positive semidefinite (and at <code>w<sub>2</sub>=&minus;2</code>, equals <code>diag(0, 2)</code> of rank <code>1</code> even though <strong>3</strong> locations are occupied). Switch to <strong>Order 2</strong> to expose <code>v = (3, &minus;4, 1)</code>.`;
+      } else if (w2 < 0 && momOrder === 3) {
+        ex.className = 'banner bad';
+        ex.innerHTML = `<strong>Caught at Order 2:</strong> Adding one order lets <code>p(x) = (x&minus;1)(x&minus;3)</code> vanish at both positive atoms and hit <code>p(2) = &minus;1</code>, returning <code>v<sup>T</sup>H<sub>3</sub>v = ${w2.toFixed(2)} &lt; 0</code>. (Matches <code>RESULTS.md</code>: at <code>w<sub>2</sub> = &minus;2</code>, exact value <code>&minus;2</code>.)`;
+      } else {
+        ex.className = 'banner ok';
+        ex.innerHTML = `<strong>Positive Measure Control (w<sub>2</sub> = ${w2}):</strong> All three weights are nonnegative, so both <code>H<sub>2</sub></code> and <code>H<sub>3</sub></code> stay positive semidefinite (rank counts occupied locations up to window size).`;
+      }
+    }
+
+    function setCongPreset(t, ang) {
+      document.getElementById('congT').value = t;
+      document.getElementById('congAng').value = ang;
+      renderCongLab();
+    }
+    function renderCongLab() {
+      const t = Number(document.getElementById('congT').value);
+      const angDeg = Number(document.getElementById('congAng').value);
+      const th = angDeg * Math.PI / 180;
+      document.getElementById('congTVal').textContent = t.toFixed(2);
+      document.getElementById('congAngVal').textContent = `${angDeg}\u00b0`;
+      const s2 = Math.sin(2 * th);
+      const qMax = 0.5 * (1 + Math.abs(s2));
+      const bMin = 1 - t;
+      const aMin = 2 - t * (1 + Math.abs(s2));
+      const aMax = 2 - t * (1 - Math.abs(s2));
+      const blinded = bMin < -1e-9 && aMin >= -1e-9;
+
+      document.getElementById('congReadout').innerHTML =
+        `Actual <code>B = I &minus; ${t.toFixed(2)}yy<sup>T</sup></code>: <code>&lambda;<sub>min</sub>(B) = <strong style="color:${bMin<0?'var(--bad)':'var(--ok)'}">${bMin.toFixed(3)}</strong></code><br>` +
+        `Reading <code>A(B) = I<sup>T</sup>BI + S<sup>T</sup>BS</code>: <code>&lambda;(A) = <strong>[${aMin.toFixed(3)}, ${aMax.toFixed(3)}]</strong></code><br>` +
+        `Max collinearity <code>q<sub>max</sub> = (1 + |sin 2&theta;|)/2</code>: <strong>${qMax.toFixed(4)}</strong><br>` +
+        `Blind ceiling <code>1 / q<sub>max</sub></code>: <strong>${(1 / qMax).toFixed(4)}</strong> &nbsp;<span class="badge ${blinded?'bad':bMin<0?'warn':'ok'}">${blinded?'BLIND TO NEGATIVITY':bMin<0?'DETECTED':'B IS PD'}</span>`;
+
+      const cy = Math.cos(th), sy = Math.sin(th);
+      let path = '';
+      for (let i = 0; i <= 120; i++) {
+        const p = (i / 120) * Math.PI;
+        const cx = Math.cos(p), sx = Math.sin(p);
+        const q = 0.5 * ((cx * cy + sx * sy) ** 2 + (sx * cy + cx * sy) ** 2);
+        const px = 38 + (i / 120) * 298;
+        const py = 186 - q * 150;
+        path += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';
+      }
+      const thrY = 186 - Math.min(1.0, 1 / t) * 150;
+      const svg =
+        `<line x1="38" y1="36" x2="336" y2="36" stroke="#657589" stroke-dasharray="3 3"/>` +
+        `<text x="34" y="40" text-anchor="end" fill="#93a0b2" font-size="10" font-family="monospace">1.0</text>` +
+        `<line x1="38" y1="111" x2="336" y2="111" stroke="#657589" stroke-dasharray="3 3"/>` +
+        `<text x="34" y="115" text-anchor="end" fill="#93a0b2" font-size="10" font-family="monospace">0.5</text>` +
+        `<line x1="38" y1="186" x2="336" y2="186" stroke="#657589"/>` +
+        `<text x="34" y="190" text-anchor="end" fill="#93a0b2" font-size="10" font-family="monospace">0</text>` +
+        `<line x1="38" y1="${thrY.toFixed(1)}" x2="336" y2="${thrY.toFixed(1)}" stroke="${blinded?'#f85149':'#3fb950'}" stroke-width="2" stroke-dasharray="5 3"/>` +
+        `<text x="334" y="${Math.max(16, thrY - 6).toFixed(1)}" text-anchor="end" fill="${blinded?'#f85149':'#3fb950'}" font-size="10" font-family="monospace">1/t = ${(1/t).toFixed(2)}</text>` +
+        `<path d="${path}" fill="none" stroke="#58a6ff" stroke-width="2.6"/>` +
+        `<text x="187" y="208" text-anchor="middle" fill="#93a0b2" font-size="10" font-family="monospace">unit probe angle &phi; &isin; [0, &pi;]</text>`;
+      document.getElementById('congSvg').innerHTML = svg;
+
+      const ex = document.getElementById('congExplain');
+      ex.className = 'banner ' + (blinded ? 'bad' : 'ok');
+      ex.innerHTML = blinded
+        ? `<strong>Positivity Reflection Fails!</strong> Actual form <code>B</code> is strictly negative on <code>y</code> (<code>&lambda;<sub>min</sub> = ${bMin.toFixed(3)}</code>), yet <code>A(B)</code> returns <strong>positive semidefinite</strong> (<code>&lambda;<sub>min</sub> = +${aMin.toFixed(3)}</code>) because <code>q<sub>max</sub> = ${qMax.toFixed(3)} &le; 1/t = ${(1/t).toFixed(3)}</code>. Slide <code>&theta; &rarr; 45&deg;</code> to create a common collinear witness.`
+        : bMin < 0
+          ? `<strong>Negativity Caught:</strong> <code>t = ${t.toFixed(2)}</code> exceeds <code>1/q<sub>max</sub> = ${(1/qMax).toFixed(2)}</code>, so <code>&lambda;<sub>min</sub>(A) = ${aMin.toFixed(3)} &lt; 0</code> detects the negative direction.`
+          : `<strong>Actual Form Positive:</strong> Both <code>B</code> and <code>A(B)</code> are positive definite for <code>t &le; 1</code>.`;
+    }
+
+    function setSkewPreset(h, k, alpha) {
+      document.getElementById('skewH').value = h;
+      document.getElementById('skewK').value = k;
+      document.getElementById('skewAlpha').value = alpha;
+      renderSkewLab();
+    }
+    function renderSkewLab() {
+      const h = Number(document.getElementById('skewH').value);
+      const k = Number(document.getElementById('skewK').value);
+      const a = Number(document.getElementById('skewAlpha').value);
+      document.getElementById('skewHVal').textContent = h.toFixed(1);
+      document.getElementById('skewKVal').textContent = k.toFixed(1);
+      document.getElementById('skewAlphaVal').textContent = (a >= 0 ? '+' : '') + a.toFixed(2);
+      const A = Math.exp(-h * a), C = Math.exp(k * a);
+      const D1 = (C - A) / (h + k);
+      const D2 = 2 * (h * (C - 1) - k * (1 - A)) / (h * k * (h + k));
+      const lhs = ((A - 1) ** 2) / h + ((C - 1) ** 2) / k;
+      const rhs = (h + k) * (D1 * D1 + (h * k * D2 * D2) / 4);
+      document.getElementById('skewReadout').innerHTML =
+        `<code>|A&minus;1|&sup2;/h + |C&minus;1|&sup2;/k = <strong>${lhs.toFixed(6)}</strong></code><br>` +
+        `<code>(h+k)(|D<sub>1</sub>|&sup2; + hk|D<sub>2</sub>|&sup2;/4) = <strong>${rhs.toFixed(6)}</strong></code><br>` +
+        `Identity residual: <code>${Math.abs(lhs - rhs).toExponential(1)}</code> <span class="badge ok">EXACT</span><br>` +
+        `Failing twin: at <code>k = 2h</code>, <code>e<sup>hw</sup> = &minus;2</code> has <code>D<sub>2</sub> = 0</code> yet <code>D<sub>1</sub> = 1/(2h) &ne; 0</code>!`;
+
+      const eps = Number(document.getElementById('mepsVal').value);
+      const steps = Number(document.getElementById('defSteps').value);
+      document.getElementById('mepsOut').textContent = (eps >= 0 ? '+' : '') + eps.toFixed(2);
+      document.getElementById('defStepsOut').textContent = steps;
+      const l1 = 2 + eps, l2 = -eps;
+      const def = 0.1 ** steps;
+      document.getElementById('mepsReadout').innerHTML =
+        `<code>M<sub>&epsilon;</sub> = [[1, ${(1+eps).toFixed(2)}], [${(1+eps).toFixed(2)}, 1]]</code><br>` +
+        `Eigenvalues: <code>(${l1.toFixed(2)}, ${l2 >= 0 ? '+' : ''}${l2.toFixed(2)})</code> &nbsp;` +
+        `<span class="badge ${l2 < 0 ? 'bad' : 'ok'}">${l2 < 0 ? 'INDEFINITE' : 'PSD'}</span><br>` +
+        `Sequential defect <code>I &minus; LQ<sup>[${steps}]</sup> = E<sub>${steps}</sub>&cdots;E<sub>1</sub></code>: <strong>(1/10)<sup>${steps}</sup> = ${def.toExponential(0)}</strong>`;
+    }
+
+    // =========================================================================
+    // VANGUARD LAB 3: PRIME TILES (7..92/91), 3-SITE JACOBI CUT, HEAT -8/d^2
+    // =========================================================================
+    const TILES = [
+      { label: 'S = ∅ (empty tile, m_min = 2)', mmin: 2, K: 3, jump: 7, s1: 7, shifted: 8, basic: 10, pivot: '-1.11×10⁻¹⁹', rhoPrev: '+0.249', rhoJump: '-0.271' },
+      { label: 'S = {2} (Euler / sqfree, m_min = 3)', mmin: 3, K: 7, jump: 16, s1: 16, shifted: 18, basic: 29, pivot: '-2.28×10⁻⁵⁷', rhoPrev: '+0.159', rhoJump: '-0.265' },
+      { label: 'sqfree {2, 3} (m_min = 4)', mmin: 4, K: 12, jump: 26, s1: 26, shifted: 30, basic: 39, pivot: '-4.25×10⁻¹⁰⁷', rhoPrev: '+0.055', rhoJump: '-0.021' },
+      { label: 'sqfree(2)·Euler{3, 5} (m_min = 4)', mmin: 4, K: 12, jump: 26, s1: 26, shifted: 30, basic: 39, pivot: '-1.87×10⁻¹⁰⁷', rhoPrev: '+0.055', rhoJump: '-0.021' },
+      { label: 'Euler(2)·sqfree(3) (m_min = 5)', mmin: 5, K: 17, jump: 34, s1: 33, shifted: 38, basic: 63, pivot: '-5.36×10⁻¹⁴⁸', rhoPrev: '+0.036', rhoJump: '-0.584' },
+      { label: 'Single factor 1 − 6⁻²ᵐ (m_min = 6)', mmin: 6, K: 23, jump: 47, s1: 46, shifted: 53, basic: 77, pivot: '-5.45×10⁻²²²', rhoPrev: '+0.012', rhoJump: '-0.103' },
+      { label: 'Euler(2)·sqfree{3, 5} (m_min = 7)', mmin: 7, K: 29, jump: 56, s1: 56, shifted: 64, basic: 99, pivot: '-9.65×10⁻²⁷⁷', rhoPrev: '+0.050', rhoJump: '-0.036' },
+      { label: 'Full Euler {2, 3, 5} (m_min = 7)', mmin: 7, K: 29, jump: 56, s1: 56, shifted: 64, basic: 99, pivot: '-8.33×10⁻²⁷⁷', rhoPrev: '+0.050', rhoJump: '-0.036' },
+      { label: 'Full Euler {2, 3, 5, 7} (m_min = 11)', mmin: 11, K: 55, jump: 92, s1: 91, shifted: 128, basic: 306, pivot: '-7.22×10⁻⁵⁰⁷', rhoPrev: 'PD ≤ 68', rhoJump: 'Arb 92/91' }
+    ];
+    const RIVALS = [
+      ['(F1) f_DH', 'Davenport–Heilbronn class', 'Excluded unconditionally by open-arity functional / Euler compatibility.'],
+      ['(F2) M_S', 'Any fixed finite prime tile', 'Guaranteed finite failure N_jump(S) < ∞ via Theorem A & Lemma A.0.'],
+      ['(F3) F_{τ<0}', 'Backward-heat flow', 'Folds certified strictly at τ* < 0 (10 primary folds Arb-enclosed).'],
+      ['(F4) D_δ', 'Delta-perturbed carrier', 'Separated by positive-carrier recognition (Thm R) & 7-way circuit.']
+    ];
+    let jacCut = false;
+    function switchZcTab(tab) {
+      document.getElementById('zcPaneTile').style.display = tab === 'tile' ? '' : 'none';
+      document.getElementById('zcPaneJacobi').style.display = tab === 'jacobi' ? '' : 'none';
+      document.getElementById('zcPaneHeat').style.display = tab === 'heat' ? '' : 'none';
+      document.getElementById('zcTabTile').classList.toggle('active', tab === 'tile');
+      document.getElementById('zcTabJacobi').classList.toggle('active', tab === 'jacobi');
+      document.getElementById('zcTabHeat').classList.toggle('active', tab === 'heat');
+    }
+    function initTileLab() {
+      const sel = document.getElementById('tileSel');
+      sel.innerHTML = TILES.map((t, i) => `<option value="${i}" ${i === 8 ? 'selected' : ''}>${t.label} &rarr; ${t.jump}/${t.s1}</option>`).join('');
+      document.getElementById('rivalGrid').innerHTML = RIVALS.map(([tag, title, desc], i) =>
+        `<div class="rival-card ${i===1?'active':''}" onclick="this.parentElement.querySelectorAll('.rival-card').forEach(c=>c.classList.remove('active'));this.classList.add('active')"><strong>${tag}</strong><div style="font-weight:600;">${title}</div><div style="color:var(--muted); margin-top:0.15rem;">${desc}</div></div>`
+      ).join('');
+      renderTileLab();
+    }
+    function renderTileLab() {
+      const idx = Number(document.getElementById('tileSel').value || 8);
+      const t = TILES[idx];
+      document.getElementById('tileReadout').innerHTML =
+        `First missing generator <code>m<sub>min</sub></code>: <strong>${t.mmin}</strong> (zeros below: <code>K = ${t.K}</code>)<br>` +
+        `Arb-enclosed failure <code>N<sub>jump</sub> (s=0/1)</code>: <strong style="color:var(--warn)">${t.jump}/${t.s1}</strong><br>` +
+        `Shifted <code>[b, a<sub>r</sub>]</code> bound: <strong>&le; ${t.shifted}</strong> &middot; basic: <code>&le; ${t.basic}</code><br>` +
+        `Pivot (<code>s = 0</code>): <code>${t.pivot}</code><br>` +
+        `Joined Rayleigh quotient: <code>${t.rhoPrev} &rarr; ${t.rhoJump}</code>`;
+      let svg = '';
+      const scale = 2.0; // max 128 -> ~256px
+      const rows = [0, 1, 2, 4, 5, 7, 8];
+      rows.forEach((ri, rPos) => {
+        const d = TILES[ri];
+        const y = 20 + rPos * 26;
+        const active = ri === idx;
+        svg += `<text x="56" y="${y + 12}" text-anchor="end" fill="${active ? '#58a6ff' : '#93a0b2'}" font-size="10.5" font-family="monospace">m=${d.mmin}</text>`;
+        svg += `<rect x="64" y="${y}" width="${(d.jump * scale).toFixed(1)}" height="15" rx="3" fill="${active ? '#d29922' : 'rgba(88,166,255,0.45)'}"/>`;
+        svg += `<line x1="${(64 + d.shifted * scale).toFixed(1)}" y1="${y - 2}" x2="${(64 + d.shifted * scale).toFixed(1)}" y2="${y + 17}" stroke="#f85149" stroke-width="2"/>`;
+        svg += `<text x="${(64 + d.shifted * scale + 5).toFixed(1)}" y="${y + 11.5}" fill="${active ? '#e6edf3' : '#93a0b2'}" font-size="10" font-family="monospace">${d.jump}/${d.s1} (&le;${d.shifted})</text>`;
+      });
+      document.getElementById('tileSvg').innerHTML = svg;
+      document.getElementById('tileExplain').innerHTML =
+        `<strong>Why ${t.jump}/${t.s1} does NOT refute RH:</strong> By <strong>Theorem A</strong>, every fixed finite tile <em>must</em> fail at finite order because its omitted generators inject a progression <code>{1 + nQ}</code> forbidden by Lemma A.0. Adding primes moves the failure monotonically later (<strong>Theorem A+</strong>: <code>7 &le; 16 &le; 26 &le; 34 &le; 47 &le; 56 &le; 92</code>). <code>RH &hArr; lim N<sub>jump</sub>(S) = &infin;</code> remains open.`;
+    }
+
+    function setJacobiPreset(b1, b2) {
+      document.getElementById('jacB1').value = b1.toFixed(2);
+      document.getElementById('jacB2').value = b2.toFixed(2);
+      document.getElementById('jacB1').dataset.exact = Math.abs(b1 - 5/13) < 0.01 ? '5/13' : '';
+      document.getElementById('jacB2').dataset.exact = Math.abs(b2 - 12/13) < 0.01 ? '12/13' : '';
+      renderJacobiLab();
+    }
+    function toggleJacobiCut() {
+      jacCut = !jacCut;
+      document.getElementById('jacCutBtn').textContent = jacCut ? 'Restore Middle Site' : 'Remove Middle Site';
+      document.getElementById('jacCutBtn').classList.toggle('primary', jacCut);
+      renderJacobiLab();
+    }
+    function renderJacobiLab() {
+      const b1El = document.getElementById('jacB1'), b2El = document.getElementById('jacB2');
+      const b1 = b1El.dataset.exact === '5/13' && Math.abs(Number(b1El.value) - 0.38) < 0.01 ? 5/13 : Number(b1El.value);
+      const b2 = b2El.dataset.exact === '12/13' && Math.abs(Number(b2El.value) - 0.92) < 0.01 ? 12/13 : Number(b2El.value);
+      const s2 = b1 * b1 + b2 * b2;
+      const lMax = Math.sqrt(s2);
+      document.getElementById('jacB1Val').textContent = b1El.dataset.exact === '5/13' && Math.abs(b1 - 5/13) < 1e-6 ? '5/13 (0.385)' : b1.toFixed(2);
+      document.getElementById('jacB2Val').textContent = b2El.dataset.exact === '12/13' && Math.abs(b2 - 12/13) < 1e-6 ? '12/13 (0.923)' : b2.toFixed(2);
+      const over = s2 > 1 + 1e-6;
+      const col = jacCut ? '#93a0b2' : (over ? '#f85149' : '#3fb950');
+      let svg = '';
+      if (!jacCut) {
+        svg += `<line x1="70" y1="95" x2="170" y2="95" stroke="#58a6ff" stroke-width="5"/>`;
+        svg += `<line x1="170" y1="95" x2="270" y2="95" stroke="#d29922" stroke-width="5"/>`;
+        svg += `<text x="120" y="79" text-anchor="middle" fill="#58a6ff" font-size="12" font-family="monospace">b₁=${b1.toFixed(2)}</text>`;
+        svg += `<text x="220" y="79" text-anchor="middle" fill="#d29922" font-size="12" font-family="monospace">b₂=${b2.toFixed(2)}</text>`;
+        svg += `<circle cx="170" cy="95" r="22" fill="#161b22" stroke="${col}" stroke-width="3"/>`;
+        svg += `<text x="170" y="100" text-anchor="middle" fill="#e6edf3" font-size="12" font-family="monospace">1</text>`;
+      } else {
+        svg += `<text x="170" y="99" text-anchor="middle" fill="#f85149" font-size="11.5" font-family="monospace">[cut: 0 | 0]</text>`;
+      }
+      svg += `<circle cx="70" cy="95" r="22" fill="#161b22" stroke="#58a6ff" stroke-width="2.5"/>`;
+      svg += `<text x="70" y="100" text-anchor="middle" fill="#e6edf3" font-size="12" font-family="monospace">0</text>`;
+      svg += `<circle cx="270" cy="95" r="22" fill="#161b22" stroke="#d29922" stroke-width="2.5"/>`;
+      svg += `<text x="270" y="100" text-anchor="middle" fill="#e6edf3" font-size="12" font-family="monospace">2</text>`;
+      svg += `<text x="170" y="156" text-anchor="middle" fill="${col}" font-size="12" font-family="monospace">${jacCut ? 'Fragment eigenvalues: {0} and {0}' : `Full spectrum: {-${lMax.toFixed(4)}, 0, +${lMax.toFixed(4)}}`}</text>`;
+      document.getElementById('jacSvg').innerHTML = svg;
+
+      document.getElementById('jacReadout').innerHTML =
+        `Squared bond sum <code>b<sub>1</sub>&sup2; + b<sub>2</sub>&sup2;</code>: <strong style="color:${over?'var(--bad)':'var(--ok)'}">${s2.toFixed(4)}</strong><br>` +
+        `Restored <code>&lambda;<sub>max</sub></code>: <strong>${lMax.toFixed(4)}</strong> ${over ? '<span class="badge bad">&gt; 1</span>' : '<span class="badge ok">&le; 1</span>'}<br>` +
+        `Left 2-site block <code>{0,1}</code> eigenvalue: <strong>&plusmn;${b1.toFixed(4)}</strong><br>` +
+        `Cut fragments (middle site removed): <strong>0</strong> and <strong>0</strong>`;
+      const ex = document.getElementById('jacExplain');
+      ex.className = 'banner ' + (jacCut ? 'warn' : (over ? 'bad' : 'ok'));
+      ex.innerHTML = jacCut
+        ? '<strong>Middle Site Removed:</strong> Both surviving singleton fragments read identically <code>0</code> — the entire threshold test <code>b<sub>1</sub>&sup2; + b<sub>2</sub>&sup2; = ' + s2.toFixed(3) + '</code> vanished into the cut.'
+        : `<strong>Full Spectrum vs. Connectivity:</strong> <code>(3/5, 4/5)</code> and <code>(5/13, 12/13)</code> share the exact full spectrum <code>{&minus;1, 0, +1}</code>; only inspecting the left 2-site block (<code>&plusmn;b<sub>1</sub></code>) separates them. One eigenvalue exceeds <code>1</code> iff <code>b<sub>1</sub>&sup2; + b<sub>2</sub>&sup2; &gt; 1</code>.`;
+    }
+
+    function setHeatPreset(d, tau) {
+      document.getElementById('heatD').value = d;
+      document.getElementById('heatTau').value = tau;
+      renderHeatLab();
+    }
+    function renderHeatLab() {
+      let d = Number(document.getElementById('heatD').value);
+      if (Math.abs(d) < 0.25) d = d >= 0 ? 0.25 : -0.25;
+      const tau = Number(document.getElementById('heatTau').value);
+      document.getElementById('heatDVal').textContent = (d >= 0 ? '+' : '') + d.toFixed(2);
+      document.getElementById('heatTauVal').textContent = (tau >= 0 ? '+' : '') + tau.toFixed(2);
+      const gpp = -8 / (d * d);
+      document.getElementById('heatReadout').innerHTML =
+        `Isolated double zero: <code>dg/d&tau; = 2</code> (one-way seam: <code>g = 2&tau;</code>)<br>` +
+        `Cubic with 3rd zero at <code>d = ${d >= 0 ? '+' : ''}${d.toFixed(2)}</code>: <code>g&Prime;(0) = &minus;8/d&sup2; = <strong>${gpp.toFixed(4)}</strong></code><br>` +
+        `At <code>&tau; = ${tau >= 0 ? '+' : ''}${tau.toFixed(2)}</code>: ` +
+        (tau > 0 ? `<strong>2 real zeros</strong> at <code>&plusmn;${Math.sqrt(2*tau).toFixed(3)}</code>` :
+         tau < 0 ? `<strong style="color:var(--bad)">1 conjugate pair</strong> at <code>&plusmn;${Math.sqrt(-2*tau).toFixed(3)}i</code>` :
+         '<strong>double zero contact</strong> at <code>0</code>');
+
+      const px = x => 180 + x * 46;
+      const py = t => 112 - t * 155;
+      let pathReal = '';
+      for (let i = 0; i <= 100; i++) {
+        const s = -1.1 + (i / 100) * 2.2;
+        pathReal += `${i === 0 ? 'M' : 'L'}${px(s).toFixed(1)} ${py(s * s / 2).toFixed(1)} `;
+      }
+      const dots = tau >= 0
+        ? `<circle cx="${px(-Math.sqrt(2*tau))}" cy="${py(tau)}" r="6" fill="#3fb950"/><circle cx="${px(Math.sqrt(2*tau))}" cy="${py(tau)}" r="6" fill="#3fb950"/>`
+        : `<circle cx="${px(0)}" cy="${py(tau)}" r="6" fill="#f85149"/><text x="${px(0)+10}" y="${py(tau)+4}" fill="#f85149" font-size="10.5" font-family="monospace">&plusmn;${Math.sqrt(-2*tau).toFixed(2)}i</text>`;
+      const thirdX = Math.max(24, Math.min(336, 180 + d * 32));
+      const svg =
+        `<line x1="20" y1="${py(0)}" x2="340" y2="${py(0)}" stroke="#657589" stroke-dasharray="3 3"/>` +
+        `<line x1="180" y1="14" x2="180" y2="205" stroke="#657589" stroke-dasharray="3 3"/>` +
+        `<line x1="20" y1="${py(tau)}" x2="340" y2="${py(tau)}" stroke="#58a6ff" stroke-opacity="0.45"/>` +
+        `<path d="${pathReal.trim()}" fill="none" stroke="#3fb950" stroke-width="2.4"/>` +
+        dots +
+        `<circle cx="${thirdX}" cy="${py(0)}" r="5.5" fill="#d29922"/>` +
+        `<text x="${thirdX}" y="${py(0) + 18}" text-anchor="middle" fill="#d29922" font-size="10" font-family="monospace">3rd zero (d)</text>` +
+        `<text x="180" y="213" text-anchor="middle" fill="#93a0b2" font-size="10" font-family="monospace">g = 2&tau; opens upward; curvature &minus;8/d&sup2; is blind to sgn(d)</text>`;
+      document.getElementById('heatSvg').innerHTML = svg;
+      const ex = document.getElementById('heatExplain');
+      ex.className = 'banner ' + (tau < 0 ? 'bad' : 'ok');
+      ex.innerHTML = `<strong>Distance Identified, Sign Open:</strong> Changing <code>d = +${Math.abs(d).toFixed(2)}</code> to <code>&minus;${Math.abs(d).toFixed(2)}</code> leaves <code>g&Prime;(0) = ${gpp.toFixed(4)}</code> completely unchanged. Below <code>&tau; = 0</code>, Hermite unfolding converts the double zero into <code>&lfloor;2/2&rfloor; = 1</code> conjugate pair.`;
+    }
+
+    // =========================================================================
+    // VANGUARD LAB 4: HONDA p^h VALUATION & COLLATZ 3 vs 19 / -2 DEFECT
+    // =========================================================================
+    function switchArithTab(tab) {
+      document.getElementById('arithPaneHonda').style.display = tab === 'honda' ? '' : 'none';
+      document.getElementById('arithPaneCollatz').style.display = tab === 'collatz' ? '' : 'none';
+      document.getElementById('arithTabHonda').classList.toggle('active', tab === 'honda');
+      document.getElementById('arithTabCollatz').classList.toggle('active', tab === 'collatz');
+    }
+    function setHondaPreset(p, h, m) {
+      document.getElementById('hondaP').value = p;
+      document.getElementById('hondaH').value = h;
+      document.getElementById('hondaM').value = m;
+      renderHondaLab();
+    }
+    function renderHondaLab() {
+      const p = Number(document.getElementById('hondaP').value);
+      const h = Number(document.getElementById('hondaH').value);
+      const m = Math.max(0, Math.min(12, Math.floor(Number(document.getElementById('hondaM').value) || 0)));
+      const q = (p ** h) - 1;
+      const a = 1 + m * q;
+      const slope = ((p ** h) - p) / (p - 1);
+      const vp = m * slope;
+      const unitModP = p === 2 ? 1 : (((((-1) ** (m * (h + 1))) % p) + p) % p);
+      const q2 = 1 + (p ** h);
+      const e1 = ((p ** h - 1) / (p - 1)) - 1;
+      const e2 = ((p ** (2 * h) - 1) / (p - 1)) - 2;
+
+      document.getElementById('hondaReadout').innerHTML =
+        `Period <code>q = p<sup>h</sup> &minus; 1</code>: <strong>${q}</strong> &nbsp;&middot;&nbsp; Index <code>a = 1 + mq</code>: <strong>${a}</strong><br>` +
+        `Per-block slope <code>(p<sup>h</sup>&minus;p)/(p&minus;1)</code>: <strong>${slope}</strong><br>` +
+        `Exact valuation <code>v<sub>${p}</sub>(c<sub>${a}</sub>)</code>: <strong style="color:${vp>0?'var(--ok)':'var(--warn)'}">${vp}</strong> ${h===1?'<span class="badge warn">ORDINARY STALL</span>':'<span class="badge ok">SUPERSINGULAR GAIN</span>'}<br>` +
+        `Leading digit mod <code>${p}</code>: <strong>${unitModP}</strong> (<code>(&minus;1)<sup>m(h+1)</sup> mod ${p}</code>)` +
+        (m >= q2 ? `<br>Lagrange–B&uuml;rmann race: <code>(${m},0) &rarr; ${m * e1}</code> vs <code>(${m - q2},1) &rarr; ${(m - q2) * e1 + e2}</code> (gap <strong>+${e2 - q2 * e1}</strong> = <code>q</code>!)` : '');
+
+      const rows = [1, 2, 3, 4].map(hh => {
+        const qq = (p ** hh) - 1;
+        const sl = ((p ** hh) - p) / (p - 1);
+        return `<tr ${hh===h?'style="background:var(--accent-soft);font-weight:700;"':''}><td>h=${hh}</td><td>${qq}</td><td>${1 + m * qq}</td><td>${sl}</td><td>${m * sl}</td></tr>`;
+      }).join('');
+      document.getElementById('hondaTable').innerHTML = `<table class="data-table tnum"><thead><tr><th>Height</th><th>q</th><th>Index a</th><th>Slope</th><th>v<sub>${p}</sub>(c<sub>a</sub>)</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+      const ex = document.getElementById('hondaExplain');
+      if (p === 2 && h === 2 && m === 5) {
+        ex.className = 'banner ok';
+        ex.innerHTML = '<strong>Exact Anchor Verified (<code>honda_height_h_exact.py</code>):</strong> At <code>p=2, h=2, m=5</code> (<code>a = 16</code>), tuple <code>(5, 0)</code> gives valuation <strong>10</strong> while rival tuple <code>(0, 1)</code> gives <strong>13</strong> (carry term <code>0</code> at both!). After stripping <code>2<sup>10</sup></code>, <strong>3 low bits survive</strong> and the 4th flips.';
+      } else if (h === 1) {
+        ex.className = 'banner warn';
+        ex.innerHTML = `<strong>Height 1 Stall:</strong> At <code>h = 1</code>, <code>(p<sup>1</sup>&minus;p)/(p&minus;1) = 0</code> identically for every <code>m</code> — ordinary formal groups gain zero <code>p</code>-adic valuation.`;
+      } else {
+        ex.className = 'banner ok';
+        ex.innerHTML = `<strong>Exact Valuation (No Cancellation Ambiguity):</strong> Tuple <code>(m=${m}, 0, ...)</code> attains strictly smaller <code>p</code>-adic valuation (<strong>${vp}</strong>) than every other Lagrange–B&uuml;rmann summand.`;
+      }
+    }
+
+    function setCollatzPreset(a, b, L) {
+      document.getElementById('colA').value = a;
+      document.getElementById('colB').value = b;
+      document.getElementById('colL').value = L;
+      renderCollatzLab();
+    }
+    function T3q(x, q) { return (x & 1) !== 0 ? (3 * x + q) / 2 : x / 2; }
+    function wordRun(x0, L, q) {
+      const xs = [x0], bs = [];
+      let x = x0;
+      for (let i = 0; i < L; i++) {
+        const odd = Math.abs(x) % 2;
+        bs.push(odd ? '1 (odd)' : '0 (even)');
+        x = odd ? (3 * x + q) / 2 : x / 2;
+        xs.push(x);
+      }
+      return { xs, bs };
+    }
+    function renderCollatzLab() {
+      const a0 = Math.max(1, Math.floor(Number(document.getElementById('colA').value) || 3));
+      const b0 = Math.max(1, Math.floor(Number(document.getElementById('colB').value) || 19));
+      const L = Math.max(1, Math.min(10, Math.floor(Number(document.getElementById('colL').value) || 4)));
+      const ra = wordRun(a0, L, 1), rb = wordRun(b0, L, 1);
+      let same = true;
+      const rows = [];
+      for (let i = 0; i <= L; i++) {
+        const match = i < L ? (ra.bs[i] === rb.bs[i]) : null;
+        if (match === false) same = false;
+        rows.push(`<tr><td>${i}</td><td>${ra.xs[i]}</td><td>${rb.xs[i]}</td><td>${rb.xs[i] - ra.xs[i]}</td><td>${i < L ? (match ? ra.bs[i] : `<span style="color:var(--bad)">${ra.bs[i][0]}≠${rb.bs[i][0]}</span>`) : '&mdash;'}</td></tr>`);
+      }
+      document.getElementById('colTraceTable').innerHTML =
+        `<table class="data-table trace-table tnum"><thead><tr><th>Step</th><th>A</th><th>B</th><th>B&minus;A</th><th>Parity</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+      const k = ra.bs.filter(s => s[0] === '1').length;
+      const mult = (3 ** k) / (2 ** L);
+      document.getElementById('colAffineReadout').innerHTML = same
+        ? `Shared word of length <code>${L}</code> (<code>k=${k}</code> odd): <code>&Delta;<sub>${L}</sub> = ${b0 - a0} &times; 3<sup>${k}</sup>/2<sup>${L}</sup> = <strong>${(rb.xs[L]-ra.xs[L])}</strong></code> (exact multiplier <code>${3**k}/${2**L}</code>)`
+        : `Parity words diverge before step <code>${L}</code> (difference no longer scales by a single word multiplier).`;
+
+      const mx = Math.floor(Number(document.getElementById('mirX').value) || 0);
+      const mq = Number(document.getElementById('mirQ').value);
+      const tVal = T3q(mx, mq);
+      const tBar = -1 - T3q(-1 - mx, mq);
+      const sum = tVal + tBar;
+      document.getElementById('mirReadout').innerHTML =
+        `<code>T<sub>3,${mq}</sub>(${mx}) = ${tVal}</code> &middot; <code>T&#772;(${mx}) = &minus;1 &minus; T(${-1-mx}) = ${tBar}</code><br>` +
+        `Sum <code>T(x) + T&#772;(x) = <strong>${sum}</strong></code> vs <code>2x = ${2 * mx}</code> ${sum === 2 * mx ? '<span class="badge ok">EXACT 2I</span>' : '<span class="badge bad">PARITY DEFECT</span>'}<br>` +
+        `Length-12 word preservation (<code>verify</code>):<br>` +
+        `&bull; Clean negation <code>&minus;x</code>: <strong style="color:var(--ok)">4096 / 4096</strong> preserved<br>` +
+        `&bull; Two's-complement <code>~x = &minus;1 &minus; x</code>: <strong style="color:var(--bad)">0 / 4096</strong> preserved (uniform <strong>&minus;2</strong> carry defect!)`;
+      const ex = document.getElementById('colExplain');
+      ex.className = 'banner ' + (same && mq === 1 ? 'ok' : 'warn');
+      ex.innerHTML = same
+        ? `<strong>Same Steps, Different Landing:</strong> Both <code>${a0}</code> and <code>${b0}</code> follow the exact same parity word yet arrive at <code>${ra.xs[L]}</code> and <code>${rb.xs[L]}</code> (difference scaled by <code>${3**k}/${2**L} = ${mult.toFixed(4)}</code>). Only <code>q = 1</code> gives exact complement-pair conservation <code>T + T&#772; = 2I</code>.`
+        : `<strong>Words Diverge:</strong> <code>${a0}</code> and <code>${b0}</code> split onto different parity cylinders within ${L} steps. Preset <code>3 vs 19</code> reproduces <code>FOR_REVIEWERS.md</code> vignette #8 (<code>odd, odd, even, even</code>).`;
     }
 
     // --- SCROLLSPY RAIL ---
@@ -2759,18 +3920,34 @@
       if (sp.has('mask')) maskState = Number(sp.get('mask')) & 127;
       if (sp.has('base')) planeBase = Number(sp.get('base')) || 2;
       if (sp.has('wave')) document.getElementById('waveEnd').value = sp.get('wave');
+      if (sp.has('w2')) document.getElementById('momW2').value = sp.get('w2');
+      if (sp.has('congT')) document.getElementById('congT').value = sp.get('congT');
+      if (sp.has('hp')) document.getElementById('hondaP').value = sp.get('hp');
+      if (sp.has('hh')) document.getElementById('hondaH').value = sp.get('hh');
+      if (sp.has('hm')) document.getElementById('hondaM').value = sp.get('hm');
     })();
 
-    // --- INITIALIZE ALL LABS ---
-    updateSimpson();
+    // --- INITIALIZE ALL VANGUARD & COMPANION LABS ---
+    renderSquareLab();
+    renderTri47Lab();
+    updateLoopG();
     updateTrio();
     updateFamily();
-    drawReductions();
-    drawPolarity();
-    drawLoads();
+    renderMomentLab();
+    renderCongLab();
+    renderSkewLab();
+    initTileLab();
+    renderJacobiLab();
+    renderHeatLab();
+    renderHondaLab();
+    renderCollatzLab();
     renderMask();
     renderPlane();
     renderSplitMatrix();
+    updateSimpson();
+    drawReductions();
+    drawPolarity();
+    drawLoads();
     if (document.getElementById('waveEnd')?.value) drawString();
     renderImpedance();
     updateHomograph();
@@ -2778,6 +3955,8 @@
     addBucketItem('int', '0', 'count_zero');
     addBucketItem('void', 'VOID', 'unread_sensor');
     renderRepos();
+    const spTile = new URLSearchParams(location.search).get('tile');
+    if (spTile !== null) { document.getElementById('tileSel').value = spTile; renderTileLab(); }
 
     function openCarryExample(){
       if(location.hash!=='#carryCompare')return;
