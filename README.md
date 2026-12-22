@@ -1,4 +1,4 @@
-# TheCosmicPattern — Relational Distinction
+### TheCosmicPattern — Relational Distinction
 
 > **Workshop Root:** **`TheCosmicPattern`** › [Start Here (`START_HERE.md`)](START_HERE.md) · [Live Playground](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Scene Atlas (`ATLAS.md`)](ATLAS.md) · [Monograph (`relational-distinction`)](https://github.com/TheCosmicPattern/relational-distinction) · [Research Method (`RESEARCH.md`)](RESEARCH.md) · [Project Board](https://github.com/users/TheCosmicPattern/projects/2)
 
