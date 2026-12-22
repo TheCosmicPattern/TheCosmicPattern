@@ -1,32 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TheCosmicPattern · Relational Distinction — interactive experiments</title>
-  <meta name="description" content="Explore echoes on a moving string, joint prediction, changing case mixes, arithmetic carries and text distinctions." />
+  <title>TheCosmicPattern · Relational Distinction — Live Mathematical Instrument</title>
+  <meta name="description" content="Interactive research laboratory for all 16 TheCosmicPattern repositories: marginal-projection reversals, Schur-complement holonomy, quotient/seked carry transport, Mask 61 &amp; binary Plane-A de-centering, constitutive boundary echoes, typed fibers, and 190 bare-Init Lean 4 theorems." />
+  <meta property="og:title" content="TheCosmicPattern · Relational Distinction — Live Mathematical Instrument" />
+  <meta property="og:description" content="Explore six live mathematical laboratories, 16 peer repositories, 7 standalone papers, and 190 headline (236 total) bare-Init Lean 4 theorems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thecosmicpattern.github.io/TheCosmicPattern/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Ccircle cx='16' cy='7' r='3' fill='%2358a6ff'/%3E%3Ccircle cx='7' cy='23' r='3' fill='%233fb950'/%3E%3Ccircle cx='25' cy='23' r='3' fill='%23d29922'/%3E%3Cpath d='M16 7L7 23h18z' fill='none' stroke='%2358a6ff' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='17.5' r='4.5' fill='none' stroke='%23f85149' stroke-width='1.8'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --surface-2: #1f2630;
-      --border: #30363d;
+      --bg: #0b0f16;
+      --surface: #131922;
+      --surface-2: #1b222e;
+      --surface-3: #222b3a;
+      --border: #2c3545;
       --text: #e6edf3;
-      --muted: #8b949e;
+      --muted: #93a0b2;
       --accent: #58a6ff;
       --accent-soft: rgba(88, 166, 255, 0.14);
       --ok: #3fb950;
       --ok-soft: rgba(63, 185, 80, 0.15);
       --warn: #d29922;
-      --warn-soft: rgba(210, 153, 34, 0.15);
+      --warn-soft: rgba(210, 153, 34, 0.16);
       --bad: #f85149;
       --bad-soft: rgba(248, 81, 73, 0.15);
+      --purple: #bc8cff;
+      --purple-soft: rgba(188, 140, 255, 0.15);
       --radius: 12px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-2: #f0f3f7;
+      --surface-3: #e6ebf2;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: rgba(9, 105, 218, 0.1);
+      --ok: #1a7f37;
+      --ok-soft: rgba(26, 127, 55, 0.12);
+      --warn: #9a6700;
+      --warn-soft: rgba(154, 103, 0, 0.12);
+      --bad: #cf222e;
+      --bad-soft: rgba(207, 34, 46, 0.11);
+      --purple: #8250df;
+      --purple-soft: rgba(130, 80, 223, 0.12);
+      --shadow: 0 8px 22px rgba(31, 35, 40, 0.08);
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
 
     body {
       margin: 0;
@@ -34,33 +69,293 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 1.5rem 1.25rem 4rem;
+    code, pre {
+      font-family: var(--mono);
+      font-size: 0.87em;
+    }
+    code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+    }
+    .tnum { font-variant-numeric: tabular-nums; font-family: var(--mono); }
+
+    /* Sticky top bar */
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 22, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    html[data-theme="light"] .topbar-wrap {
+      background: rgba(246, 248, 250, 0.92);
     }
 
     .topbar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.65rem;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
-      padding-bottom: 0.9rem;
-      border-bottom: 1px solid var(--border);
+    }
+
+    .crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .crumbs strong { color: var(--text); }
+    #activeCrumb {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: var(--accent-soft);
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
     }
 
     .topbar-links {
       display: flex;
       flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    /* Hero */
+    header.hero {
+      padding: 1.75rem 0 1.65rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    h1 {
+      margin: 0 0 0.7rem;
+      font-size: clamp(1.9rem, 4.2vw, 2.8rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      font-size: 1.07rem;
+      color: var(--muted);
+      max-width: 76ch;
+      margin: 0 0 1.1rem;
+    }
+    .lead strong { color: var(--text); }
+
+    .formula-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.9rem;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      padding: 0.45rem 0.85rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      border-radius: 10px;
+      color: var(--text);
+      margin-bottom: 1.15rem;
+    }
+
+    .stat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 1.15rem;
+    }
+
+    .stat-pill {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .stat-pill strong { color: var(--accent); }
+
+    /* Mode Selector Ribbon */
+    .mode-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.1rem;
+      box-shadow: var(--shadow);
+    }
+    .mode-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+    .mode-detail {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.89rem;
+      color: var(--muted);
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border);
+    }
+    .mode-detail strong { color: var(--text); }
+    .mode-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    /* Main Workspace Layout: Sticky Rail + Content */
+    .shell {
+      display: grid;
+      grid-template-columns: 246px minmax(0, 1fr);
+      gap: 1.65rem;
+      align-items: start;
+    }
+    @media (max-width: 1060px) {
+      .shell { grid-template-columns: 1fr; }
+    }
+
+    aside.rail {
+      position: sticky;
+      top: 4.1rem;
+      display: flex;
+      flex-direction: column;
       gap: 0.9rem;
+    }
+    @media (max-width: 1060px) {
+      aside.rail { position: static; }
+    }
+
+    .rail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem;
+    }
+    .rail-title {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 0.55rem;
+    }
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+    @media (max-width: 1060px) {
+      .rail-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+    }
+    .rail-nav a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.83rem;
+      padding: 0.36rem 0.58rem;
+      border-radius: 7px;
+      color: var(--text);
+      border: 1px solid transparent;
+    }
+    .rail-nav a:hover {
+      background: var(--surface-2);
+      border-color: var(--border);
+      text-decoration: none;
+    }
+    .rail-nav a.is-active {
+      background: var(--accent-soft);
+      border-color: rgba(88, 166, 255, 0.45);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .rail-tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    main.content { min-width: 0; }
+
+    /* Cards & Typography */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      margin-bottom: 1.75rem;
+      scroll-margin-top: 4.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    section.card h2 {
+      margin: 0 0 0.38rem;
+      font-size: 1.38rem;
+      line-height: 1.25;
+    }
+    section.card h3 {
+      margin: 1.2rem 0 0.45rem;
+      font-size: 1.05rem;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .scale-pill {
@@ -74,108 +369,56 @@
       border: 1px solid rgba(88, 166, 255, 0.35);
       border-radius: 999px;
       padding: 0.14rem 0.55rem;
-      margin-bottom: 0.45rem;
-    }
-
-    header.hero {
-      padding: 2rem 0 1.75rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 2rem;
-    }
-
-    .eyebrow {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    h1 {
-      margin: 0 0 0.75rem;
-      font-size: clamp(1.85rem, 4vw, 2.6rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-
-    .lead {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 68ch;
-      margin: 0 0 1.25rem;
-    }
-
-    nav.toc {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 2rem;
-    }
-
-    nav.toc a {
-      font-size: 0.88rem;
-      padding: 0.4rem 0.8rem;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    nav.toc a:hover {
-      border-color: var(--accent);
-      text-decoration: none;
-    }
-
-    section.card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-    }
-
-    section.card h2 {
-      margin: 0 0 0.4rem;
-      font-size: 1.35rem;
     }
 
     .subtitle {
       color: var(--muted);
-      margin: 0 0 1.25rem;
-      font-size: 0.96rem;
+      margin: 0 0 1.15rem;
+      font-size: 0.95rem;
+      max-width: 78ch;
     }
+    .subtitle strong { color: var(--text); }
 
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+      gap: 0.48rem;
+      margin-bottom: 0.95rem;
     }
 
     button {
       font-family: var(--sans);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      padding: 0.45rem 0.85rem;
+      padding: 0.42rem 0.82rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       cursor: pointer;
     }
-
     button:hover { border-color: var(--accent); }
-    #gapRows button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
-    button.primary {
+    button.primary, button.active, #gapRows button[aria-pressed="true"] {
       background: var(--accent-soft);
-      border-color: rgba(88, 166, 255, 0.5);
+      border-color: rgba(88, 166, 255, 0.55);
+      color: var(--text);
+    }
+    button.copy-btn, button.tiny-btn {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.56rem;
+      font-weight: 600;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
     }
 
     .panel {
@@ -185,33 +428,21 @@
       padding: 1rem;
     }
 
-    .slider-group {
-      margin-bottom: 0.9rem;
-    }
-
+    .slider-group { margin-bottom: 0.85rem; }
     .slider-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       margin-bottom: 0.25rem;
     }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
 
     .metric-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 0.6rem;
-      margin-top: 0.75rem;
+      margin-top: 0.8rem;
     }
-
-    @media (max-width: 600px) {
-      .metric-row { grid-template-columns: 1fr; }
-    }
-
     .metric {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -219,45 +450,143 @@
       padding: 0.7rem;
       text-align: center;
     }
-
     .metric .k {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
     }
-
     .metric .v {
       font-family: var(--mono);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       margin: 0.2rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric .sub {
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
     .badge {
       display: inline-block;
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.18rem 0.55rem;
+      padding: 0.16rem 0.5rem;
       border-radius: 999px;
+      white-space: nowrap;
     }
-
-    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.ok, .badge.proved { background: var(--ok-soft); color: var(--ok); }
     .badge.bad { background: var(--bad-soft); color: var(--bad); }
     .badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .badge.open, .badge.exact { background: var(--accent-soft); color: var(--accent); }
+    .badge.meas { background: var(--purple-soft); color: var(--purple); }
 
     .banner {
-      margin-top: 1rem;
+      margin-top: 0.95rem;
       padding: 0.85rem 1rem;
       border-radius: 8px;
-      font-size: 0.93rem;
+      font-size: 0.91rem;
       border: 1px solid var(--border);
+      background: var(--bg);
     }
-
     .banner.bad { background: var(--bad-soft); border-color: rgba(248, 81, 73, 0.45); }
     .banner.ok { background: var(--ok-soft); border-color: rgba(63, 185, 80, 0.45); }
+    .banner.warn { background: var(--warn-soft); border-color: rgba(210, 153, 34, 0.45); }
 
+    /* Subtle Repo Feedback Bar */
+    .repo-bridge {
+      margin-top: 1.1rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .repo-bridge-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Findings & Architecture Grids */
+    .laws-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .law-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem;
+    }
+    .law-card strong { display: block; margin: 0.35rem 0 0.25rem; font-size: 0.95rem; }
+    .law-card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.8rem;
+    }
+    .finding-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.4rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+    .finding-tile:hover { border-color: var(--accent); text-decoration: none; }
+    .finding-tile .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .finding-tile .tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .finding-tile .num { font-size: 0.98rem; font-weight: 700; }
+    .finding-tile p { margin: 0; font-size: 0.83rem; color: var(--muted); line-height: 1.45; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 0.65rem; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    table.data-table th, table.data-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.52rem 0.6rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Lab-specific widgets */
     .trio-svg {
       width: 100%;
       max-width: 340px;
@@ -266,35 +595,38 @@
       margin: 0 auto;
     }
 
+    .mix-bar-wrap { margin-top: 0.7rem; }
+    .mix-bar {
+      height: 14px;
+      border-radius: 7px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .mix-easy { background: var(--ok); opacity: 0.75; }
+    .mix-hard { background: var(--warn); opacity: 0.75; }
+
     .text-compare {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.75rem;
       margin-bottom: 0.75rem;
     }
+    @media (max-width: 640px) { .text-compare { grid-template-columns: 1fr; } }
 
-    @media (max-width: 600px) {
-      .text-compare { grid-template-columns: 1fr; }
-    }
-
-    input[type="text"] {
+    input[type="text"], input[type="search"] {
       width: 100%;
       font-family: var(--mono);
-      font-size: 1rem;
-      padding: 0.55rem 0.75rem;
+      font-size: 0.94rem;
+      padding: 0.5rem 0.72rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
     }
 
-    .char-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-top: 0.5rem;
-    }
-
+    .char-strip { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
     .char-box {
       font-family: var(--mono);
       font-size: 0.8rem;
@@ -305,527 +637,1097 @@
       text-align: center;
       min-width: 54px;
     }
-
     .char-box.suspect {
       background: var(--bad-soft);
       border-color: rgba(248, 81, 73, 0.6);
-      color: #ffdcd7;
+      color: var(--text);
     }
-
     .char-box .ch { font-size: 1.05rem; font-weight: 700; display: block; }
     .char-box .cp { font-size: 0.7rem; color: var(--muted); }
-    .char-box.suspect .cp { color: #ff9b95; }
 
     .bucket-list {
       font-family: var(--mono);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       margin: 0.5rem 0 0;
       padding: 0;
       list-style: none;
     }
-
     .bucket-list li {
-      padding: 0.35rem 0.55rem;
+      padding: 0.36rem 0.55rem;
       border-radius: 6px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       margin-bottom: 0.35rem;
       display: flex;
       justify-content: space-between;
+      gap: 0.5rem;
     }
-
     .bucket-list li.collision {
       background: var(--bad-soft);
       border-color: rgba(248, 81, 73, 0.5);
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
+    /* Lab 4: Spectral Mask / Fano / (Sigma, Delta) */
+    .bit-toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.4rem;
+      margin: 0.6rem 0 0.8rem;
+    }
+    .bit-btn {
+      font-family: var(--mono);
+      padding: 0.45rem 0.2rem;
+      text-align: center;
+      border-radius: 8px;
+    }
+    .bit-btn.lit {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .edge-matrix {
+      display: grid;
+      grid-template-columns: 32px repeat(7, 1fr);
+      gap: 3px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      max-width: 390px;
+    }
+    .edge-cell {
+      padding: 0.36rem 0.15rem;
+      text-align: center;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+    .edge-cell.diag {
+      background: var(--bad-soft);
+      color: var(--bad);
+      cursor: default;
+      border-style: dashed;
+    }
+    .edge-cell.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .edge-cell.fiber {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    /* Ecosystem Matrix */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.9rem;
+    }
+    .repo-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .repo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .repo-head h3 { margin: 0; font-size: 1rem; font-family: var(--mono); }
+    .repo-sha {
+      font-family: var(--mono);
+      font-size: 0.72rem;
       color: var(--muted);
-      font-size: 0.9rem;
+    }
+    .repo-desc { margin: 0; font-size: 0.84rem; color: var(--muted); }
+    .repo-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 1rem;
     }
-
-    .stat-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin: 1rem 0 1.25rem;
-    }
-
-    .stat-pill {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      padding: 0.28rem 0.65rem;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .stat-pill strong { color: var(--accent); }
-
-    .findings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 0.8rem;
-      margin-top: 0.85rem;
-    }
-
-    .finding-tile {
-      display: block;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem 1rem;
-      color: var(--text);
-      transition: border-color 0.15s ease;
-    }
-
-    .finding-tile:hover {
-      border-color: var(--accent);
-      text-decoration: none;
-    }
-
-    .finding-tile .tag {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 0.3rem;
-      display: block;
-    }
-
-    .finding-tile .num {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-      display: block;
-    }
-
-    .finding-tile p {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .card-foot {
-      margin-top: 1rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <nav class="topbar" aria-label="Breadcrumb">
-      <div>
-        <a href="https://github.com/TheCosmicPattern/TheCosmicPattern">TheCosmicPattern</a> &rsaquo;
-        <strong>Interactive Playground</strong> &middot;
-        5-Min Live Demos &middot; Mode: Explore
+  <div class="topbar-wrap">
+    <nav class="topbar" aria-label="Workshop Breadcrumb and Controls">
+      <div class="crumbs">
+        <a href="https://github.com/TheCosmicPattern/TheCosmicPattern">TheCosmicPattern</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <strong>Live Laboratory</strong>
+        <span id="activeCrumb">#framework</span>
       </div>
-      <div class="topbar-links">
-        <a href="https://github.com/TheCosmicPattern/TheCosmicPattern#outstanding-findings">Outstanding Findings</a>
-        <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">5-Min Guide</a>
-        <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md">Atlas</a>
-        <a href="https://thecosmicpattern.github.io/relational-distinction/">Monograph Reader</a>
+      <div class="topbar-right">
+        <div class="topbar-links">
+          <a href="https://github.com/TheCosmicPattern/TheCosmicPattern#outstanding-findings">Findings</a>
+          <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">5-Min Guide</a>
+          <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md">Scene Atlas</a>
+          <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/RESEARCH.md">Research</a>
+          <a href="https://thecosmicpattern.github.io/relational-distinction/">Monograph Reader</a>
+          <a href="#ecosystem">All 16 Repos</a>
+        </div>
+        <button type="button" class="tiny-btn" onclick="focusRepoSearch()" title="Shortcut: /">Filter Repos (/)</button>
+        <button type="button" id="themeBtn" class="tiny-btn" onclick="toggleTheme()" aria-label="Toggle color theme">Theme: Dark</button>
       </div>
     </nav>
-
-    <header class="hero">
-      <div class="eyebrow">TheCosmicPattern &middot; Relational Distinction Workshop</div>
-      <h1>What changes when the whole scene is included?</h1>
-      <p class="lead">
-        A reading leaves something out &mdash; a carry, a group mix, an omitted channel, or an unread contact &mdash; and keeping that remainder inside the scene is what closes the calculation (the Great Inversion: measuring collapsed outputs before retaining carries, coboundaries, or exact denominators turns algebra into apparent paradox). Try five live experiments below, or jump straight to <strong>190 headline (236 total) bare-<code>Init</code> Lean 4 theorems (zero Mathlib, 16/16 repos)</strong>, seven standalone papers, and six classical open-frontier investigations.
-      </p>
-      <div class="stat-bar" aria-label="Verified repository metrics">
-        <span class="stat-pill"><strong>190</strong> Lean 4 headline theorems (bare <code>Init</code>, <strong>16/16</strong> repos)</span>
-        <span class="stat-pill"><strong>7</strong> standalone papers &middot; <strong>7-way</strong> RH circuit</span>
-        <span class="stat-pill"><strong>6</strong> classical open-frontier investigations</span>
-        <span class="stat-pill"><strong>16</strong> peer repos &middot; zero-dep C99 &amp; Python verifiers</span>
-      </div>
-      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern#outstanding-findings">Outstanding Findings (all 16 repos)</a> &middot;
-      <a href="https://github.com/TheCosmicPattern/relational-distinction">Research monograph</a> &middot;
-      <a href="https://github.com/TheCosmicPattern/axioms">Base-free grammar</a> &middot;
-      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">5-minute guide</a> &middot;
-      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md">Scene atlas</a>
-    </header>
-
-    <section class="card" id="headline-findings">
-      <h2>Outstanding Mathematical Findings &mdash; Direct Links to Proofs</h2>
-      <p class="subtitle">
-        Every tile links directly to a machine-checked theorem or exact verifier &mdash; or scroll below to test five core relational mechanisms live in your browser.
-      </p>
-      <div class="findings-grid">
-        <a class="finding-tile" href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/CROSS_KERNEL_MAP.md">
-          <span class="tag">relational-distinction &middot; Lean 4 &middot; Arb &middot; Z3</span>
-          <span class="num">190 headline / 236 total bare-Init theorems &middot; 16/16 repos</span>
-          <p>Sharp Hilbert displacement C(P), Mask 61 visible-zero/full-carry conservation, Binary/Hex Fano Plane-A trap, d = 3 Desarguesian saturation, fixed prime-tile Hankel breakdown (92/91), and 7-way RH circuit.</p>
-        </a>
-        <a class="finding-tile" href="https://github.com/TheCosmicPattern/collatz/blob/main/COLLATZ_COMBINED_CLOSURE.md#every-invariant-distinction-occupies-every-relative-scale">
-          <span class="tag">collatz &middot; Pure Strict Order</span>
-          <span class="num">All-map uniqueness (14,641) &middot; &minus;2 defect</span>
-          <p>Downward inversions uniquely select T_b with zero affine assumptions; 4 locks isolate (2,3,1); every nonconstant invariant has unbounded variation across every proportional interval.</p>
-        </a>
-        <a class="finding-tile" href="https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md">
-          <span class="tag">navier-stokes &middot; 3D Helical Balance</span>
-          <span class="num">Homochiral transfer = 0 (&minus;&Pi;/2 each half)</span>
-          <p>Controlling one chirality closes Prodi&ndash;Serrin smoothness; explicit unbounded-energy globally regular 3D families, shear Gram rank, and 8kE<sub>0</sub>/&nu; history bounds.</p>
-        </a>
-        <a class="finding-tile" href="https://github.com/TheCosmicPattern/bsd/blob/main/examples/worked_run.py">
-          <span class="tag">bsd &amp; hodge &middot; Integral Obstructions</span>
-          <span class="num">10<sup>&minus;100</sup> rank-4 BSD &middot; 141 Fermat Hodge types</span>
-          <p>Full integral Mordell&ndash;Weil basis on 234446a1 (exposing a 9&times; index-3 trap), universal Fermat Noether&ndash;Lefschetz codimensions, and hyperplane-invisible cycle 3[P]&minus;h<sup>2</sup>.</p>
-        </a>
-        <a class="finding-tile" href="https://github.com/TheCosmicPattern/yang-mills/blob/main/examples/worked_run.py">
-          <span class="tag">yang-mills &amp; p-vs-np &middot; Gauge &amp; Circuits</span>
-          <span class="num">SU(N) vs. U(1) gap &middot; 1,048,576 &rarr; &le; 64</span>
-          <p>Color-free (1&minus;q)/(1+q) sweep coercivity confines every SU(N) while U(1) collapses to 0; quadratic AND complexity equals half polar rank; 20-var/6-AND circuit solves in &le; 64 branches.</p>
-        </a>
-        <a class="finding-tile" href="https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md#39-base-free-midy-de-nulling-and-the-binary-pointwise-barrier">
-          <span class="tag">axioms &amp; prismatic-lens &middot; Grammar &amp; Channels</span>
-          <span class="num">Binary/Hex Plane-A trap &middot; Abelian XOR mod 4</span>
-          <p>Every 2<sup>k</sup> mod 7 &isin; {1,2,4} stays trapped on Fano Plane A alongside the base-2 affine Midy barrier (h &ge; 2) while decimal exchanges A &harr; B and x&sup2; restores full rank; X(G) = 0 iff Syl<sub>2</sub>(G) &cong; C<sub>2</sub>; comparison_rows() separates hit/excluded/open.</p>
-        </a>
-      </div>
-    </section>
-
-    <nav class="toc" aria-label="Choose an experiment">
-      <a href="#headline-findings">Outstanding Findings</a>
-      <a href="#simpson">1. Averages &amp; groups</a>
-      <a href="#trio">2. Joint compatibility</a>
-      <a href="#allReductions">3. Digits &amp; carries</a>
-      <a href="#string">4. Motion &amp; echoes</a>
-      <a href="#twins">5. Symbols &amp; types</a>
-    </nav>
-
-    <!-- DEMO 1: SIMPSON REVERSAL -->
-    <section class="card" id="simpson">
-      <span class="scale-pill">Aggregation &amp; Case Mix &middot; exact-residuals</span>
-      <h2>How can both programs come out ahead?</h2>
-      <p class="subtitle">
-        Program B beats Program A in <strong>Easy Cases</strong> (90% vs. 85%) <em>and</em> beats Program A in <strong>Hard Cases</strong> (55% vs. 50%).
-        Drag how many easy vs. hard cases each program handled — and watch the combined average flip upside down.
-      </p>
-
-      <div class="btn-row">
-        <button class="primary" onclick="setSimpsonPreset(80, 20)">Trigger Reversal (Skewed Mix)</button>
-        <button onclick="setSimpsonPreset(50, 50)">Balanced Mix (No Reversal)</button>
-      </div>
-
-      <div class="grid-2">
-        <div class="panel">
-          <div class="slider-group">
-            <div class="slider-label">
-              <label for="aEasy">A · Easy cases</label>
-              <span id="aShareVal">80% Easy / 20% Hard</span>
-            </div>
-            <input type="range" id="aEasy" min="5" max="95" value="80" oninput="updateSimpson()" />
-          </div>
-          <div class="slider-group" style="margin-bottom:0;">
-            <div class="slider-label">
-              <label for="bEasy">B · Easy cases</label>
-              <span id="bShareVal">20% Easy / 80% Hard</span>
-            </div>
-            <input type="range" id="bEasy" min="5" max="95" value="20" oninput="updateSimpson()" />
-          </div>
-        </div>
-
-        <div class="panel">
-          <div style="font-size:0.86rem; color:var(--muted); margin-bottom:0.4rem;">Fixed Category Performance (per 100 cases):</div>
-          <div style="font-family:var(--mono); font-size:0.88rem;">
-            Easy Cases: &nbsp;A = 85% &nbsp;|&nbsp; <strong>B = 90%</strong> &nbsp;<span class="badge ok">B wins</span><br />
-            Hard Cases: &nbsp;A = 50% &nbsp;|&nbsp; <strong>B = 55%</strong> &nbsp;<span class="badge ok">B wins</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="metric-row">
-        <div class="metric">
-          <div class="k">Program A Overall</div>
-          <div class="v" id="aTotal">78.0%</div>
-          <div style="font-size:0.8rem; color:var(--muted);" id="aBreakdown">68.0 + 10.0</div>
-        </div>
-        <div class="metric">
-          <div class="k">Program B Overall</div>
-          <div class="v" id="bTotal">62.0%</div>
-          <div style="font-size:0.8rem; color:var(--muted);" id="bBreakdown">18.0 + 44.0</div>
-        </div>
-        <div class="metric">
-          <div class="k">Combined Headline</div>
-          <div class="v" id="simpsonWinner">A by 16.00 points</div>
-          <span class="badge bad" id="simpsonBadge">REVERSAL ACTIVE</span>
-        </div>
-      </div>
-
-      <div class="banner bad" id="simpsonExplain"></div>
-      <div class="card-foot">
-        <strong>Go deeper:</strong> Run the same exact audit on historical datasets (UC Berkeley 1973 <code>+14.16 → −4.26</code> pp &amp; Charig 1986 <code>−4.57 → +5.37</code> pp) in <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/benchmarks/real_world_audit.py"><code>exact-residuals/benchmarks/real_world_audit.py</code></a>.
-      </div>
-    </section>
-
-    <!-- DEMO 2: 3-WAY FRUSTRATION -->
-    <section class="card" id="trio">
-      <span class="scale-pill">Joint Compatibility &middot; relational-distinction &amp; axioms</span>
-      <h2>Can the same target fit all three signals?</h2>
-      <p class="subtitle">
-        Standardized signals A, B and C have common correlation ρ. A proposed signal T has the same positive correlation with each. Its square is v₀².
-        Each edge tests T with the two signals it joins. The middle tests T with all three. The numbers give the fraction of variance left unexplained. Zero means exact prediction. A negative value is impossible.
-      </p>
-
-      <div class="btn-row">
-        <button class="primary" onclick="setTrioPreset(-0.20, 0.256)">Impossible together</button>
-        <button onclick="setTrioPreset(-0.20, 0.200)">Exact prediction</button>
-        <button onclick="setTrioPreset(0.10, 0.256)">Globally Consistent (&rho; = +0.10)</button>
-      </div>
-
-      <div class="grid-2">
-        <div class="panel">
-          <div class="slider-group">
-            <div class="slider-label">
-              <label for="rhoSlider">Sensor correlation (<code>&rho;</code>)</label>
-              <span id="rhoVal">-0.20</span>
-            </div>
-            <input type="range" id="rhoSlider" min="-0.45" max="0.50" step="0.01" value="-0.20" oninput="updateTrio()" />
-          </div>
-
-          <div class="slider-group">
-            <div class="slider-label">
-              <label for="v0Slider">Squared target correlation (<code>v₀²</code>)</label>
-              <span id="v0Val">0.256</span>
-            </div>
-            <input type="range" id="v0Slider" min="0.05" max="0.45" step="0.002" value="0.256" oninput="updateTrio()" />
-          </div>
-
-          <div style="font-family:var(--mono); font-size:0.86rem; margin-top:0.75rem;">
-            T with any two: <strong id="schur2Text">+0.360</strong> <span id="schur2Badge" class="badge ok">PASS</span><br />
-            T with all three: <strong id="schur3Text">-0.280</strong> <span id="schur3Badge" class="badge bad">FAIL</span>
-          </div>
-        </div>
-
-        <div class="panel" style="display:flex; align-items:center; justify-content:center;">
-          <svg class="trio-svg" viewBox="0 0 320 230" aria-label="3-way consistency triangle">
-            <line id="edgeAB" x1="160" y1="34" x2="54" y2="192" stroke="#3fb950" stroke-width="3.5" />
-            <line id="edgeBC" x1="54" y1="192" x2="266" y2="192" stroke="#3fb950" stroke-width="3.5" />
-            <line id="edgeAC" x1="160" y1="34" x2="266" y2="192" stroke="#3fb950" stroke-width="3.5" />
-
-            <circle id="centerZone" cx="160" cy="138" r="42" fill="rgba(248,81,73,0.18)" stroke="#f85149" stroke-width="2" />
-            <text x="160" y="134" text-anchor="middle" fill="#e6edf3" font-size="11" font-weight="700" font-family="monospace">3-WAY</text>
-            <text id="centerVal" x="160" y="151" text-anchor="middle" fill="#f85149" font-size="12" font-weight="700" font-family="monospace">-0.28</text>
-
-            <circle cx="160" cy="34" r="18" fill="#161b22" stroke="#58a6ff" stroke-width="2.5" />
-            <text x="160" y="39" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">A</text>
-
-            <circle cx="54" cy="192" r="18" fill="#161b22" stroke="#58a6ff" stroke-width="2.5" />
-            <text x="54" y="197" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">B</text>
-
-            <circle cx="266" cy="192" r="18" fill="#161b22" stroke="#58a6ff" stroke-width="2.5" />
-            <text x="266" y="197" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">C</text>
-
-            <text id="edgeLabel" x="160" y="216" text-anchor="middle" fill="#3fb950" font-size="11" font-family="monospace">Every pair: +0.36 (PASS)</text>
-          </svg>
-        </div>
-      </div>
-
-      <div class="banner bad" id="trioExplain"></div>
-
-      <div class="panel" style="margin-top:1rem">
-        <strong>Can you tell how many signals were tested?</strong>
-        <p>In this separate experiment, change the number of predictors. Watch the proposed correlations. Why do the first two results stay fixed while the third changes?</p>
-        <div class="slider-label">
-          <label for="countSlider">Total predictors</label>
-          <output id="countVal" for="countSlider">3</output>
-        </div>
-        <input type="range" min="2" max="13" step="1" value="3" id="countSlider" oninput="updateFamily()">
-        <p id="familyInputs"></p>
-        <div id="familyReadings" role="status"></div>
-        <p>A negative residual rules out the full proposal. Every smaller test works. <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md#2-can-all-four-signals-coexist">Check the formula at any size</a>.</p>
-      </div>
-      <div class="card-foot">
-        <strong>Go deeper:</strong> See how this exact joint-compatibility mechanism scales to 190 headline (236 total) zero-<code>sorry</code> Lean 4 theorems and fixed prime-tile Hankel breakdown (<code>92/91</code>) in <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md"><code>relational-distinction/RESULTS.md</code></a>.
-      </div>
-    </section>
-
-    <section class="card" id="allReductions">
-      <span class="scale-pill">Quotients, Gaps &amp; Carries &middot; dossiers, exact-residuals &amp; prismatic-lens</span>
-      <h2>Which places are missing?</h2>
-      <p>Divide 0, 10, 20, 30, 40, 50 and 60 by seven. Their whole parts leave three gaps among the digits. Keep the gap counts for every proper divisor of ten. Can you still tell which three places they were?</p>
-      <div class="panel">
-        <label>Starting place <output id="gapLabel">0</output>
-          <input type="range" min="0" max="9" value="0" id="gapStart" oninput="drawReductions()">
-        </label>
-        <p><label><input type="checkbox" id="gapTurn" onchange="drawReductions()"> Reverse direction</label></p>
-        <p>Every row below has the same counts. A filled square marks a gap. The columns are the ten places after the chosen change of coordinates. Choose the row you think comes from the seven quotients.</p>
-        <div id="gapRows" aria-live="polite"></div>
-        <p id="gapReveal" role="status"></p>
-        <h3>What changes at a zero remainder?</h3>
-        <p>Keep the three original digits as integers. Measure from the starting place above, in the selected direction. The signed difference equals the number of whole periods times the width, plus the remainder. Reverse direction with and without a zero remainder.</p>
-        <label>Width <output id="gapWidthLabel">5</output>
-          <input type="range" min="2" max="12" value="5" id="gapWidth" oninput="drawReductions()">
-        </label>
-        <div id="signedGaps" aria-live="polite"></div>
-        <p>Try starting at 8 with width 5. The gap at 3 is a full period behind. At start 3 it is exactly here. Both remainders vanish.</p>
-        <h3 id="jointVacancies">What changes when every bit flips?</h3>
-        <p>These ten places hold two different populations with the same eight reports. The shaded places have odd counts. Switch populations and watch which places still agree with one another.</p>
-        <div id="carryPlaces" aria-live="polite"></div>
-        <button type="button" id="flipPopulation" onclick="drawPolarity(this.dataset.row!=='C')">Switch to C</button>
-        <p>Every odd count becomes even and every even count becomes odd. The same eight places still agree, and the other two still agree. Both populations have an even number of odd counts. The next binary place distinguishes them.</p>
-        <p><a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#which-carry-distinguishes-the-common-flip">Which carry works for any class sizes?</a></p>
-        <details id="loadProof"><summary>Where the counts come from and which vacancies survive addition</summary>
-        <p>At each of the printed addresses 9, 2, 7, 4, 3, 5, 1, 8, add that address to every occupant’s position. Count those whose sums end in 3, 6 or 9 and subtract everyone else. One person at each printed address gives the reports −4, −2, −4, −2, −6, −2, −2, −2. Keep just these reports, multiplied by the scale below.</p>
-        <label>Scale <output id="loadScale"></output>
-          <input id="loadK" type="range" min="1" max="6" value="1" oninput="drawLoads()">
-        </label>
-        <p>Each button gives the counts at 0 and 6 for one possible population. Choose any to compare all ten places. A filled square in the vacancy row means nobody is there.</p>
-        <div id="loadChoices"></div>
-        <div id="loadFacts" aria-live="polite" style="overflow-wrap:anywhere"></div>
-        <p>At scale 1 the counts at 0 and 6 are A (0,0), B (2,0), C (1,1) and D (0,2). B and D agree on every individual parity. Their vacancies differ.</p>
-        <button type="button" id="showEquivalent" onclick="document.getElementById('loadK').value=2;drawLoads(2,2)">Compare B + D with C + C</button>
-        <p>At place 0, B + D gives 2 + 0. C + C gives 1 + 1. The total stays at 2. One vacancy disappears and one binary carry appears. At 6 the same exchange occurs. At 3, 7, 8 and 9 the zero totals force every contributor to be vacant.</p>
-        <p>Why does the total carry fall? At 1, 2, 4 and 5, adding 3 and 1 produces a carry from the units column. Adding 2 and 2 produces none from that column. Four losses outweigh the two gains. <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#where-a-vacancy-and-a-carry-give-the-same-information">What if we keep carries in every column?</a></p>
-        <div id="carryCompare" hidden>
-          <h4>Which columns changed when the totals agree?</h4>
-          <p>Multiply each load in B, C and D by the same amount. Keep the people in place. Each row counts the carries leaving one digit column across all ten addresses.</p>
-          <label>Base <output id="columnBaseOut"></output>
-            <input id="columnBase" type="range" min="2" max="16" value="2" oninput="drawCarryComparison()">
-          </label>
-          <label>Multiplier <output id="columnUnitOut"></output>
-            <input id="columnUnit" type="range" min="1" max="128" value="53" oninput="drawCarryComparison()">
-          </label>
-          <div id="columnReport" aria-live="polite"></div>
-          <p>Try base 2 with multipliers 1, 3 and 53. Then try base 10 with multiplier 1. <a href="https://github.com/TheCosmicPattern/dossiers/blob/215224621ac1a802fc0cd6321a8616aa2c68ff24/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#when-changing-the-unit-reverses-a-carry">Why the sign can reverse at any base</a></p>
-        </div>
-        <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-vacancies-are-forced-together">Derive every possible population</a></p>
-        </details>
-        <h3>When a schedule is supplied</h3>
-        <p>The populations above carry no clock. The following experiment gives arrivals and a recurrence separately.</p>
-        <p>Keep the arrivals fixed at −0.5, 2.5, 4.5 and 9.5. Each next expectation is the last arrival plus the period. The first expectation is zero. The figures below are in the selected units.</p>
-        <label><input type="checkbox" id="gapUnit" onchange="drawReductions()"> Express all times in half ticks</label>
-        <div id="gapTiming" aria-live="polite"></div>
-        <p>At the second arrival both remainders vanish. At the third, one schedule is early and the other late. Changing units preserves that distinction. <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-exclusions-move-together">Check the signed calculation</a>.</p>
-      </div>
-      <p>Each of three residues modulo five has two possible lifts to the ten places. One is odd and the other even. The parity totals leave three ways to distribute those choices. The row without neighbouring gaps is the one from division. Moving the starting place changes neither that fact nor the agreement of the coarser counts.</p>
-      <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#all-the-starts-at-once">How the exclusions locate each digit</a> ·
-        <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#what-survives-every-proper-subdivision">The proof for any width</a></p>
-    </section>
-
-    <section class="card" id="string">
-      <span class="scale-pill">Boundary Echoes &amp; Changing Contacts &middot; dossiers &amp; navier-stokes</span>
-      <h2>Can a moving string leave no echo?</h2>
-      <p>A pulse travels to the right. The fixed left end feels no force for the entire first crossing. Change what the pulse meets on the right.</p>
-      <label for="waveEnd">Right support</label>
-      <select id="waveEnd" onchange="drawString()" style="font:inherit;max-width:100%;padding:.35rem;background:var(--surface-2);color:var(--text);border:1px solid var(--muted);border-radius:6px">
-        <option value="fixed">Fixed</option>
-        <option value="matched" selected>Matched damper</option>
-        <option value="heat">Matched, then heating</option>
-        <option value="free">Free</option>
-        <option value="rise">Increasing damping</option>
-        <option value="fall">Decreasing damping</option>
-      </select>
-      <div style="max-width:36rem;margin:1rem auto">
-        <svg id="wavePlot" viewBox="0 0 360 269" role="img" aria-label="Signed traces. Up is positive. The heating echo alone is magnified 250 times." aria-describedby="waveFacts" style="display:block;width:100%"></svg>
-        <div id="waveFacts" aria-live="polite"></div>
-      </div>
-      <details>
-        <summary>How can opposite motions return equal power?</summary>
-        <p>Use unit length, wave speed and impedance. The release has shape h(p) = p²(1 − p)³ and velocity −h′(p). At fraction s of the crossing the incoming wave is A = −2h′(1 − s). The right end moves at (A + B)/2 and sends B back to the left, where the force one crossing later equals B.</p>
-        <p>For damping D, B = kA with k = (1 − D)/(1 + D). Increasing D from ⅓ to 3 along the law k = ½ − s gives the opposite echo to k = s − ½. Both return power B²/4 at every instant. Integrating velocity gives opposite shifts because A changes sign at ⅗, after the damper passes through a match at ½.</p>
-      </details>
-      <details>
-        <summary>Why does heating break the silence?</summary>
-        <p>Assume the damper stores all the heat and its damping equals its stored energy in these units. It starts at D = 1. With velocity V, its heating rate is DV². Here V starts like 3s². D therefore rises by about 9s⁵/5, so B = (1 − D)V starts like −27s⁷/5. The first six derivatives of the echo vanish at the start.</p>
-        <p>The plot solves log D + 2(D − 1) + (D² − 1)/2 = ∫₀ˢ A² for D. <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-motion-itself-changes-the-damping">Recover velocity from the echo at a shared support</a>.</p>
-      </details>
-      <p><a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md#can-every-derivative-vanish-and-the-support-still-move">Can every derivative vanish and the support still move?</a></p>
-      <p><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-string-is-already-moving">Recover the release from measurements</a> · <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#can-the-return-distinguish-motion">What information must survive?</a></p>
-    </section>
-
-    <!-- DEMO 3: FAKE TWINS & FALSE BINARIES -->
-    <section class="card" id="twins">
-      <span class="scale-pill">Notation &amp; Typed Fibers &middot; mathlint &amp; axioms</span>
-      <h2>Invisible Twins &amp; Collapsed Buckets</h2>
-      <p class="subtitle">
-        Which characters have the same normalized spelling? Which keys overwrite one another? Compare the original values with the rule used to identify them.
-      </p>
-
-      <div class="panel" style="margin-bottom:1rem;">
-        <strong style="display:block; margin-bottom:0.4rem;">A. Spot the Look-Alike (Unicode Inspector)</strong>
-        <div class="btn-row">
-          <button class="primary" onclick="setHomograph('math', 'm\u0430th')">Cyrillic 'а' Spoof ("math" vs "mаth")</button>
-          <button onclick="setHomograph('hello', 'he\u200bllo')">Zero-Width Space ("hello" vs "he&#8203;llo")</button>
-          <button onclick="setHomograph('clean', 'clean')">Identical Clean Text</button>
-          <button onclick="setHomograph('K', 'K')">Kelvin sign and K</button>
-        </div>
-
-        <div class="text-compare">
-          <div>
-            <label for="txt1" style="font-size:0.8rem; color:var(--muted);">Text 1</label>
-            <input type="text" id="txt1" value="math" oninput="updateHomograph()" />
-            <div class="char-strip" id="strip1"></div>
-          </div>
-          <div>
-            <label for="txt2" style="font-size:0.8rem; color:var(--muted);">Text 2</label>
-            <input type="text" id="txt2" value="m&#1072;th" oninput="updateHomograph()" />
-            <div class="char-strip" id="strip2"></div>
-          </div>
-        </div>
-        <div class="banner bad" id="homoBanner" style="margin-top:0.5rem;"></div>
-      </div>
-
-      <div class="panel">
-        <strong style="display:block; margin-bottom:0.4rem;">B. Why <code>False</code>, <code>0</code>, <code>""</code>, and <code>missing</code> Need Separate Buckets</strong>
-        <div class="btn-row">
-          <button onclick="addBucketItem('bool', 'False', 'flag_off')">+ Insert False ("flag_off")</button>
-          <button onclick="addBucketItem('int', '0', 'count_zero')">+ Insert 0 ("count_zero")</button>
-          <button onclick="addBucketItem('str', '&quot;&quot;', 'empty_text')">+ Insert "" ("empty_text")</button>
-          <button onclick="addBucketItem('void', 'MISSING', 'not_collected')">+ Insert MISSING ("not_collected")</button>
-          <button onclick="resetBuckets()">Reset</button>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <div style="font-size:0.85rem; color:var(--muted);">Naive Untyped Map (like Python <code>{False: ..., 0: ...}</code>)</div>
-            <ul class="bucket-list" id="naiveList"></ul>
-          </div>
-          <div>
-            <div style="font-size:0.85rem; color:var(--muted);">Typed Fiber Map (<code>(type, value)</code>)</div>
-            <ul class="bucket-list" id="typedList"></ul>
-          </div>
-        </div>
-      </div>
-      <div class="card-foot">
-        <strong>Go deeper:</strong> Audit entire codebases for PEP-3131 collisions and <code>10⁹×</code> SI prefix bugs with <a href="https://github.com/TheCosmicPattern/mathlint"><code>mathlint</code></a>, or run all 16 silent-trap demos in <a href="https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md"><code>F1_16_LIES.md</code></a>.
-      </div>
-    </section>
-
-    <footer>
-      <div>
-        <strong>TheCosmicPattern</strong> &middot; Relational Distinction open-source workshop.
-      </div>
-      <div>
-        <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">Plain-English Guide</a> ·
-        <a href="https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md">16 Silent Traps in Code</a> ·
-        <a href="https://github.com/TheCosmicPattern">GitHub Profile</a>
-      </div>
-    </footer>
   </div>
 
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">TheCosmicPattern &middot; 16-Repository Relational Distinction Workshop</div>
+      <h1>Keep the Remainder Inside the Scene.</h1>
+      <p class="lead">
+        Every calculation leaves something outside its displayed total: a case-mix weight, a cyclic carry, an antisymmetric coboundary, a binary radix lock, a heating rate, or an unread field. Measuring collapsed outputs first &mdash; the <strong>Great Inversion</strong> &mdash; turns exact algebra into apparent paradox. Retain the omitted channel inside the whole scene, test six live interactive mechanisms below, and jump straight into any of the <strong>16 verified repositories</strong>.
+      </p>
+      <div class="formula-strip">
+        <span><strong>Spectral Conservation:</strong> Visible (d<sub>j</sub>, &Sigma;) &oplus; Relocated (c<sub>j</sub>, &Delta;, z) = Exact State (U<sub>j</sub>, r, s)</span>
+        <span>&middot;</span>
+        <span><strong>Schur Packing:</strong> S<sub>V</sub>(r) = &Vert;P<sub>&minus;</sub> r&Vert;&sup2;</span>
+      </div>
+      <div class="stat-bar" aria-label="Verified workshop metrics">
+        <span class="stat-pill"><strong>190</strong> headline / <strong>236</strong> total Lean 4 theorems (bare <code>Init</code>)</span>
+        <span class="stat-pill"><strong>16</strong> interconnected repositories &middot; <strong>7</strong> live Pages &amp; PDFs</span>
+        <span class="stat-pill"><strong>19</strong> stdlib demonstrators &middot; <strong>8</strong> C99 headers</span>
+        <span class="stat-pill"><strong>101</strong> exact audit suites &middot; <strong>33/33</strong> zero-float probes</span>
+      </div>
+
+      <div class="mode-box">
+        <div class="mode-header">
+          <div class="btn-row" style="margin-bottom:0;" id="modeButtons">
+            <button type="button" class="active" data-mode="explore" onclick="setWorkshopMode('explore', this)">1. 5-Min Explorer</button>
+            <button type="button" data-mode="verify" onclick="setWorkshopMode('verify', this)">2. Builder &amp; Verifier (CLI)</button>
+            <button type="button" data-mode="proof" onclick="setWorkshopMode('proof', this)">3. Formal Core (Lean 4 / TeX)</button>
+            <button type="button" data-mode="frontier" onclick="setWorkshopMode('frontier', this)">4. Open Frontiers (7 Targets)</button>
+          </div>
+          <span class="badge exact" id="modeScaleTag">Scale: Interactive Labs 1&ndash;6</span>
+        </div>
+        <div class="mode-detail" id="modeDetail">
+          <div><strong>Start in 60 seconds:</strong> Test the six interactive mechanisms below (#simpson through #twins), then click any tile to inspect its Python/Lean proof on GitHub.</div>
+          <div class="mode-actions">
+            <a href="#spectral">Jump to Mask 61 &amp; Plane-A Lab</a>
+            <button type="button" class="copy-btn" onclick="copyText(this, 'git clone https://github.com/TheCosmicPattern/relational-distinction.git && cd relational-distinction && python3 verify.py --exact')">Copy Quick Verify</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="rail" aria-label="Workshop Sections and Contribution Loop">
+        <div class="rail-card">
+          <div class="rail-title">Navigation by Scale</div>
+          <nav class="rail-nav" id="railNav">
+            <a href="#framework" data-sec="framework"><span>0. Core Synthesis</span><span class="rail-tag">Laws</span></a>
+            <a href="#headline-findings" data-sec="headline-findings"><span>0b. Findings</span><span class="rail-tag">BLUF</span></a>
+            <a href="#simpson" data-sec="simpson"><span>1. Stratified Mix</span><span class="rail-tag">Lab 1</span></a>
+            <a href="#trio" data-sec="trio"><span>2. Schur Holonomy</span><span class="rail-tag">Lab 2</span></a>
+            <a href="#allReductions" data-sec="allReductions"><span>3. Quotients &amp; Seked</span><span class="rail-tag">Lab 3</span></a>
+            <a href="#spectral" data-sec="spectral"><span>4. Mask 61 &amp; Plane A</span><span class="rail-tag">Lab 4</span></a>
+            <a href="#string" data-sec="string"><span>5. Moving Echoes</span><span class="rail-tag">Lab 5</span></a>
+            <a href="#twins" data-sec="twins"><span>6. Typed Fibers</span><span class="rail-tag">Lab 6</span></a>
+            <a href="#ecosystem" data-sec="ecosystem"><span>7. 16 Repos &amp; Pages</span><span class="rail-tag">Census</span></a>
+          </nav>
+        </div>
+
+        <div class="rail-card">
+          <div class="rail-title">Feed Back Into Workshop</div>
+          <p style="margin:0 0 0.55rem; font-size:0.81rem; color:var(--muted);">
+            Every claim carries an explicit scope and failing twin. Found a counterexample or edge case in a lab?
+          </p>
+          <div style="display:flex; flex-direction:column; gap:0.4rem; font-size:0.81rem;">
+            <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/issues/16">Issue #16 &middot; Explain two zero remainders &rarr;</a>
+            <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/issues/14">Issue #14 &middot; Missing measurement change &rarr;</a>
+            <a href="https://github.com/users/TheCosmicPattern/projects/2/views/3">Project Board &middot; Work in Motion &rarr;</a>
+            <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/CONTRIBUTING.md">Contribution Standard &rarr;</a>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <!-- SECTION 0: ONE-SCENE SYNTHESIS -->
+        <section class="card" id="framework">
+          <div class="card-top">
+            <span class="scale-pill">Core Architecture &middot; All 16 Repositories</span>
+            <span class="badge proved">Wave 2 Unified Synthesis</span>
+          </div>
+          <h2>Four Structural Principles &mdash; Observable vs. Relocated Channel</h2>
+          <p class="subtitle">
+            Instead of patching anomalies case-by-case after projection, all 16 repositories treat visible outputs and relocated channels as co-present parts of one algebraic scene.
+          </p>
+
+          <div class="laws-grid">
+            <div class="law-card">
+              <span class="badge proved">1. Evaluation Order</span>
+              <strong>The Great Inversion</strong>
+              <p>Collapsed readouts (<code>mod Q</code>, symmetric <code>&Sigma;</code> without <code>&Delta;</code>, division by cover degree <code>N</code>, or early <code>round_64</code>) erase invertibility. Transform nonlinear taps first (<code>280/f</code>, <code>x&sup2;</code>) and join before projecting.</p>
+            </div>
+            <div class="law-card">
+              <span class="badge proved">2. Conservation</span>
+              <strong>Spectral Information Split</strong>
+              <p>When visible digits drop to <code>0</code> (Mask 61: <code>000000</code>), 100% of the state sits intact in carries <code>c = 222222</code> and unreduced sum <code>U = 18<sup>6</sup></code>; early IEEE-754 <code>binary64</code> rounding hides a fiber <code>&gt; 2<sup>942</sup></code>.</p>
+            </div>
+            <div class="law-card">
+              <span class="badge proved">3. De-Centering</span>
+              <strong>Binary Plane-A &amp; Local Bias</strong>
+              <p>Every power-of-two radix obeys <code>2<sup>k</sup> mod 7 &isin; {1,2,4} = A</code>, staying blind to Fano Plane <code>B</code> and blocked at <code>b=2</code> Midy deconvolution; <code>d = 3</code> uniquely solves <code>2d = 2<sup>d</sup> &minus; 2</code>; local <code>&rho; = 1</code> differs from Riemann <code>1/n</code>.</p>
+            </div>
+            <div class="law-card">
+              <span class="badge exact">4. Five Structured Nulls</span>
+              <strong>Unread &ne; Measured Zero</strong>
+              <p>2D Midy nullspace, Mask 61 visible-zero, excised <code>&Sigma; = 14</code>, composite kernel <code>K<sub>N</sub></code>, and XOR <code>X(G) = 0 &hArr; Syl<sub>2</sub> &cong; C<sub>2</sub></code> preserve exact algebra; <code>comparison_rows()</code> separates <code>hit</code>, <code>excluded</code>, and <code>open</code>.</p>
+            </div>
+          </div>
+
+          <details>
+            <summary style="cursor:pointer; font-weight:600; font-size:0.92rem;">Inspect the Theorem-Backed Observable &harr; Relocated-Channel Map (7 Proved Pairs)</summary>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Collapsed Observable</th>
+                    <th>Relocated / Dual Channel</th>
+                    <th>Invariant Recovered Together</th>
+                    <th>Warrant &amp; Home</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Visible digits <code>d<sub>j</sub></code> (Mask 61: <code>000000</code>)</td>
+                    <td>Cyclic carries <code>c<sub>j</sub> = 222222</code> + 3-bit pin <code>z</code></td>
+                    <td><code>U<sub>j</sub> = d<sub>j</sub> + 10c<sub>j</sub> &minus; c<sub>j+1</sub> = 18</code>, <code>J<sup>2</sup> = I</code></td>
+                    <td><a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/ResidualObstruction/SceneClosureCommon.lean">Lean 4</a> &middot; <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/spectral_deconvolution_and_secded_stream.py">dossiers</a></td>
+                  </tr>
+                  <tr>
+                    <td>Symmetric sum <code>&Sigma; = q<sub>u</sub> + q<sub>v</sub></code> (no <code>14</code>)</td>
+                    <td>Zero-carry coboundary <code>&Delta; = q<sub>v</sub> &minus; q<sub>u</sub></code></td>
+                    <td>Unique <code>(2q<sub>u</sub>, 2q<sub>v</sub>)</code> across all <code>42</code> directed edges</td>
+                    <td><a href="https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md">prismatic-lens</a> &middot; <a href="#spectral">Lab 4C</a></td>
+                  </tr>
+                  <tr>
+                    <td>Reptend tap <code>f = (1,4,2,8,5,7)</code> (rank 4)</td>
+                    <td>Reciprocal <code>280/f<sub>j</sub></code> or <code>x<sup>2</sup></code> (blocked at <code>b=2</code>)</td>
+                    <td>Full-rank 6 B&eacute;zout kernel (<code>det C(g) = 729 D</code>)</td>
+                    <td><a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/ResidualObstruction/SceneClosureCommon.lean">Lean 4</a> &middot; <a href="#spectral">Lab 4B</a></td>
+                  </tr>
+                  <tr>
+                    <td>Binary/hex shifts <code>2<sup>k</sup> mod 7 &isin; A</code></td>
+                    <td>Complementary Fano Plane <code>B = {3,5,6}</code></td>
+                    <td>Decimal <code>10 &equiv; 3</code> exchanges <code>A &harr; B</code> (<code>A &cap; B = {0,127}</code>)</td>
+                    <td><a href="https://github.com/TheCosmicPattern/Rubicon/blob/main/CHECKED.md">Rubicon</a> &middot; <a href="#spectral">Lab 4B</a></td>
+                  </tr>
+                  <tr>
+                    <td>Composite quotients &amp; Euler <code>&phi;(n)</code></td>
+                    <td>Terminal kernel <code>K<sub>N</sub></code> &amp; surplus <code>&Omega;<sub>n</sub></code></td>
+                    <td><code>X(G) = 0 &hArr; Syl<sub>2</sub>(G) &cong; C<sub>2</sub></code> (exact mod-4)</td>
+                    <td><a href="https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md">PROOF.md</a> &middot; <a href="https://github.com/TheCosmicPattern/bsd">bsd</a></td>
+                  </tr>
+                  <tr>
+                    <td>Global Euler <code>&zeta;(s)</code> &amp; continuous <code>&Gamma;(s)</code></td>
+                    <td>Unitary <code>det(I &minus; zU)<sup>&minus;1</sup></code> &amp; nilpotent <code>N<sub>L</sub></code></td>
+                    <td><code>Re(s) = 1/2</code> local unitarity (diverges from <code>1/n</code> at <code>n=1</code>)</td>
+                    <td><a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md">RESULTS.md</a></td>
+                  </tr>
+                  <tr>
+                    <td>Measured <code>0</code> vs. unread / rounded float</td>
+                    <td><code>comparison_rows()</code>, unread marks (<code>4</code> vs <code>2</code>), <code>&Zopf;/&Qopf;</code></td>
+                    <td><code>scoped_not</code> preserves open vs. excluded, <code>&gt; 2<sup>942</sup></code> fiber</td>
+                    <td><a href="https://github.com/TheCosmicPattern/axioms">axioms</a> &middot; <a href="#twins">Lab 6</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <!-- SECTION 0b: OUTSTANDING FINDINGS -->
+        <section class="card" id="headline-findings">
+          <div class="card-top">
+            <span class="scale-pill">Bottom-Line Findings &middot; Verified Across All 16 Repos</span>
+            <span class="badge ok">Every Target Linked to Source &amp; Verifier</span>
+          </div>
+          <h2>Outstanding Mathematical &amp; Systems Findings</h2>
+          <p class="subtitle">
+            Concise B.L.U.F. results pointing directly to the exact Lean 4 module, Arb enclosure, C99 header, or stdlib verifier that establishes each separation.
+          </p>
+          <div class="findings-grid">
+            <a class="finding-tile" href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/CROSS_KERNEL_MAP.md">
+              <div class="top"><span class="tag">relational-distinction</span><span class="badge proved">LEAN 4 PROVED</span></div>
+              <div class="num">190 headline / 236 total bare-Init theorems (16/16 repos)</div>
+              <p>Sharp Hilbert displacement C(P), Mask 61 conservation, Binary Plane-A trap, d=3 saturation, 92/91 Hankel break, and 7-way RH equivalence circuit.</p>
+            </a>
+            <a class="finding-tile" href="https://github.com/TheCosmicPattern/collatz/blob/main/COLLATZ_COMBINED_CLOSURE.md#every-invariant-distinction-occupies-every-relative-scale">
+              <div class="top"><span class="tag">collatz</span><span class="badge proved">PROVED + OPEN</span></div>
+              <div class="num">Sole map across 14,641 halving maps (zero affine assumptions)</div>
+              <p>Complement-pair conservation iff (3x+1)/2, uniform &minus;2 carry defect, reverse-return variance, &lt;12/25 on 3<sup>14</sup> (universal termination open).</p>
+            </a>
+            <a class="finding-tile" href="https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md">
+              <div class="top"><span class="tag">navier-stokes</span><span class="badge proved">PROVED + OPEN</span></div>
+              <div class="num">Homochiral flux = 0 &middot; One chirality closes Prodi&ndash;Serrin</div>
+              <p>Controlling min(D<sub>+</sub>, D<sub>&minus;</sub>) forces regularity; explicit unbounded-energy 3D families &amp; shear Gram-rank recovery (unweighted early data open).</p>
+            </a>
+            <a class="finding-tile" href="https://github.com/TheCosmicPattern/bsd/blob/main/examples/worked_run.py">
+              <div class="top"><span class="tag">bsd &amp; hodge</span><span class="badge proved">LEAN 4 + PARI</span></div>
+              <div class="num">9&times; BSD regulator trap &middot; 141 quartic types &amp; 38/70 Weil split</div>
+              <p>Integral basis on rank-4 234446a1 (10<sup>&minus;100</sup> match), diag(1,4) vs diag(2,2) annihilators, integral trace tower non-split, and cycle 3[P]&minus;h&sup2;.</p>
+            </a>
+            <a class="finding-tile" href="https://github.com/TheCosmicPattern/yang-mills/blob/main/examples/worked_run.py">
+              <div class="top"><span class="tag">yang-mills &amp; p-vs-np</span><span class="badge proved">LEAN 4 PROVED</span></div>
+              <div class="num">SU(N) gap &radic;(N(N&minus;1)) vs U(1)=0 &middot; 1,048,576 &rarr; &le; 64</div>
+              <p>Color-free (1&minus;q)/(1+q) sweep, 6-cube Bianchi zero hallucination, 3-of-4 Boolean non-affinity, and exact quadratic AND rank contraction.</p>
+            </a>
+            <a class="finding-tile" href="https://github.com/TheCosmicPattern/kernels/blob/main/docs/POSTMORTEM.md">
+              <div class="top"><span class="tag">kernels</span><span class="badge meas">REAL WEIGHTS</span></div>
+              <div class="num">SmolLM2-135M: 0 order drift &amp; 13.0122 bpw lossless BF16</div>
+              <p>Bit-exact across all 24 float32 orders, 47.29% exact argmax product skip, balanced SECDED, and mantissa-snapping postmortem (188.54 &rarr; 16,051.88 ppl).</p>
+            </a>
+            <a class="finding-tile" href="https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/README.md">
+              <div class="top"><span class="tag">dossiers &amp; notes</span><span class="badge exact">EXACT STDLIB</span></div>
+              <div class="num">0-smear 6/6 K<sub>4</sub> SLAM &middot; Wedderburn C<sup>420</sup> &middot; Sturm M&ouml;bius</div>
+              <p>Exact rational SO(3,Q) loop isolation, &gt;2<sup>942</sup> binary64 fiber, Q[h] Sturm sign-flip certification, 16&times;9 BBP gain vs loss, and 5 Octave/LaTeX briefs.</p>
+            </a>
+            <a class="finding-tile" href="https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md#39-base-free-midy-de-nulling-and-the-binary-pointwise-barrier">
+              <div class="top"><span class="tag">prismatic-lens &amp; axioms</span><span class="badge proved">LEAN 4 + 33 PROBES</span></div>
+              <div class="num">Binary Plane-A trap &middot; X(G)=0 &hArr; Syl<sub>2</sub>&cong;C<sub>2</sub> &middot; comparison_rows()</div>
+              <p>2<sup>k</sup> mod 7 stays on Plane A; base-2 Midy blocked for h&ge;2; 1-bit arbitrary-arity parity retention; 33/33 zero-float probes &amp; 16 runnable code traps.</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- LAB 1: SIMPSON & STRATIFIED KERNEL REVERSAL -->
+        <section class="card" id="simpson">
+          <div class="card-top">
+            <span class="scale-pill">Lab 1 &middot; Aggregation, Case-Mix Kernel &amp; Exact Causation &middot; exact-residuals</span>
+            <span class="badge exact">Join Before Projecting</span>
+          </div>
+          <h2>1. Marginal-Projection Reversal &amp; Retained Stratification</h2>
+          <p class="subtitle">
+            Collapsing a stratified table into a single pooled average drops the <strong>case-mix weight</strong> from the scene. Program B outperforms Program A inside <em>both</em> strata (Easy and Hard), yet marginalizing first can reverse the overall winner. Load either synthetic case weights or the two classical historical reversals verified in <code>exact-residuals</code>.
+          </p>
+
+          <div class="btn-row">
+            <button type="button" class="primary" onclick="setSimpsonPreset(80, 20)">Skewed Case Mix (80/20 Reversal)</button>
+            <button type="button" onclick="setSimpsonPreset(50, 50)">Matched Strata (50/50 No Reversal)</button>
+            <button type="button" onclick="loadHistoricalAudit('berkeley')">Historical: UC Berkeley 1973 (N=4,526)</button>
+            <button type="button" onclick="loadHistoricalAudit('charig')">Historical: Charig 1986 Stones (N=700)</button>
+          </div>
+
+          <div id="historicalPanel" class="panel" style="margin-bottom:1rem;" hidden>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">
+              <strong id="histTitle">Historical Audit</strong>
+              <button type="button" class="tiny-btn" onclick="document.getElementById('historicalPanel').hidden=true">Hide Historical Table</button>
+            </div>
+            <p id="histSummary" style="margin:0 0 0.55rem; font-size:0.86rem; color:var(--muted);"></p>
+            <div id="histTable" class="table-wrap"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <label for="aEasy">Program A &middot; Easy-case share</label>
+                  <span class="tnum" id="aShareVal">80% Easy / 20% Hard</span>
+                </div>
+                <input type="range" id="aEasy" min="5" max="95" value="80" oninput="updateSimpson()" />
+                <div class="mix-bar-wrap">
+                  <div class="mix-bar" id="mixBarA"><div class="mix-easy" id="mixBarAEasy" style="width:80%"></div><div class="mix-hard" id="mixBarAHard" style="width:20%"></div></div>
+                </div>
+              </div>
+              <div class="slider-group" style="margin-bottom:0;">
+                <div class="slider-label">
+                  <label for="bEasy">Program B &middot; Easy-case share</label>
+                  <span class="tnum" id="bShareVal">20% Easy / 80% Hard</span>
+                </div>
+                <input type="range" id="bEasy" min="5" max="95" value="20" oninput="updateSimpson()" />
+                <div class="mix-bar-wrap">
+                  <div class="mix-bar" id="mixBarB"><div class="mix-easy" id="mixBarBEasy" style="width:20%"></div><div class="mix-hard" id="mixBarBHard" style="width:80%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div style="font-size:0.84rem; color:var(--muted); margin-bottom:0.45rem;">Within-Stratum Rates (held invariant across every mix):</div>
+              <div style="font-family:var(--mono); font-size:0.86rem; line-height:1.75;">
+                Easy stratum: &nbsp;A = 85% (<code>17/20</code>) &nbsp;|&nbsp; <strong>B = 90% (<code>9/10</code>)</strong> &nbsp;<span class="badge ok">B +5 pp</span><br />
+                Hard stratum: &nbsp;A = 50% (<code>1/2</code>) &nbsp;&nbsp;|&nbsp; <strong>B = 55% (<code>11/20</code>)</strong> &nbsp;<span class="badge ok">B +5 pp</span><br />
+                <span style="color:var(--muted); font-size:0.8rem;">Pooled Mix Bias Residual (<code>W<sub>A</sub> &minus; W<sub>B</sub></code>): <strong id="mixGapReadout" style="color:var(--text);">+60 pp easy skew</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric">
+              <div class="k">Program A Pooled</div>
+              <div class="v" id="aTotal">78.00%</div>
+              <div class="sub" id="aBreakdown">68.00 easy + 10.00 hard</div>
+            </div>
+            <div class="metric">
+              <div class="k">Program B Pooled</div>
+              <div class="v" id="bTotal">62.00%</div>
+              <div class="sub" id="bBreakdown">18.00 easy + 44.00 hard</div>
+            </div>
+            <div class="metric">
+              <div class="k">Pooled Lead (Omitted Mix)</div>
+              <div class="v" id="simpsonWinner">A by 16.00 points</div>
+              <span class="badge bad" id="simpsonBadge">REVERSAL ACTIVE</span>
+            </div>
+            <div class="metric">
+              <div class="k">Stratified Matched Lead</div>
+              <div class="v" id="simpsonTrue">B by +5.00 pp</div>
+              <span class="badge ok">EXACT KERNEL</span>
+            </div>
+          </div>
+
+          <div class="banner bad" id="simpsonExplain"></div>
+
+          <div class="repo-bridge">
+            <div class="repo-bridge-links">
+              <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/benchmarks/real_world_audit.py">exact-residuals &middot; real_world_audit.py</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md#which-parcel-went-where">576 Courier Dispatch Sheets (START_HERE)</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/issues/14">Challenge missing weights (#14)</a>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 -B benchmarks/real_world_audit.py')">Copy exact audit</button>
+              <button type="button" class="copy-btn" onclick="copyPermalink(this, 'simpson')">Copy lab URL</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAB 2: SCHUR HOLONOMY & JOINT COMPATIBILITY -->
+        <section class="card" id="trio">
+          <div class="card-top">
+            <span class="scale-pill">Lab 2 &middot; Schur Complement &amp; 3-of-4 Obstructions &middot; relational-distinction &middot; axioms</span>
+            <span class="badge proved">Lean 4 + 7-Way RH Core</span>
+          </div>
+          <h2>2. Every Proper Subset Passes While the Full Scene Goes Negative</h2>
+          <p class="subtitle">
+            Three standardized readings A, B, C have common pairwise correlation <code>&rho;</code>; a fourth target T claims equal squared correlation <code>v<sub>0</sub>&sup2;</code> with each. Computing any two-sensor regression before joining all four variables leaves positive residual variance on every edge while demanding a strictly negative global Schur complement <code>S<sub>V</sub>(T) &lt; 0</code>. Compare also the <strong>3-reader loop holonomy matrix</strong> (<code>det = (1+r)&sup2;(1&minus;2r)</code> crossing zero at <code>r = 1/2</code>).
+          </p>
+
+          <div class="btn-row">
+            <button type="button" class="primary" onclick="setTrioPreset(-0.20, 0.256)">Monograph Witness (+9/25 vs &minus;7/25)</button>
+            <button type="button" onclick="setTrioPreset(-0.20, 0.200)">Exact Prediction Boundary (+1/2 vs 0)</button>
+            <button type="button" onclick="setTrioPreset(0.10, 0.256)">Globally Consistent (&rho; = +0.10)</button>
+            <button type="button" onclick="setTrioPreset(-0.33, 0.250)">Near Pairwise Collapse</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <label for="rhoSlider">Sensor pair correlation (<code>&rho;</code>)</label>
+                  <span class="tnum" id="rhoVal">-0.20</span>
+                </div>
+                <input type="range" id="rhoSlider" min="-0.45" max="0.50" step="0.01" value="-0.20" oninput="updateTrio()" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label">
+                  <label for="v0Slider">Claimed target square (<code>v<sub>0</sub>&sup2;</code>)</label>
+                  <span class="tnum" id="v0Val">0.256</span>
+                </div>
+                <input type="range" id="v0Slider" min="0.05" max="0.45" step="0.002" value="0.256" oninput="updateTrio()" />
+              </div>
+
+              <div style="font-family:var(--mono); font-size:0.84rem; line-height:1.75; margin-top:0.65rem;">
+                2-of-3 Schur residual: <strong id="schur2Text">+0.360</strong> <span id="schur2Frac" style="color:var(--muted);">(9/25)</span> <span id="schur2Badge" class="badge ok">PASS</span><br />
+                3-of-3 joint Schur residual: <strong id="schur3Text">-0.280</strong> <span id="schur3Frac" style="color:var(--muted);">(&minus;7/25)</span> <span id="schur3Badge" class="badge bad">FAIL</span><br />
+                Minimal eigenvalue &lambda;<sub>min</sub>(G<sub>4</sub>): <strong id="trioEigMin">&minus;0.087</strong>
+              </div>
+            </div>
+
+            <div class="panel" style="display:flex; align-items:center; justify-content:center;">
+              <svg class="trio-svg" viewBox="0 0 320 230" aria-label="3-way consistency triangle">
+                <line id="edgeAB" x1="160" y1="34" x2="54" y2="192" stroke="#3fb950" stroke-width="3.5" />
+                <line id="edgeBC" x1="54" y1="192" x2="266" y2="192" stroke="#3fb950" stroke-width="3.5" />
+                <line id="edgeAC" x1="160" y1="34" x2="266" y2="192" stroke="#3fb950" stroke-width="3.5" />
+
+                <circle id="centerZone" cx="160" cy="138" r="44" fill="rgba(248,81,73,0.18)" stroke="#f85149" stroke-width="2" />
+                <text x="160" y="133" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700" font-family="monospace">3-WAY SCHUR</text>
+                <text id="centerVal" x="160" y="151" text-anchor="middle" fill="#f85149" font-size="13" font-weight="700" font-family="monospace">-0.280</text>
+
+                <circle cx="160" cy="34" r="18" fill="#161b22" stroke="#58a6ff" stroke-width="2.5" />
+                <text x="160" y="39" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">A</text>
+
+                <circle cx="54" cy="192" r="18" fill="#161b22" stroke="#58a6ff" stroke-width="2.5" />
+                <text x="54" y="197" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">B</text>
+
+                <circle cx="266" cy="192" r="18" fill="#161b22" stroke="#58a6ff" stroke-width="2.5" />
+                <text x="266" y="197" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">C</text>
+
+                <text id="edgeLabel" x="160" y="216" text-anchor="middle" fill="#3fb950" font-size="11" font-family="monospace">T with two: +0.360 (PASS)</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="banner bad" id="trioExplain"></div>
+
+          <div class="panel" style="margin-top:1rem;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <strong>Arity Scaling Witness: V<sub>k</sub> Predictor-Count Invariance</strong>
+              <span class="badge exact">SceneClosureCommon &middot; arbitrary arity</span>
+            </div>
+            <p style="font-size:0.86rem; color:var(--muted); margin:0.4rem 0 0.7rem;">
+              Vary total predictors <code>n = k + 1</code>. Notice the <strong>Great Inversion trap</strong>: any <code>k</code>-of-<code>n</code> regression stays locked at <code>+9/25 = +0.3600</code> and all <code>n</code> together stay locked at <code>&minus;7/25 = &minus;0.2800</code>, while the single-predictor residual shifts upward toward <code>1</code>.
+            </p>
+            <div class="slider-label">
+              <label for="countSlider">Total predictors (<code>n = k + 1</code>)</label>
+              <output class="tnum" id="countVal" for="countSlider">3</output>
+            </div>
+            <input type="range" min="2" max="13" step="1" value="3" id="countSlider" oninput="updateFamily()">
+            <p class="tnum" id="familyInputs" style="font-size:0.84rem; color:var(--muted); margin:0.5rem 0;"></p>
+            <div id="familyReadings" role="status" style="font-family:var(--mono); font-size:0.86rem; line-height:1.7;"></div>
+            <p style="font-size:0.84rem; margin:0.5rem 0 0; color:var(--muted);">
+              Check formula derivation in <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md#2-can-all-four-signals-coexist"><code>START_HERE.md §2</code></a> &middot; See the Boolean counterpart (every 3-of-4 incidence non-affine) in <a href="https://github.com/TheCosmicPattern/p-vs-np"><code>p-vs-np</code></a>.
+            </p>
+          </div>
+
+          <div class="repo-bridge">
+            <div class="repo-bridge-links">
+              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md">relational-distinction &middot; RESULTS.md</a> &middot;
+              <a href="https://thecosmicpattern.github.io/relational-distinction/#scene">3-Reader Loop Matrix (r &le; 1/2)</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return">Arbitrary-arity 1-bit proof</a>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 verify.py --exact')">Copy monograph verify</button>
+              <button type="button" class="copy-btn" onclick="copyPermalink(this, 'trio')">Copy lab URL</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAB 3: QUOTIENTS, GAPS, SEKED & CARRIES -->
+        <section class="card" id="allReductions">
+          <div class="card-top">
+            <span class="scale-pill">Lab 3 &middot; Quotient Gaps, Seked Division &amp; Carry Transport &middot; dossiers &middot; exact-residuals &middot; prismatic-lens</span>
+            <span class="badge exact">60 Iso-Marginal Checks</span>
+          </div>
+          <h2>3. Quotient Gaps, <em>Seked</em> Reciprocal Remainders &amp; Multi-Base Carry Reversals</h2>
+          <p class="subtitle">
+            Divide <code>0, 10, 20, 30, 40, 50, 60</code> by <code>7</code>. Their integer quotients omit three digits among <code>0..9</code>. All three candidate rows below share identical mod-2 and mod-5 marginals &mdash; only <strong>absence of adjacent gap contacts</strong> recovers the division row. Below that, keep exact remainders across sign reversals (<em>seked</em> <code>m/r</code>), parity flips, and multi-column carries (<code>B + D</code> vs. <code>C + C</code>).
+          </p>
+
+          <div class="grid-2" style="margin-bottom:1rem;">
+            <div class="panel">
+              <strong style="display:block; margin-bottom:0.4rem;">3A. Iso-Marginal Quotient Gaps</strong>
+              <div class="slider-label">
+                <label for="gapStart">Starting digit offset</label>
+                <output class="tnum" id="gapLabel">0</output>
+              </div>
+              <input type="range" min="0" max="9" value="0" id="gapStart" oninput="drawReductions()">
+              <p style="margin:0.45rem 0;"><label><input type="checkbox" id="gapTurn" onchange="drawReductions()"> Reverse coordinate orientation (<code>&minus;1</code>)</label></p>
+              <p style="font-size:0.83rem; color:var(--muted); margin:0 0 0.5rem;">Every row preserves all proper divisor counts of 10. Select the exact division row:</p>
+              <div id="gapRows" aria-live="polite"></div>
+              <p id="gapReveal" role="status" style="font-size:0.86rem; font-weight:600;"></p>
+            </div>
+
+            <div class="panel">
+              <strong style="display:block; margin-bottom:0.4rem;">3B. Signed Differences &amp; Zero-Remainder <em>Seked</em></strong>
+              <p style="font-size:0.83rem; color:var(--muted); margin:0 0 0.5rem;">
+                In exact division, the Egyptian <em>seked</em> (<code>m/r</code>, run per unit rise) is the reciprocal of <code>r/m</code>: a vanishing remainder gives an infinite <em>seked</em> (exact return). Reverse direction with start <code>8</code> and width <code>5</code> vs start <code>3</code>.
+              </p>
+              <div class="slider-label">
+                <label for="gapWidth">Modulo width (<code>w</code>)</label>
+                <output class="tnum" id="gapWidthLabel">5</output>
+              </div>
+              <input type="range" min="2" max="12" value="5" id="gapWidth" oninput="drawReductions()">
+              <div id="signedGaps" aria-live="polite" style="font-size:0.84rem;"></div>
+              <p style="font-size:0.8rem; color:var(--muted); margin:0.5rem 0 0;">Preset hint: start <code>8</code>, width <code>5</code> places gap <code>3</code> one period back; start <code>3</code> places remainder at <code>0</code>.</p>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:1rem;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <h3 id="jointVacancies" style="margin:0;">3C. Parity-Complement Flip &amp; Relocated Carry Transport</h3>
+              <button type="button" id="flipPopulation" onclick="drawPolarity(this.dataset.row!=='C')">Switch to C</button>
+            </div>
+            <p style="font-size:0.85rem; color:var(--muted); margin:0.45rem 0 0.7rem;">
+              Populations A and C share the same eight reports while flipping every address's odd/even bit. Adding two pairs (<code>B + D</code> vs. <code>C + C</code>) holds the place-by-place total fixed at <code>2</code> while relocating vacancies into carries across columns and bases.
+            </p>
+            <div id="carryPlaces" aria-live="polite"></div>
+            <p style="font-size:0.83rem; color:var(--muted); margin:0.5rem 0 0.65rem;">
+              The next binary bit separates A and C. <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#which-carry-distinguishes-the-common-flip">Proof for arbitrary class sizes &rarr;</a>
+            </p>
+
+            <details id="loadProof">
+              <summary style="cursor:pointer; font-weight:600; font-size:0.9rem;">Open Scale Family &amp; Relocated Carry Comparison (<code>B + D</code> vs. <code>C + C</code>)</summary>
+              <div style="margin-top:0.75rem;">
+                <p style="font-size:0.84rem; color:var(--muted);">
+                  At printed addresses <code>9, 2, 7, 4, 3, 5, 1, 8</code>, add address + position and score <code>+1</code> when sum mod 10 &isin; <code>{3,6,9}</code>, else <code>&minus;1</code>. Choose scale <code>k</code> and population signature <code>(count<sub>0</sub>, count<sub>6</sub>)</code>:
+                </p>
+                <div class="slider-label">
+                  <label for="loadK">Scale multiplier (<code>k</code>)</label>
+                  <output class="tnum" id="loadScale"></output>
+                </div>
+                <input id="loadK" type="range" min="1" max="6" value="1" oninput="drawLoads()">
+                <div id="loadChoices" style="margin:0.5rem 0;"></div>
+                <div id="loadFacts" aria-live="polite" style="overflow-wrap:anywhere; font-size:0.84rem;"></div>
+                <div class="btn-row" style="margin-top:0.7rem;">
+                  <button type="button" class="primary" id="showEquivalent" onclick="document.getElementById('loadK').value=2;drawLoads(2,2)">Compare Equal-Total Pair: B + D vs. C + C</button>
+                </div>
+                <div id="carryCompare" hidden class="panel" style="margin-top:0.7rem; background:var(--surface);">
+                  <h4 style="margin:0 0 0.4rem;">3D. Multi-Column Relocated Carry Comparison Across Radices</h4>
+                  <p style="font-size:0.83rem; color:var(--muted); margin:0 0 0.65rem;">
+                    <code>B + D</code> and <code>C + C</code> have equal total load at every address, yet multiplying each occupant by a unit reveals diverging column carries and sign reversals across bases (including binary <code>b=2</code> with multipliers <code>1, 3, 53</code> vs. decimal <code>b=10</code> with multiplier <code>1</code>):
+                  </p>
+                  <div class="btn-row">
+                    <button type="button" class="tiny-btn" onclick="setCarryUnit(2, 1)">Base 2 &middot; Unit 1</button>
+                    <button type="button" class="tiny-btn" onclick="setCarryUnit(2, 3)">Base 2 &middot; Unit 3</button>
+                    <button type="button" class="tiny-btn" onclick="setCarryUnit(2, 53)">Base 2 &middot; Unit 53</button>
+                    <button type="button" class="tiny-btn" onclick="setCarryUnit(10, 1)">Base 10 &middot; Unit 1</button>
+                  </div>
+                  <div class="grid-2">
+                    <div class="slider-group">
+                      <div class="slider-label"><label for="columnBase">Radix base</label><output class="tnum" id="columnBaseOut"></output></div>
+                      <input id="columnBase" type="range" min="2" max="16" value="2" oninput="drawCarryComparison()">
+                    </div>
+                    <div class="slider-group">
+                      <div class="slider-label"><label for="columnUnit">Unit multiplier</label><output class="tnum" id="columnUnitOut"></output></div>
+                      <input id="columnUnit" type="range" min="1" max="128" value="53" oninput="drawCarryComparison()">
+                    </div>
+                  </div>
+                  <div id="columnReport" aria-live="polite" style="font-size:0.84rem;"></div>
+                  <p style="font-size:0.82rem; margin:0.5rem 0 0;"><a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#when-changing-the-unit-reverses-a-carry">Why changing the unit reverses a carry sign at any base &rarr;</a></p>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin:0 0 0.4rem;">3E. Uncloked Arrival Schedule vs. Frame-Unit Rescaling</h3>
+            <p style="font-size:0.84rem; color:var(--muted); margin:0 0 0.55rem;">
+              Hold arrivals fixed at <code>&minus;0.5, 2.5, 4.5, 9.5</code>. At arrival 2 both remainders vanish (infinite <em>seked</em>); at arrival 3 one schedule runs early and the other late. Rescaling all times into half-ticks changes numerals while preserving every distinction.
+            </p>
+            <p style="margin:0 0 0.5rem;"><label><input type="checkbox" id="gapUnit" onchange="drawReductions()"> Express all times in half-ticks (<code>&times;2</code>)</label></p>
+            <div id="gapTiming" aria-live="polite" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:0.75rem; font-size:0.84rem;"></div>
+          </div>
+
+          <div class="repo-bridge">
+            <div class="repo-bridge-links">
+              <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#all-the-starts-at-once">dossiers &middot; All the starts at once</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#what-survives-every-proper-subdivision">exact-residuals &middot; Width proof</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md">prismatic-lens &middot; PROOF.md</a>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 -B verify_lens.py')">Copy lens verify</button>
+              <button type="button" class="copy-btn" onclick="copyPermalink(this, 'allReductions')">Copy lab URL</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAB 4 (NEW): SPECTRAL CONSERVATION, MASK 61, PLANE-A TRAP & STEREOSCOPIC (SIGMA, DELTA) -->
+        <section class="card" id="spectral">
+          <div class="card-top">
+            <span class="scale-pill">Lab 4 &middot; Spectral Conservation, Binary Plane-A Trap &amp; (&Sigma;, &Delta;) Split &middot; Wave 2 Core</span>
+            <span class="badge proved">Lean 4 &middot; SceneClosureCommon.lean</span>
+          </div>
+          <h2>4. Spectral Conservation (Mask 61), Binary/Hex Plane-A Trap &amp; Stereoscopic (&Sigma;, &Delta;)</h2>
+          <p class="subtitle">
+            Explore three Wave 2 theorems proved in bare-<code>Init</code> Lean 4 and verified in <code>dossiers</code>, <code>prismatic-lens</code>, and <code>Rubicon</code>: (<strong>A</strong>) exact 5-component involution <code>J</code> where Mask 61 puts 100% of the state into the hidden carry vector, (<strong>B</strong>) why power-of-two radices <code>2<sup>k</sup></code> are structurally trapped on Fano Plane <code>A</code> and blocked from base-2 affine Midy deconvolution while <code>10 &equiv; 3</code> swaps <code>A &harr; B</code> and <code>280/f</code> restores rank <code>4 &rarr; 6</code>, and (<strong>C</strong>) <code>O(1)</code> edge recovery from <code>(&Sigma;, &Delta;)</code>.
+          </p>
+
+          <div class="btn-row" id="spectralTabs">
+            <button type="button" id="specTabMask" class="active" onclick="switchSpectralTab('mask')">A. Mask 61 &amp; 5-Component Involution J</button>
+            <button type="button" id="specTabPlane" onclick="switchSpectralTab('plane')">B. Binary/Hex Plane-A Trap &amp; B&eacute;zout 280/f</button>
+            <button type="button" id="specTabSplit" onclick="switchSpectralTab('split')">C. Stereoscopic (&Sigma;, &Delta;) &amp; Excised &Sigma;=14</button>
+          </div>
+
+          <!-- TAB 4A -->
+          <div id="specPaneMask">
+            <div class="btn-row">
+              <button type="button" class="primary" onclick="setMaskBits(61)">Mask 61 (Visible = 000000, Full Carry)</button>
+              <button type="button" onclick="setMaskBits(66)">Involution Dual J(61) = Mask 66 (999999)</button>
+              <button type="button" onclick="setMaskBits(21)">Generator Subset {0, 2, 4} (Mask 21)</button>
+              <button type="button" onclick="setMaskBits(127)">Full Universe Mask 127</button>
+            </div>
+            <div class="grid-2">
+              <div class="panel">
+                <div style="font-size:0.84rem; color:var(--muted);">Toggle subset bits in <code>S &sube; &Zopf;<sub>7</sub></code> (alphabet weights <code>q = [0,1,2,4,5,7,8]</code>, sum <code>27</code>):</div>
+                <div class="bit-toggle-grid" id="maskBitGrid"></div>
+                <div style="font-family:var(--mono); font-size:0.84rem; line-height:1.75;" id="maskSummary"></div>
+              </div>
+              <div class="panel">
+                <div style="font-size:0.84rem; color:var(--muted); margin-bottom:0.45rem;">Conservative Splitting &amp; Exact <code>J</code>-Dual:</div>
+                <div id="maskVectors" style="font-family:var(--mono); font-size:0.82rem; line-height:1.75;"></div>
+              </div>
+            </div>
+            <div class="banner warn" id="maskExplain"></div>
+          </div>
+
+          <!-- TAB 4B -->
+          <div id="specPanePlane" style="display:none;">
+            <div class="btn-row">
+              <button type="button" class="primary" onclick="setBaseProbe(2)">Base 2 (Binary &middot; Plane A Trap)</button>
+              <button type="button" onclick="setBaseProbe(4)">Base 4 (Plane A Trap)</button>
+              <button type="button" onclick="setBaseProbe(8)">Base 8 (1-Cycle Fixed Trap)</button>
+              <button type="button" onclick="setBaseProbe(16)">Base 16 (Hex &middot; Plane A Trap)</button>
+              <button type="button" onclick="setBaseProbe(10)">Base 10 (Decimal &middot; Swaps A &harr; B)</button>
+              <button type="button" onclick="setBaseProbe(3)">Base 3 (Swaps A &harr; B)</button>
+              <button type="button" onclick="setBaseProbe(5)">Base 5 (Swaps A &harr; B)</button>
+            </div>
+            <div class="grid-2">
+              <div class="panel">
+                <div id="planeInfo" style="font-family:var(--mono); font-size:0.84rem; line-height:1.75;"></div>
+                <div style="margin-top:0.8rem; padding-top:0.75rem; border-top:1px solid var(--border); font-size:0.82rem;">
+                  <strong>Evaluation-Order Rank Restoration:</strong><br />
+                  <code>f = (1, 4, 2, 8, 5, 7)</code>: DFT modes <code>{2, 4}</code> vanish &rarr; <strong>rank 4</strong>.<br />
+                  Pointwise reciprocal <code>g = 280/f = (280, 70, 140, 35, 56, 40)</code> &rarr; <strong>rank 6</strong> (<code>det C(g) = 295,421,079,335,031 = 729 &middot; 405,241,535,439</code>).<br />
+                  Squaring <code>x &rarr; x&sup2;</code> works for every base <code>b &ge; 3</code>, while base <code>b = 2</code> hits the pointwise affine barrier for every half-period <code>h &ge; 2</code>.
+                </div>
+              </div>
+              <div class="panel" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                <svg id="fanoSvg" viewBox="0 0 340 185" style="width:100%; max-width:340px; height:auto;" aria-label="Dual Fano Planes A and B"></svg>
+                <div id="planeBadgeRow" style="margin-top:0.5rem;"></div>
+              </div>
+            </div>
+            <div class="banner" id="planeExplain"></div>
+          </div>
+
+          <!-- TAB 4C -->
+          <div id="specPaneSplit" style="display:none;">
+            <div class="grid-2">
+              <div class="panel">
+                <div style="font-size:0.83rem; color:var(--muted); margin-bottom:0.45rem;">
+                  Select any directed edge <code>(u, v)</code> with <code>u &ne; v</code> (<code>42</code> edges; <code>q = [0,1,2,4,5,7,8]</code>). Diagonal <code>u = v</code> is excised (creating the missing <code>&Sigma; = 14</code> hole):
+                </div>
+                <div class="edge-matrix" id="edgeMatrix"></div>
+              </div>
+              <div class="panel">
+                <div id="splitReadout" style="font-family:var(--mono); font-size:0.85rem; line-height:1.75;"></div>
+              </div>
+            </div>
+            <div class="banner ok" id="splitExplain"></div>
+          </div>
+
+          <div class="repo-bridge">
+            <div class="repo-bridge-links">
+              <a href="https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/ResidualObstruction/SceneClosureCommon.lean">Lean 4 &middot; SceneClosureCommon.lean</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/spectral_deconvolution_and_secded_stream.py">dossiers &middot; spectral_deconvolution</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/Rubicon/blob/main/verify_rubicon.py">Rubicon &middot; 16/128 &rarr; 128/128 charts</a>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 -B demonstrators/spectral_deconvolution_and_secded_stream.py')">Copy spectral demo</button>
+              <button type="button" class="copy-btn" onclick="copyPermalink(this, 'spectral')">Copy lab URL</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAB 5: MOVING STRING, CONSTITUTIVE INVERSION & IMPEDANCE FLIP -->
+        <section class="card" id="string">
+          <div class="card-top">
+            <span class="scale-pill">Lab 5 &middot; Constitutive Laws, Boundary Echoes &amp; Impedance Reversal &middot; dossiers &middot; navier-stokes</span>
+            <span class="badge exact">Field-of-Fields Proof</span>
+          </div>
+          <h2>5. Boundary Echoes, Constitutive Inversion &amp; Three-String Heat Conservation</h2>
+          <p class="subtitle">
+            An identical zero force reading means completely opposite things depending on the contact's constitutive law: a fixed matched damper (<code>D = 1</code>) hides arbitrary motion behind an exact zero echo, whereas a heating damper (<code>D(t) = e<sup>&int; V&sup2;</sup></code>) breaks silence at Taylor order 7 (<code>&minus;27s<sup>7</sup>/5</code>) &mdash; and for smooth <code>V(t) = e<sup>&minus;1/t&sup2;</sup></code> every derivative at 0 still vanishes while the support moves for every <code>t &gt; 0</code>.
+          </p>
+
+          <div class="btn-row">
+            <button type="button" class="tiny-btn" onclick="setWavePreset('matched')">Matched Damper (0 Echo)</button>
+            <button type="button" class="tiny-btn primary" onclick="setWavePreset('heat')">Matched &rarr; Heating (Order 7 Wake)</button>
+            <button type="button" class="tiny-btn" onclick="setWavePreset('rise')">Increasing D (+1/60 Shift)</button>
+            <button type="button" class="tiny-btn" onclick="setWavePreset('fall')">Decreasing D (&minus;1/60 Shift)</button>
+            <button type="button" class="tiny-btn" onclick="setWavePreset('fixed')">Fixed End (100% Inverted)</button>
+            <button type="button" class="tiny-btn" onclick="setWavePreset('free')">Free End (100% Uninverted)</button>
+          </div>
+
+          <div class="grid-2" style="align-items:start;">
+            <div class="panel">
+              <div style="margin-bottom:0.65rem;">
+                <label for="waveEnd" style="font-size:0.84rem; color:var(--muted); display:block; margin-bottom:0.3rem;">Right support boundary law</label>
+                <select id="waveEnd" onchange="drawString()" style="font:inherit;width:100%;padding:.42rem;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:7px">
+                  <option value="fixed">Fixed</option>
+                  <option value="matched" selected>Matched damper</option>
+                  <option value="heat">Matched, then heating</option>
+                  <option value="free">Free</option>
+                  <option value="rise">Increasing damping</option>
+                  <option value="fall">Decreasing damping</option>
+                </select>
+              </div>
+              <div class="metric-row" style="grid-template-columns:1fr; margin-top:0;">
+                <div class="metric">
+                  <div class="k">Returned Energy</div>
+                  <div class="v" id="waveEnergyMetric">0%</div>
+                </div>
+                <div class="metric">
+                  <div class="k">Earliest Echo Order</div>
+                  <div class="v" id="waveOrderMetric">&infin; (Silent)</div>
+                </div>
+                <div class="metric">
+                  <div class="k">Net Support Excursion</div>
+                  <div class="v" id="waveShiftMetric">1/120</div>
+                </div>
+              </div>
+              <div id="waveFacts" aria-live="polite" style="font-size:0.85rem; margin-top:0.8rem; color:var(--muted);"></div>
+            </div>
+
+            <div class="panel">
+              <svg id="wavePlot" viewBox="0 0 360 269" role="img" aria-label="Signed traces. Up is positive. The heating echo alone is magnified 250 times." aria-describedby="waveFacts" style="display:block;width:100%"></svg>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:1rem;">
+            <strong style="display:block; margin-bottom:0.35rem;">5B. Multi-String Junction: Heat Change <code>= &minus;4xy</code> Under Selective Sign Reversal</strong>
+            <p style="font-size:0.84rem; color:var(--muted); margin:0 0 0.65rem;">
+              Three strings meet at impedances <code>Z = (1, 2, 3)</code> with incoming waves <code>A = (2, &minus;1, 1)</code> (weighted sum <code>2 &minus; 2 + 3 = 3</code>). Click strings to reverse their arrivals and watch why reversing <code>{1, 2}</code> leaves heating untouched while reversing <code>{1}</code> alone drops heating to <code>1/9</code>:
+            </p>
+            <div class="btn-row" id="impedanceBtns">
+              <button type="button" onclick="toggleStringFlip(0)" id="impBtn0">Flip String 1 (Z=1, A=2)</button>
+              <button type="button" onclick="toggleStringFlip(1)" id="impBtn1">Flip String 2 (Z=2, A=&minus;1)</button>
+              <button type="button" onclick="toggleStringFlip(2)" id="impBtn2">Flip String 3 (Z=3, A=1)</button>
+              <button type="button" class="tiny-btn" onclick="resetImpedance()">Reset All Positive</button>
+            </div>
+            <div id="impedanceOut" style="font-family:var(--mono); font-size:0.85rem;"></div>
+          </div>
+
+          <details style="margin-top:0.85rem;">
+            <summary style="cursor:pointer; font-weight:600; font-size:0.9rem;">Constitutive Equations (Equal Power vs. Order-7 Heating &amp; Exact <code>e<sup>&minus;1/t&sup2;</sup></code>)</summary>
+            <p style="font-size:0.85rem; color:var(--muted); margin:0.5rem 0;">
+              Release shape <code>h(p) = p&sup2;(1 &minus; p)&sup3;</code>; incoming wave <code>A = &minus;2h&prime;(1 &minus; s)</code>; right end moves at <code>(A + B)/2</code> and sends echo <code>B = kA</code> with <code>k = (1 &minus; D)/(1 + D)</code>. Increasing <code>D</code> from <code>1/3</code> to <code>3</code> (<code>k = 1/2 &minus; s</code>) gives the opposite echo to <code>k = s &minus; 1/2</code>; both return exact energy <code>7/88</code>. For stored heat <code>log D + 2(D &minus; 1) + (D&sup2; &minus; 1)/2 = &int;<sub>0</sub><sup>s</sup> A&sup2;</code>, <code>B</code> starts as <code>&minus;27s<sup>7</sup>/5</code>.
+            </p>
+          </details>
+
+          <div class="repo-bridge">
+            <div class="repo-bridge-links">
+              <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md#can-every-derivative-vanish-and-the-support-still-move">START_HERE &middot; e<sup>&minus;1/t&sup2;</sup> boundary</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-motion-itself-changes-the-damping">dossiers &middot; Heating constitutive proof</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md">navier-stokes &middot; Clock swaps</a>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 -B examples/worked_run.py')">Copy NS worked run</button>
+              <button type="button" class="copy-btn" onclick="copyPermalink(this, 'string')">Copy lab URL</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAB 6: UNICODE CONFUSABLES, TYPED ABSENCE & COMPARISON_ROWS -->
+        <section class="card" id="twins">
+          <div class="card-top">
+            <span class="scale-pill">Lab 6 &middot; Source-vs-Identifier Linting, Typed Fibers &amp; Unread vs. Zero &middot; mathlint &middot; axioms</span>
+            <span class="badge exact">33/33 Probes &middot; 24/24 Tests</span>
+          </div>
+          <h2>6. Invisible Twins (<code>ML000&ndash;ML004</code>), Typed Absences &amp; <code>comparison_rows()</code></h2>
+          <p class="subtitle">
+            Raw glyphs lie across two unrelated axes: (<strong>A</strong>) identical-looking Unicode spellings (<code>mathlint</code> PEP-3131 <code>&phi;/&varphi;</code> and <code>10<sup>9</sup>&times;</code> SI slips), and (<strong>B</strong>) collapsing distinct absence types (<code>False</code>, <code>0</code>, <code>""</code>, one-sided bounds <code>AtLeast(3)</code>, and unread <code>VOID</code>) into one bucket &mdash; which destroys the Wave 2 <code>Whole.comparison_rows()</code> partition into <code>hit</code>, <code>excluded</code>, and <code>open</code>.
+          </p>
+
+          <div class="panel" style="margin-bottom:1rem;">
+            <strong style="display:block; margin-bottom:0.4rem;">6A. Source vs. Normalized Identifier Inspector (<code>mathlint</code>)</strong>
+            <div class="btn-row">
+              <button type="button" class="primary" onclick="setHomograph('math', 'm\u0430th')">Cyrillic 'а' Spoof ("math" vs "mаth")</button>
+              <button type="button" onclick="setHomograph('\u03c6', '\u03d5')">ML001 PEP-3131 (&phi; vs &varphi; &middot; both "phi")</button>
+              <button type="button" onclick="setHomograph('10 m/s', '10 M/s')">ML004 10<sup>9</sup>&times; SI Scale ("10 m/s" vs "10 M/s")</button>
+              <button type="button" onclick="setHomograph('hello', 'he\u200bllo')">Zero-Width Space ("hello" vs "he&#8203;llo")</button>
+              <button type="button" onclick="setHomograph('K', '\u212a')">Kelvin sign (U+212A) vs K</button>
+              <button type="button" onclick="setHomograph('clean', 'clean')">Identical ASCII</button>
+            </div>
+
+            <div class="text-compare">
+              <div>
+                <label for="txt1" style="font-size:0.8rem; color:var(--muted);">Text 1</label>
+                <input type="text" id="txt1" value="math" oninput="updateHomograph()" />
+                <div class="char-strip" id="strip1"></div>
+              </div>
+              <div>
+                <label for="txt2" style="font-size:0.8rem; color:var(--muted);">Text 2</label>
+                <input type="text" id="txt2" value="m&#1072;th" oninput="updateHomograph()" />
+                <div class="char-strip" id="strip2"></div>
+              </div>
+            </div>
+            <div class="banner bad" id="homoBanner" style="margin-top:0.5rem;"></div>
+          </div>
+
+          <div class="panel">
+            <strong style="display:block; margin-bottom:0.4rem;">6B. Typed Fiber Separation &amp; <code>Whole.comparison_rows()</code> Partition</strong>
+            <div class="btn-row">
+              <button type="button" onclick="addBucketItem('bool', 'False', 'flag_off')">+ False ("flag_off")</button>
+              <button type="button" onclick="addBucketItem('int', '0', 'count_zero')">+ 0 ("count_zero")</button>
+              <button type="button" onclick="addBucketItem('str', '&quot;&quot;', 'empty_text')">+ "" ("empty_text")</button>
+              <button type="button" onclick="addBucketItem('bound', 'AtLeast(3)', 'capped_sensor')">+ AtLeast(3)</button>
+              <button type="button" onclick="addBucketItem('void', 'VOID', 'unread_sensor')">+ VOID (Unread)</button>
+              <button type="button" onclick="resetBuckets()">Reset</button>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <div style="font-size:0.83rem; color:var(--muted);">Untyped Dictionary (collapses <code>False == 0</code>, treats <code>VOID</code> like empty)</div>
+                <ul class="bucket-list" id="naiveList"></ul>
+              </div>
+              <div>
+                <div style="font-size:0.83rem; color:var(--muted);">Typed Fiber <code>(type, value)</code> + <code>comparison_rows()</code> State</div>
+                <ul class="bucket-list" id="typedList"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="repo-bridge">
+            <div class="repo-bridge-links">
+              <a href="https://github.com/TheCosmicPattern/mathlint/blob/main/mathlint.py">mathlint &middot; mathlint.py</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md">axioms &middot; 16 Runnable Code Traps</a> &middot;
+              <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/RESEARCH.md#what-if-one-lower-rise-goes-unread">RESEARCH.md &middot; Unread (4) vs Zero (2)</a>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="copy-btn" onclick="copyText(this, 'python3 -B -m pure_relations --verify && python3 -B verification/probes.py')">Copy 33-probe verify</button>
+              <button type="button" class="copy-btn" onclick="copyPermalink(this, 'twins')">Copy lab URL</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: LIVE 16-REPO ECOSYSTEM & 7 PAGES DIRECTORY -->
+        <section class="card" id="ecosystem">
+          <div class="card-top">
+            <span class="scale-pill">Live Census Directory &middot; 16 Repositories &middot; 29 Edges</span>
+            <span class="badge ok">Synced to Wave 2 main SHAs</span>
+          </div>
+          <h2>7. Explore All 16 Repositories, 7 Live Pages &amp; Exact Verifiers</h2>
+          <p class="subtitle">
+            Filter the entire workshop by role, search any topic or theorem, open any repository's live GitHub Pages PDF/DAG reader, or copy its standalone local verification command.
+          </p>
+
+          <div class="grid-2" style="margin-bottom:0.85rem; align-items:center;">
+            <div class="btn-row" style="margin-bottom:0;" id="ecoFilterRow">
+              <button type="button" class="active" data-role="all" onclick="filterRepos('all', this)">All 16</button>
+              <button type="button" data-role="pages" onclick="filterRepos('pages', this)">Live Pages &amp; PDFs (8)</button>
+              <button type="button" data-role="core" onclick="filterRepos('core', this)">Formal &amp; Grammar (4)</button>
+              <button type="button" data-role="engine" onclick="filterRepos('engine', this)">Engines &amp; Letters (5)</button>
+              <button type="button" data-role="frontier" onclick="filterRepos('frontier', this)">Frontiers (6)</button>
+            </div>
+            <div>
+              <input type="search" id="ecoSearch" placeholder="Search repos, theorems, Mask 61, BF16, SLAM, Hodge, BSD..." oninput="renderRepos()" aria-label="Filter the 16 repositories" />
+            </div>
+          </div>
+
+          <div id="ecoCount" style="font-family:var(--mono); font-size:0.78rem; color:var(--muted);"></div>
+          <div class="repo-grid" id="repoGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <strong>TheCosmicPattern</strong> &middot; Relational Distinction Open-Source Workshop &middot; Zero-dependency static site
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
+      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md">5-Minute Tour</a>
+      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md">Scene Atlas</a>
+      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/CENSUS.json">CENSUS.json</a>
+      <a href="https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md">16 Code Traps</a>
+      <a href="https://github.com/TheCosmicPattern/TheCosmicPattern/issues">Open Inquiries</a>
+      <a href="https://github.com/TheCosmicPattern">GitHub Profile</a>
+    </div>
+  </footer>
+
   <script>
-    // --- DEMO 1: SIMPSON REVERSAL ---
-    function setSimpsonPreset(aE, bE) {
-      document.getElementById('aEasy').value = aE;
-      document.getElementById('bEasy').value = bE;
-      updateSimpson();
+    // --- THEME & TOPBAR HELPERS ---
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.textContent = theme === 'light' ? 'Theme: Light' : 'Theme: Dark';
+    }
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem('tcp-theme', next); } catch (_) {}
+    }
+    try {
+      const saved = localStorage.getItem('tcp-theme');
+      if (saved === 'light' || saved === 'dark') applyTheme(saved);
+    } catch (_) {}
+
+    function copyText(btn, text) {
+      const flash = () => {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(flash).catch(() => {});
+      } else {
+        flash();
+      }
     }
 
+    function copyPermalink(btn, sec) {
+      const params = new URLSearchParams();
+      if (sec === 'simpson') {
+        params.set('aEasy', document.getElementById('aEasy').value);
+        params.set('bEasy', document.getElementById('bEasy').value);
+      } else if (sec === 'trio') {
+        params.set('rho', document.getElementById('rhoSlider').value);
+        params.set('v0', document.getElementById('v0Slider').value);
+        params.set('n', document.getElementById('countSlider').value);
+      } else if (sec === 'spectral') {
+        params.set('mask', String(maskState));
+        params.set('base', String(planeBase));
+      } else if (sec === 'string') {
+        params.set('wave', document.getElementById('waveEnd').value);
+      }
+      const q = params.toString();
+      const url = (location.origin && location.origin !== 'null' ? location.origin : '') + location.pathname + (q ? '?' + q : '') + '#' + sec;
+      try { history.replaceState(null, '', url); } catch (_) {}
+      copyText(btn, url);
+    }
+
+    function focusRepoSearch() {
+      const el = document.getElementById('ecoSearch');
+      document.getElementById('ecosystem').scrollIntoView();
+      setTimeout(() => el.focus(), 120);
+    }
+    window.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        focusRepoSearch();
+      }
+    });
+
+    function setWorkshopMode(mode, btn) {
+      document.querySelectorAll('#modeButtons button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const tag = document.getElementById('modeScaleTag');
+      const detail = document.getElementById('modeDetail');
+      const map = {
+        explore: {
+          tag: 'Scale: Interactive Labs 1\u20136',
+          html: '<div><strong>Start in 60 seconds:</strong> Test the six interactive mechanisms below (#simpson through #twins), then click any tile to inspect its Python/Lean proof on GitHub.</div><div class="mode-actions"><a href="#spectral">Jump to Mask 61 &amp; Plane-A Lab</a><button type="button" class="copy-btn" onclick="copyText(this, \'git clone https://github.com/TheCosmicPattern/relational-distinction.git && cd relational-distinction && python3 verify.py --exact\')">Copy Quick Verify</button></div>'
+        },
+        verify: {
+          tag: 'Scale: Reproducible Engines & CLI',
+          html: '<div><strong>Audit locally with zero dependencies:</strong> Run <code>C99 kernels</code> (<code>make verify</code>), <code>axioms</code> (<code>33/33</code> probes), <code>exact-residuals</code> (<code>101</code> suites), or <code>dossiers</code> (<code>19</code> demonstrators).</div><div class="mode-actions"><a href="#ecosystem">Filter Engines Below</a><button type="button" class="copy-btn" onclick="copyText(this, \'git clone https://github.com/TheCosmicPattern/kernels.git && cd kernels && make verify standalone\')">Copy C99 Verify</button></div>'
+        },
+        proof: {
+          tag: 'Scale: Bare-Init Lean 4 & 7 Papers',
+          html: '<div><strong>Machine-checked core:</strong> Read <code>SceneClosureCommon.lean</code> (<code>190</code> headline / <code>236</code> total Lean 4.36 theorems, zero Mathlib) or open the live Monograph Reader.</div><div class="mode-actions"><a href="https://thecosmicpattern.github.io/relational-distinction/">Open Monograph Reader</a><button type="button" class="copy-btn" onclick="copyText(this, \'cd lean && lake build && lake exe check\')">Copy Lean Check</button></div>'
+        },
+        frontier: {
+          tag: 'Scale: Seven Scale-Crossing Frontiers',
+          html: '<div><strong>Inspect proved vs. open explicitly:</strong> RH (7-way circuit), Collatz (14,641 maps), Navier&ndash;Stokes (one chirality), BSD (rank-4), Hodge (Fermat 141), Yang&ndash;Mills (SU(N)), P vs NP.</div><div class="mode-actions"><a href="https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-does-the-argument-still-have-to-cross-scales">Atlas: Crossing Scales</a><button type="button" class="copy-btn" onclick="filterRepos(\'frontier\', document.querySelector(\'#ecoFilterRow button[data-role=frontier]\')); document.getElementById(\'ecosystem\').scrollIntoView()">Jump to 6 Frontier Repos</button></div>'
+        }
+      };
+      const cfg = map[mode] || map.explore;
+      tag.textContent = cfg.tag;
+      detail.innerHTML = cfg.html;
+    }
+
+    // --- ATLAS.YML TEST HARNESS CONTRACT START ---
     function decimalAlternatives(start, sign) {
       const digits=Array.from({length:10},(_,i)=>i);
       const seen=Array.from({length:7},(_,r)=>(10+sign*(Math.floor(10*r/7)-start))%10);
@@ -842,7 +1744,6 @@
       return {original,widths,margins,rows};
     }
     function populationFamilies(k){
-      // Enumerate contributions directly. Merge equal loads, keeping every explanation.
       const rows=[[0,1,1,1,1,1,0,1,1,1],[2,3,3,0,1,1,0,0,0,0],
                   [1,2,2,0,2,2,1,0,0,0],[0,1,1,0,3,3,2,0,0,0]];
       const groups=new Map();
@@ -868,14 +1769,14 @@
       const name=flip?'C':'A',button=document.getElementById('flipPopulation');
       const {loads}=populationFamilies(1).find(row=>row.ways.includes(name));
       const odds=loads.filter(n=>n%2).length;
-      const cells=loads.map((n,i)=>'<div style="text-align:center;border-radius:5px;background:'+
+      const cells=loads.map((n,i)=>'<div style="text-align:center;border-radius:5px;padding:0.25rem;border:1px solid var(--border);background:'+
         (n%2?'var(--accent-soft)':'transparent')+'"><small>'+i+'</small><br><strong>'+n+
-        '</strong><br>'+(n%2?'1':'0')+'</div>').join('');
+        '</strong><br><span style="color:var(--muted)">'+(n%2?'1':'0')+'</span></div>').join('');
       const bits=odds.toString(2).padStart(4,'0');
       document.getElementById('carryPlaces').innerHTML='<strong>Population '+name+
-        '</strong><p>Place / count / odd bit</p><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:2px;font-family:var(--mono)">'+cells+
-        '</div><p>'+odds+' odd counts = <code>'+bits.slice(0,2)+'<mark>'+bits[2]+'</mark>'+bits[3]+
-        '</code> in binary. The highlighted bit counts twos modulo two.</p>';
+        '</strong> &middot; <span style="color:var(--muted)">place / load / odd bit</span><div class="tnum" style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:0.45rem 0;">'+cells+
+        '</div><p style="margin:0;font-size:0.84rem;">'+odds+' odd counts = <code>'+bits.slice(0,2)+'<mark>'+bits[2]+'</mark>'+bits[3]+
+        '</code> in binary (twos bit mod 2).</p>';
       button.dataset.row=name;
       button.textContent=flip?'Switch to A':'Switch to C';
     }
@@ -899,6 +1800,12 @@
         changes:row.map((n,j)=>n-cc[i][j])}));
     }
 
+    function setCarryUnit(base, unit) {
+      document.getElementById('columnBase').value = base;
+      document.getElementById('columnUnit').value = unit;
+      drawCarryComparison();
+    }
+
     function drawCarryComparison(){
       const el=id=>document.getElementById(id);
       const base=+el('columnBase').value,unit=+el('columnUnit').value;
@@ -908,16 +1815,16 @@
       const changed=rows.filter(r=>r.changes.some(Boolean)).length;
       const total=key=>rows.reduce((s,r)=>s+r[key],0),bd=total('bd'),cc=total('cc');
       const example=rows.find(r=>r.changes.some(Boolean))||rows[0];
-      const message=bd!==cc?'The total distinguishes these assignments.':
-        changed?'Equal totals. The changes cancel across columns.':'Even the carries at each address agree.';
-      el('columnReport').innerHTML='<p><strong>'+message+'</strong> '+changed+' of '+rows.length+
-        ' columns differ.</p><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums">'+
-        '<thead><tr><th>Width</th><th>B + D</th><th>C + C</th><th>Change</th></tr></thead><tbody>'+
+      const message=bd!==cc?'The total distinguishes B + D from C + C.':
+        changed?'Equal column totals, yet local carries shift across addresses.':'Every address carry agrees in this radix and unit.';
+      el('columnReport').innerHTML='<p style="margin:0.4rem 0;"><strong>'+message+'</strong> '+changed+' of '+rows.length+
+        ' column weights differ.</p><div class="table-wrap"><table class="data-table tnum" style="text-align:right">'+
+        '<thead><tr><th>Column weight</th><th>B + D</th><th>C + C</th><th>Diff (BD &minus; CC)</th></tr></thead><tbody>'+
         rows.map(r=>'<tr><th scope="row">'+r.width+'</th><td>'+r.bd+'</td><td>'+r.cc+
           '</td><td style="font-weight:'+(r.bd===r.cc?400:700)+'">'+signed(r.bd-r.cc)+'</td></tr>').join('')+
         '</tbody><tfoot><tr><th scope="row">Total</th><td>'+bd+'</td><td>'+cc+'</td><td>'+
-        signed(bd-cc)+'</td></tr></tfoot></table><p>Change means B + D minus C + C. At width '+
-        example.width+' the changes at places 0 through 9 are<br><code>'+
+        signed(bd-cc)+'</td></tr></tfoot></table></div><p style="font-size:0.82rem; margin:0.45rem 0 0;">At weight '+
+        example.width+' the place differences (0..9) are <code>'+
         example.changes.map(signed).join(' ')+'</code>.</p>';
     }
 
@@ -950,22 +1857,17 @@
       const matches=rows.filter(({loads:y})=>y.every((n,i)=>n%2===x[i]%2)||y.every((n,i)=>n%2!==x[i]%2));
       const same=rows.filter(({loads:y})=>y.every((n,i)=>n%2===x[i]%2 && (n===0)===(x[i]===0)));
       const j=k-x[3], layer=rows.filter(({loads:y})=>y[3]===x[3]);
-      el('loadFacts').innerHTML='<p><strong>'+label(x)+' · '+rows.length+' possible populations at this scale</strong></p>'+
-        '<p>Addresses 0 through 9<br>Loads · '+x.join(' ')+'<br>Odd · '+x.map(n=>n%2).join(' ')+
-        '<br>Vacant · <code>'+x.map(n=>n?'·':'■').join(' ')+'</code><br>Vacant addresses · '+
-        (x.flatMap((n,i)=>n?[]:[i]).join(', ')||'none')+'</p>'+
-        '<p>Same parity sums on every even-sized selection · '+matches.map(r=>label(r.loads)).join(' ')+
-        '<br>Same individual parities and vacancies · '+same.map(r=>label(r.loads)).join(' ')+'</p>'+
-        '<p>Each of 3, 7, 8 and 9 holds '+(k-j)+'. Keeping those loads gives '+layer.length+
-        ' populations from '+layer.reduce((s,r)=>s+r.ways.length,0)+' unordered combinations.</p>'+
-        '<p>Contributors to this exact population<br>'+selected.ways.map((way,i)=>
-          way+' · vacant at 0 in '+selected.vacancies[i]+' of '+k+
-          ' · units carries across all places '+selected.carries[i]).join('<br>')+'</p>';
+      el('loadFacts').innerHTML='<p class="tnum"><strong>'+label(x)+' &middot; '+rows.length+' admissible populations at scale '+k+'</strong><br>'+
+        'Loads (0..9): <code>'+x.join(' ')+'</code> &middot; Odd: <code>'+x.map(n=>n%2).join(' ')+'</code><br>'+
+        'Vacancies: <code>'+x.map(n=>n?'·':'■').join(' ')+'</code> ('+(x.flatMap((n,i)=>n?[]:[i]).join(', ')||'none')+')</p>'+
+        '<p>Same even-subset parity sums: <code>'+matches.map(r=>label(r.loads)).join(' ')+'</code><br>'+
+        'Same parities &amp; vacancies: <code>'+same.map(r=>label(r.loads)).join(' ')+'</code></p>'+
+        '<p>Holding load <code>'+(k-j)+'</code> at {3,7,8,9} retains '+layer.length+' populations from '+layer.reduce((s,r)=>s+r.ways.length,0)+' combinations.</p>'+
+        '<p>Contributors: '+selected.ways.map((way,i)=>
+          '<code>'+way+'</code> (vacant at 0: '+selected.vacancies[i]+'/'+k+', units carries: '+selected.carries[i]+')').join(' &middot; ')+'</p>';
     }
 
     function heatGain(s){
-      // Integral of A² from 0 to s. Solve for the increment x = D - 1
-      // directly, so very small early echoes survive subtraction.
       const dose = s**5*(36/5+s*(-32+s*(376/7+s*(-40+s*100/9))));
       let x = dose/4;
       for(let i=0;i<4;i++)
@@ -980,11 +1882,16 @@
       return [a, (1+k)*a/2, k*a];
     }
 
+    function setWavePreset(mode) {
+      document.getElementById('waveEnd').value = mode;
+      drawString();
+    }
+
     function drawString(){
       const mode = document.getElementById('waveEnd').value;
-      const colors = ['#79c0ff','#7ee2bd','#ffc177'];
-      const labels = ['Incoming wave at right · first crossing','Right end velocity · first crossing','Force at left · next crossing'];
-      if(mode==='heat') labels[2]+=' · ×250';
+      const colors = ['#58a6ff','#3fb950','#d29922'];
+      const labels = ['Incoming wave at right (1st crossing)','Right support velocity (1st crossing)','Force echo at left (2nd crossing)'];
+      if(mode==='heat') labels[2]+=' (\u00d7250)';
       let plot = '';
       labels.forEach((label,i)=>{
         const y = 48+82*i;
@@ -993,23 +1900,32 @@
           const scale = i===2 && mode==='heat' ? 250 : 1;
           return (20+320*s)+','+(y-96*scale*stringSample(mode,s)[i]).toFixed(3);
         });
-        plot += '<text x="16" y="'+(y-32)+'" font-size="13" fill="'+colors[i]+'">'+label+'</text>'+
+        plot += '<text x="16" y="'+(y-32)+'" font-size="11.5" font-family="monospace" fill="'+colors[i]+'">'+label+'</text>'+
           '<path d="M20 '+y+'h320 M180 '+(y-25)+'v50 M212 '+(y-25)+'v50" stroke="#657589" stroke-dasharray="3 4"/>'+
           '<polyline points="'+points.join(' ')+'" fill="none" stroke="'+colors[i]+'" stroke-width="2.4"/>';
       });
       document.getElementById('wavePlot').innerHTML = plot+
-        '<g text-anchor="middle" font-size="13" fill="currentColor"><text x="20" y="256">0</text><text x="180" y="256">½</text><text x="212" y="256">⅗</text><text x="340" y="256">1</text></g>';
+        '<g text-anchor="middle" font-size="12" font-family="monospace" fill="currentColor"><text x="20" y="256">0</text><text x="180" y="256">\u00bd</text><text x="212" y="256">\u2157</text><text x="340" y="256">1</text></g>';
       const facts = {
-        fixed:'The support stays still. The force reverses the incoming sign and all the energy returns.',
-        free:'The end moves with the incoming wave. The force keeps its sign and all the energy returns.',
-        matched:'The end moves at half the incoming amplitude. All the energy goes into the damper. The left end feels no echo, just as if nothing had moved.',
-        heat:'The motion heats the damper and spoils the match. The force below zero turns positive at ⅗. Only the force is magnified ×250. About '+((1-315*heatGain(1)/2)*100).toFixed(6)+'% of the incident energy returns.',
-        rise:'The right end finishes 1/60 above its start. The echo changes sign at ½ and ⅗. It returns 7/88 of the incident energy.',
-        fall:'The right end finishes 1/60 below its start. Every echo value reverses compared with increasing damping. The same 7/88 of the energy returns.'
+        fixed:'Support remains stationary. Echo reverses sign and returns 100% of incident energy.',
+        free:'Support moves double the incoming speed. Echo keeps sign and returns 100% of energy.',
+        matched:'Support moves at half amplitude. A fixed D=1 damper absorbs 100% so the left force reads 0 throughout &mdash; indistinguishable from rest on force alone.',
+        heat:'Motion heats D above 1, breaking the zero match at order 7 (-27s^7/5) and flipping sign at 3/5. Returns ~'+((1-315*heatGain(1)/2)*100).toFixed(6)+'% of incident energy (force shown x250).',
+        rise:'Support finishes +1/60 above start. Echo crosses zero at 1/2 and 3/5; returns exact 7/88 (7.9545%) of incident energy.',
+        fall:'Support finishes -1/60 below start. Every echo sign flips vs. increasing damping while returning identical instantaneous power (exact 7/88 total).'
       };
       document.getElementById('waveFacts').textContent = facts[mode];
+
+      const eMap = {fixed:'100% (1/1)', free:'100% (1/1)', matched:'0% (absorbed)', heat:((1-315*heatGain(1)/2)*100).toFixed(4)+'%', rise:'7/88 (7.95%)', fall:'7/88 (7.95%)'};
+      const oMap = {fixed:'Order 2', free:'Order 2', matched:'\u221e (Exact 0)', heat:'Order 7 (\u221227s\u2077/5)', rise:'Order 2', fall:'Order 2'};
+      const sMap = {fixed:'0', free:'1/60', matched:'1/120', heat:'~1/120', rise:'+1/60', fall:'\u22121/60'};
+      const eEl = document.getElementById('waveEnergyMetric');
+      const oEl = document.getElementById('waveOrderMetric');
+      const sEl = document.getElementById('waveShiftMetric');
+      if (eEl) eEl.textContent = eMap[mode];
+      if (oEl) oEl.textContent = oMap[mode];
+      if (sEl) sEl.textContent = sMap[mode];
     }
-    if(document.getElementById('waveEnd')?.value) drawString();
 
     let gapChoices=null;
     function predictGaps(index){
@@ -1027,13 +1943,12 @@
       const {original,widths,margins,rows}=decimalAlternatives(start,sign);
       gapChoices={start,sign,original,rows};
       document.getElementById('gapLabel').textContent=start;
-      const counts=widths.map((d,i)=>'Modulo '+d+' · '+margins[i].join('  ')).join('<br>');
+      const counts=widths.map((d,i)=>'Mod '+d+' &rarr; '+margins[i].join(' ')).join(' &middot; ');
       const grid=rows.map(({gaps,contacts},index)=>{
         const strip=Array.from({length:10},(_,i)=>gaps.includes(i)?'■':'·').join(' ');
-        return '<button type="button" aria-pressed="false" onclick="predictGaps('+index+')" style="display:block;width:100%;text-align:left;margin:.6rem 0;font:inherit;font-weight:400"><code aria-hidden="true" style="white-space:pre">'+strip+'</code><br>Gaps '+gaps.join(', ')+
-          ' · '+(contacts?'neighbours':'no neighbours')+'</button>';
+        return '<button type="button" aria-pressed="false" onclick="predictGaps('+index+')" style="display:block;width:100%;text-align:left;margin:.45rem 0;font:inherit;font-weight:400"><code aria-hidden="true" style="white-space:pre">'+strip+'</code> &middot; Gaps <strong>'+gaps.join(', ')+'</strong> ('+(contacts?'adjacent neighbours':'no neighbours')+')</button>';
       }).join('');
-      document.getElementById('gapRows').innerHTML='<p>'+counts+'</p><code aria-hidden="true">0 1 2 3 4 5 6 7 8 9</code>'+grid;
+      document.getElementById('gapRows').innerHTML='<p style="font-family:var(--mono);font-size:0.78rem;margin:0 0 0.35rem;">'+counts+'</p><code aria-hidden="true">0 1 2 3 4 5 6 7 8 9</code>'+grid;
       document.getElementById('gapReveal').textContent='';
     }
 
@@ -1047,9 +1962,8 @@
       document.getElementById('signedGaps').innerHTML=[3,6,9].map(x=>{
         const d=sign*(x-start), q=Math.floor(d/width), u=d-width*q;
         const reverse=Math.floor(-d/width);
-        return '<p><strong>Digit '+x+'</strong> · '+d+' = '+width+' × ('+q+') + '+u+
-          '<br>Difference '+parity(d)+' · remainder '+parity(u)+'<br>Whole periods '+parity(q)+
-          ' · reversed '+reverse+' ('+parity(reverse)+')</p>';
+        const seked = u === 0 ? '&infin; (exact return)' : (width + '/' + u);
+        return '<div style="padding:0.42rem 0.55rem;border:1px solid var(--border);border-radius:7px;margin-bottom:0.4rem;"><strong>Digit '+x+'</strong> &middot; <code>'+d+' = '+width+' \u00d7 ('+q+') + '+u+'</code> &middot; seked: <strong>'+seked+'</strong><br><span style="color:var(--muted)">diff '+parity(d)+', rem '+parity(u)+', periods '+parity(q)+', rev '+reverse+' ('+parity(reverse)+')</span></div>';
       }).join('');
       const unit=document.getElementById('gapUnit').checked?2:1;
       document.getElementById('gapTiming').innerHTML=[1.5,3].map(p=>{
@@ -1061,9 +1975,37 @@
           phases.push(d-period*Math.floor(d/period));
           expected=t*unit+period;
         }
-        return '<p><strong>Period '+period+'</strong><br>Differences '+deltas.join(' · ')+
-          '<br>Remainders '+phases.join(' · ')+'</p>';
+        return '<div style="padding:0.55rem 0.7rem;border:1px solid var(--border);border-radius:8px;"><strong>Period '+period+'</strong><br>Diffs: <code>'+deltas.join(' \u00b7 ')+'</code><br>Remainders: <code>'+phases.join(' \u00b7 ')+'</code></div>';
       }).join('');
+    }
+
+    // --- DEMO 1: SIMPSON REVERSAL ---
+    function setSimpsonPreset(aE, bE) {
+      document.getElementById('aEasy').value = aE;
+      document.getElementById('bEasy').value = bE;
+      document.getElementById('historicalPanel').hidden = true;
+      updateSimpson();
+    }
+
+    function loadHistoricalAudit(key) {
+      const panel = document.getElementById('historicalPanel');
+      const title = document.getElementById('histTitle');
+      const sum = document.getElementById('histSummary');
+      const tbl = document.getElementById('histTable');
+      panel.hidden = false;
+      if (key === 'berkeley') {
+        title.textContent = 'UC Berkeley Graduate Admissions 1973 (N = 4,526, exact rationals)';
+        sum.innerHTML = 'Aggregate rate favors men by <strong>+14.16 pp</strong> (<code>1198/2691 = 44.52%</code> vs. <code>557/1835 = 30.35%</code>). Keeping the 6 department strata flips the sign to <strong>&minus;4.26 pp</strong> (exact female advantage under pooled weighting).';
+        tbl.innerHTML = '<table class="data-table tnum"><thead><tr><th>Stratum</th><th>Men (Admitted / N)</th><th>Women (Admitted / N)</th><th>Within-Stratum Diff</th></tr></thead><tbody><tr><td>Dept A</td><td>512 / 825 (62.06%)</td><td>89 / 108 (82.41%)</td><td><strong>Women +20.35 pp</strong></td></tr><tr><td>Dept B</td><td>353 / 560 (63.04%)</td><td>17 / 25 (68.00%)</td><td><strong>Women +4.96 pp</strong></td></tr><tr><td>Depts C&ndash;F</td><td>333 / 1,306 (25.50%)</td><td>451 / 1,702 (26.50%)</td><td><strong>Pooled vs Stratified Flip</strong></td></tr></tbody><tfoot><tr><th>Aggregate Total</th><td>44.52%</td><td>30.35%</td><td><span class="badge bad">Pooled +14.16 &rarr; &minus;4.26 pp</span></td></tr></tfoot></table>';
+        setSimpsonPreset(75, 25);
+        panel.hidden = false;
+      } else {
+        title.textContent = 'Charig et al. 1986 Kidney Stone Treatments (N = 700, exact rationals)';
+        sum.innerHTML = 'Pooled success favors Treatment B (Open Surgery vs. PCNL: exact diff <code>&minus;8/175 = &minus;4.57 pp</code>). Controlling for stone diameter (&lt;2 cm vs &ge;2 cm) reverses it to Treatment A by exact <code>+3,274,803 / 61,016,000 = +5.37 pp</code>.';
+        tbl.innerHTML = '<table class="data-table tnum"><thead><tr><th>Stone Diameter</th><th>Treatment A</th><th>Treatment B</th><th>Winner</th></tr></thead><tbody><tr><td>Small (&lt; 2 cm)</td><td>81 / 87 (93.10%)</td><td>234 / 270 (86.67%)</td><td><strong>A wins (+6.44 pp)</strong></td></tr><tr><td>Large (&ge; 2 cm)</td><td>192 / 263 (73.00%)</td><td>55 / 80 (68.75%)</td><td><strong>A wins (+4.25 pp)</strong></td></tr></tbody><tfoot><tr><th>Pooled Aggregate</th><td>273 / 350 (78.00%)</td><td>289 / 350 (82.57%)</td><td><span class="badge bad">&minus;8/175 &rarr; +5.37 pp</span></td></tr></tfoot></table>';
+        setSimpsonPreset(25, 77);
+        panel.hidden = false;
+      }
     }
 
     function updateSimpson() {
@@ -1074,14 +2016,16 @@
 
       document.getElementById('aShareVal').textContent = `${aE}% Easy / ${aH}% Hard`;
       document.getElementById('bShareVal').textContent = `${bE}% Easy / ${bH}% Hard`;
+      document.getElementById('mixBarAEasy').style.width = aE + '%';
+      document.getElementById('mixBarAHard').style.width = aH + '%';
+      document.getElementById('mixBarBEasy').style.width = bE + '%';
+      document.getElementById('mixBarBHard').style.width = bH + '%';
 
-      const aEasyHits = aE * 85;
-      const aHardHits = aH * 50;
-      const aTot = aEasyHits + aHardHits;
+      const skew = aE - bE;
+      document.getElementById('mixGapReadout').textContent = (skew >= 0 ? '+' : '') + skew + ' pp easy skew (A \u2212 B)';
 
-      const bEasyHits = bE * 90;
-      const bHardHits = bH * 55;
-      const bTot = bEasyHits + bHardHits;
+      const aEasyHits = aE * 85, aHardHits = aH * 50, aTot = aEasyHits + aHardHits;
+      const bEasyHits = bE * 90, bHardHits = bH * 55, bTot = bEasyHits + bHardHits;
 
       document.getElementById('aTotal').textContent = (aTot / 100).toFixed(2) + '%';
       document.getElementById('bTotal').textContent = (bTot / 100).toFixed(2) + '%';
@@ -1092,15 +2036,16 @@
       const gap = (Math.abs(diff) / 100).toFixed(2);
       const badge = document.getElementById('simpsonBadge');
       const explain = document.getElementById('simpsonExplain');
-      document.getElementById('simpsonWinner').textContent = diff ?
-        (diff > 0 ? 'A' : 'B') + ' by ' + gap + ' points' : 'Tie';
+      document.getElementById('simpsonWinner').textContent = diff ? (diff > 0 ? 'A' : 'B') + ' by ' + gap + ' points' : 'Tie';
       badge.className = 'badge ' + (diff > 0 ? 'bad' : 'ok');
       badge.textContent = diff > 0 ? 'REVERSAL ACTIVE' : diff ? 'ALIGNED' : 'TIE';
       explain.className = 'banner ' + (diff > 0 ? 'bad' : 'ok');
-      explain.textContent = 'B leads by five percentage points in each category. The overall rates use each program’s own case mix. Give them the same mix to compare them on equal terms.';
+      explain.innerHTML = diff > 0
+        ? `<strong>Omitted case-mix bias flips the winner by ${gap} pp:</strong> B leads by <code>+5.00 pp</code> in both categories, yet projecting without the mix hands the headline lead to A.`
+        : `<strong>Aligned headline:</strong> Both programs have close enough strata weights that the pooled rate agrees with the stratified <code>+5.00 pp</code> advantage for B.`;
     }
 
-    // --- DEMO 2: 3-WAY FRUSTRATION ---
+    // --- DEMO 2: SCHUR HOLONOMY & VK FAMILY ---
     function updateFamily() {
       const total = Number(document.getElementById('countSlider').value);
       const k = total - 1, d = k * k + 1;
@@ -1108,17 +2053,24 @@
       const residual = m => (1 - m * v / (1 + (m - 1) * rho)).toFixed(4);
       document.getElementById('countVal').textContent = total;
       document.getElementById('familyInputs').textContent =
-        `Predictor correlation ${rho.toFixed(4)} · Squared target correlation ${v.toFixed(4)}`;
+        `Pairwise \u03c1 = ${(1-k)}/${d} (${rho.toFixed(4)}) \u00b7 Claimed v\u2080\u00b2 = 32/(25\u00b7${d}) (${v.toFixed(4)})`;
       document.getElementById('familyReadings').innerHTML =
-        `With any ${k} of ${total} &nbsp; <strong>+${residual(k)}</strong><br>` +
-        `With all ${total} &nbsp; <strong>${residual(total)}</strong><br>` +
-        `With one &nbsp; <strong>+${residual(1)}</strong>`;
+        `Any ${k}-of-${total} subset &rarr; <strong style="color:var(--ok);">+${residual(k)}</strong> (exact +9/25)<br>` +
+        `All ${total}-of-${total} joined &rarr; <strong style="color:var(--bad);">${residual(total)}</strong> (exact &minus;7/25)<br>` +
+        `Single predictor &rarr; <strong>+${residual(1)}</strong> (monotonically approaches 1)`;
     }
 
     function setTrioPreset(rho, v0) {
       document.getElementById('rhoSlider').value = rho;
       document.getElementById('v0Slider').value = v0;
       updateTrio();
+    }
+
+    function gcd(a, b) { return b === 0 ? Math.abs(a) : gcd(b, a % b); }
+    function fmtFrac(num, den) {
+      const g = gcd(num, den);
+      const n = num / g, d = den / g;
+      return d === 1 ? String(n) : `${n}/${d}`;
     }
 
     function updateTrio() {
@@ -1128,28 +2080,29 @@
       document.getElementById('rhoVal').textContent = (rho >= 0 ? '+' : '') + rho.toFixed(2);
       document.getElementById('v0Val').textContent = v0.toFixed(3);
 
-      // Use exact integer slider ticks for the sign. Both denominators are positive.
       const r = Math.round(100 * rho), v = Math.round(1000 * v0);
       const d2 = 1000 + 10 * r, d3 = 1000 + 20 * r;
       const n2 = d2 - 2 * v, n3 = d3 - 3 * v;
       const s2 = n2 / d2, s3 = n3 / d3;
       const status = n => n === 0 ? 'BOUNDARY' : n > 0 ? 'PASS' : 'FAIL';
 
-      const s2El = document.getElementById('schur2Text');
-      const s3El = document.getElementById('schur3Text');
-      const b2 = document.getElementById('schur2Badge');
-      const b3 = document.getElementById('schur3Badge');
+      // Minimal eigenvalue of 4x4 joint correlation matrix has roots:
+      // 1-rho (mult 2), and 0.5 * ((1 + 2rho + 1) +- sqrt((2rho)^2 + 12 v0^2))
+      const trace2 = 2 + 2 * rho;
+      const disc = (2 * rho) ** 2 + 12 * v0;
+      const eigMin = Math.min(1 - rho, 0.5 * (trace2 - Math.sqrt(disc)));
 
-      s2El.textContent = (s2 >= 0 ? '+' : '') + s2.toFixed(3);
-      s3El.textContent = (s3 >= 0 ? '+' : '') + s3.toFixed(3);
+      document.getElementById('schur2Text').textContent = (s2 >= 0 ? '+' : '') + s2.toFixed(3);
+      document.getElementById('schur3Text').textContent = (s3 >= 0 ? '+' : '') + s3.toFixed(3);
+      document.getElementById('schur2Frac').textContent = '(' + fmtFrac(n2, d2) + ')';
+      document.getElementById('schur3Frac').textContent = '(' + fmtFrac(n3, d3) + ')';
+      document.getElementById('trioEigMin').textContent = (eigMin >= 0 ? '+' : '\u2212') + Math.abs(eigMin).toFixed(4);
+      document.getElementById('trioEigMin').style.color = eigMin < -1e-9 ? 'var(--bad)' : 'var(--ok)';
 
-      const ok2 = n2 >= 0;
-      const ok3 = n3 >= 0;
-
-      b2.className = 'badge ' + (ok2 ? 'ok' : 'bad');
-      b2.textContent = status(n2);
-      b3.className = 'badge ' + (ok3 ? 'ok' : 'bad');
-      b3.textContent = status(n3);
+      const ok2 = n2 >= 0, ok3 = n3 >= 0;
+      const b2 = document.getElementById('schur2Badge'), b3 = document.getElementById('schur3Badge');
+      b2.className = 'badge ' + (ok2 ? 'ok' : 'bad'); b2.textContent = status(n2);
+      b3.className = 'badge ' + (ok3 ? 'ok' : 'bad'); b3.textContent = status(n3);
 
       const edgeColor = ok2 ? '#3fb950' : '#f85149';
       ['edgeAB', 'edgeBC', 'edgeAC'].forEach(id => document.getElementById(id).setAttribute('stroke', edgeColor));
@@ -1157,8 +2110,7 @@
       edgeLbl.setAttribute('fill', edgeColor);
       edgeLbl.textContent = `T with two: ${(s2 >= 0 ? '+' : '') + s2.toFixed(3)} (${status(n2)})`;
 
-      const cz = document.getElementById('centerZone');
-      const cv = document.getElementById('centerVal');
+      const cz = document.getElementById('centerZone'), cv = document.getElementById('centerVal');
       cz.setAttribute('stroke', ok3 ? '#3fb950' : '#f85149');
       cz.setAttribute('fill', ok3 ? 'rgba(63,185,80,0.16)' : 'rgba(248,81,73,0.18)');
       cv.setAttribute('fill', ok3 ? '#3fb950' : '#f85149');
@@ -1166,14 +2118,233 @@
 
       const exp = document.getElementById('trioExplain');
       exp.className = 'banner ' + (ok3 ? 'ok' : 'bad');
-      exp.textContent = !ok2 ? 'Even T with any two signals is impossible.'
-        : n2 === 0 ? 'Each choice of two would predict T exactly. The three predictions cannot coexist.'
-        : !ok3 ? 'Any two signals admit T. Combining all three would leave negative variance, so the four signals cannot coexist.'
-        : n3 === 0 ? 'The four signals are compatible. All three together predict T exactly. Any two leave positive variance.'
-        : 'The four signals are compatible. Even all three predictors together leave positive variance in T.';
+      exp.textContent = !ok2 ? 'Even T with any two signals fails positive semidefiniteness.'
+        : n2 === 0 ? 'Each pair would predict T exactly, yet the three exact predictions cannot coexist.'
+        : !ok3 ? `Every 2-of-3 reading passes (${fmtFrac(n2, d2)}), while the 3-way Schur residual drops to ${fmtFrac(n3, d3)} (\u03bb_min = ${eigMin.toFixed(4)} < 0).`
+        : n3 === 0 ? 'Exact boundary: all three signals together predict T with 0 residual.'
+        : `Globally realizable: every proper subset and full 4\u00d74 Gram matrix stay positive definite (\u03bb_min = +${eigMin.toFixed(4)}).`;
     }
 
-    // --- DEMO 3A: HOMOGRAPH / UNICODE INSPECTOR ---
+    // --- LAB 4: SPECTRAL CONSERVATION, PLANE-A TRAP & (SIGMA, DELTA) ---
+    let maskState = 61;
+    let planeBase = 2;
+    let activeEdge = [1, 3];
+    const Q_ALPH = [0, 1, 2, 4, 5, 7, 8];
+
+    function switchSpectralTab(tab) {
+      document.getElementById('specPaneMask').style.display = tab === 'mask' ? '' : 'none';
+      document.getElementById('specPanePlane').style.display = tab === 'plane' ? '' : 'none';
+      document.getElementById('specPaneSplit').style.display = tab === 'split' ? '' : 'none';
+      document.getElementById('specTabMask').classList.toggle('active', tab === 'mask');
+      document.getElementById('specTabPlane').classList.toggle('active', tab === 'plane');
+      document.getElementById('specTabSplit').classList.toggle('active', tab === 'split');
+    }
+
+    function setMaskBits(m) {
+      maskState = m & 127;
+      renderMask();
+    }
+
+    function evalMask(m) {
+      const bits = Array.from({length: 7}, (_, i) => (m >> i) & 1);
+      const elems = [];
+      for (let x = 0; x < 7; x++) if ((m >> x) & 1) elems.push(x);
+      const orbit6 = [1, 3, 2, 6, 4, 5]; // 10^j mod 7
+      const U = orbit6.map(step => elems.reduce((acc, x) => acc + Q_ALPH[(x * step) % 7], 0));
+      const sigSum = elems.reduce((a, b) => a + b, 0);
+      const kWind = sigSum <= 7 ? 0 : (sigSum <= 13 ? 1 : 2);
+      const word6 = 142857 * sigSum - 999999 * kWind;
+      const d = String(word6).padStart(6, '0').split('').map(Number);
+      const tDiff = U.map((u, j) => u - d[j]);
+      const c = [];
+      for (let j = 0; j < 6; j++) {
+        let numAcc = 0;
+        for (let k = 0; k < 6; k++) numAcc += (10 ** (5 - k)) * tDiff[(j + k) % 6];
+        c.push(Math.trunc(numAcc / 999999));
+      }
+      const zBits = [bits[0], bits[1], bits[2]];
+      return { bits, elems, sCount: elems.length, sigSum, kWind, word6, U, d, c, zBits };
+    }
+
+    function renderMask() {
+      const m = maskState;
+      const cur = evalMask(m);
+      const dualM = m ^ 127;
+      const dual = evalMask(dualM);
+      const grid = document.getElementById('maskBitGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i < 7; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bit-btn' + (cur.bits[i] ? ' lit' : '');
+        btn.innerHTML = `<strong>x=${i}</strong><br><span style="font-size:0.72rem;color:var(--muted)">q=${Q_ALPH[i]}</span>`;
+        btn.onclick = () => { maskState ^= (1 << i); renderMask(); };
+        grid.appendChild(btn);
+      }
+      document.getElementById('maskSummary').innerHTML =
+        `Mask ID: <strong>${m}</strong> (<code>0b${m.toString(2).padStart(7, '0')}</code>) &harr; J-Dual: <strong>${dualM}</strong><br>` +
+        `Subset <code>S = {${cur.elems.join(',')}}</code> (${cur.sCount}/7) &middot; Winding <code>k<sub>wind</sub> = ${cur.kWind}</code><br>` +
+        `3-bit kernel pin <code>z = (${cur.zBits.join(',')})</code> &harr; <code>1&minus;z = (${dual.zBits.join(',')})</code>`;
+      document.getElementById('maskVectors').innerHTML =
+        `Unreduced row sums <code>U<sub>j</sub></code>: <strong>(${cur.U.join(', ')})</strong><br>` +
+        `Visible projection <code>d<sub>vis</sub></code>: <strong style="color:${cur.d.every(v=>v===0)?'var(--bad)':'var(--accent)'};">(${cur.d.join(', ')})</strong><br>` +
+        `Relocated carries <code>c<sub>j</sub></code>: &nbsp;<strong style="color:var(--ok);">(${cur.c.join(', ')})</strong><br>` +
+        `Conservation check: <code>d<sub>j</sub> + 10c<sub>j</sub> &minus; c<sub>j+1</sub> = U<sub>j</sub></code> (exact)<br>` +
+        `<span style="color:var(--muted)">Dual U(J)=(${dual.U.join(',')}) &middot; d(J)=(${dual.d.join(',')}) &middot; c(J)=(${dual.c.join(',')})</span>`;
+      const ex = document.getElementById('maskExplain');
+      if (m === 61) {
+        ex.className = 'banner warn';
+        ex.innerHTML = '<strong>Mask 61 Complete Visible Collapse:</strong> Every visible digit reads <code>(0,0,0,0,0,0)</code>, while <strong>100%</strong> of the exact state <code>U = (18,18,18,18,18,18)</code> sits untouched in the carry vector <code>c = (2,2,2,2,2,2)</code>. Involution <code>J(61) = 66</code> maps <code>(S, U, d, c, z) &harr; (S<sup>c</sup>, 27&minus;U, 9&minus;d, 2&minus;c, 1&minus;z)</code>.';
+      } else if (m === 66) {
+        ex.className = 'banner ok';
+        ex.innerHTML = '<strong>Mask 66 = J(61) Involution Twin:</strong> Every visible digit is <code>9 = 9 &minus; 0</code> and every carry is <code>0 = 2 &minus; 2</code>, recovering <code>U = (9,9,9,9,9,9) = 27 &minus; 18</code> with pin <code>z = (0,1,0) = 1 &minus; (1,0,1)</code>.';
+      } else {
+        ex.className = 'banner ok';
+        ex.innerHTML = `<strong>Conservative 5-Component Involution:</strong> State tuple <code>(S=${m}, U=(${cur.U.join(',')}), d=(${cur.d.join('')}), c=(${cur.c.join('')}), z=(${cur.zBits.join('')}))</code> maps involutively onto complement <code>${dualM}</code> with zero information lost.`;
+      }
+    }
+
+    function setBaseProbe(b) {
+      planeBase = b;
+      renderPlane();
+    }
+
+    function renderPlane() {
+      const b = planeBase;
+      const mod7 = b % 7;
+      const A = [1, 2, 4], B = [3, 5, 6];
+      const legendre = mod7 === 0 ? 0 : (A.includes(mod7) ? 1 : -1);
+      const orbit = [];
+      let cur = 1;
+      for (let step = 0; step < 6; step++) {
+        orbit.push(cur);
+        cur = (cur * mod7) % 7;
+        if (cur === 1) break;
+      }
+      const swapped = legendre === -1;
+      document.getElementById('planeInfo').innerHTML =
+        `Selected base: <strong>b = ${b}</strong> &nbsp;(<code>b mod 7 = ${mod7}</code>)<br>` +
+        `Legendre character <code>&chi;<sub>7</sub>(b)</code>: <strong style="color:${swapped?'var(--ok)':'var(--warn)'}">${legendre === 1 ? '+1 (Plane A Trapped)' : '&minus;1 (Exchanges A &harr; B)'}</strong><br>` +
+        `Multiplicative orbit <code>&lang;b&rang; mod 7</code>: <code>[${orbit.join(' &rarr; ')}]</code> (order ${orbit.length})<br>` +
+        `Binary power class: <strong>${(b & (b - 1)) === 0 ? 'YES (2^k &rArr; trapped on Plane A)' : 'No'}</strong><br>` +
+        `Quadratic lift <code>x &rarr; x&sup2;</code> rank recovery: <strong>${b >= 3 ? 'FULL RANK 6 (b &ge; 3)' : 'BLOCKED AT b=2 (pointwise affine barrier)'}</strong>`;
+
+      const nodesA = [{x:75,y:45,v:1},{x:35,y:135,v:2},{x:115,y:135,v:4}];
+      const nodesB = [{x:265,y:45,v:3},{x:225,y:135,v:5},{x:305,y:135,v:6}];
+      const svg = document.getElementById('fanoSvg');
+      let html = `
+        <rect x="10" y="15" width="135" height="150" rx="10" fill="rgba(88,166,255,0.08)" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="77" y="155" text-anchor="middle" fill="#58a6ff" font-size="11" font-family="monospace">PLANE A {1,2,4}</text>
+        <rect x="195" y="15" width="135" height="150" rx="10" fill="${swapped?'rgba(63,185,80,0.09)':'rgba(139,148,158,0.05)'}" stroke="${swapped?'#3fb950':'#4b5563'}" stroke-width="1.5" stroke-dasharray="${swapped?'none':'4 4'}"/>
+        <text x="262" y="155" text-anchor="middle" fill="${swapped?'#3fb950':'#8b949e'}" font-size="11" font-family="monospace">PLANE B {3,5,6}</text>
+        <line x1="75" y1="45" x2="35" y2="135" stroke="#58a6ff" stroke-opacity="0.5"/>
+        <line x1="35" y1="135" x2="115" y2="135" stroke="#58a6ff" stroke-opacity="0.5"/>
+        <line x1="115" y1="135" x2="75" y2="45" stroke="#58a6ff" stroke-opacity="0.5"/>
+        <line x1="265" y1="45" x2="225" y2="135" stroke="${swapped?'#3fb950':'#4b5563'}" stroke-opacity="0.5"/>
+        <line x1="225" y1="135" x2="305" y2="135" stroke="${swapped?'#3fb950':'#4b5563'}" stroke-opacity="0.5"/>
+        <line x1="305" y1="135" x2="265" y2="45" stroke="${swapped?'#3fb950':'#4b5563'}" stroke-opacity="0.5"/>
+      `;
+      if (swapped) {
+        html += `<path d="M145 78 Q170 55 195 78" fill="none" stroke="#3fb950" stroke-width="2.2"/><path d="M195 102 Q170 125 145 102" fill="none" stroke="#3fb950" stroke-width="2.2"/><text x="170" y="94" text-anchor="middle" fill="#3fb950" font-size="11" font-family="monospace">A&harr;B</text>`;
+      } else {
+        html += `<text x="170" y="94" text-anchor="middle" fill="#d29922" font-size="11" font-family="monospace">NO SWAP</text>`;
+      }
+      for (const n of nodesA) {
+        const hit = orbit.includes(n.v);
+        html += `<circle cx="${n.x}" cy="${n.y}" r="16" fill="${hit?'rgba(88,166,255,0.28)':'#161b22'}" stroke="#58a6ff" stroke-width="2"/><text x="${n.x}" y="${n.y+5}" text-anchor="middle" fill="#e6edf3" font-size="13" font-family="monospace" font-weight="700">${n.v}</text>`;
+      }
+      for (const n of nodesB) {
+        const hit = orbit.includes(n.v);
+        html += `<circle cx="${n.x}" cy="${n.y}" r="16" fill="${hit?'rgba(63,185,80,0.28)':'#161b22'}" stroke="${hit?'#3fb950':'#4b5563'}" stroke-width="2"/><text x="${n.x}" y="${n.y+5}" text-anchor="middle" fill="${hit?'#e6edf3':'#8b949e'}" font-size="13" font-family="monospace" font-weight="700">${n.v}</text>`;
+      }
+      svg.innerHTML = html;
+
+      document.getElementById('planeBadgeRow').innerHTML = swapped
+        ? '<span class="badge ok">FULL 6-CYCLE &middot; VISITS BOTH PLANES A &amp; B</span>'
+        : '<span class="badge warn">TRAPPED ON PLANE A &middot; BLIND TO PLANE B</span>';
+      const exp = document.getElementById('planeExplain');
+      exp.className = 'banner ' + (swapped ? 'ok' : 'warn');
+      exp.innerHTML = swapped
+        ? `<strong>Base ${b} exchanges Fano Planes A &harr; B (&chi;<sub>7</sub>(${b}) = &minus;1):</strong> Multiplication traverses all six nonzero residues, swapping between quadratic residues A = {1,2,4} and non-residues B = {3,5,6} every step.`
+        : `<strong>Binary/Power-of-Two Plane-A Trap (Base ${b}):</strong> Since <code>${b} &equiv; ${mod7} (mod 7)</code> has Legendre symbol <code>+1</code>, shift orbits never leave Plane A = {1,2,4} (digital base-2/hex arithmetic sees only half the affine geometry unless plane-exchanging transitions are explicit).`;
+    }
+
+    function renderSplitMatrix() {
+      const matrix = document.getElementById('edgeMatrix');
+      matrix.innerHTML = '';
+      const corner = document.createElement('div');
+      corner.className = 'edge-cell'; corner.style.cursor = 'default'; corner.textContent = 'u\\v';
+      matrix.appendChild(corner);
+      for (let v = 0; v < 7; v++) {
+        const hdr = document.createElement('div');
+        hdr.className = 'edge-cell'; hdr.style.cursor = 'default'; hdr.textContent = String(Q_ALPH[v]);
+        matrix.appendChild(hdr);
+      }
+      const [au, av] = activeEdge;
+      const targetSigma = Q_ALPH[au] + Q_ALPH[av];
+      for (let u = 0; u < 7; u++) {
+        const rh = document.createElement('div');
+        rh.className = 'edge-cell'; rh.style.cursor = 'default'; rh.textContent = String(Q_ALPH[u]);
+        matrix.appendChild(rh);
+        for (let v = 0; v < 7; v++) {
+          const cell = document.createElement('div');
+          const sig = Q_ALPH[u] + Q_ALPH[v];
+          if (u === v) {
+            cell.className = 'edge-cell diag';
+            cell.textContent = '\u00d7';
+            cell.title = `Excised diagonal u=v (q=${Q_ALPH[u]}, sum=${sig})`;
+          } else {
+            cell.className = 'edge-cell' + (u === au && v === av ? ' active' : (sig === targetSigma ? ' fiber' : ''));
+            cell.textContent = String(sig);
+            cell.onclick = () => { activeEdge = [u, v]; renderSplitMatrix(); };
+          }
+          matrix.appendChild(cell);
+        }
+      }
+      const qu = Q_ALPH[au], qv = Q_ALPH[av];
+      const sig = qu + qv, del = qv - qu;
+      const fiberPairs = [];
+      for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) {
+        if (i !== j && Q_ALPH[i] + Q_ALPH[j] === sig) fiberPairs.push(`(${Q_ALPH[i]},${Q_ALPH[j]})`);
+      }
+      document.getElementById('splitReadout').innerHTML =
+        `Selected directed edge: <strong>(q<sub>u</sub>=${qu}, q<sub>v</sub>=${qv})</strong><br>` +
+        `Symmetric collapsed sum <code>&Sigma; = q<sub>u</sub> + q<sub>v</sub></code>: <strong>${sig}</strong><br>` +
+        `Co-colliding edges sharing <code>&Sigma; = ${sig}</code>: <strong style="color:var(--warn)">${fiberPairs.length} edges</strong> &rarr; <code>${fiberPairs.join(' ')}</code><br>` +
+        `Antisymmetric coboundary <code>&Delta; = q<sub>v</sub> &minus; q<sub>u</sub></code>: <strong style="color:var(--ok)">${del >= 0 ? '+'+del : del}</strong> (zero cycle sum)<br>` +
+        `Exact <code>O(1)</code> inversion from <code>(&Sigma;, &Delta;)</code>: <code>((${sig} &minus; (${del}))/2, (${sig} + (${del}))/2) = (${(sig-del)/2}, ${(sig+del)/2})</code>`;
+      document.getElementById('splitExplain').innerHTML =
+        `<strong>Structured Null &Sigma; = 14 vs. Full Packet (&Sigma;, &Delta;):</strong> Across all <code>42</code> directed transitions, <code>&Sigma;</code> collapses states into 14 sum levels (with <code>&Sigma; = 14</code> absent because <code>u = v</code> is excised, and max fiber 6 at <code>&Sigma; = 9</code>). Retaining <code>&Delta;</code> restores bijection in <code>O(1)</code>.`;
+    }
+
+    // --- LAB 5B: 3-STRING IMPEDANCE REVERSAL ---
+    let strFlips = [false, false, false];
+    function toggleStringFlip(i) {
+      strFlips[i] = !strFlips[i];
+      document.getElementById('impBtn' + i).classList.toggle('active', strFlips[i]);
+      renderImpedance();
+    }
+    function resetImpedance() {
+      strFlips = [false, false, false];
+      for (let i = 0; i < 3; i++) document.getElementById('impBtn' + i).classList.remove('active');
+      renderImpedance();
+    }
+    function renderImpedance() {
+      const Z = [1, 2, 3], A = [2, -1, 1];
+      let x = 0, y = 0;
+      for (let i = 0; i < 3; i++) {
+        if (strFlips[i]) x += Z[i] * A[i];
+        else y += Z[i] * A[i];
+      }
+      const origNum = 3, newNum = y - x;
+      const ratio = (newNum * newNum) / (origNum * origNum);
+      document.getElementById('impedanceOut').innerHTML =
+        `Reversed contribution <code>x = ${x}</code>, Retained <code>y = ${y}</code> &rarr; New weighted sum <code>y &minus; x = ${newNum}</code> (vs original <code>3</code>)<br>` +
+        `Heat factor <code>(y &minus; x)&sup2; / (y + x)&sup2;</code>: <strong>${fmtFrac(newNum * newNum, origNum * origNum)}</strong> &nbsp;` +
+        (x * y === 0 ? '<span class="badge ok">IDENTICAL HEAT (xy = 0)</span>' : '<span class="badge warn">HEAT CHANGED (&minus;4xy &ne; 0)</span>');
+    }
+
+    // --- LAB 6: RENDERSTRIP (EXACT CI CONTRACT) + TYPED FIBERS ---
     function setHomograph(a, b) {
       document.getElementById('txt1').value = a;
       document.getElementById('txt2').value = b;
@@ -1210,28 +2381,31 @@
       const n1 = renderStrip(s1, 'strip1');
       const n2 = renderStrip(s2, 'strip2');
       const banner = document.getElementById('homoBanner');
+      const nfkcSame = s1.normalize('NFKC') === s2.normalize('NFKC');
+      const bLen1 = new TextEncoder().encode(s1).length;
+      const bLen2 = new TextEncoder().encode(s2).length;
 
       if (s1 === s2 && n1 === 0 && n2 === 0) {
         banner.className = 'banner ok';
-        banner.innerHTML = `<strong>Exact match:</strong> Both strings are byte-for-byte identical clean ASCII.`;
+        banner.innerHTML = `<strong>Exact byte match (${bLen1} B = ${bLen2} B):</strong> Both strings are clean identical ASCII.`;
       } else if (s1 !== s2) {
         banner.className = 'banner bad';
         banner.innerHTML =
-          `<strong>Not equal (<code>Text 1 !== Text 2</code>):</strong> ` +
-          `The display highlights characters outside printable ASCII (${n1 + n2} highlighted). ` +
-          `Unicode normalization (NFKC) gives ` + (s1.normalize('NFKC') === s2.normalize('NFKC') ? 'the same spelling.' : 'different spellings.');
+          `<strong>Distinct source (${bLen1} B vs ${bLen2} B):</strong> ` +
+          `${n1 + n2} non-ASCII/control codepoint(s) highlighted &middot; ` +
+          `NFKC normalized spellings <strong>${nfkcSame ? 'COLLIDE' : 'remain distinct'}</strong>` +
+          ((s1.toLowerCase() === s2.toLowerCase() && n1 + n2 === 0) ? ' &middot; <code>ML004</code> SI/case scale warning!' : '.');
       } else {
         banner.className = 'banner bad';
-        banner.innerHTML = `<strong>Outside printable ASCII.</strong> Both strings match, with ${n1} highlighted character(s) each.`;
+        banner.innerHTML = `<strong>Outside printable ASCII:</strong> Both strings match (${bLen1} bytes), with ${n1} highlighted character(s) each.`;
       }
     }
 
-    // --- DEMO 3B: TYPED VS NAIVE BUCKETS ---
+    // --- DEMO 6B: TYPED VS NAIVE BUCKETS & COMPARISON_ROWS ---
     let naiveMap = {};
     let typedMap = {};
 
     function addBucketItem(type, keyLabel, val) {
-      // Simulate Python's hash(False) == hash(0) and False == 0
       const naiveKey = (keyLabel === 'False' || keyLabel === '0') ? 'False / 0 (COLLIDED)' : keyLabel;
       const wasCollided = (keyLabel === 'False' || keyLabel === '0') && naiveMap[naiveKey] !== undefined && naiveMap[naiveKey].origKey !== keyLabel;
       naiveMap[naiveKey] = {
@@ -1239,9 +2413,8 @@
         origKey: keyLabel,
         collided: wasCollided || (naiveMap[naiveKey] && naiveMap[naiveKey].collided)
       };
-
-      const typedKey = `(${type}, ${keyLabel})`;
-      typedMap[typedKey] = val;
+      const status = type === 'void' ? 'open (unread)' : type === 'bound' ? 'open (one-sided)' : 'hit / excluded';
+      typedMap[`(${type}, ${keyLabel})`] = `${val} [${status}]`;
       renderBuckets();
     }
 
@@ -1259,7 +2432,7 @@
 
       const nKeys = Object.keys(naiveMap);
       if (nKeys.length === 0) {
-        nEl.innerHTML = `<li style="color:var(--muted);">Empty — click buttons above</li>`;
+        nEl.innerHTML = '<li style="color:var(--muted);">Empty &mdash; click buttons above</li>';
       } else {
         nKeys.forEach(k => {
           const item = naiveMap[k];
@@ -1272,26 +2445,340 @@
 
       const tKeys = Object.keys(typedMap);
       if (tKeys.length === 0) {
-        tEl.innerHTML = `<li style="color:var(--muted);">Empty — click buttons above</li>`;
+        tEl.innerHTML = '<li style="color:var(--muted);">Empty &mdash; click buttons above</li>';
       } else {
         tKeys.forEach(k => {
           const li = document.createElement('li');
-          li.innerHTML = `<span>${k}</span><span>"${typedMap[k]}"</span>`;
+          li.innerHTML = `<span>${k}</span><span>${typedMap[k]}</span>`;
           tEl.appendChild(li);
         });
       }
     }
 
-    // Initialize all demos
+    // --- SECTION 7: LIVE 16-REPO ECOSYSTEM DIRECTORY (SYNCED TO CENSUS.JSON) ---
+    const REPOS = [
+      {
+        name: 'TheCosmicPattern',
+        sha: '5162618',
+        cat: 'core',
+        pages: 'https://thecosmicpattern.github.io/TheCosmicPattern/',
+        entry: 'README.md',
+        badge: ['ok', 'HUB · 16/16'],
+        bluf: 'Unified workshop hub: Evaluation-Order Inversion, Spectral Conservation, 3-Axis De-Centering, ATLAS.md, RESEARCH.md, and CENSUS.json.',
+        cmd: 'python3 -B tools/sync_census.py --check && python3 -B tools/check_interface_join.py',
+        links: [
+          ['ATLAS', 'https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md'],
+          ['RESEARCH', 'https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/RESEARCH.md'],
+          ['CENSUS.json', 'https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/CENSUS.json']
+        ]
+      },
+      {
+        name: 'relational-distinction',
+        sha: '9f06709',
+        cat: 'core',
+        pages: 'https://thecosmicpattern.github.io/relational-distinction/',
+        entry: 'RESULTS.md',
+        badge: ['proved', '190/236 LEAN 4'],
+        bluf: 'Monograph + shared bare-Init Lean 4 core (zero Mathlib) pinned by all 5 Millennium kernels, 7 standalone PDFs, 92/91 Hankel break & 7-way RH circuit.',
+        cmd: 'git clone https://github.com/TheCosmicPattern/relational-distinction.git && cd relational-distinction && python3 verify.py --exact',
+        links: [
+          ['Lean Cross-Map', 'https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/CROSS_KERNEL_MAP.md'],
+          ['7 PDFs', 'https://github.com/TheCosmicPattern/relational-distinction/releases/latest']
+        ]
+      },
+      {
+        name: 'axioms',
+        sha: '8314e1e',
+        cat: 'core',
+        pages: '',
+        entry: 'INDEX.md',
+        badge: ['exact', '33/33 PROBES'],
+        bluf: '15-face symmetric K_6 grammar & pure-relations stdlib engine (453/453 checks, Whole.comparison_rows() hit/excluded/open, 16 runnable code traps).',
+        cmd: 'python3 -B -m pure_relations --verify && python3 -B verification/probes.py',
+        links: [
+          ['16 Code Traps', 'https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md'],
+          ['Residual Closure', 'https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md']
+        ]
+      },
+      {
+        name: 'prismatic-lens',
+        sha: '7d623cd',
+        cat: 'core',
+        pages: '',
+        entry: 'proof/PROOF.md',
+        badge: ['exact', 'BASE-FREE'],
+        bluf: '15-expression Hamming grammar, binary Midy pointwise affine barrier, base-2 Plane-A trap, composite kernel K_N, and abelian XOR mod-4 trichotomy.',
+        cmd: 'python3 -B verify_lens.py && python3 -B -O prism.py selftest',
+        links: [
+          ['PROOF §3.9–3.11', 'https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md#39-base-free-midy-de-nulling-and-the-binary-pointwise-barrier']
+        ]
+      },
+      {
+        name: 'Rubicon',
+        sha: 'aa1705c',
+        cat: 'core',
+        pages: '',
+        entry: 'CHECKED.md',
+        badge: ['exact', '128/128 CHARTS'],
+        bluf: 'Reconciles two [7,4,3] Hamming charts from 16/128 raw overlap to 128/128 across 30 labelings, separating math from physical & ethical governance.',
+        cmd: 'python3 -B -I verify_rubicon.py',
+        links: [
+          ['CHECKED.md', 'https://github.com/TheCosmicPattern/Rubicon/blob/main/CHECKED.md'],
+          ['ETHICAL_USE', 'https://github.com/TheCosmicPattern/Rubicon/blob/main/ETHICAL_USE.md']
+        ]
+      },
+      {
+        name: 'kernels',
+        sha: 'e09f93b',
+        cat: 'engine',
+        pages: '',
+        entry: 'docs/README.md',
+        badge: ['meas', 'C99 · SMOLM2'],
+        bluf: '8 zero-alloc C99 headers: 0 order drift across 24 float32 orders, 13.0122 bpw lossless BF16, 47.29% exact argmax skip & SmolLM2-135M postmortem.',
+        cmd: 'make verify standalone examples',
+        links: [
+          ['SmolLM2 Postmortem', 'https://github.com/TheCosmicPattern/kernels/blob/main/docs/POSTMORTEM.md']
+        ]
+      },
+      {
+        name: 'exact-residuals',
+        sha: 'f748675',
+        cat: 'engine',
+        pages: '',
+        entry: 'docs/PROOFS_AND_PLAYBOOKS.md',
+        badge: ['proved', '101 SUITES'],
+        bluf: 'Exact Z/Q causal, graph-cut & Z-torsion workbench (48,936 checks) + PRCTOne Lean 4 UnboundedTessellation (hInfFold & two_scene_eversion_armature).',
+        cmd: 'python3 -B benchmarks/real_world_audit.py',
+        links: [
+          ['Playbooks', 'https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md'],
+          ['Catch Four Lies', 'https://github.com/TheCosmicPattern/exact-residuals/blob/main/examples/catch_four_lies.py']
+        ]
+      },
+      {
+        name: 'dossiers',
+        sha: '44bc43d',
+        cat: 'engine',
+        pages: '',
+        entry: 'demonstrators/README.md',
+        badge: ['exact', '19 DEMOS · E6'],
+        bluf: '19 standalone demonstrators (0-smear 6/6 K_4 SLAM, Wedderburn C^420, >2^942 binary64 fiber, Sturm Mobius, coalescing poles), BM-01..10 & 139 dossiers.',
+        cmd: 'make verify',
+        links: [
+          ['Demonstrators', 'https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/README.md'],
+          ['Benchmarks', 'https://github.com/TheCosmicPattern/dossiers/blob/main/benchmarks/README.md'],
+          ['Field Bridge', 'https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md']
+        ]
+      },
+      {
+        name: 'notes',
+        sha: '89c7569',
+        cat: 'engine',
+        pages: '',
+        entry: 'README.md',
+        badge: ['exact', '5 LETTERS'],
+        bluf: 'Five compact LaTeX/Octave/Python letters (E3 SLAM, E2 Bosonic QEC, B1 Rectangular BBP, B3 Coalescing Poles, D2 Collatz) kept byte-identical by CI.',
+        cmd: 'make check',
+        links: [
+          ['E3 SLAM Brief', 'https://github.com/TheCosmicPattern/notes/blob/main/notes/E3_SLAM_HOLONOMY_BRIEF.md'],
+          ['B1 MRI Octave', 'https://github.com/TheCosmicPattern/notes/blob/main/notes/nordic_rectangular_bbp_shrink.m']
+        ]
+      },
+      {
+        name: 'mathlint',
+        sha: 'b0873b4',
+        cat: 'engine',
+        pages: '',
+        entry: 'mathlint.py',
+        badge: ['exact', '24/24 TESTS'],
+        bluf: 'Zero-dep static notation linter catching PEP-3131 homograph collisions, invisible MathML/bidi marks & 10^9x SI slips (0 findings on self-audit).',
+        cmd: 'python3 -B mathlint.py .',
+        links: [
+          ['Linter Source', 'https://github.com/TheCosmicPattern/mathlint/blob/main/mathlint.py']
+        ]
+      },
+      {
+        name: 'collatz',
+        sha: '4a13e1f',
+        cat: 'frontier',
+        pages: 'https://thecosmicpattern.github.io/collatz/',
+        entry: 'COLLATZ_COMBINED_CLOSURE.md',
+        badge: ['open', 'FRONTIER + PDF'],
+        bluf: 'All-base pure-order uniqueness across 14,641 halving maps, complement-pair iff (3x+1)/2, -2 carry defect, equipoise/seked verifiers (termination open).',
+        cmd: 'python3 -B examples/worked_run_7.py',
+        links: [
+          ['PDF Reader & DAG', 'https://thecosmicpattern.github.io/collatz/'],
+          ['OPEN_STATEMENTS', 'https://github.com/TheCosmicPattern/collatz/blob/main/OPEN_STATEMENTS.md']
+        ]
+      },
+      {
+        name: 'navier-stokes',
+        sha: '880d06b',
+        cat: 'frontier',
+        pages: 'https://thecosmicpattern.github.io/navier-stokes/',
+        entry: 'docs/analysis/trajectory_return.md',
+        badge: ['open', 'LEAN 4 + PAGES'],
+        bluf: 'Homochiral flux = 0 (-Pi/2 each half), one-chirality closure, unbounded-energy 3D families, shear Gram rank, 190-core Lean pinned (early data open).',
+        cmd: 'python3 -B examples/worked_run.py',
+        links: [
+          ['PDF & Theorem DAG', 'https://thecosmicpattern.github.io/navier-stokes/'],
+          ['OPEN_STATEMENTS', 'https://github.com/TheCosmicPattern/navier-stokes/blob/main/OPEN_STATEMENTS.md']
+        ]
+      },
+      {
+        name: 'p-vs-np',
+        sha: 'b6af6c4',
+        cat: 'frontier',
+        pages: 'https://thecosmicpattern.github.io/p-vs-np/',
+        entry: 'SCENE.md',
+        badge: ['open', 'LEAN 4 + PAGES'],
+        bluf: 'Polarized Horn zero hallucination (3^k vs 4^k+1), quadratic AND = half polar rank (<=64 branches), 3-of-4 non-affinity (uniform lower bounds open).',
+        cmd: 'python3 -B examples/worked_run.py',
+        links: [
+          ['PDF & Theorem DAG', 'https://thecosmicpattern.github.io/p-vs-np/'],
+          ['OPEN_STATEMENTS', 'https://github.com/TheCosmicPattern/p-vs-np/blob/main/OPEN_STATEMENTS.md']
+        ]
+      },
+      {
+        name: 'bsd',
+        sha: 'ab5f36d',
+        cat: 'frontier',
+        pages: 'https://thecosmicpattern.github.io/bsd/',
+        entry: 'SCENE.md',
+        badge: ['open', 'LEAN 4 + PAGES'],
+        bluf: 'Full rank-4 integral basis on 234446a1 (10^-100, 9x trap), modular-homology torsion profile, Honda valuation, rank 0..3 closed (all-place high rank open).',
+        cmd: 'python3 -B examples/worked_run.py',
+        links: [
+          ['PDF & Theorem DAG', 'https://thecosmicpattern.github.io/bsd/'],
+          ['OPEN_STATEMENTS', 'https://github.com/TheCosmicPattern/bsd/blob/main/OPEN_STATEMENTS.md']
+        ]
+      },
+      {
+        name: 'hodge',
+        sha: 'cf088f6',
+        cat: 'frontier',
+        pages: 'https://thecosmicpattern.github.io/hodge/',
+        entry: 'SCENE.md',
+        badge: ['open', 'LEAN 4 + PAGES'],
+        bluf: '141 quartic Fermat types, 38/70 pullback vs Weil split, integral trace obstruction iff N|q_*r & tower non-split, 3[P]-h^2 (signed cycle bounds open).',
+        cmd: 'python3 -B examples/worked_run.py',
+        links: [
+          ['PDF & Theorem DAG', 'https://thecosmicpattern.github.io/hodge/'],
+          ['OPEN_STATEMENTS', 'https://github.com/TheCosmicPattern/hodge/blob/main/OPEN_STATEMENTS.md']
+        ]
+      },
+      {
+        name: 'yang-mills',
+        sha: '124cf36',
+        cat: 'frontier',
+        pages: 'https://thecosmicpattern.github.io/yang-mills/',
+        entry: 'SCENE.md',
+        badge: ['open', 'LEAN 4 + PAGES'],
+        bluf: 'Color-free sweep (1-q)/(1+q), all-SU(N) Weyl-Casimir packing (U(1)=0), polarized 6-cube Bianchi zero hallucination, YM5 gap (continuum gap open).',
+        cmd: 'python3 -B examples/worked_run.py',
+        links: [
+          ['PDF & Theorem DAG', 'https://thecosmicpattern.github.io/yang-mills/'],
+          ['OPEN_STATEMENTS', 'https://github.com/TheCosmicPattern/yang-mills/blob/main/OPEN_STATEMENTS.md']
+        ]
+      }
+    ];
+
+    let activeRepoFilter = 'all';
+    function filterRepos(role, btn) {
+      activeRepoFilter = role;
+      document.querySelectorAll('#ecoFilterRow button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderRepos();
+    }
+
+    function renderRepos() {
+      const q = (document.getElementById('ecoSearch').value || '').trim().toLowerCase();
+      const filtered = REPOS.filter(r => {
+        const matchRole = activeRepoFilter === 'all'
+          ? true
+          : activeRepoFilter === 'pages'
+            ? Boolean(r.pages)
+            : r.cat === activeRepoFilter;
+        const matchQuery = !q || `${r.name} ${r.bluf} ${r.entry} ${r.cmd}`.toLowerCase().includes(q);
+        return matchRole && matchQuery;
+      });
+      document.getElementById('ecoCount').textContent = `Showing ${filtered.length} of ${REPOS.length} repositories (live Wave 2 main SHAs)`;
+      const grid = document.getElementById('repoGrid');
+      grid.innerHTML = filtered.map(r => {
+        const baseUrl = `https://github.com/TheCosmicPattern/${r.name}`;
+        const linkHtml = r.links.map(([lbl, href]) => `<a href="${href}">${lbl}</a>`).join(' &middot; ');
+        const pagesPill = r.pages ? `<a href="${r.pages}" class="badge ok">Pages / PDF</a>` : '';
+        return `
+          <article class="repo-card">
+            <div>
+              <div class="repo-head">
+                <div>
+                  <h3><a href="${baseUrl}">${r.name}</a></h3>
+                  <div class="repo-sha">main @ <code>${r.sha}</code> &middot; <a href="${baseUrl}/blob/main/${r.entry}">${r.entry}</a></div>
+                </div>
+                <div style="display:flex; gap:0.35rem; flex-wrap:wrap; justify-content:flex-end;">
+                  ${pagesPill}
+                  <span class="badge ${r.badge[0]}">${r.badge[1]}</span>
+                </div>
+              </div>
+              <p class="repo-desc" style="margin-top:0.55rem;">${r.bluf}</p>
+            </div>
+            <div class="repo-links" style="justify-content:space-between; border-top:1px solid var(--border); padding-top:0.6rem;">
+              <div>${linkHtml} &middot; <a href="${baseUrl}/issues">Issues</a></div>
+              <button type="button" class="copy-btn" onclick="copyText(this, '${r.cmd.replace(/'/g, "\\'")}')">Copy verify</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // --- SCROLLSPY RAIL ---
+    const railLinks = Array.from(document.querySelectorAll('#railNav a'));
+    const sections = railLinks.map(a => document.getElementById(a.dataset.sec)).filter(Boolean);
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        for (const ent of entries) {
+          if (ent.isIntersecting) {
+            const id = ent.target.id;
+            railLinks.forEach(a => a.classList.toggle('is-active', a.dataset.sec === id));
+            const cr = document.getElementById('activeCrumb');
+            if (cr) cr.textContent = '#' + id;
+          }
+        }
+      }, { rootMargin: '-18% 0px -65% 0px' });
+      sections.forEach(s => obs.observe(s));
+    }
+
+    // --- DEEP-LINK PARAMETER RESTORE ---
+    (function restoreParams() {
+      const sp = new URLSearchParams(location.search);
+      if (sp.has('aEasy')) document.getElementById('aEasy').value = sp.get('aEasy');
+      if (sp.has('bEasy')) document.getElementById('bEasy').value = sp.get('bEasy');
+      if (sp.has('rho')) document.getElementById('rhoSlider').value = sp.get('rho');
+      if (sp.has('v0')) document.getElementById('v0Slider').value = sp.get('v0');
+      if (sp.has('n')) document.getElementById('countSlider').value = sp.get('n');
+      if (sp.has('mask')) maskState = Number(sp.get('mask')) & 127;
+      if (sp.has('base')) planeBase = Number(sp.get('base')) || 2;
+      if (sp.has('wave')) document.getElementById('waveEnd').value = sp.get('wave');
+    })();
+
+    // --- INITIALIZE ALL LABS ---
     updateSimpson();
     updateTrio();
     updateFamily();
-    updateHomograph();
-    addBucketItem('bool', 'False', 'flag_off');
-    addBucketItem('int', '0', 'count_zero');
     drawReductions();
     drawPolarity();
     drawLoads();
+    renderMask();
+    renderPlane();
+    renderSplitMatrix();
+    if (document.getElementById('waveEnd')?.value) drawString();
+    renderImpedance();
+    updateHomograph();
+    addBucketItem('bool', 'False', 'flag_off');
+    addBucketItem('int', '0', 'count_zero');
+    addBucketItem('void', 'VOID', 'unread_sensor');
+    renderRepos();
+
     function openCarryExample(){
       if(location.hash!=='#carryCompare')return;
       document.getElementById('loadProof').open=true;

@@ -120,7 +120,7 @@ Each investigation determines the relation's nature through offset differentials
 
 ## Try It in 30 Seconds
 
-- **Zero-install browser playground (5 live interactive scenes):** [thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/) — test Simpson reversals (`#simpson`), 3-way impossible correlations (`#trio`), gap/carry arithmetic (`#allReductions`), silent-echo moving strings (`#string`), and invisible Unicode / `{False, 0}` bucket collisions (`#twins`).
+- **Zero-install browser laboratory (`6` interactive labs & live 16-repo census):** [thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/) — test marginal-projection & historical UC Berkeley / Charig reversals (`#simpson`), joint Schur compatibility & $V_k$ arity invariance (`#trio`), quotient gaps, *seked* division & multi-radix carry flips (`#allReductions`), Mask 61 involution, Binary/Hex Fano Plane-$A$ trap & stereoscopic $(\Sigma, \Delta)$ recovery (`#spectral`), constitutive boundary echoes & 3-string impedance heat invariance (`#string`), Unicode `ML000–ML004` confusables & `VOID`/`comparison_rows()` typed fibers (`#twins`), and filter all 16 repos & 7 live Pages sites (`#ecosystem`).
 - **Run the exact monograph verifier (Python stdlib only):**
   ```bash
   git clone https://github.com/TheCosmicPattern/relational-distinction.git && cd relational-distinction && python3 verify.py --exact
