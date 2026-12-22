@@ -84,7 +84,7 @@ A completed survey can record zero complaints. An empty survey file leaves open 
 - Did someone answer **No (`False`)**, or did they leave the question **blank**?
 - In Python, `{False: "flag_off", 0: "count_zero"}` silently erases one of the two entries and leaves you with a 1-item table.
 
-**Try following the labels.** One rule exchanges `False` and the integer `0`. Another leaves both in place. List the destinations from each start. Each start has one missing destination and one extra, four differences in all. Compare the swaps again with both positions labelled zero. The destinations now agree. Remove just one departure and the distinction returns, even though the only label is still zero. [See the proof and the corrected comparison](https://github.com/TheCosmicPattern/exact-residuals/blob/f45f9a143762d13cc7849c3ef17473fadb14a85d/docs/PROOFS_AND_PLAYBOOKS.md#L83-L93).
+**Try following the labels.** One rule exchanges `False` and the integer `0`. Another leaves both in place. List the destinations from each start. Each start has one missing destination and one extra, four differences in all. Compare the swaps again with both positions labelled zero. The destinations now agree. Remove just one departure and the distinction returns, even though the only label is still zero. [See the proof and exact comparison](https://github.com/TheCosmicPattern/exact-residuals/blob/f45f9a143762d13cc7849c3ef17473fadb14a85d/docs/PROOFS_AND_PLAYBOOKS.md#L83-L93).
 
 ### What can a measured zero tell you about motion?
 
