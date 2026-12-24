@@ -2,7 +2,7 @@
 
 > **Workshop Root:** **`TheCosmicPattern`** › [Start Here (`START_HERE.md`)](START_HERE.md) · [Live Playground](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Scene Atlas (`ATLAS.md`)](ATLAS.md) · [Monograph (`relational-distinction`)](https://github.com/TheCosmicPattern/relational-distinction) · [Research Method (`RESEARCH.md`)](RESEARCH.md) · [Project Board](https://github.com/users/TheCosmicPattern/projects/2)
 
-Every reading of a mathematical, physical, or computational system leaves something out: the carry dropped in arithmetic, the rounding remainder erased between steps, the omitted primes in a finite truncation, the unread contact in a loop, or the joint combination ruled out when individually valid tables meet. Read in isolation, that left-out part looks like noise or an error bar. Retained inside the **scene** — the object together with all of its co-present readings and descriptive frame — it becomes the exact structure that closes the problem.
+Relational transformation, transition, and translation.Every reading of a mathematical, physical, or computational system leaves something out: the carry dropped in arithmetic, the rounding remainder erased between steps, the omitted primes in a finite truncation, the unread contact in a loop, or the joint combination ruled out when individually valid tables meet. Read in isolation, that left-out part looks like noise or an error bar. Retained inside the **scene** — the object together with all of its co-present readings and descriptive frame — it becomes the exact structure that closes the problem.
 
 Across all **16 repositories**, these are co-present readings of **one scene closure** with no fixed container, no preset arity, and no single parent repository:
 
