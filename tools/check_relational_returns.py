@@ -2421,3 +2421,42 @@ for coeffs in product(range(-3,4),repeat=4):
             check(read==truth)
 print(f"{checks} cumulative checks; exact timed-window joins and joint parameter ranges")
 
+
+# Recover time-indexed offsets directly from native endpoints.
+for length in range(1, 6):
+    scale = 4**(length-1)
+    for schedule in product((-3, 1, 5), repeat=length):
+        contrasts = [0]*length
+        total = 0
+        for word in product((0, 1), repeat=length):
+            path, strides = offset_path_cylinder(word, schedule)
+            torque = 2**length * path[-1] - strides[-1] * path[0]
+            total += torque
+            for t, bit in enumerate(word):
+                contrasts[t] += (2*bit-1)*torque
+        recovered = []
+        for contrast in contrasts[:-1]:
+            q, rem = divmod(2*contrast-scale*sum(recovered), 2*scale)
+            check(rem == 0)
+            recovered.append(q)
+        check(total % scale == 0)
+        recovered.append(total//scale-sum(recovered))
+        check(tuple(recovered) == schedule)
+        check(2*contrasts[-1] == total + scale*recovered[-1])
+
+for seam, expected in [('a', (1,2,1)), ('b', (1,2,2))]:
+    left = [('a',0), ('b',1), ('b',1)]
+    right = [('a',0), ('b',1), (seam,2)]
+    classes = [max(i,j) for s,i in left for t,j in right if s == t]
+    check(tuple(classes.count(i) for i in range(3)) == expected)
+for places in product((-2,0,3), repeat=4):
+    for diff in product(range(-2,3), repeat=4):
+        h = [0]
+        for b,d in zip(places,diff):
+            h.append(b*h[-1]-d)
+        moves = [0]*4
+        for i in range(1,4):
+            moves[i-1] -= h[i]
+            moves[i] += places[i]*h[i]
+        check((tuple(moves) == diff) == (h[-1] == 0))
+print(f"{checks} cumulative checks; timed torque inversion, seam multiplicity and hidden cuts")
