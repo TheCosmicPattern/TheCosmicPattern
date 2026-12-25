@@ -31,6 +31,48 @@ In the 74 and 78 scene, “can change” expresses allowed differences, not an e
 
 Lead an independent line of inquiry rather than service its infrastructure or inherit another contributor’s settled framing. The organization of the work is itself a hypothesis: test even accepted claims and proof routes for what they omit, including this protocol; work the alternative relation and return the resulting mathematics to all affected scenes. When recording a connection, ask: **What can now be calculated, constructed, ruled out, verified or asked where this relation actually participates?** If nothing is identified yet, call it a proposed route, not an established bridge. Keep its possible falsifier. Discern dependency without presuming direction, point-to-destination order, linearity, symmetry, or duality. These can participate, not operate as defaults. Pairs are a particular cleave: start with the whole admissible relation, and derive which arities contribute. Even a target need not be single-valued. A relation attained in one scene does not by itself characterize the other.
 
+## Which relations persist through every incident?
+
+A return to a point can leave a different relation available for the next incident. For example take two spaces A and B and the following data.
+
+- At A let $x'=y$, $y'=z$, $z'=0$. At B observe $u$ in coordinates $(u,v)$.
+- Pass from A to B by $(x,y,z)\mapsto(x^2,y)$ and return by $(u,v)\mapsto(u,v,0)$.
+
+The single outbound path observes $(x+ty+t^2z/2)^2$. Vanishing for all short times forces $x=y=z=0$. Yet its quadratic coefficients span only five directions. They contain $xz+y^2$ together. The return from B forces $v^2$ there by the second time derivative modulo $u$. Pull it back to A to get $y^2$ and hence $xz$ separately. The zero set at A is unchanged while the ideal grows to $(x,y,z)^2$. At B it is $(u,v^2)$. The ideals retain a difference that taking just their zero sets discards.
+
+### Finite computation for arbitrary finite paths
+
+On a finite directed graph give each vertex a finite polynomial ring over the rationals, finitely many residuals and finitely many polynomial vector fields. Each arrow is a polynomial map between the associated affine spaces. Use every composable path and arbitrary successive intervals of the available flows. Put the initial residuals in ideals $I_v$. Repeat simultaneously
+
+$$
+I_v \gets I_v + \sum_{f:v\to w}\langle f^* I_w\rangle
+                 + \sum_{F\text{ at }v}\langle L_F I_v\rangle .
+$$
+
+**Theorem.** This stops after finitely many strict rounds and gives the least family stable under every indicated operation. Its real zero set at each vertex is exactly the set of starts whose residuals vanish throughout every finite itinerary for all nonnegative durations for which the flows exist.
+
+**Proof.** Pullback preserves products. The product rule puts the derivative of any polynomial combination in the old ideal plus the derivatives of its generators. Thus finite generating lists suffice. The ascending chain condition in each polynomial ring and finiteness of the graph give termination. Induction places every stage inside every stable family containing the initial data.
+
+At stability write a generator column as $g$. Along a flow it satisfies $g'=A(x(t))g$ for a polynomial matrix $A$. Uniqueness for the linear equation propagates zero throughout the interval. Arrow pullbacks propagate zero across each transition. Conversely the set of starts with the stated property is preserved by prefixing any available incident to a continuation. Its vanishing ideals contain the initial residuals and are stable under pullback and under differentiation at time zero from the right. Leastness gives the reverse inclusion. This argument requires neither infinite-time existence nor a prescribed path length.
+
+[Run the exact computation](tools/incident_ideals.py) with Python and SymPy. It compares both arrow orders, removes the return, removes both arrows, swaps coordinates simultaneously and tests a flow that immediately leaves zero. Inequality guards or restricted choices of time change the continuation sets and need their own argument.
+
+### How many further linear readings are needed?
+
+For linear maps, fields and homogeneous linear residuals propagate row spaces by right multiplication. Every strict round raises total dimension, so at most the sum of the vertex dimensions minus the initial total rank many strict rounds occur. At a vertex stack all attained rows into $T$ and the existing readings into $B$. The minimum number of unrestricted additional linear readings needed to determine all of $T$ is
+
+$$
+\operatorname{rank}\begin{pmatrix}B\\T\end{pmatrix}-\operatorname{rank} B.
+$$
+
+Indeed determination is exactly $\ker B\subseteq\ker T$ by subtracting inputs. Each new row adds at most one dimension and a basis extension chosen from $T$ attains the difference. This computes what is missing even if the graph contains cycles.
+
+### Where schedule independence comes from
+
+For monotone rules with finite premises, the union of a fair increasing run is closed. All premises of any applicable rule occur by one finite stage, so fairness supplies its conclusion. Induction keeps every stage inside every closed extension. With infinitely many premises the implication can fail. Starting at zero, generate each successor and infer a star only from the presence of every natural number. The union at the first limit lacks the star. In the polynomial calculation finite generation and termination remove that delay.
+
+Restricting a finished family to some vertices preserves internal stability. Recomputing after deleting other vertices may lose consequences. In the example, deleting B first leaves no observation at A. To preserve the calculation under restriction one must retain what arrives along the omitted paths.
+
 ## Trace each chunk, not keyword hits
 
 1. Resolve the source at an immutable revision and inventory every tracked file. Identify generated duplicates, external dependencies, binary assets, and archives; record their provenance and disposition rather than silently dropping them.
