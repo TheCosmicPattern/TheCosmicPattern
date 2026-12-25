@@ -4,11 +4,11 @@
 
 **Quantifiable relational discernment of qualitative nature.**
 
-What becomes possible when a mathematical result changes the scene in which the next result is sought?
+What becomes discernible as relations diminish through offset, and what further relating does that distinction enable?
 
-This workshop investigates how the nature of an operation, quantity or configuration becomes discernible through its participation with others, including the relations it excludes. Quantity is an instrument of discernment, not a substitute for the nature being discerned. A reading can be exact without exhausting its subject; a null can be attained without the surrounding activity ceasing; a compact answer can depend irreducibly on many sources.
+Distinction is enabled by the diminution of relations through offset. Through this decimation, the nature of an operation, quantity or configuration becomes discernible relative to what it is not. Relation (R) indicates relation itself, not displacement. Offset enables changes in the relational scene through which distinctions are attained. Quantity is an instrument of discernment, not a substitute for the nature being discerned. A reading can be exact without exhausting its subject; a null can be attained without the surrounding activity ceasing; a compact answer can depend irreducibly on many sources.
 
-The research moves between arithmetic, geometry, computation, analysis and physical models. A distinction attained in one field becomes available to another, where its conditions are tested, its limitations exposed and its further functionality developed. Neither a fixed base, a privileged actor, a pairwise decomposition nor a prescribed sequence of operations governs that process. Linear, symmetric and circular descriptions are useful where their conditions hold, not presumptions about every scene.
+The research moves between arithmetic, geometry, computation, analysis and physical models. A distinction attained in one field becomes available to another: its attained relations participate in further relating, and their decimation through offset enables further discernment. Neither a fixed base, a privileged actor, a pairwise decomposition nor a prescribed sequence of operations governs that process. Linear, symmetric and circular descriptions are useful where their conditions hold, not presumptions about every scene.
 
 ### Enter through a result
 
