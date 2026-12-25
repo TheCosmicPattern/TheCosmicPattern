@@ -2281,3 +2281,26 @@ check(len(continued)==6)
 check({w for x,y,z,w in continued if y==1}=={4,5})
 check({w for x,y,z,w in continued if y!=1}=={4,5,6})
 print(f"{checks} cumulative checks; range-dependent directional resultant return")
+
+
+# Variable-place carry: construct actual occurrences before reading intervals.
+def interval_return(bs, ds):
+    P, D = 1, 0
+    for b,d in zip(bs,ds):
+        P,D = b*P,b*D+d
+    return P,D
+
+for bs in product((-2,0,1,2,3), repeat=3):
+    for cs in product(range(-2,3), repeat=4):
+        ds = tuple(b*x-y for b,x,y in zip(bs,cs,cs[1:]))
+        P,D = interval_return(bs,ds)
+        check(P*cs[0]-D == cs[-1])
+        for j in range(4):
+            A,B = interval_return(bs[:j],ds[:j])
+            E,Fd = interval_return(bs[j:],ds[j:])
+            check((E*A,E*B+Fd)==(P,D))
+            check(A*cs[0]-B==cs[j])
+# Same endpoint relation, distinct interior carries.
+check(interval_return((2,3),(0,0)) == interval_return((2,3),(1,-3)))
+check((0,0,0)!=(0,-1,0))
+print(f"{checks} cumulative checks; variable-place carry and interval subdivision")
