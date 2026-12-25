@@ -158,7 +158,7 @@ You can see the distinction between an endpoint and its history in ordinary divi
 
 ### Why These Five Scenes Belong to One Structure
 
-Every puzzle above fails for the same structural reason when you ask for **more copies of the same partial reading** — another copy of a pairwise delivery log, another average over the same pooled mix, another two-sensor check, another derivative at $t = 0$, or another fixed-width wrap — and closes the moment the **remainder of the cut** participates in the scene: one receipt linking courier, locker, and type; the group-mix weights; the joint three-sensor matrix; the heated or interval echo; the typed key or overflow bit; or the unprojected fluid residual fed into the next equation. That single pattern is what all 16 repositories formalize, verify, and compile across mathematics, physics, and software.
+Copying an identical partial record cannot add a relation it does not record. A signed receipt can determine a courier, the actual group mix can settle a comparison, and joint signal data can instead rule out a common recording. An interval echo or a typed key restores a distinction the original read misses; a retained fluid residual changes the next calculation without settling the original trajectory. [Two timed paths](ATLAS.md#can-the-same-return-move-in-opposite-directions-at-the-same-time) even have the same directed steps in different orders. One rises at step three while the other falls.
 
 ## Where to Go Next
 
