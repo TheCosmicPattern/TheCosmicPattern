@@ -2242,3 +2242,42 @@ for n in range(2,8):
     check(len({tuple((x&1)*(bin((x>>1)&mask).count('1')%2) for x in words)
                for mask in range(1<<(n-1))})==1<<(n-1))
 print(f"{checks} cumulative checks; torsion downstairs, indistinguishable complexes, joint contacts and quadratic outputs")
+
+
+# Range-dependent continuation: retain directional witnesses even when
+# their resultant agrees. All ternary binary incidence scenes, not just
+# Cartesian products of independently admitted pair relations.
+def range_return(rows, admitted):
+    inside, outside = {}, {}
+    for x, y, z in rows:
+        target = inside if y in admitted else outside
+        target.setdefault((x, z), set()).add(y)
+    return inside, outside
+
+for mask in range(256):
+    rows = {row for i, row in enumerate(product(range(2), repeat=3))
+            if mask & (1 << i)}
+    for c in range(4):
+        admitted = {y for y in range(2) if c & (1 << y)}
+        inside, outside = range_return(rows, admitted)
+        reconstructed = {(x,y,z) for table in (inside,outside)
+                         for (x,z), witnesses in table.items() for y in witnesses}
+        check(reconstructed == rows)
+        for x,z in product(range(2), repeat=2):
+            a = inside.get((x,z), set())
+            b = outside.get((x,z), set())
+            check(not a & b)
+            check(a | b == {y for u,y,v in rows if (u,v)==(x,z)})
+
+# A locally attained resultant does not exclude another directional witness
+# or another resultant. Re-enter both through a further typed relation.
+rows = {(0,-1,0),(0,1,0),(0,2,3)}
+inside,outside = range_return(rows,{1})
+check(inside == {(0,0):{1}})
+check(outside == {(0,0):{-1},(0,3):{2}})
+next_relation = {(0,4),(0,5),(3,5),(3,6)}
+continued = {(x,y,z,w) for x,y,z in rows for v,w in next_relation if z==v}
+check(len(continued)==6)
+check({w for x,y,z,w in continued if y==1}=={4,5})
+check({w for x,y,z,w in continued if y!=1}=={4,5,6})
+print(f"{checks} cumulative checks; range-dependent directional resultant return")
