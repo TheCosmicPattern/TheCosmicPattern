@@ -2285,6 +2285,8 @@ print(f"{checks} cumulative checks; range-dependent directional resultant return
 
 # Variable-place carry: construct actual occurrences before reading intervals.
 def interval_return(bs, ds):
+    if len(bs) != len(ds):
+        raise ValueError("one difference per place")
     P, D = 1, 0
     for b,d in zip(bs,ds):
         P,D = b*P,b*D+d
@@ -2302,5 +2304,120 @@ for bs in product((-2,0,1,2,3), repeat=3):
             check(A*cs[0]-B==cs[j])
 # Same endpoint relation, distinct interior carries.
 check(interval_return((2,3),(0,0)) == interval_return((2,3),(1,-3)))
-check((0,0,0)!=(0,-1,0))
+for x in range(-5, 6):
+    paths = []
+    for ds in ((0,0),(1,-3)):
+        path = [x]
+        for b,d in zip((2,3),ds):
+            path.append(b*path[-1]-d)
+        paths.append(path)
+    check(paths == [[x,2*x,6*x],[x,2*x-1,6*x]])
 print(f"{checks} cumulative checks; variable-place carry and interval subdivision")
+
+# Changing the odd rule at each native time: generate the whole cylinder.
+def offset_path_cylinder(word, offsets):
+    """All occurrence rows have the form base[j] + stride[j] * k."""
+    if len(word) != len(offsets) or any(p not in (0,1) for p in word):
+        raise ValueError("one parity per time")
+    if any(q%2 == 0 for q in offsets):
+        raise ValueError("odd offsets required")
+    base, stride = [0], [1]
+    for bit, q in zip(word, offsets):
+        digit = (bit - base[-1]) % 2  # The terminal stride is odd.
+        base = [x + s*digit for x,s in zip(base,stride)]
+        stride = [2*s for s in stride]
+        a = 3 if bit else 1
+        base.append((a*base[-1] + bit*q)//2)
+        stride.append(a*stride[-1]//2)
+    return base, stride
+
+def timed_path(start, offsets):
+    path, word = [start], []
+    for q in offsets:
+        x=path[-1]
+        word.append(x%2)
+        path.append((3*x+q)//2 if x%2 else x//2)
+    return path, tuple(word)
+
+for L in range(1,5):
+    N=1<<L
+    for offsets in product((-5,1,5,7), repeat=L):
+        for word in product(range(2), repeat=L):
+            base,stride=offset_path_cylinder(word,offsets)
+            check(0<=base[0]<N and stride[0]==N)
+            for k in (-4,-1,0,1,8):
+                path=[x+s*k for x,s in zip(base,stride)]
+                check(timed_path(path[0],offsets)==(path,word))
+
+# Equal endpoint law and, at the representative, equal unordered directed
+# edges. Neither supplies the direction of the third native step.
+qa,qb=(1,1,5,1),(5,1,1,1)
+ba,sa=offset_path_cylinder((1,0,1,0),qa)
+bb,sb=offset_path_cylinder((1,0,0,1),qb)
+check((ba,sa)==([1,2,1,4,2],[16,24,12,18,9]))
+check((bb,sb)==([1,4,2,1,2],[16,24,12,6,9]))
+check(sorted(zip(ba,ba[1:]))==sorted(zip(bb,bb[1:])))
+check((ba[3]-ba[2],sa[3]-sa[2])==(3,6))
+check((bb[3]-bb[2],sb[3]-sb[2])==(-1,-6))
+print(f"{checks} cumulative checks; changing offset cylinders and native-time direction")
+
+# Disjoint time windows are composed at their shared native occurrence.
+# The terminal stride is odd, the next start stride is a power of two.
+def join_offset_windows(left,right):
+    v,s=left
+    r,t=right
+    N=t[0]
+    d=((r[0]-v[-1])*pow(s[-1],-1,N))%N if N>1 else 0
+    h=(v[-1]+s[-1]*d-r[0])//N
+    return ([x+a*d for x,a in zip(v,s)]+
+            [x+a*h for x,a in zip(r[1:],t[1:])],
+            [a*N for a in s]+[a*s[-1] for a in t[1:]])
+
+# Build parameter ranges by pulling each bound back to the joined start.
+# lo/hi=None are unbounded; None return means empty.
+def offset_range(bounds):
+    lo=hi=None
+    for a,b,lower,upper in bounds:
+        if b==0:
+            if (lower is not None and a<lower) or (upper is not None and a>upper):
+                return None
+            continue
+        if b<0:
+            a,b,lower,upper=-a,-b,(-upper if upper is not None else None),(-lower if lower is not None else None)
+        if lower is not None:
+            L=-((a-lower)//b)
+            lo=L if lo is None else max(lo,L)
+        if upper is not None:
+            H=(upper-a)//b
+            hi=H if hi is None else min(hi,H)
+        if lo is not None and hi is not None and lo>hi:
+            return None
+    return lo,hi
+
+# Empty windows are identities. Split arbitrary words, including negative
+# schedules; both parenthesizations are literally the canonical whole path.
+for L in range(1,5):
+    for offsets in product((-5,1,5,7),repeat=L):
+        for word in product(range(2),repeat=L):
+            whole=offset_path_cylinder(word,offsets)
+            for i in range(L+1):
+                for j in range(i,L+1):
+                    A=offset_path_cylinder(word[:i],offsets[:i])
+                    B=offset_path_cylinder(word[i:j],offsets[i:j])
+                    C=offset_path_cylinder(word[j:],offsets[j:])
+                    check(join_offset_windows(join_offset_windows(A,B),C)==whole)
+                    check(join_offset_windows(A,join_offset_windows(B,C))==whole)
+check(offset_range(((3,6,1,None),))==(0,None))
+check(offset_range(((-1,-6,1,None),))==(None,-1))
+for coeffs in product(range(-3,4),repeat=4):
+    a,b,c,d=coeffs
+    for lower,upper in ((None,-1),(0,None),(-1,2),(None,None)):
+        bounds=((a,b,lower,upper),(c,d,-2,3))
+        window=offset_range(bounds)
+        for k in range(-7,8):
+            read=window is not None and (window[0] is None or k>=window[0]) and (window[1] is None or k<=window[1])
+            truth=all((low is None or low<=u+v*k) and (high is None or u+v*k<=high)
+                      for u,v,low,high in bounds)
+            check(read==truth)
+print(f"{checks} cumulative checks; exact timed-window joins and joint parameter ranges")
+
