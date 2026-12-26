@@ -34,6 +34,31 @@ These links preserve the changes after the [77 earlier commits](#december-25-fol
 
 At the linked workshop revision, `python3 tools/check_relational_returns.py` ends at 6,967,797 cumulative calls to the check function. The intermediate totals overlap. Run `python3 tools/incident_ideals.py` with SymPy for the timed witness. In the linked Rubicon checkout use `python3 -I verify_rubicon.py` for C6. These are local replays. The [joint schedule proof](RESEARCH.md#can-one-schedule-serve-both) and [additional games](tools/check_joint_readings.py) follow from revisiting those revisions for [issue 9](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/9).
 
+### Hosted evidence for those revisions
+
+The direct Actions API exposes the records below. The commit-workflow lookup used earlier returned empty lists, so that result was insufficient to establish whether runs existed. Publication jobs establish publication. Their names alone do not certify every mathematical claim.
+
+| Repository | Recorded workflow outcome |
+| --- | --- |
+| relational-distinction | Verify is manually disabled |
+| Rubicon | [Verify](https://github.com/TheCosmicPattern/Rubicon/actions/runs/51885675489) — success |
+| prismatic-lens | [Verify](https://github.com/TheCosmicPattern/prismatic-lens/actions/runs/51886159593) — success |
+| axioms | [Verify](https://github.com/TheCosmicPattern/axioms/actions/runs/51886153297) — failure. Completed jobs passed. The remaining macOS jobs were cancelled with no steps recorded, and reruns were requested. |
+| TheCosmicPattern | [Atlas evidence](https://github.com/TheCosmicPattern/TheCosmicPattern/actions/runs/51886346772) — success · [pages build and deployment](https://github.com/TheCosmicPattern/TheCosmicPattern/actions/runs/51886344854) — success |
+| dossiers | [Verify](https://github.com/TheCosmicPattern/dossiers/actions/runs/51885806881) — success |
+| notes | [Verify](https://github.com/TheCosmicPattern/notes/actions/runs/51885800668) — success |
+| p-vs-np | [Publish PDF and Theorem DAG (Pages)](https://github.com/TheCosmicPattern/p-vs-np/actions/runs/51886175527) — success |
+| exact-residuals | [PRCT Zero-Dep Exact Kernel CI](https://github.com/TheCosmicPattern/exact-residuals/actions/runs/51885803511) — success |
+| yang-mills | [Publish PDF and Theorem DAG (Pages)](https://github.com/TheCosmicPattern/yang-mills/actions/runs/51886171807) — success |
+| mathlint | [Verify](https://github.com/TheCosmicPattern/mathlint/actions/runs/51886153508) — failure. Completed jobs passed. The remaining macOS jobs were cancelled with no steps recorded, and reruns were requested. |
+| kernels | [Verify](https://github.com/TheCosmicPattern/kernels/actions/runs/51886155587) — success |
+| bsd | [Publish PDF and Theorem DAG (Pages)](https://github.com/TheCosmicPattern/bsd/actions/runs/51886163359) — success |
+| navier-stokes | [Publish PDF and Theorem DAG (Pages)](https://github.com/TheCosmicPattern/navier-stokes/actions/runs/51886157272) — success |
+| hodge | [Publish PDF and Theorem DAG (Pages)](https://github.com/TheCosmicPattern/hodge/actions/runs/51886175593) — success |
+| collatz | [Verify](https://github.com/TheCosmicPattern/collatz/actions/runs/51885677769) — success |
+
+These records concern the linked original revisions. The two new draft revisions have their own verification runs.
+
 ## December 25 follow-up through 5eaf8b5
 
 The 59 entries below and these 18 subsequent changes cover the 77 distinct commits found across 123 branch heads at the start of the follow-up. GitHub supplied push workflow records for 75 distinct revisions. The two feature-branch updates listed below were visible in repository activity. Their opening questions now return to main with the actual main-branch inventory. In particular, the Collatz runner picks up 22 Python and C programs in its verification directory.
