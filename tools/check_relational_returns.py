@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact finite replays for anchored shifts, fault ambiguity and information loss.
-Proofs are in Axioms Face IV/XIV; no finite replay constitutes universal proof.
+See RESEARCH.md and Axioms Faces IV/XIV for the arguments.
 """
 from fractions import Fraction as F
 from itertools import product, combinations, permutations
@@ -2677,3 +2677,37 @@ def check_cross_scene_returns():
 
 
 check_cross_scene_returns()
+
+
+def boundary_rules(vocabulary, exposed, rules):
+    supports = minimal_supports(vocabulary, rules)
+    return [(s, y) for y in exposed for s in supports[y]
+            if s <= exposed and y not in s]
+
+
+def check_returned_rules():
+    boundary = set("abcd")
+    first = [('a','p'), ('p','b'), ('c','q'), ('q','d')]
+    second = [('b','c')]
+    narrow = boundary_rules('abcdpq', set('ad'), first)
+    check('d' not in forward_closure('a', narrow + second))
+    check('d' in forward_closure('a', boundary_rules('abcdpq', boundary, first) + second))
+    # Joint premises, private cycles, rules that require a return, and facts.
+    def variants(vocabulary, candidates):
+        for mask in range(1 << len(candidates)):
+            rules = [r for j,r in enumerate(candidates) if mask & (1 << j)]
+            yield rules, boundary_rules(vocabulary, boundary, rules)
+    left = list(variants('abcdpq', first + [('b','p'), ('ac','d'), ('','p')]))
+    right = list(variants('abcdx', [('b','x'), ('x','c'), ('d','a'), ('bc','a'), ('','b')]))
+    for (l,lr),(r,rr) in product(left,right):
+        grouped = boundary_rules('abcd', set('ad'), lr + rr)
+        for i in range(16):
+            given = {x for j,x in enumerate('abcd') if i & (1 << j)}
+            direct = forward_closure(given,l+r)
+            check(forward_closure(given,lr+rr) == direct & boundary)
+            if given <= set('ad'):
+                check(forward_closure(given,grouped) == direct & set('ad'))
+    print(f"{checks} cumulative checks; shared premises and regrouping")
+
+
+check_returned_rules()
