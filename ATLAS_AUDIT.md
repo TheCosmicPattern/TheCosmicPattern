@@ -10,6 +10,14 @@ Current Atlas blob `f8c0de371201904a2845c7f9dfec533911cfc711`, compared with [th
 - The support speed still equals one quarter. Stating the impedance unit makes the force comparison explicit without changing either equation.
 - [Timed return](ATLAS.md#can-the-same-return-move-in-opposite-directions-at-the-same-time). The affine endpoint identity holds throughout the cylinder. The claim about the same multiset of directed steps is at parameter zero. The seam substitution acts on every row. Applying the range to independent parameters would lose the common incident.
 
+## Conditions retained through their next use
+
+The [source revision](https://github.com/TheCosmicPattern/axioms/blob/988c9d4e1f189979b230a1609f85552dca4462d4/axioms/residual_closure.md#when-the-conditions-participate-in-the-return) repairs four commitments found while following the whole-participation discussion into its mathematical sources. It adds a finite inverse for moving nilpotent spectral blocks, restores existence in the feedback-output criterion, restores termination in the string-rewriting criterion, and corrects the explanation of simply typed normalization. The foundational operators and layer description now admit changes to the actual conditions of a scene. These changes strengthen the existing arguments and preserve their valid cases.
+
+Verification at that revision passed 453 engine checks, 36 adversarial probes, all nine release gates, the isolated package run, 20 shipping examples and the five numerical relational-arithmetic comparisons. The three added probes are [executable here](https://github.com/TheCosmicPattern/axioms/blob/988c9d4e1f189979b230a1609f85552dca4462d4/verification/retained_conditions.py). They participate in the normal probe runner, AST checks and manifest. The general nilpotent formula is justified by the finite-series proof, with the matrix tests checking its instances and counterexample.
+
+All 91 files of the pinned axioms repository were retrieved to follow repeated claims and run the package. Retrieval and passing gates do not constitute a full manual proof audit of those files or the other repositories. The earlier 16-commit record likewise establishes the existence of revisions and specific replays. The broader account-wide investigation remains open under [issue 9](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/9).
+
 ## Evidence for the sixteen follow-up revisions
 
 These links preserve the changes after the [77 earlier commits](#december-25-follow-up-through-5eaf8b5). The sixteen revisions changed 23 files. Three executable files changed across two repositories. The other revisions include mathematical arguments, worked examples, exposition and a release manifest. A cumulative check count alone cannot say which claims were exercised.
