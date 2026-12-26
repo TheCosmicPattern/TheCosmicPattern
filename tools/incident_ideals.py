@@ -56,6 +56,11 @@ def route_effects(dimensions, arrows, sources, readings, differences):
     """
     from sympy import Matrix
     arrows = tuple(arrows)
+    for _,u,v,m in arrows:
+        if (u not in dimensions or v not in dimensions or
+                m.shape != (dimensions[v],dimensions[u]) or
+                not all(t.is_Rational for t in m)):
+            raise ValueError("ill-typed arrow")
     def span(seeds, backward):
         bases = {v: [] for v in dimensions}
         todo = [(v, Matrix(x), (name,)) for name,v,x in seeds]
@@ -145,3 +150,25 @@ if __name__ == "__main__":
     expect(effect,(1,(("second",),"direct-project",("swap","first"),1)))
     expect(route_effects({0:2,1:2},graph,[],obs,difference)["direct-project"],(0,None))
     print("Visible route discrepancy:",effect)
+
+    # Identical spatial vertices, different incident times. The swap can
+    # occur only before the discrepancy. Once time is erased, a spurious
+    # post-comparison continuation distinguishes two equal reports.
+    timed = [("early swap",0,1,swap),("direct",1,2,eye(2)),("project",1,2,proj)]
+    inputs = [("first",0,Matrix([1,0]))]
+    readings = [("first",2,Matrix([[1,0]]))]
+    delta = eye(2)-proj
+    expect(route_effects({0:2,1:2,2:2},timed,inputs,readings,
+                         [("D",1,2,delta)])["D"],(0,None))
+    collapsed = [(k,0,0,m) for k,_,_,m in timed]
+    observed = [("first",0,Matrix([[1,0]]))]
+    rank, witness = route_effects({0:2},collapsed,inputs,observed,[("D",0,0,delta)])["D"]
+    expect(rank,1)
+    expect(witness[0][-1],"early swap")
+    expect(witness[2][0],"early swap")
+    try:
+        route_effects({0:2},[("unreached",0,0,eye(3))],[],[],[])
+    except ValueError as e:
+        expect(str(e),"ill-typed arrow")
+    else:
+        raise AssertionError("unreached arrow escaped dimension check")

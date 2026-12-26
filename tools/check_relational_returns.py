@@ -2664,6 +2664,44 @@ def check_cross_scene_returns():
         check({e for e,t in flow.items() if t}==set(tree))
         trees_seen.add(tuple(sorted(flow.items())))
     check(len(trees_seen)==16)
+    # All observed subsets, all pairs of routes, and all nonempty even
+    # subgraphs (in K4 these are exactly the simple cycles).
+    edges = set(combinations(range(4),2))
+    cycles = [set(c) for k in (3,4) for c in combinations(edges,k)
+              if all(sum(v in e for e in c)%2==0 for v in range(4))]
+    check(len(cycles)==7)
+    for size in range(7):
+        for S in combinations(edges,size):
+            distance = min(sum(f.get(e,0)!=g.get(e,0) for e in S)
+                           for f,g in combinations(list(map(dict,trees_seen)),2))
+            check(distance == min(len(c.intersection(S)) for c in cycles))
+    # Independent construction of binary right inverses. Keep each channel
+    # as a record across three probes. Test every coordinate deletion.
+    def syn(w):
+        y = 0
+        for j in range(7):
+            if w>>j&1:
+                y ^= j+1
+        return y
+    code = [w for w in range(128) if not syn(w)]
+    circuits = [w for w in code if w and not any(0<v<w and v&w==v for v in code)]
+    tables = []
+    for basis in range(128):
+        if weight(basis)!=3:
+            continue
+        b = {syn(w):w for w in range(128) if not w&~basis}
+        if len(b)==8:
+            tables.append(tuple(b[t] for t in (1,2,4)))
+    check(len(tables)==28 and len(circuits)==14)
+    for mask in range(128):
+        d = min(weight(mask & ((x^a)|(y^b)|(z^c)))
+                for (x,y,z),(a,b,c) in combinations(tables,2))
+        check(d==min(weight(w & mask) for w in circuits))
+    # Three linear channels on code differences, each comparing two places.
+    pairs = next((a,b,c) for a,b,c in combinations(range(1,128),3)
+                 if all(weight(m)==2 for m in (a,b,c)) and
+                 all(any(weight(w&m)%2 for m in (a,b,c)) for w in circuits))
+    check(all(not any(weight(w&m)%2 for m in pairs) for w in (0,127)))
     print(f"{checks} cumulative checks; response laws, witness changes, lift depth, levels and trees")
 
     # One shared experiment. Evaluate by ordered pairs and by labelled characters.
@@ -2711,3 +2749,46 @@ def check_returned_rules():
 
 
 check_returned_rules()
+
+
+def check_joint_instruments():
+    weight = getattr(int, "bit_count", lambda x: bin(x).count("1"))
+    # All homomorphisms between the indicated cyclic 2-groups.
+    for a,b in product(range(1,5),repeat=2):
+        for g in range(2**b):
+            if (g<<a) % (2**b):
+                continue
+            def order_depth(x):
+                return (x & -x).bit_length()-1 if x else 0
+            def depth(x,n):
+                return n-order_depth(x) if x else 0
+            first = {}
+            for x in range(2**a):
+                y = g*x % (2**b)
+                first[y] = min(first.get(y,a),depth(x,a))
+            size = {(j,k):sum(d<=j and depth(y,b)<=k for y,d in first.items())
+                    for j in range(a+1) for k in range(b+1)}
+            for j,k in product(range(1,a+1),range(1,b+1)):
+                corners = [size[j,k],size[j-1,k],size[j,k-1],size[j-1,k-1]]
+                u,v,w,z = corners
+                check(u-v-w+z==sum(d==j and depth(y,b)==k for y,d in first.items()))
+                check(u*z>=v*w and all((x & (x-1))==0 for x in corners))
+    # One-step acceptance from direct enumeration of old and refreshed bits.
+    for n in range(1,5):
+        words = range(1<<n)
+        for a in range(1,1<<n):
+            for s in words:
+                accepted = sum(not (weight(x&a)%2 or weight(((x&~s)|(y&s))&a)%2)
+                               for x,y in product(words,repeat=2))
+                check(4*accepted==(1+int(not s&a))*len(words)**2)
+    # Incidence before taking a positive part at every possible cut.
+    for a,b,c in product(range(5),repeat=3):
+        level = lambda x,y,r: int(x>r)-int(y>r)
+        direct = [level(a,c,r) for r in range(4)]
+        check(direct==[level(a,b,r)+level(b,c,r) for r in range(4)])
+        check(sum(max(0,x) for x in direct)==max(sum(x for j,x in enumerate(direct)
+              if m>>j&1) for m in range(16)))
+    print(f"{checks} cumulative checks; lifts, adaptive inputs and threshold selections")
+
+
+check_joint_instruments()
