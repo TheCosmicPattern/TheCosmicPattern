@@ -69,4 +69,17 @@ if __name__ == "__main__":
     expect(close(coords, obs, fields, [])["A"], [])
     expect(close({"A":(x,y)}, {"A":[x]}, {}, [("A","A",(y,x))]), {"A":[x,y]})
     expect(close({"A":(x,)}, {"A":[x]}, {"A":[(1,)]}, []), {"A":[1]})
+    # Every vertex in a four-cycle receives every reachable residual.
+    # Cutting one arrow changes the available paths without adding an inverse.
+    names = symbols("a:4")
+    spaces = {i: (a,) for i,a in enumerate(names)}
+    ring = [(i, (i+1)%4, (names[i],)) for i in spaces]
+    for source in spaces:
+        seed = {source: [names[source]]}
+        expect(close(spaces, seed, {}, ring), {i:[a] for i,a in enumerate(names)})
+        for cut in spaces:
+            chain = [edge for edge in ring if edge[0] != cut]
+            expect(close(spaces, seed, {}, chain),
+                   {i: [a] if (source-i)%4 <= (cut-i)%4 else []
+                    for i,a in enumerate(names)})
     print(result)
