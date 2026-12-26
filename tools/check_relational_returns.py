@@ -2247,7 +2247,17 @@ print(f"{checks} cumulative checks; torsion downstairs, indistinguishable comple
 # Range-dependent continuation: retain directional witnesses even when
 # their resultant agrees. All ternary binary incidence scenes, not just
 # Cartesian products of independently admitted pair relations.
+def occurrence_fibres(records, readings):
+    """Every reading of the same labelled occurrences, including equal rows."""
+    fibres = {name: {} for name in readings}
+    for uid, record in records.items():
+        for name, read in readings.items():
+            fibres[name].setdefault(read(record), {})[uid] = record
+    return fibres
+
+
 def range_return(rows, admitted):
+    """Set projection for ternary relations only. Preserve occurrences upstream."""
     inside, outside = {}, {}
     for x, y, z in rows:
         target = inside if y in admitted else outside
@@ -2434,6 +2444,14 @@ for length in range(1, 6):
             total += torque
             for t, bit in enumerate(word):
                 contrasts[t] += (2*bit-1)*torque
+        # Every omitted coordinate, using only the others.
+        relation = [-2**(length-1)] + [2**t for t in range(length)]
+        readings = [total] + contrasts
+        for missing, coefficient in enumerate(relation):
+            partial = sum(c*y for j,(c,y) in enumerate(zip(relation, readings))
+                          if j != missing)
+            value, rem = divmod(-partial, coefficient)
+            check(rem == 0 and value == readings[missing])
         recovered = []
         for contrast in contrasts[:-1]:
             q, rem = divmod(2*contrast-scale*sum(recovered), 2*scale)
@@ -2460,3 +2478,33 @@ for places in product((-2,0,3), repeat=4):
             moves[i] += places[i]*h[i]
         check((tuple(moves) == diff) == (h[-1] == 0))
 print(f"{checks} cumulative checks; timed torque inversion, seam multiplicity and hidden cuts")
+
+# Four windows around a circuit. Each local row has its own occurrence id.
+# The final cut must agree with the initial one. Preserve parallel incidents.
+def circuit(windows):
+    partial = {(): ()}
+    for window in windows:
+        partial = {ids+(uid,): path+((a,b),)
+                   for ids,path in partial.items()
+                   for uid,(a,b) in enumerate(window)
+                   if not path or path[-1][1] == a}
+    return {ids:path for ids,path in partial.items() if path[-1][1] == path[0][0]}
+
+
+same = ((0,0),(1,1))
+swap = ((0,1),(1,0))
+parallel = same + ((0,0),)
+for windows in product((same,swap,parallel, same+swap), repeat=4):
+    histories = circuit(windows)
+    for shift in range(4):
+        rotated = circuit(windows[shift:]+windows[:shift])
+        check(rotated == {k[shift:]+k[:shift]: v[shift:]+v[:shift]
+                          for k,v in histories.items()})
+    groups = occurrence_fibres(histories, {i:lambda path,i=i:path[i] for i in range(4)})
+    for i, table in groups.items():
+        check({k:v for bucket in table.values() for k,v in bucket.items()} == histories)
+        for row in windows[i]:
+            check(table.get(row,{}) == {k:v for k,v in histories.items() if v[i]==row})
+check(len(circuit((parallel,)*4)) == 17)
+check(not circuit((same,same,same,swap)))
+print(f"{checks} cumulative checks; all incident fibres and all cyclic cuts")
