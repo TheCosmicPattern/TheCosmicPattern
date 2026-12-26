@@ -73,6 +73,16 @@ For arbitrary finite state sets let $A_i(a,b)$ count labelled transitions at tim
 
 The [timed offset calculation](https://github.com/TheCosmicPattern/dossiers/blob/main/CONCEPTS/EQUIPOISE_DOSSIER.md#each-reading-from-all-the-others) goes further. There each numerical reading is itself recoverable from all the others. That stronger conclusion requires an identity.
 
+### When a rule becomes a participant
+
+The preceding $H$ can be a result of the inquiry. In the circuit, write each labelled transition with its time, the incident states and the rule producing it. Concatenate at shared states and retain the labels. Closing the last seam produces the histories. Now change what one incident can do by letting the preceding three transitions determine its rule.
+
+Give each of the first three times two labelled choices, stay or flip. At the fourth time perform their parity. Every choice returns either starting bit to itself, so there are sixteen histories. The four decisions satisfy $d_0+d_1+d_2+d_3=0$ over the two-element field. Every three determine the fourth. This symmetry of recovery still leaves the actual production order intact. Intervene on the first decision and recompute the last, and the endpoint persists. Freeze the last at its former value instead, and the endpoint flips. The same equation of completed histories supports different laws of change.
+
+Here the whole fixes a measure of distinction. A one-decision intervention with recomputation changes two entries of the record. With the old fourth decision frozen, the change has weight one and leaves the closed family. In the closed family the least nonzero Hamming distance is exactly two, since a single flip changes parity and any two flips preserve it. The distance is a consequence of this family and this choice of recorded entries. Recording only the endpoint gives zero distance between all such histories at a fixed start.
+
+[Carry this distinction into proof itself](RESEARCH.md#when-the-rule-is-also-an-attained-result). A conclusion may suffice for reuse while its derivation remains essential for changing a premise. The [replay](tools/check_relational_returns.py) varies every decision and every consequent position.
+
 ## What do three reports determine?
 
 **What does 78 rule out?** Three reports from a deck of 72 cards admit the following assignments under a shared convention. Every address differs. The outer sum stays fixed. Cover the middle column. Can you reconstruct it from 78 alone?

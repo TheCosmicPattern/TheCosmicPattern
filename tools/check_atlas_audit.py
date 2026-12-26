@@ -88,7 +88,20 @@ if __name__ == "__main__":
     parts = latest.splitlines(keepends=True)
     require(parts[:593]+parts[595:]==new, "change outside shared-word passage")
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
+    # Revisit the changed passages, then run the entire earlier audit intact.
+    current_blob = hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
+    require(current_blob == "f8c0de371201904a2845c7f9dfec533911cfc711", "STALE: reassess the current Atlas")
+    require(current_blob in ledger, "missing current Atlas assessment")
+    current_lines = updated.splitlines(keepends=True)
+    updated = subprocess.check_output(["git", "show", "c9c564da854efba12b7b2c2bf4163e0b988c6c89:ATLAS.md"], cwd=ROOT)
     nav_lines = updated.splitlines(keepends=True)
+    unchanged = [(0, 37, 0, 37), (38, 41, 38, 41), (42, 43, 42, 43), (44, 46, 54, 56), (46, 907, 84, 945), (908, 922, 946, 960), (922, 984, 987, 1049)]
+    for i,j,k,l in unchanged:
+        require(nav_lines[i:j] == current_lines[k:l], "unexpected change outside reassessed passages")
+    for anchor in ("#each-from-all", "#when-a-rule-becomes-a-participant",
+                   "#can-the-same-return-move-in-opposite-directions-at-the-same-time"):
+        require("ATLAS.md"+anchor in ledger, "missing assessment for "+anchor)
+    print("Timed histories, intervention and changes of rule verified against the prior Atlas")
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
             == "1874986cb20a27cb964dd6718c91841715261d19", "STALE: reassess the current Atlas")
     for reference in ("Precipitated offset differential relations across the seven kernels",

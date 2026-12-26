@@ -4,6 +4,8 @@
 
 **What should you record now so you can answer a question later?** Every scene below starts from a concrete puzzle — reversing averages, mutually inconsistent sensors, silent moving strings, look-alike characters, and shifting fluid clocks — and links straight to the proofs and zero-dependency libraries that handle it.
 
+**Try changing the rule that produced the answer.** Write four zeros. Decide which position is computed as the parity of the other three. Flip the first mark and recompute the chosen position. The location of the second flip, or the disappearance of the first, reveals your choice. All four choices produce exactly the same table of completed rows. [Why that matters for a proof](RESEARCH.md#when-the-rule-is-also-an-attained-result).
+
 ### Five-Minute Map Across Scenes
 
 | Scene | Core question | Connected proofs & code |

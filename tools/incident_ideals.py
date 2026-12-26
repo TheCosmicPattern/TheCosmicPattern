@@ -49,6 +49,54 @@ def close(coordinates, residuals, fields, arrows):
             return rows
 
 
+def route_effects(dimensions, arrows, sources, readings, differences):
+    """Finite rational diagrams. Each generator is (name, start, end, matrix).
+    Sources are single columns and readings single rows. Supply differences of
+    routes with common ends. Keys in the answer are their labels.
+    """
+    from sympy import Matrix
+    arrows = tuple(arrows)
+    def span(seeds, backward):
+        bases = {v: [] for v in dimensions}
+        todo = [(v, Matrix(x), (name,)) for name,v,x in seeds]
+        while todo:
+            v, x, path = todo.pop()
+            if x.shape != ((1, dimensions[v]) if backward else (dimensions[v], 1)):
+                raise ValueError("wrong observation or source dimension")
+            if not all(t.is_Rational for t in x):
+                raise ValueError("rational entries required")
+            rows = bases[v]
+            block = Matrix.vstack if backward else Matrix.hstack
+            if block(x, *(p for p,_ in rows)).rank() == len(rows):
+                continue
+            rows.append((x,path))
+            for name,u,w,m in arrows:
+                if backward and w == v:
+                    todo.append((u,x*m,(name,)+path))
+                elif not backward and u == v:
+                    todo.append((w,m*x,path+(name,)))
+        return bases
+
+    reached = span(sources,False)
+    tests = span(readings,True)
+    answer = {}
+    for name,u,v,e in differences:
+        if e.shape != (dimensions[v], dimensions[u]) or not all(t.is_Rational for t in e):
+            raise ValueError("ill-typed discrepancy")
+        if name in answer:
+            raise ValueError("use distinct discrepancy labels")
+        effects = Matrix.zeros(len(tests[v]),len(reached[u]))
+        witness = None
+        for i,(y,after) in enumerate(tests[v]):
+            for j,(x,before) in enumerate(reached[u]):
+                value = (y*e*x)[0]
+                effects[i,j] = value
+                if value and witness is None:
+                    witness = (before,name,after,value)
+        answer[name] = (effects.rank(),witness)
+    return answer
+
+
 if __name__ == "__main__":
     x, y, z, u, v = symbols("x y z u v")
     coords = {"A": (x,y,z), "B": (u,v)}
@@ -83,3 +131,17 @@ if __name__ == "__main__":
                    {i: [a] if (source-i)%4 <= (cut-i)%4 else []
                     for i,a in enumerate(names)})
     print(result)
+
+    from sympy import Matrix, eye
+    proj = Matrix([[1,0],[0,0]])
+    swap = Matrix([[0,1],[1,0]])
+    graph = [("project",0,1,proj),("return",1,0,eye(2)),("direct",0,1,eye(2))]
+    src = [("second",0,Matrix([0,1]))]
+    obs = [("first",1,Matrix([[1,0]]))]
+    difference = [("direct-project",0,1,eye(2)-proj)]
+    expect(route_effects({0:2,1:2},graph,src,obs,difference)["direct-project"],(0,None))
+    graph.append(("swap",1,1,swap))
+    effect = route_effects({0:2,1:2},graph,src,obs,difference)["direct-project"]
+    expect(effect,(1,(("second",),"direct-project",("swap","first"),1)))
+    expect(route_effects({0:2,1:2},graph,[],obs,difference)["direct-project"],(0,None))
+    print("Visible route discrepancy:",effect)

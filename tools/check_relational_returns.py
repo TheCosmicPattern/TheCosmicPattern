@@ -2508,3 +2508,172 @@ for windows in product((same,swap,parallel, same+swap), repeat=4):
 check(len(circuit((parallel,)*4)) == 17)
 check(not circuit((same,same,same,swap)))
 print(f"{checks} cumulative checks; all incident fibres and all cyclic cuts")
+
+# A parity relation can be generated in four directions.
+def complete_decisions(bits, dependent):
+    return tuple(bit if i != dependent else (sum(bits)-bit) % 2
+                 for i,bit in enumerate(bits))
+
+
+decisions = list(product(range(2), repeat=4))
+closed = {row for row in decisions if sum(row) % 2 == 0}
+for dependent in range(4):
+    check({complete_decisions(row, dependent) for row in decisions} == closed)
+    for row in closed:
+        for i in range(4):
+            changed = tuple(b ^ (i == j) for j,b in enumerate(row))
+            after = complete_decisions(changed, dependent)
+            check({j for j in range(4) if after[j] != row[j]} == ({i} ^ {dependent}))
+            check(changed not in closed and after in closed)
+print(f"{checks} cumulative checks; identical histories with different rules of change")
+
+# A rule can be a premise. All labels here are optional sources.
+# An antichain retains minimal source sets. Distinct proofs with the same
+# support remain distinct in the proof tree, which this projection forgets.
+def minimal_supports(labels, rules):
+    families = {x: {frozenset([x])} for x in labels}
+    while True:
+        nxt = {x: set(family) for x,family in families.items()}
+        for premises, conclusion in rules:
+            for choices in product(*(families[p] for p in premises)):
+                nxt[conclusion].add(frozenset().union(*choices))
+        nxt = {x: {s for s in sets if not any(t < s for t in sets)}
+               for x,sets in nxt.items()}
+        if nxt == families:
+            return nxt
+        families = nxt
+
+
+def forward_closure(given, rules):
+    current = set(given)
+    while True:
+        before = len(current)
+        for premises, conclusion in rules:
+            if set(premises) <= current:
+                current.add(conclusion)
+        if len(current) == before:
+            return current
+
+
+labels = tuple("abrc")
+scheme = [('a','b'), ('b','a'), ('ab','r'), ('ar','c'), ('b','c'),
+          ('c','r'), ('','a'), ('rr','c')]
+for mask in range(1 << len(scheme)):
+    rules = [rule for j,rule in enumerate(scheme) if mask & (1 << j)]
+    minimal = minimal_supports(labels,rules)
+    for kept in product((False,True),repeat=len(labels)):
+        present = {k for k,keep in zip(labels,kept) if keep}
+        reached = forward_closure(present,rules)
+        for t in labels:
+            check((t in reached) == any(s <= present for s in minimal[t]))
+            check((t not in reached) == all(s & (set(labels)-present) for s in minimal[t]))
+check(forward_closure([],scheme[:2]) == set())
+check(forward_closure('a',scheme[:2]) == {'a','b'})
+check(forward_closure('a',scheme[:4]) == set(labels))
+check('c' not in forward_closure('a',[scheme[0],scheme[1],scheme[3]]))
+
+# Compare every pair of binary bracketings at every ordered triple.
+# The section can change at each incidence. Reuse a single value at each seam.
+for bx,by,bz,bu,bv,bt in product((-1,0,1),repeat=6):
+    for x,y,z in product(range(3),repeat=3):
+        X,Y,Z = x+3*bx,y+3*by,z+3*bz
+        U,V = (x+y)%3+3*bu,(y+z)%3+3*bv
+        T = (x+y+z)%3+3*bt
+        left = (X+Y-U,U+Z-T)
+        right = (Y+Z-V,X+V-T)
+        check(sum(left)==sum(right)==X+Y+Z-T)
+        # Shift only one copy of the shared occurrence.
+        check(left[0]+(U+3+Z-T)==sum(right)+3)
+print(f"{checks} cumulative checks; rule premises, joint withdrawal and displaced carries")
+def check_cross_scene_returns():
+    from itertools import combinations, product
+    from math import gcd
+    weight = getattr(int, "bit_count", lambda x: bin(x).count("1"))
+    # Verify the joint refresh law by enumerating independent replacement values.
+    for n in range(1, 5):
+        masks = range(1 << n)
+        for law in ([int(weight(s)==1) for s in masks],
+                    [int(s in (0, 2**n-1)) for s in masks],
+                    [s+1 for s in masks]):
+            eigen = []
+            for a in masks:
+                total = sum(w * (-1)**weight(a & s & y)
+                            for s,w in enumerate(law) for y in masks)
+                check(total == len(masks)*sum(w for s,w in enumerate(law) if not a & s))
+                eigen.append(total//len(masks))
+            for s in masks:
+                check(sum((-1)**weight(s ^ t)*eigen[(len(masks)-1)^t]
+                          for t in masks if t & s == t) == law[s])
+            check(max(eigen[1:]) == max(eigen[1<<i] for i in range(n)))
+
+    # Affine cells on three bits. Vary every subset of disjoint two-point cells.
+    for direction in range(1,8):
+        cells = [{x,x^direction} for x in range(8) if x < (x^direction)]
+        for mask in range(16):
+            parts = [c for j,c in enumerate(cells) if mask >> j & 1]
+            accepted = set().union(*parts)
+            counts = []
+            for d in range(8):
+                pairs = sum(len(a & {x^d for x in b}) for a,b in product(parts,repeat=2))
+                check(pairs == sum((x^d) in accepted for x in accepted))
+                counts.append(pairs)
+            check(sum(counts)==len(accepted)**2)
+            for e in range(1,8):
+                D = sorted({0,1,e,1^e})
+                survivors = sum(all(x^d in accepted for d in D) for x in accepted)
+                joint = sum(len(set.intersection(*[{x^d for x in c} for c,d in zip(assign,D)]))
+                            for assign in product(parts,repeat=len(D)))
+                check(joint==survivors and joint%len(D)==0)
+
+    # Cyclic reductions attain the full depth loss in a tower.
+    for p in (2,3,5):
+        for k,a,b in product((1,2),range(3),range(3)):
+            modulus = p**(k+a+b)
+            lifts = range(1,modulus,p**k)
+            check(all(gcd(x,modulus)==1 for x in lifts))
+            for j in range(1,k+1):
+                roots = sum((x*p**j)%p**k==0 for x in range(modulus))
+                check(roots==p**(j+a+b))
+
+    # Compare boundary contributions on every level, before and after summing.
+    for a,b,c,d in product(range(5),repeat=4):
+        balance = [(a>r)+(c>r)-(b>r)-(d>r) for r in range(5)]
+        check((max(balance)<=0)==all(x<=y for x,y in zip(sorted((a,c)),sorted((b,d)))))
+        check(sum(balance)==a+c-b-d)
+
+    # Spanning trees on four labelled vertices. Compute unit-demand flows by
+    # summing the oriented paths from every nonroot vertex to the root.
+    trees_seen = set()
+    for tree in combinations(combinations(range(4),2),3):
+        parent = {0:None}
+        for _ in range(3):
+            for u,v in tree:
+                if u in parent and v not in parent:
+                    parent[v] = u
+                elif v in parent and u not in parent:
+                    parent[u] = v
+        if len(parent) != 4:
+            continue
+        flow = {}
+        for v in (1,2,3):
+            while v:
+                u = parent[v]
+                edge = tuple(sorted((v,u)))
+                flow[edge] = flow.get(edge,0) + (1 if v<u else -1)
+                v = u
+        check({e for e,t in flow.items() if t}==set(tree))
+        trees_seen.add(tuple(sorted(flow.items())))
+    check(len(trees_seen)==16)
+    print(f"{checks} cumulative checks; response laws, witness changes, lift depth, levels and trees")
+
+    # One shared experiment. Evaluate by ordered pairs and by labelled characters.
+    for mask in range(256):
+        accepted = [x for x in range(8) if mask >> x & 1]
+        modes = [sum((-1)**weight(x&a) for x in accepted) for a in range(8)]
+        for s in range(8):
+            pairs = sum(not (x^y) & ~s for x,y in product(accepted,repeat=2))
+            check(pairs*8 == (1<<weight(s))*sum(m*m for a,m in enumerate(modes) if not a&s))
+    print(f"{checks} cumulative checks; joint acceptance by both native calculations")
+
+
+check_cross_scene_returns()
