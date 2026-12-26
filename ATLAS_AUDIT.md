@@ -10,6 +10,55 @@ Current Atlas blob `f8c0de371201904a2845c7f9dfec533911cfc711`, compared with [th
 - The support speed still equals one quarter. Stating the impedance unit makes the force comparison explicit without changing either equation.
 - [Timed return](ATLAS.md#can-the-same-return-move-in-opposite-directions-at-the-same-time). The affine endpoint identity holds throughout the cylinder. The claim about the same multiset of directed steps is at parameter zero. The seam substitution acts on every row. Applying the range to independent parameters would lose the common incident.
 
+## Conditions retained through their next use
+
+The [source revision](https://github.com/TheCosmicPattern/axioms/blob/3cfecef03445b57593fd41dd64b1c6f739f4a85c/axioms/residual_closure.md#when-the-conditions-participate-in-the-return) repairs four commitments found while following the whole-participation discussion into its mathematical sources. It adds a finite inverse for moving nilpotent spectral blocks, restores existence in the feedback-output criterion, restores termination in the string-rewriting criterion, and corrects the explanation of simply typed normalization. The foundational operators and layer description now admit changes to the actual conditions of a scene. These changes strengthen the existing arguments and preserve their valid cases.
+
+Verification at that revision passed 453 engine checks, 36 adversarial probes, all nine release gates, the isolated package run, 20 shipping examples and the five numerical relational-arithmetic comparisons. The three added probes are [executable here](https://github.com/TheCosmicPattern/axioms/blob/3cfecef03445b57593fd41dd64b1c6f739f4a85c/verification/retained_conditions.py). They participate in the normal probe runner, AST checks and manifest. The general nilpotent formula is justified by the finite-series proof, with the matrix tests checking its instances and counterexample.
+
+All 91 files of the pinned axioms repository were retrieved to follow repeated claims and run the package. Retrieval and passing gates do not constitute a full manual proof audit of those files or the other repositories. The earlier 16-commit record likewise establishes the existence of revisions and specific replays. The broader account-wide investigation remains open under [issue 9](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/9).
+
+## Evidence for the sixteen follow-up revisions
+
+These links preserve the changes after the [77 earlier commits](#december-25-follow-up-through-5eaf8b5). The sixteen revisions changed 23 files. Three executable files changed across two repositories. The other revisions include mathematical arguments, worked examples, exposition and a release manifest. A cumulative check count alone cannot say which claims were exercised.
+
+| Question | Source changes | What to inspect |
+| --- | --- | --- |
+| Does a later use need the whole proof? | [TheCosmicPattern](https://github.com/TheCosmicPattern/TheCosmicPattern/commit/1e67035b48f0af682f56b7b8e2fec8bc66974488) · [axioms](https://github.com/TheCosmicPattern/axioms/commit/f4fea7343669f7dcc53ac6d7bb69c211ef58f42c) · [relational-distinction](https://github.com/TheCosmicPattern/relational-distinction/commit/2bcc567e6435e7a74fd744fd0f095ca534e0d6b7) | Compare the ordered history with its terminal answer. The timed swap tests an unavailable continuation. The supremum argument requires comparable magnitudes. |
+| What counts as one observation? | [Rubicon](https://github.com/TheCosmicPattern/Rubicon/commit/7cb0085fee914136ff7a6aebbe1c1edcdf93978b) · [prismatic-lens](https://github.com/TheCosmicPattern/prismatic-lens/commit/5838e59a23978b0cf250893625d8188c69f9e529) · [dossiers](https://github.com/TheCosmicPattern/dossiers/commit/5d67579d01e893bc1475cd26a9b1ce413f044c27) | C6 counts single bits. Transport the mask with the chart. A channel fault in the distance theorem affects the entire row. |
+| Can the same labels recover two targets? | [notes](https://github.com/TheCosmicPattern/notes/commit/2c5a551749a0e0ec9c5d3dabfe81a4d74c7c7c11) · [exact-residuals](https://github.com/TheCosmicPattern/exact-residuals/commit/9391ddf0dde9f338a533942da8810d28d085b4d3) | Compare observed cuts with hidden cycles. The new joint experiment uses one specified demand throughout. |
+| When do adaptive questions save nothing? | [p-vs-np](https://github.com/TheCosmicPattern/p-vs-np/commit/83ee8c9d1b07ae2d5b8de585b60591a448916b9d) · [yang-mills](https://github.com/TheCosmicPattern/yang-mills/commit/3bcb79368f9773505b4688b70a1c6514c4d045cb) | Parity gives exact joint probabilities. Perturb an interior law along the common kernel of the actual questions. This concerns one-step finite refresh. |
+| What does a mixed difference count? | [bsd](https://github.com/TheCosmicPattern/bsd/commit/152f9321b9996a9b3aabffbe529883772a09f34c) · [hodge](https://github.com/TheCosmicPattern/hodge/commit/6f83ff46fa4122ee24455f94bd7354d1293eac45) | Before taking logarithms it counts named targets. After logarithms it counts dimensions. Reduction modulo four gives two targets in one direction. |
+| Which intermediate operations can be forgotten? | [navier-stokes](https://github.com/TheCosmicPattern/navier-stokes/commit/cf5094e71e686e356c44a8c5f4b339d0ec6c6793) · [kernels](https://github.com/TheCosmicPattern/kernels/commit/3546bca34591a6de1e5b79c1fe2a5d6cd03c5536) | Recombine signed endpoint terms before taking positive parts. For staged rounding compare all permitted suffixes. One uses cancellation and the other equality of outputs. |
+| When does a local description fall short? | [mathlint](https://github.com/TheCosmicPattern/mathlint/commit/a314575407eb833b88aa9d8b27c6df481871e33e) · [collatz](https://github.com/TheCosmicPattern/collatz/commit/64a8f96a268ea82c748824f14a97ac8a6567b1ff) | A shared binding can display two debug labels. The trajectory introduction distinguishes a compatible local report from an actual run. The latter revision updates exposition and inventory. |
+
+At the linked workshop revision, `python3 tools/check_relational_returns.py` ends at 6,967,797 cumulative calls to the check function. The intermediate totals overlap. Run `python3 tools/incident_ideals.py` with SymPy for the timed witness. In the linked Rubicon checkout use `python3 -I verify_rubicon.py` for C6. These are local replays. The [joint schedule proof](RESEARCH.md#can-one-schedule-serve-both) and [additional games](tools/check_joint_readings.py) follow from revisiting those revisions for [issue 9](https://github.com/TheCosmicPattern/TheCosmicPattern/issues/9).
+
+### Hosted evidence for those revisions
+
+The direct Actions API exposes the records below. The commit-workflow lookup used earlier returned empty lists, so that result was insufficient to establish whether runs existed. Publication jobs establish publication. Their names alone do not certify every mathematical claim.
+
+| Repository | Recorded workflow outcome |
+| --- | --- |
+| relational-distinction | Verify is manually disabled |
+| Rubicon | [Verify](https://github.com/TheCosmicPattern/Rubicon/actions/runs/51885675489) — success |
+| prismatic-lens | [Verify](https://github.com/TheCosmicPattern/prismatic-lens/actions/runs/51886159593) — success |
+| axioms | [Verify](https://github.com/TheCosmicPattern/axioms/actions/runs/51886153297) — failure. Completed jobs passed. The remaining macOS jobs were cancelled with no steps recorded, and reruns were requested. |
+| TheCosmicPattern | [Atlas evidence](https://github.com/TheCosmicPattern/TheCosmicPattern/actions/runs/51886346772) — success · [pages build and deployment](https://github.com/TheCosmicPattern/TheCosmicPattern/actions/runs/51886344854) — success |
+| dossiers | [Verify](https://github.com/TheCosmicPattern/dossiers/actions/runs/51885806881) — success |
+| notes | [Verify](https://github.com/TheCosmicPattern/notes/actions/runs/51885800668) — success |
+| p-vs-np | [Publish PDF and Theorem DAG (Pages)](https://github.com/TheCosmicPattern/p-vs-np/actions/runs/51886175527) — success |
+| exact-residuals | [PRCT Zero-Dep Exact Kernel CI](https://github.com/TheCosmicPattern/exact-residuals/actions/runs/51885803511) — success |
+| yang-mills | [Publish PDF and Theorem DAG (Pages)](https://github.com/TheCosmicPattern/yang-mills/actions/runs/51886171807) — success |
+| mathlint | [Verify](https://github.com/TheCosmicPattern/mathlint/actions/runs/51886153508) — rerun succeeded. The first attempt had one cancelled macOS job with no steps recorded. |
+| kernels | [Verify](https://github.com/TheCosmicPattern/kernels/actions/runs/51886155587) — success |
+| bsd | [Publish PDF and Theorem DAG (Pages)](https://github.com/TheCosmicPattern/bsd/actions/runs/51886163359) — success |
+| navier-stokes | [Publish PDF and Theorem DAG (Pages)](https://github.com/TheCosmicPattern/navier-stokes/actions/runs/51886157272) — success |
+| hodge | [Publish PDF and Theorem DAG (Pages)](https://github.com/TheCosmicPattern/hodge/actions/runs/51886175593) — success |
+| collatz | [Verify](https://github.com/TheCosmicPattern/collatz/actions/runs/51885677769) — success |
+
+These records concern the linked original revisions. The two new draft revisions have their own verification runs.
+
 ## December 25 follow-up through 5eaf8b5
 
 The 59 entries below and these 18 subsequent changes cover the 77 distinct commits found across 123 branch heads at the start of the follow-up. GitHub supplied push workflow records for 75 distinct revisions. The two feature-branch updates listed below were visible in repository activity. Their opening questions now return to main with the actual main-branch inventory. In particular, the Collatz runner picks up 22 Python and C programs in its verification directory.
