@@ -160,6 +160,8 @@ You can see the distinction between an endpoint and its history in ordinary divi
 
 Copying an identical partial record cannot add a relation it does not record. A signed receipt can determine a courier, the actual group mix can settle a comparison, and joint signal data can instead rule out a common recording. An interval echo or a typed key restores a distinction the original read misses; a retained fluid residual changes the next calculation without settling the original trajectory. [Two timed paths](ATLAS.md#can-the-same-return-move-in-opposite-directions-at-the-same-time) even have the same directed steps in different orders. One rises at step three while the other falls.
 
+**Read the same incidents back from each scene.** A delivery receipt ties the courier, locker and parcel to one occasion. A group weight belongs to the people behind the average. A sensor matrix ties readings to a common recording. An echo carries the interval, a typed key carries the distinction lost in its display, and the fluid equation carries forward the unprojected residual. In each case, regroup the histories by any of the readings and ask what the other readings become there. [The four-incident circuit](ATLAS.md#each-from-all) makes that operation explicit at every cut.
+
 ## Where to Go Next
 
 - **1-Minute Highlights & Full 16-Repo Directory:** [Outstanding Findings in `README.md`](README.md#outstanding-findings)
