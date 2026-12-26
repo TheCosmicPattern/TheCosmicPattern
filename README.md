@@ -1,5 +1,27 @@
 > **Workshop Root:** **`TheCosmicPattern`** › [Start Here (`START_HERE.md`)](START_HERE.md) · [Live Playground](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Scene Atlas (`ATLAS.md`)](ATLAS.md) · [Monograph (`relational-distinction`)](https://github.com/TheCosmicPattern/relational-distinction) · [Research Method (`RESEARCH.md`)](RESEARCH.md) · [Project Board](https://github.com/users/TheCosmicPattern/projects/2)
 
+Relational transformation, transition, and translation. A partial reading of a mathematical, physical, or computational system leaves something out: the carry dropped in arithmetic, the rounding remainder erased between steps, the omitted primes in a finite truncation, the unread contact in a loop, or the joint combination ruled out when individually valid tables meet. Read in isolation, that left-out part looks like noise or an error bar. Retained inside the **scene** — the object together with all of its co-present readings and descriptive frame — it can distinguish continuations with the same displayed result.
+
+These are co-present readings of **one scene closure** with no fixed container, no preset arity, and no single parent repository. Each scene participates in the others through the relations they share. [Read every incident from the whole](ATLAS.md#each-from-all).
+
+1. **The Great Inversion (Order-of-Operations Law):** Across arithmetic, signal processing, PDEs, and data engineering, changing the order of observation can change the answer — measuring collapsed readouts first (`mod Q`, `Σ` without `Δ`, `d_vis` without carries `c_j`, rational division by cover degree `N`, or `round_64(k_j)` before joint recovery). Transform nonlinear taps (`f ↦ 280/f` or `x ↦ x²`), retain carries `c_j` and kernel pin `z`, pair antisymmetric coboundary `Δ` with symmetric sum `Σ`, and join before projecting. For an orthogonal involution $V$, the squared distance to its fixed space is $\mathcal{S}_V(r) = \lVert P_- r\rVert^2$.
+
+2. **Conservation of Spectral Information & Relocated Channels:** With the indicated inverse available, a visible `0` can coexist with full recovery from $\text{Visible Readout }(d_j, \Sigma) \oplus \text{Relocated Channel }(c_j, \Delta, z) = \text{Exact State }(U_j, r, s)$. In **Mask 61** (`relational-distinction`, `dossiers`), every visible digit vanishes ($d_{\mathrm{vis}} = (0,0,0,0,0,0)$) while `100%` of the state sits intact in the carry register ($c = (2,2,2,2,2,2)$, $U = (18,18,18,18,18,18)$). In `dossiers`, rounding `IEEE-754 binary64` outputs early collapses a fiber of size `> 2⁹⁴²` into one reading.
+
+3. **Three-Axis De-Centering (Never Mistake a Local Coincidence for a Universal Law):**
+
+   - *Base De-Centering (Binary/Hex Computing Blind Spot):* Every power-of-two radix (`2, 4, 8, 16, 256, 2^k`) obeys $2^k \bmod 7 \in \{1, 2, 4\} = A$ ($\chi_7(2^k) = +1$), so multiplication preserves each residue orbit $A$ and $B = \{3,5,6\}$. The two associated binary code spaces intersect at $\{0,127\}$, paired with the base-`2` pointwise affine Midy barrier (`h ≥ 2`). Decimal $10 \equiv 3 \pmod 7$ exchanges $A \leftrightarrow B$ at every step, and the Midy calculation uses $x \mapsto x^2$ for full rank in bases $b \ge 3$.
+
+   - *Prime & Dimension De-Centering:* $p = 7$ is the unique base-`10` self-indexing prime ($p < b$), and $d = 3$ is the unique Desarguesian spread saturation point solving $2d = 2^d - 2$ (`(8, 7, 3, 10, 6)`), failing immediately at $d = 4$ ($14 \nmid 8$).
+
+   - *Zeta & Euler De-Centering:* Local unitarity ($\rho = 1$) pins $\mathrm{Re}(s) = \frac{1}{2} + \frac{\log\rho}{\log p} = \frac{1}{2}$ on $\det(I - zU)^{-1} = (1 - z^L)^{-c}$ whose fixed-point weights $\frac{p-1}{n}[L \mid n]$ diverge from Riemann's global Euler coefficients $1/n$ already at $n = 1$. Compare unbounded-order witness primes $q \mid b\prod_{j \le M}(b^j - 1) + 1$, Euler $\varphi(n)/\lambda(n)$ non-cyclic surplus $\Omega_n$, and the finite number-operator limit $L^s(L-1)!/\det(sI + N_L) \to \Gamma(s)$ for $N_L=\operatorname{diag}(0,\ldots,L-1)$ and $s>0$. The shift $J_Le_j=e_{j+1}$ truncated at the last place is nilpotent. Its relation $[N_L,J_L]=J_L$ records the step. Using the shift itself in the determinant gives $s^L$ and loses the successive factors.
+
+4. **The Five Structured Nulls & Unread vs. Measured Zero:** Compare (i) the 2D Midy even-DFT nullspace, (ii) Mask 61 visible-zero / full-carry, (iii) excised directed diagonal $\Sigma = 14$, (iv) composite terminal kernel $K_N = \{r : m \mid b^N r\}$ and $\omega = 0$ lift annihilator, and (v) finite abelian order-census XOR null $X(G) = 0 \iff \mathrm{Syl}_2(G) \cong C_2$ — alongside the typed separation between *unread* and *measured zero* (`4` vs. `2` marks in [`RESEARCH.md`](RESEARCH.md#what-if-one-lower-rise-goes-unread), and `Whole.comparison_rows()` separating `hit` / `excluded` / `open` in [`axioms`](https://github.com/TheCosmicPattern/axioms)).
+
+5. **Remainder-Selected Continuation & Omitted-Channel Commutation:** Feeding a partial route's returned defect into the next route multiplies remainders ($I - L Q^{[k]} = E_k \cdots E_1$), while operators that commute on displayed blocks can still fail to commute through the omitted channel ($P(BA - AB)P = [PBP, PAP] + PBQAP - PAQBP$). In exact division, the Egyptian *seked* ($m/r$, run per unit rise) is the reciprocal of $r/m$: a zero remainder marks an exact return, written as infinite *seked* in the extended convention.
+
+### One timed return through these readings
+
 **Did the third step go uphill?** Start at 1. Both histories end at 2 and use exactly the same directed steps.
 
 - $1 \to 2 \to 1 \to 4 \to 2$
@@ -52,7 +74,7 @@ Every pair below is backed by a machine-checked Lean 4 theorem or exact zero-flo
 | Midy reptend $f = (1,4,2,8,5,7)$ (rank `4`, even DFT null) | Nonlinear tap lift $280/f_j$ or $d_j^2$ ($b \ge 3$; blocked at $b = 2$) | Full-rank `6` integer Bézout deconvolution ($\det C(g) = 729 D$) | [`dossiers`](https://github.com/TheCosmicPattern/dossiers/blob/main/WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md) · [`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md) |
 | Power-of-two shift $2^k \bmod 7 \in \{1,2,4\} = A$ ($\chi_7 = +1$) | Complementary Fano Plane $B = \{3,5,6\}$ ($\chi_7(10) = -1$) | Plane-exchanging $A \leftrightarrow B$ affine cycle ($A \cap B = \{0, 127\}$) | [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/ResidualObstruction/SceneClosureCommon.lean) · [`Rubicon`](https://github.com/TheCosmicPattern/Rubicon) |
 | Composite readout $\lfloor b^N r / m\rfloor$ & Euler $\varphi(n)$ | Terminal kernel $K_N = \{r : m \mid b^N r\}$ & surplus $\Omega_n$ ($\varphi/\lambda$) | Exact complement shift $[r \in K_N \wedge r \ne 0]$ & XOR $X(G) = 0 \iff \mathrm{Syl}_2 \cong C_2$ | [`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md) · [`bsd`](https://github.com/TheCosmicPattern/bsd) · [`hodge`](https://github.com/TheCosmicPattern/hodge) |
-| Global Euler zeta $\zeta(s)$ ($1/n$ weights) & $\Gamma(s)$ | Local unitary shift $Z_U(z) = (1 - z^L)^{-c}$ & nilpotent $N_L$ | Local critical line $\mathrm{Re}(s) = \frac{1}{2}$ from $\rho = 1$ alone (diverging from $1/n$ at $n=1$) | [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md) · [`dossiers`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/spectral_deconvolution_and_secded_stream.py) |
+| Global Euler zeta $\zeta(s)$ ($1/n$ weights) & $\Gamma(s)$ | Local unitary shift $Z_U(z) = (1 - z^L)^{-c}$ & nilpotent shift $J_L$ with number operator $N_L$ | Local critical line $\mathrm{Re}(s) = \frac{1}{2}$ from $\rho = 1$ alone (diverging from $1/n$ at $n=1$) | [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md) · [`dossiers`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/spectral_deconvolution_and_secded_stream.py) |
 | Measured `0` vs. unread `VOID` / `AtLeast` / rounded `binary64` | `Whole.comparison_rows()` (`open`), unread marks (`4` vs `2`), exact $\mathbb{Z}/\mathbb{Q}$ | Non-collapsing exclusion (`scoped_not`), `> 2⁹⁴²` fiber separation | [`axioms`](https://github.com/TheCosmicPattern/axioms) · [`RESEARCH.md`](RESEARCH.md#what-if-one-lower-rise-goes-unread) · [`kernels`](https://github.com/TheCosmicPattern/kernels) |
 
 ---
@@ -81,7 +103,7 @@ Or enter by **scale of interaction** (most repositories span multiple scales, so
 
 <a id="all-16-repositories--role-in-the-scene--lateral-links"></a>
 
-## Repository guide
+## Repository guide — roles in the scene and lateral links
 
 The groups below follow three ways into the workshop. [Outstanding Findings](#outstanding-findings) gives the individual results.
 
