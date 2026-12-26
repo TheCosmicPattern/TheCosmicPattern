@@ -54,6 +54,52 @@ For example let two hidden bits be independent possibilities. A single reading m
 
 **Time can forbid a purported witness.** Start at $(1,0)$, swap coordinates, then compare the identity with projection onto the first coordinate. Read the first coordinate immediately. Both reports are zero. Forget the times and a second swap becomes available after the comparison. It reports one versus zero. [Replay both diagrams](tools/incident_ideals.py). In a timed diagram give distinct occurrences distinct vertices whenever their continuations differ. The [least family of seminorms](https://github.com/TheCosmicPattern/relational-distinction/blob/main/NOTATION.md#which-norm-does-the-whole-determine) likewise changes when a later use becomes available. The proof below using tree reversals requires actual arrows in both directions. The timed example needs no reverse arrow.
 
+### Can one schedule serve both?
+
+Read an edge once and receive **two** numbers. One is the height difference across it. The other is the flow along it in an unknown routing tree. How many edges must we visit if we can decide where to go after every answer?
+
+Take a finite connected loopless graph with oriented edges. Heights are arbitrary real values modulo a common constant. Independently choose any spanning tree. Each vertex except the root sends one unit to the root along that tree. Outside the tree the flow is zero. The target is both the heights and the tree.
+
+**Every successful deterministic strategy has a possible play whose visited edges would have sufficed in advance.** Thus the adaptive and fixed worst-case optima coincide. Either equals
+
+$$
+\min\{ |S| : (V,S)\text{ is connected and }(V,E\setminus S)\text{ is a forest}\}.
+$$
+
+The same conclusion holds for nonnegative edge costs paid once per visited edge, replacing cardinality by total cost.
+
+**Why these edges suffice.** Integrate the observed differences along paths. Subtract observed flows from the prescribed divergence. On the hidden forest, a leaf's remaining divergence forces its sole edge flow. Remove that edge and continue. Every tree edge carries the nonzero size of the subtree away from the root, up to sign. Its support therefore recovers the tree. These are the [cut](https://github.com/TheCosmicPattern/notes#which-cut-matters) and [cycle](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#which-tree-carried-the-correction) tests on the same labels.
+
+**Construct the difficult play.** Report zero height difference everywhere. Start with the whole graph. On the first visit to an edge, delete it and report zero flow if deletion keeps the current graph connected. Otherwise retain it and report the signed demand across its bridge cut. Repeat earlier replies on revisits.
+
+After each incident **every spanning tree still present explains the entire ordered history**. A deleted edge is absent from every later tree. Every retained bridge is compulsory and its cut fixes the answer in every later tree. The families are nested, finite and nonempty, so even an infinite sequence would have a common realization. A guaranteed strategy must stop on this play.
+
+If the observed edges are disconnected, raising one observed component preserves all replies. If the unseen edges contain a cycle, all its edges are still present. Extend the cycle minus one edge to a tree and exchange another cycle edge for the omitted one. Two different trees explain the same history. In either case the same replies force the same subsequent choices. Hence the visited set passes both tests. The proof extracts a fixed schedule from one branch of the [strategy above](#what-does-a-previous-answer-change).
+
+**The joint cost can exceed both separate costs.** On the complete graph on four vertices exactly the twelve three-edge paths work at cost three. A star hides a triangle and a triangle misses a vertex. Now attach one leaf to a complete graph on five vertices. Heights alone cost five. Routing alone costs six since at most five of eleven edges may be hidden. Together they cost **seven**. We must read the pendant edge and can hide at most four edges in the core. Hide the path through vertices 1, 2, 3, 4, 5 in that order. Its complement contains the path 3, 1, 4, 2, 5. The disagreement about which edges to leave out costs one additional visit.
+
+#### What changes when the positions are columns?
+
+Let a finite labelled matrix $H$ have no zero columns. The unknown basis supplies the unique basis-supported correction for each syndrome in the column span. A visit returns that coordinate's **whole row across spanning probes**, as in [the channel experiment](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-parts-of-a-response-must-survive). It may simultaneously return a known linear functional $a_i(x)$ of an independent unrestricted vector $x$ in a finite-dimensional space. Assume the full family separates vectors.
+
+The same extraction works. The visited functionals must span the dual and the unvisited columns must be independent. These conditions suffice by solving for $x$ and completing each correction from the syndrome. The union of the completed supports is exactly the basis since the probes span.
+
+To force them, report $a_i(0)$ and delete a visited column whenever the span stays unchanged, returning a zero row. Otherwise all surviving bases contain it. Modulo the span of the other remaining columns its coefficient is uniquely forced for each probe. Every surviving basis still agrees with all earlier replies. A hidden minimal dependence would allow two surviving bases by exchange. A missing dual direction leaves a nonzero common kernel. The same argument runs simultaneously for any finite number of independently chosen bases on common labels, maintaining a separate surviving matrix for each. A single visited set must meet every condition.
+
+With no extra vector, the seven Hamming positions therefore cost four whole rows, even adaptively. Change what a visit reports and the conclusion changes.
+
+| One visit reports | Fixed | Adaptive | Evidence |
+| --- | ---: | ---: | --- |
+| Membership of one position in the basis | 6 | 6 | [Finite game](tools/check_joint_readings.py) |
+| One bit of a correction for a chosen syndrome and position | 6 | 5 | [C6](https://github.com/TheCosmicPattern/Rubicon#what-does-a-previous-answer-buy) even excludes five fixed parity questions |
+| One position across three spanning probes | 4 | 4 | Deletion argument above |
+
+**Where the proof breaks.** On a rooted star allow only the three leaf heights $(a,(1-a)b,ab)$ with $a,b$ bits and root height zero. The first leaf selects which other leaf reveals $b$. Two visits suffice and four possibilities require two bits. Omitting the first leaf confuses 000 with 100. Omitting either other leaf conceals $b$ on one branch. Three fixed visits are necessary. The graph and instrument stayed put. Restricting the attainable heights destroyed the freedom to raise an arbitrary component.
+
+**What the proof must remember.** For fixed $S$ the largest absolute observed height difference is a seminorm whose kernel consists of heights constant on each observed component. At a partial history the [continuation supremum](https://github.com/TheCosmicPattern/relational-distinction/blob/main/NOTATION.md#which-norm-does-the-whole-determine) can include mutually exclusive future visits. On the star the union of two alternative single-leaf visits sees both leaves, though neither visit alone does. A supremum over available readings answers whether *some* continuation sees a given difference. The strategy has to choose before the answer. To replay its [proof occurrences](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#when-local-proofs-return-to-their-own-premises), retain the order, the surviving graph at each step and the bridge cut or deletion. The final set alone certifies sufficiency.
+
+Run `python3 -I tools/check_joint_readings.py` from the repository root. It solves the games directly from reply tables on all 38 connected simple labelled graphs of order four using binary heights with a fixed root, enumerates the 2,048 schedules on the larger graph, and tests the Hamming and restricted-star comparisons. The real-height and general linear claims use the proofs above.
+
 ### Which identifications survive further relating?
 
 Here is a construction when the available operations and observations are given, even if the generated scenes are unbounded in number. Use typed finite expressions with their actual brackets. Include operations that construct descriptions, rules or proofs wherever these are themselves arguments. Keep partiality observable by recording an undefined use separately from every defined output. Take deterministic operations of finite arity, with each attained argument nameable as a parameter. No associativity is required.
