@@ -1,4 +1,4 @@
-> **Workshop Root:** › [Start Here (`START_HERE.md`)](START_HERE.md) · [Live Playground](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Scene Atlas (`ATLAS.md`)](ATLAS.md) · [Monograph (`relational-distinction`)](https://github.com/TheCosmicPattern/relational-distinction) · [Research Method (`RESEARCH.md`)](RESEARCH.md) · [Project Board](https://github.com/users/TheCosmicPattern/projects/2)
+Nav: [Start Here (`START_HERE.md`)](START_HERE.md) · [Live Playground](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Scene Atlas (`ATLAS.md`)](ATLAS.md) · [Monograph (`relational-distinction`)](https://github.com/TheCosmicPattern/relational-distinction) · [Research Method (`RESEARCH.md`)](RESEARCH.md) · [Project Board](https://github.com/users/TheCosmicPattern/projects/2)
 
 ## Metamathematics in the act of relating
 
