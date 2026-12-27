@@ -1,4 +1,4 @@
-Nav: [(`START_HERE.md`)](START_HERE.md) · [Live Playground](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Scene (`ATLAS.md`)](ATLAS.md) · [Monograph (`relational-distinction`)](https://github.com/TheCosmicPattern/relational-distinction) · [Method(`RESEARCH.md`)](RESEARCH.md) · [Projects](https://github.com/users/TheCosmicPattern/projects/2)
+Nav: [(`START_HERE.md`)](START_HERE.md) · [HTML](https://thecosmicpattern.github.io/TheCosmicPattern/) · [(`ATLAS.md`)](ATLAS.md) · [Monograph (`relational-distinction`)](https://github.com/TheCosmicPattern/relational-distinction) · [Method(`RESEARCH.md`)](RESEARCH.md) · [Projects](https://github.com/users/TheCosmicPattern/projects/2)
 
 ## Laminar Metamathematics through Empowered Remainder
 
