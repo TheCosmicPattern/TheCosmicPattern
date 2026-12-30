@@ -52,6 +52,9 @@ jobs:
       - name: "Finite checks across subjects (#1, #5, #8)"
         if: always() && !cancelled()
         run: python -B tools/check_relational_returns.py
+      - name: "Recover heights and routes under missing or false replies (#9)"
+        if: always() && !cancelled()
+        run: python -IB -W error tools/check_joint_readings.py
       - name: Check digit placements, signed turns, arrival schedules, principal minors and literal Unicode
         if: always() && !cancelled()
         run: |

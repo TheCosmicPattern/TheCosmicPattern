@@ -37,9 +37,11 @@ Make both counts odd. B still reads 66 at 78. Yet on the very same addresses **8
 | Try it | What can you discover? |
 |---|---|
 | [Flip one decision in a circuit](ATLAS.md#when-a-rule-becomes-a-participant) | Four procedures produce the same complete table. Rerun each after one change and you can tell which entry it computes. With [seven places and 28 procedures](https://github.com/TheCosmicPattern/Rubicon#what-if-the-code-stays-the-same-and-the-rule-changes), how many changes do you need? |
-| [Choose the next observation](https://github.com/TheCosmicPattern/Rubicon#what-does-a-previous-answer-buy) | Five successive answers suffice where any five fixed questions fail. [In another experiment](RESEARCH.md#what-does-a-previous-answer-change) revising the questions saves nothing. What was still possible after each answer? |
-| [Remove a premise](RESEARCH.md#how-a-rule-enters-a-proof) | A proof survives losing the statement of a rule when the remaining premises derive it. Remove that derivation instead and every minimal justification changes. |
+| [Choose what to watch](https://github.com/TheCosmicPattern/Rubicon#what-does-a-previous-answer-buy) | Ask for one bit about one correction by the same hidden rule. Choose the last two questions after the first three and five suffice. Fix them in advance and you need six. [Read a whole row instead](RESEARCH.md#can-an-unchanged-minimum-hide-a-saving). Can six cases finish earlier without delaying any of the others? |
+| [Map a landscape and its routes](RESEARCH.md#can-one-schedule-serve-both) | Each visit gives a rise and a flow. In a six-site network the heights cost five visits, the routes six and both together seven. Feedback saves nothing. On a [five-site network with one faulty visit](RESEARCH.md#when-must-the-answer-arrive), one timely bit saves two trips. How long can you wait? |
+| [Remove a premise](RESEARCH.md#how-a-rule-enters-a-proof) | Two findings can each establish a rule. Withhold the rule and either finding still suffices. What changes if you keep the rule but lose the way to derive it? |
 | [Listen to a silent support](https://thecosmicpattern.github.io/TheCosmicPattern/#string) | A matched damper can absorb a moving wave without an echo. Let [the motion heat the damper](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-motion-itself-changes-the-damping). What does sustained silence now require? |
+| [Keep the reading, change the instrument](RESEARCH.md#when-the-attained-description-changes-the-next-calculation) | You know exactly what a projection gives now. Can you tell which way it will move? Compare [three contacts sharing one conductance](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-conditions-are-actually-shared) at the same reported rates. |
 
 ### One timed return through these readings
 
@@ -98,7 +100,7 @@ A different comparison follows paired starts $2v+q$ and $v$ under odd steps $(3x
 | What stays fixed | What else participates |
 |---|---|
 | The sum of two readings | Keep their signed difference too. Subtraction and addition now give twice each reading, in order. [Try all 42 directed pairs](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md). |
-| The repeating block 142857 | Its rotations span four dimensions. A nonlinear observation can restore six. [Why does squaring fail in base two?](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md#39-base-free-midy-de-nulling-and-the-binary-pointwise-barrier) |
+| The repeating block 142857 | Its rotations span four dimensions. A nonlinear observation can restore six. [Why does squaring fail in base two?](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/proof/PROOF.md#every-weighting) |
 | A partition modulo seven | Multiplying by any power of two preserves each of {1, 2, 4} and {3, 5, 6}. Multiplying by ten exchanges the sets. They are disjoint. The [associated binary codes](https://github.com/TheCosmicPattern/Rubicon/blob/main/CHECKED.md) share the all-zero and all-one words. |
 | A place for a measurement | [Leave a rise unread](RESEARCH.md#what-if-one-lower-rise-goes-unread) and four marks can be needed where two sufficed. [Follow an exclusion in the program](https://github.com/TheCosmicPattern/axioms). |
 
