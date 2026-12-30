@@ -8,13 +8,14 @@ import os
 import sys
 import urllib.request
 from datetime import datetime, timezone
-from pathlib import Path
 
 if not __debug__:
     raise SystemExit("submit_dependency_graph.py: refusing to run under python -O")
 
-ROOT = Path(__file__).resolve().parent.parent
-CENSUS_PATH = ROOT / "CENSUS.json"
+if __package__:
+    from .sync_census import load_census
+else:
+    from sync_census import load_census
 
 
 def build_snapshot(census: dict, sha: str, ref: str, job_id: str, correlator: str) -> dict:
@@ -57,15 +58,22 @@ def build_snapshot(census: dict, sha: str, ref: str, job_id: str, correlator: st
     }
 
 
-def self_test(snapshot: dict) -> None:
+def check_snapshot(snapshot: dict, census: dict) -> None:
+    # A missing supplier can be replaced by a different, valid package.
+    # Recover the names and edges from the actual payload before sending it.
     resolved = snapshot["manifests"]["CENSUS.json"]["resolved"]
-    assert len(resolved) == 15, f"expected 15 peer repos in snapshot, got {len(resolved)}"
-    for purl, entry in resolved.items():
-        assert purl.startswith("pkg:github/TheCosmicPattern/"), purl
-        assert "@" in purl and len(purl.split("@", 1)[1]) == 40, purl
-        assert entry["package_url"] == purl
-    # Failing twin: missing manifest key must fail validation
-    assert "CENSUS.json" in snapshot["manifests"]
+    hub = census["workshop"]
+    names = {f"pkg:github/{hub}/{name}@{meta['main_sha']}": name
+             for name, meta in census["repositories"].items() if name != hub}
+    assert resolved.keys() == names.keys(), "wrong repository or edition"
+    actual = set()
+    for url, entry in resolved.items():
+        assert (entry["package_url"], entry["relationship"], entry["scope"]) == (url, "direct", "runtime")
+        for dep in entry["dependencies"]:
+            assert dep in names and (names[url], names[dep]) not in actual
+            actual.add((names[url], names[dep]))
+    expected = {(e["from"],e["to"]) for e in census["edges"] if hub not in (e["from"],e["to"])}
+    assert actual == expected, actual ^ expected
 
 
 def main() -> int:
@@ -73,16 +81,27 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="Build and validate snapshot without posting")
     args = parser.parse_args()
 
-    census = json.loads(CENSUS_PATH.read_text(encoding="utf-8"))
+    census = load_census()
     sha = os.environ.get("GITHUB_SHA", census["repositories"]["TheCosmicPattern"]["main_sha"])
     ref = os.environ.get("GITHUB_REF", "refs/heads/main")
     job_id = os.environ.get("GITHUB_RUN_ID", "local-dry-run")
     correlator = "TheCosmicPattern-census-graph"
 
     snapshot = build_snapshot(census, sha=sha, ref=ref, job_id=job_id, correlator=correlator)
-    self_test(snapshot)
+    check_snapshot(snapshot, census)
 
     if args.dry_run:
+        packages = snapshot["manifests"]["CENSUS.json"]["resolved"]
+        # Redirect one edge to the consumer itself. Every package still
+        # resolves and the number of dependencies stays fixed.
+        consumer = next(v for v in packages.values() if v["dependencies"])
+        consumer["dependencies"][0] = consumer["package_url"]
+        try:
+            check_snapshot(snapshot, census)
+        except AssertionError:
+            pass
+        else:
+            raise SystemExit("lost supplier went undetected")
         print(f"[PASS] Dependency snapshot valid: {len(snapshot['manifests']['CENSUS.json']['resolved'])} peer repos for {sha[:7]} ({ref})")
         return 0
 
