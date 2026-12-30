@@ -2,7 +2,7 @@
   "schema_version": 1,
   "workshop": "TheCosmicPattern",
   "updated_at": "2026-12-21T12:33:19Z",
-  "description": "Single machine-readable manifest of the 16-repository TheCosmicPattern workshop: pinned main SHAs, authoritative shared-file ownership, Lean 4 kernel inventory, and cross-repo dependency edges.",
+  "description": "Workshop revisions as of updated_at. Shared files travel from authoritative_repo to mirror_repo. For comparison_only briefs the fields name comparison endpoints only. Hold edits at both ends until supply is settled. Shared-evidence edges run from consumer to supplier. Regenerate both views with python3 tools/sync_census.py --derive.",
   "repositories": {
     "TheCosmicPattern": {
       "role": "hub",
@@ -126,7 +126,8 @@
       "authoritative_repo": "notes",
       "authoritative_path": "notes/E2_BOSE_FERMI_LETTER_BRIEF.md",
       "mirror_repo": "dossiers",
-      "mirror_path": "shipping_pack/E2_BOSE_FERMI_LETTER_BRIEF.md"
+      "mirror_path": "shipping_pack/E2_BOSE_FERMI_LETTER_BRIEF.md",
+      "comparison_only": true
     },
     {
       "authoritative_repo": "notes",
@@ -138,7 +139,8 @@
       "authoritative_repo": "notes",
       "authoritative_path": "notes/E3_SLAM_HOLONOMY_BRIEF.md",
       "mirror_repo": "dossiers",
-      "mirror_path": "shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md"
+      "mirror_path": "shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md",
+      "comparison_only": true
     },
     {
       "authoritative_repo": "dossiers",
@@ -260,8 +262,8 @@
       "kind": "frontier"
     },
     {
-      "from": "notes",
-      "to": "dossiers",
+      "from": "dossiers",
+      "to": "notes",
       "kind": "shared-evidence"
     },
     {
@@ -270,8 +272,8 @@
       "kind": "shared-evidence"
     },
     {
-      "from": "dossiers",
-      "to": "notes",
+      "from": "notes",
+      "to": "dossiers",
       "kind": "shared-evidence"
     },
     {

@@ -24,12 +24,13 @@ Run `node plugins/presentation-accountability/skills/presentation-accountability
 
 ## Verify and submit
 
-Run these from a full clone of this repository with Python 3.12. The first command compares earlier Git revisions. If you changed the Atlas, identify the changed passages and update [their audit](ATLAS_AUDIT.md) with the comparison.
+Use a full clone and Python 3.12. The first check compares earlier Git revisions. If you changed the Atlas, identify the affected passages and update [their audit](ATLAS_AUDIT.md). The next checks compare joint assignments, examples across subjects and the [visits needed to recover a route](RESEARCH.md#can-one-schedule-serve-both).
 
 ```sh
 python3 -B tools/check_atlas_audit.py
 python3 -BO tools/check_interface_join.py
 python3 -B tools/check_relational_returns.py
+python3 -IB -W error tools/check_joint_readings.py
 ```
 
 Open a pull request against `main`. Link the task, include the checks and explain what remains unresolved. Use `Closes #13` only for a complete fix and `Refs #5` for the wider question. Put review history and [run links](https://github.com/TheCosmicPattern/TheCosmicPattern/actions/workflows/atlas.yml) in GitHub. Share only public evidence.

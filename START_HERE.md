@@ -1,22 +1,12 @@
 # Start here — what can change while a measurement stays the same?
 
-> **Navigation:** [`TheCosmicPattern`](README.md) › **`START_HERE.md`** (5-Minute Guided Tour) · [Live Playground](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Scene Atlas](ATLAS.md) · [Monograph](https://github.com/TheCosmicPattern/relational-distinction) · [Research Inquiries](RESEARCH.md)
+**A parcel turns up damaged. You have a record of every visit, every parcel each courier carried and everything that went into each locker. Whose receipt should you ask for?**
 
-**What should you record now so you can answer a question later?** Every scene below starts from a concrete puzzle — reversing averages, mutually inconsistent sensors, silent moving strings, look-alike characters, and shifting fluid clocks — and links straight to the proofs and zero-dependency libraries that handle it.
+In a [kitchen schedule](ATLAS.md#who-should-get-the-two-training-places), knowing who works with whom settles who needs training. Try the same kind of evidence here. A pencil and the table below are enough.
 
-**Try changing the rule that produced the answer.** Write four zeros. Decide which position is computed as the parity of the other three. Flip the first mark and recompute the chosen position. The location of the second flip, or the disappearance of the first, reveals your choice. All four choices produce exactly the same table of completed rows. [Why that matters for a proof](RESEARCH.md#when-the-rule-is-also-an-attained-result).
+<a id="five-minute-map-across-scenes"></a>
 
-### Five-Minute Map Across Scenes
-
-| Scene | Core question | Connected proofs & code |
-|---|---|---|
-| [Delivery dispute](#which-parcel-went-where) & [1. Reversing averages](#1-how-can-both-programs-come-out-ahead) | When do complete pairwise logs or overall success rates leave the actual assignment or winner upside down? | [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) (graph cuts & historical causal audits) |
-| [2. Impossible joint signals](#2-can-all-four-signals-coexist) | How can every smaller subset of sensors agree while the full family demands a negative variance? | [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`190` headline / `236` total bare-`Init` Lean 4 theorems · [`CROSS_KERNEL_MAP.md`](https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/CROSS_KERNEL_MAP.md)) |
-| [3. `No`, `Zero`, `Missing` & silent echoes](#3-why-no-zero-and-missing-are-not-the-same-thing) | What can move, collide, or disappear behind a recorded `0`? | [`axioms/F1_16_LIES.md`](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md) (`16` runnable traps) · [`dossiers`](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md) |
-| [4. Invisible twins & wraparound](#4-invisible-text-tricks--silent-wrapping) | How do identical glyphs, spacing between digits, or fixed-width negation conceal distinct values? | [`mathlint`](https://github.com/TheCosmicPattern/mathlint) · [`kernels`](https://github.com/TheCosmicPattern/kernels) |
-| [5. Missing parts & shifted clocks](#can-the-missing-part-of-a-calculation-do-useful-work) | When does the omitted remainder become the input to the next calculation or reveal a changed clock? | [`axioms/residual_closure.md`](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md) · [`navier-stokes`](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md) |
-
-In a [kitchen schedule](ATLAS.md#who-should-get-the-two-training-places), knowing who works with whom is enough to decide who needs training. Try relying on the same kind of pairwise information below.
+Prefer a different puzzle? [Make a winner lose](#1-how-can-both-programs-come-out-ahead) · [Find the impossible recording](#2-can-all-four-signals-coexist) · [Listen for motion in silence](#what-can-a-measured-zero-tell-you-about-motion) · [Spot the other alphabet](#4-invisible-text-tricks--silent-wrapping) · [Choose a clock](#can-a-remainder-hide-a-whole-turn)
 
 ## Which parcel went where?
 
@@ -31,7 +21,7 @@ Four couriers deliver to four lockers. Each courier visits each locker once and 
 | Mia | C D A B | C D A B |
 | Leo | D C B A | D A B C |
 
-It could have been Kai or Leo. Across all possible sheets **each courier fits 144 times**. Blaming someone from the three logs would be unjustified. For this dispute, one receipt linking the locker, type and courier settles the question. Collecting another copy of any existing log buys nothing.
+Kai delivered A2 in Sheet I and Leo in Sheet II. Across all possible sheets **each courier fits 144 times**. Another copy of a log would still leave all four in contention. The receipt for A2 would settle who delivered it.
 
 <details>
 <summary>Why 576 sheets? And what can all 576 rule out?</summary>
@@ -43,22 +33,56 @@ In Sheet I, the last two couriers can split C and D across lockers 1 and 2 in ei
 **Here is a claim you can reject without finding the sheet.** The individual matches 1 to 2, 2 to 3 and 3 to 1 each appear in the records of some possible sheet. No single sheet admits all three. After two matches you are back at the same locker on exactly 288 sheets. On the other 288 you are elsewhere. [Check every sheet](tools/check_relational_returns.py).
 </details>
 
-The dispatch logs lost track of which three facts belonged to one delivery. A workload report can lose something simpler. If it records only the overall success rate, can you tell which program would do better on the same workload?
+### What can the other deliveries tell us?
+
+Suppose the receipts for **all type A parcels and all visits to locker 2** are sealed. B3 means the receipt for type B at locker 3. It names the courier. Nine receipts are still available.
+
+**Open B1, B3 and C4.** In Sheet I you get Kai, Leo, Kai. Now a dispatcher can fetch three more. Which three? Try this rule on both sheets before reading on.
+
+| Who signed C4? | Open next |
+|---|---|
+| Same as B1 | B4 C1 D3 |
+| Same as B3 | B4 C3 D1 |
+| Neither | C1 C3 D4 |
+
+<details>
+<summary>Who delivered A2? What if the dispatcher's message is late?</summary>
+
+On Sheet I you get Mia, Mia, Kai. Kai already took B to 1, D to 3 and C to 4. **Kai must have taken A to 2.** You still cannot tell whether Ivy or Leo took A to 1. On Sheet II the first batch is Kai, Leo, Leo. The second gives Mia, Ivy, Leo. Leo took D to 1, B to 3 and C to 4. **Leo took A to 2.** Neither conclusion tells us who damaged it.
+
+Try **ABCD / BDAC / CADB / DCBA** in the same courier order. The first three answers agree with Sheet I. Treat silence as “neither” and both sheets give Mia, Ivy, Ivy next. But here **Mia** took A to 2. The intended batch would have separated the sheets at D3. Even a perfectly reliable message can arrive too late to choose that receipt.
+
+Across [all 576 sheets](tools/check_relational_returns.py), six replies leave 288 records with one possible sheet and 144 with two. Every record fixes the courier at A2. To check, retain the sheets that agree with *all six* replies, including the names the first desk kept. Only the choice of row in the table has to reach the dispatcher.
+
+</details>
+
+**Choose once, before any replies.** The original sheets differ at just C4 among the nine available receipts. Rename B, C, D and lockers 1, 3, 4. Any omitted receipt can be the decisive one. All nine suffice even if the addresses rub off. Count signatures. Each courier started with four. Sealing type A and locker 2 removes two from everyone except the courier at A2, who loses just one.
+
+What if you need the **whole sheet**? Open B3, B4 and C1, D1. Each pair names two different people, neither of them the person at B1. So at least one name must occur in both pairs. The dispatcher needs just one bit.
+
+| Where do the shared names appear? | Open next |
+|---|---|
+| Matching positions | B1 C3 D4 |
+| Opposite positions | B1 C4 D3 |
+
+These seven replies distinguish every sheet. Both examples begin **Leo, Mia** and **Mia, Leo**. The matching route would return Kai, Ivy, Ivy on both. The opposite route reaches C4. Try changing the order of just one pair and see which guarantee breaks.
+
+The delivery logs lost the connection between a parcel and the person at a particular locker. What can a success rate lose about the people behind an average?
 
 ---
 
 ## 1. How can both programs come out ahead?
 
-Imagine comparing two programs — **Program A** and **Program B** — across two groups: *Easy Cases* and *Hard Cases*.
+Program A succeeds 78 times out of 100. B succeeds 62 times. Which one would you trust on **the same cases**?
 
-- In **Easy Cases**, Program B has a higher success rate than Program A (**90%** vs. **85%**).
-- In **Hard Cases**, Program B *also* has a higher success rate than Program A (**55%** vs. **50%**).
+| Cases | A | B |
+|---|---:|---:|
+| Easy | 68 of 80 (85%) | 18 of 20 (90%) |
+| Hard | 10 of 20 (50%) | 44 of 80 (55%) |
 
-So Program B is better in **every single category**. Yet if Program A mostly handled Easy Cases and Program B mostly handled Hard Cases, the **combined overall average** can show Program A winning (**78%** vs. **62%**).
+B leads by five percentage points in **each** group. If those rates hold, B leads by five points for every common mix, even though A won on the workloads it actually got. That reversal is called **Simpson’s paradox**.
 
-For 100 cases each, A handles 80 easy and 20 hard cases, recording 68 + 10 successes. B handles 20 easy and 80 hard cases, recording 18 + 44. Give both programs the same mix and B leads by five percentage points for every mix. This reversal is called **Simpson’s paradox**.
-
-**Try it live:** Slide the group sizes in Demo 1 at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/#simpson)**.
+[Give the programs the same mix](https://thecosmicpattern.github.io/TheCosmicPattern/#simpson). How far apart can the easy shares move before the leader changes?
 
 ---
 
@@ -66,7 +90,7 @@ For 100 cases each, A handles 80 easy and 20 hard cases, recording 68 + 10 succe
 
 **Should you combine three calibration reports into a single prediction?** Three standardized signals have mutual correlation −0.20. A proposed target T has the same positive correlation with each. If that correlation squared is 0.256, any two signals leave 9/25 of T’s variance unexplained. Together the three would leave −7/25. A squared error cannot be negative. Check whether the reports came from the same conditions before trusting the combined model. The three signals themselves are compatible.
 
-Choose **Exact prediction** to change the square to 0.200. Any two now leave half the variance. All three leave exactly zero. T is a scaled sum of the signals.
+Choose [Exact Prediction](https://thecosmicpattern.github.io/TheCosmicPattern/#trioPaneSchur) to change the square to 0.200. Any two now leave half the variance. All three leave exactly zero. T is a scaled sum of the signals.
 
 In the [card reports](ATLAS.md#which-addresses-can-change-together), every address can change while a sum and a difference stay fixed. Here, exact prediction fixes the target once the signals are known. [Try changing one sign](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RESULTS.md#can-these-signals-share-one-recording) to see how a contradiction can disappear while every correlation magnitude stays fixed.
 
@@ -74,7 +98,7 @@ In the [card reports](ATLAS.md#which-addresses-can-change-together), every addre
 
 Take any $k+1$ predictors with common correlation $r=(1-k)/(k^2+1)$ and equal positive target correlations with square $v=32/[25(k^2+1)]$. For $m$ of them the proposed linear prediction uses equal weights by permutation symmetry. The predictor matrix is positive definite since $1-r$ and $1+(m-1)r$ are positive. The squared covariance with their sum divided by its variance is $mv/(1+(m-1)r)$. Subtract this from one. At $m=k$ and $m=k+1$ we get the same two residuals for every positive integer $k$. One predictor alone leaves $1-v$, strictly increasing with $k$. [Try changing the count](https://thecosmicpattern.github.io/TheCosmicPattern/#countSlider).
 
-**Try it live:** Drag the correlation slider in Demo 2 at **[thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/#trio)**.
+[Keep the magnitudes and reverse a sign on a square](https://thecosmicpattern.github.io/TheCosmicPattern/#trio). Which three-signal checks still agree?
 
 ---
 
@@ -136,9 +160,15 @@ Two words can look pixel-for-pixel identical on your screen while being complete
 - `math` (all Latin letters) vs. `mаth` (uses Cyrillic `а`, Unicode `U+0430`)
 - Hidden zero-width spaces or directional control marks tucked inside pasted text
 
-Try the look-alike words in [Demo 3](https://thecosmicpattern.github.io/TheCosmicPattern/#twins), or inspect the [source checks in mathlint](https://github.com/TheCosmicPattern/mathlint/blob/main/mathlint.py). Knowing the spelling settles which alphabet was used. Even a complete list of spellings can leave [two occurrences of the same letter indistinguishable](https://github.com/TheCosmicPattern/dossiers/blob/main/CONCEPTS/SCENE_DOSSIER.md#when-can-a-redundant-observation-become-essential).
+[Compare the letters by code point](https://thecosmicpattern.github.io/TheCosmicPattern/#twins), then inspect the [source checks in mathlint](https://github.com/TheCosmicPattern/mathlint/blob/main/mathlint.py). Knowing the spelling settles which alphabet was used. Even a complete list of spellings can leave [two occurrences of the same letter indistinguishable](https://github.com/TheCosmicPattern/dossiers/blob/main/CONCEPTS/SCENE_DOSSIER.md#when-can-a-redundant-observation-become-essential).
 
-Not every consequential space is invisible. Three hidden digits give 9 when only the first gap is joined, and 7 when only the last gap is joined. Their difference 2 permits just radices 2 and 3; radix 2 cannot produce 9. In radix 3 the two readings force digits 2, 1, 2. No all-spaced or all-joined reading was needed. [The full spacing theorem](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#can-irregular-spacing-observations-discern-the-radix-itself) calculates all admissible digit assignments for arbitrary recorded arrangements; if every sum agrees, all sufficiently large radices remain possible. The spaces and marks together determine which conclusions are available.
+Move a space between digits. Three hidden digits give 9 when you join the first two and add the third. Join the last two instead and the sum is 7. In base $b$ their difference is $(b-1)$ times the difference of the first two digits. So $b-1$ divides 2. In base two even the largest possible first sum is four. In base three, getting nine forces the first digit to be two, then the difference fixes the middle digit at one. That leaves two for the last digit. [What if every spacing gives the same sum?](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#can-irregular-spacing-observations-discern-the-radix-itself)
+
+### Can a remainder hide a whole turn?
+
+[Try four arrivals](https://thecosmicpattern.github.io/TheCosmicPattern/#arrivals) at −½, 2½, 4½ and 9½. Between the first two arrivals a clock with period 1½ makes two turns. A clock with period 3 makes one. Both leave zero remainder.
+
+Now shift each clock as a whole. Which needs the smaller allowance for early or late arrivals? Try consecutive turns first. Then allow three unreported turns. The arrivals stay put and the winner changes. Measure the allowance in **turns** instead. Can you make the clocks tie? [Change the clock of a fluid motion](#can-a-measurement-stay-the-same-while-its-clock-changes). What fixes the rate there?
 
 ### When can the calculation itself hide a change?
 
@@ -158,16 +188,12 @@ Double a frequency and its viscous decay rate quadruples. Two flows can therefor
 
 You can see the distinction between an endpoint and its history in ordinary division. Dividing 17 successively by 2 and 3, or by 3 and 2, leaves the same final quotient of 2. The first remainders are 1 and 2. The atlas also shows how a changing width affects the apparent displacement along an integer trajectory. [Compare the worked examples](ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
 
-### Why These Five Scenes Belong to One Structure
+### Why these five scenes belong to one structure
 
-Copying an identical partial record cannot add a relation it does not record. A signed receipt can determine a courier, the actual group mix can settle a comparison, and joint signal data can instead rule out a common recording. An interval echo or a typed key restores a distinction the original read misses; a retained fluid residual changes the next calculation without settling the original trajectory. [Two timed paths](ATLAS.md#can-the-same-return-move-in-opposite-directions-at-the-same-time) even have the same directed steps in different orders. One rises at step three while the other falls.
+The parcel logs admit hundreds of sheets. The proposed correlations admit no recording at all. Asking which observations can hold together exposes both possibilities. What ties the evidence together? In [the atlas](ATLAS.md#each-from-all) you can start at any entry and trace every compatible combination. Try the same move on the six receipts. Can you change any delivery while keeping all the replies? Which receipt would reveal the change?
 
-**Read the same incidents back from each scene.** A delivery receipt ties the courier, locker and parcel to one occasion. A group weight belongs to the people behind the average. A sensor matrix ties readings to a common recording. An echo carries the interval, a typed key carries the distinction lost in its display, and the fluid equation carries forward the unprojected residual. In each case, regroup the histories by any of the readings and ask what the other readings become there. [The four-incident circuit](ATLAS.md#each-from-all) makes that operation explicit at every cut.
+**Now change the rule itself.** Write four zeros. Choose one position to hold the parity of the other three, zero for an even sum and one for an odd sum. Flip the first mark and recompute the chosen position. Where does a second mark flip? When does the first flip disappear? All four rules admit exactly the same completed rows. [What a proof must keep about the rule](RESEARCH.md#when-the-rule-is-also-an-attained-result).
 
-## Where to Go Next
+## Where to go next
 
-- **1-Minute Highlights & Full 16-Repo Directory:** [Outstanding Findings in `README.md`](README.md#outstanding-findings)
-- **5-Minute Live Laboratory (`9` interactive labs + 16-repo census, led by `relational-distinction` `v7.3.77`):** [thecosmicpattern.github.io/TheCosmicPattern](https://thecosmicpattern.github.io/TheCosmicPattern/) — explore the `3/5` square sign flip & `4/7` challenge ([`#trio`](https://thecosmicpattern.github.io/TheCosmicPattern/#trio)), sparse moment order-gap & positivity reflection ([`#moments`](https://thecosmicpattern.github.io/TheCosmicPattern/#moments)), prime-tile cavitation `7 → 92/91`, 3-site Jacobi cut & `−8/d²` fold ([`#zeta-chain`](https://thecosmicpattern.github.io/TheCosmicPattern/#zeta-chain)), Honda `p^h` valuation & Collatz `3 vs 19` ([`#arithmetic-vanguard`](https://thecosmicpattern.github.io/TheCosmicPattern/#arithmetic-vanguard)), Mask 61 & Binary Plane-$A$ trap ([`#spectral`](https://thecosmicpattern.github.io/TheCosmicPattern/#spectral)), and the 16-repo directory ([`#ecosystem`](https://thecosmicpattern.github.io/TheCosmicPattern/#ecosystem)).
-- **10-Minute Code Traps (`16` runnable counterexamples):** [`axioms/shipping_pack/F1_16_LIES.md`](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md)
-- **Applied Libraries & Benchmarks:** [`kernels`](https://github.com/TheCosmicPattern/kernels) (C99 `SmolLM2-135M` screening & lossless BF16) · [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) (`101` exact audit suites) · [`dossiers`](https://github.com/TheCosmicPattern/dossiers) (`19` standalone demonstrators)
-- **Formal Proofs & Open Frontiers:** [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`190` headline / `236` total bare-`Init` Lean 4 theorems · [`CROSS_KERNEL_MAP.md`](https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/CROSS_KERNEL_MAP.md) · [8-vignette reviewer guide](https://github.com/TheCosmicPattern/relational-distinction/blob/main/FOR_REVIEWERS.md#how-the-eight-vignettes-connect)) · [Atlas: Where to check any claim](ATLAS.md#where-can-i-check-a-claim) · [Atlas: Crossing scales](ATLAS.md#where-does-the-argument-still-have-to-cross-scales)
+[Trace a claim to its proof](ATLAS.md#where-can-i-check-a-claim) · [Test an assumption in code](https://github.com/TheCosmicPattern/axioms/blob/main/shipping_pack/F1_16_LIES.md) · [Find an open question](ATLAS.md#where-does-the-argument-still-have-to-cross-scales) · [Explore the workshop](https://thecosmicpattern.github.io/TheCosmicPattern/) · [Find a project](README.md#outstanding-findings)

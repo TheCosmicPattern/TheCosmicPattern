@@ -12,4 +12,4 @@ Read the [research practice](RESEARCH.md#trace-each-chunk-not-keyword-hits) and 
 
 Read the current issue, its evidence and [Work in Motion](https://github.com/users/TheCosmicPattern/projects/2/views/3) before extending an investigation. Link the contribution to its existing issue. Keep the broader question open when a result settles one case. Verify the project status against the actual work and the [Atlas evidence run](https://github.com/TheCosmicPattern/TheCosmicPattern/actions/workflows/atlas.yml) against the published commit. A Pages deployment establishes publication separately.
 
-Run `python3 tools/check_atlas_audit.py` for the assessed intervals, `python3 -O tools/check_interface_join.py` for the shared assignments and `python3 tools/check_relational_returns.py` for finite comparisons across subjects. Read the changed argument and its counterexamples directly.
+Run the [workshop checks](CONTRIBUTING.md#verify-and-submit) and the [presentation check](CONTRIBUTING.md#review-tools). Read the changed argument and its counterexamples directly. Test whether the program could still pass if the same omission changed both the result and the expected answer.

@@ -52,7 +52,10 @@ jobs:
       - name: "Finite checks across subjects (#1, #5, #8)"
         if: always() && !cancelled()
         run: python -B tools/check_relational_returns.py
-      - name: Check every start and direction, and literal Unicode display
+      - name: "Recover heights and routes under missing or false replies (#9)"
+        if: always() && !cancelled()
+        run: python -IB -W error tools/check_joint_readings.py
+      - name: Check digit placements, signed turns, arrival schedules, principal minors and literal Unicode
         if: always() && !cancelled()
         run: |
           node <<'JS'
@@ -68,8 +71,9 @@ jobs:
           const fields = {gapStart:{}, gapTurn:{}, gapWidth:{value:5}, gapUnit:{}};
           const doc = {getElementById:id=>fields[id] ??= {}, querySelectorAll:()=>[]};
           const source = page.slice(page.indexOf('let gapChoices='),page.indexOf('function updateSimpson('));
-          const [draw,guess] = Function('document','decimalAlternatives',
-            source+';return [drawReductions,predictGaps]')(doc,gaps);
+          const [draw,guess,clock,next,solve] = Function('document','decimalAlternatives','fmtFrac',
+            source+';return [drawReductions,predictGaps,drawClocks,testNextTick,bestClocks]')(
+              doc,gaps,example('fmtFrac','scaledInteger'));
           for (let i=0; i<10; i++) for (const s of [-1,1]) {
             const {original,rows} = gaps(i,s);
             const expected = [3,6,9].map(d=>(10+s*(d-i))%10).sort();
@@ -90,6 +94,127 @@ jobs:
               draw();
               assert.equal(fields.gapReveal.textContent,answer);
             }
+          }
+          // Equal remainders conceal turns in opposite directions. Check
+          // the actual cue, including its absence on a partial turn.
+          for (const [i,w,cue] of [[3,5,'same place'],[8,5,'one whole period'],[9,2,'3 whole periods'],[9,4,'']]) {
+            for (const s of [-1,1]) {
+              fields.gapStart.value=i; fields.gapTurn.checked=s<0; fields.gapWidth.value=w;
+              draw();
+              const x=fields.signedGaps.innerHTML.split('</p>')[0];
+              const d=s*(3-i), q=Math.floor(d/w);
+              assert.ok(x.includes(d+' = '+w+' × ('+q+') + '+(d-w*q)));
+              const label=cue && d ? cue+(d<0?' back':' forward') : cue;
+              assert.ok(x.includes('<strong>Digit 3'+(cue?' · '+label:'')+'</strong>'));
+            }
+          }
+          // A tied schedule can be the only one that admits the next mark.
+          // Pin the appointments independently of the minimizer.
+          fields.gapUnit.checked=false;
+          fields.skipBudget={}; fields.nextMark={value:'11'};
+          for (const [limit,short] of [[0,'0123'],[1,'0124 0134 0234'],[2,'0125 0135 0235'],
+                                       [3,'0236'],[Infinity,'0236 0237 0247']]) {
+            fields.skipBudget.value=limit;
+            clock();
+            assert.ok(fields.clockResult.hidden);
+            clock('Short');
+            for (const [p,expected] of [[3,short],[6,limit?'0123 0124':'0123']]) {
+              const {least,schedules}=solve(p,limit);
+              assert.equal(least,p===6?4:Math.max(2,11-3*limit));
+              assert.deepEqual(schedules.map(r=>r.turns.join('')).sort(),expected.split(' '));
+              for(const {turns,origin,errors,left,right} of schedules) {
+                assert.deepEqual(turns.map((v,i)=>origin+2*p*v+errors[i]),[-2,10,18,38]);
+                assert.equal(Math.max(...errors.map(Math.abs)),least);
+                assert.equal(left+right,2*(origin+2*p*(turns[3]+1)));
+                assert.equal(right-left,2*least);
+              }
+            }
+            assert.match(fields.gapTiming.innerHTML,/-0\.5, 1\.5, 0\.5, 3\.5/);
+            assert.match(fields.gapTiming.innerHTML,/-0\.5, 0, -1, 2/);
+            assert.ok(fields.clockVerdict.textContent.includes('Least time error — '+(limit<3?'Long':'Short')));
+            assert.equal(fields.clockVerdict.textContent.includes('period — Tie'),limit>=3);
+          }
+          assert.match(fields.nextAnswer.textContent,/short 3 of 3/);
+          fields.nextMark.value+='.'+'0'.repeat(119)+'1';
+          next();
+          assert.match(fields.nextAnswer.textContent,/short 2 of 3/);
+          fields.gapUnit.checked=true; clock();
+          assert.match(fields.nextAnswer.textContent,/short 2 of 3/);
+          assert.match(fields.clockVerdict.textContent,/First prediction — Short/);
+          const signs=page.slice(page.indexOf('let sqSigns'),page.indexOf('function setLoopPreset'));
+          fields.sqEdgeBtns={children:[],appendChild(b){this.children.push(b);return b}};
+          doc.createElement=()=>({setAttribute(){}});
+          const [square,triangle]=Function('document','fmtFrac',signs+
+            ';return [setSquareSigns,s=>{tri47Signs=s;renderTri47Lab()}]')(doc,example('fmtFrac','scaledInteger'));
+          for(let i=0;i<16;i++) {
+            const s=[1,2,4,8].map(b=>i&b?-1:1);
+            square(s);
+            const positive=s.reduce((x,y)=>x*y)===1;
+            assert.ok(fields.sqExplain.textContent.includes(positive?'-11/25':'49/625'));
+            const cuts=fields.squareCuts.innerHTML;
+            assert.equal(cuts.match(/class="principal">7\/25</g)?.length,4);
+            if(i===0) assert.ok(cuts.includes('>18/25<'));
+            if(i===1) assert.ok(!cuts.includes('>18/25<'));
+            if(i<8) {
+              triangle(s.slice(0,3));
+              assert.ok(fields.tri47Explain.textContent.includes(positive?'135/343':'-121/343'));
+            }
+          }
+          // Compute column sums straight from the six-digit words. A wrong
+          // carry fed into both directions of the inverse can round-trip.
+          const prism=page.slice(page.indexOf('const Q_ALPH'),page.indexOf('function renderPlane('));
+          const [mask,choices,seventh]=Function('detNumerator',prism+
+            ';return [evalMask,maskChoices,seventh]')(example('detNumerator','matrixTable'));
+          for(let m=0;m<128;m++){
+            const {U,d,c,zBits}=mask(m),other=mask(127-m);
+            const col=Array(6).fill(0);
+            for(let x=0;x<=6;x++) if(m&(1<<x)){
+              Array.from(String(142857*x).padStart(6,'0'),Number).forEach((v,i)=>col[i]+=v);
+            }
+            assert.deepEqual(U,col);
+            assert.deepEqual(d.map((v,i)=>v+10*c[i]-c[(i+1)%6]),col);
+            assert.deepEqual(d.map((v,i)=>v+other.d[i]),Array(6).fill(9));
+            assert.deepEqual(c.map((v,i)=>v+other.c[i]),Array(6).fill(2));
+            assert.deepEqual(zBits,[m&1,m>>1&1,m>>2&1]);
+            const pool=choices(d,c);
+            if(m===61) assert.deepEqual(pool.map(a=>a.id),[60,61,90,91,102,103]);
+            assert.deepEqual(pool.filter(a=>a.zBits.every((v,i)=>v===zBits[i])).map(a=>a.id),[m]);
+          }
+          for(const [base,det] of [[2,0],[3,-5120],[4,0],[5,-8146944],[6,0],[8,0],[10,-28642071744],[16,0]])
+            assert.equal(seventh(base).det,det);
+          // The catalogue works offline. Keep each question attached to
+          // the same work and entry as the downloadable inventory.
+          const catalog=page.slice(page.indexOf('const frontier = '),page.indexOf('let activeRepoFilter='));
+          const entries=Function(catalog+';return REPOS')().map(r=>[r.name,r.entry]);
+          const {repositories}=JSON.parse(require('node:fs').readFileSync('CENSUS.json','utf8'));
+          assert.deepEqual(entries.sort(),Object.entries(repositories).map(([n,r])=>[n,r.primary_entry]).sort());
+          console.log('Verified signed turns, exact clock boundaries, squares, triangles, seventh masks, bases and catalogue');
+          // Swapping x and its complement preserves the sum. Negating x
+          // or always naming the first member as odd breaks this prediction.
+          const mirror=page.slice(page.indexOf('function T3q('),page.indexOf('function renderCollatzLab('));
+          const [show,swap]=Function('document',mirror+';return [renderMirror,reversePair]')(doc);
+          for(const odd of [1n,-1n,7n,-(10n**120n+1n)])for(const q of [1n,-1n,3n,5n]){
+            fields.mirX={value:String(odd)};
+            fields.mirQ={value:String(q)};
+            show();
+            for(const x of [odd,-1n-odd]){
+              assert.equal(fields.mirX.value,String(x));
+              const display=fields.mirReadout.innerHTML;
+              assert.ok(display.includes('The odd member is '+odd+'.'));
+              assert.ok(display.includes('sum is <strong>'+(odd+(q-1n)/2n)+'</strong>'));
+              swap();
+            }
+          }
+          // The support can return to its initial position with a full
+          // echo or none. Exercise every choice exposed by the selector.
+          const wave=page.slice(page.indexOf('function heatGain('),page.indexOf('let gapChoices='));
+          const drawWave=Function('document',wave+';return setWavePreset')(doc);
+          for(const [mode,shift,energy] of [['matched','0','0'],['free','0','1'],['fixed','0','1'],
+            ['rise','+1/60','7/88'],['fall','−1/60','7/88'],['heat','−∫ Hk′ > 0','1 − 315(D(1)−1)/2']]){
+            drawWave(mode);
+            assert.ok(fields.waveFacts.textContent?.length>0,mode);
+            assert.equal(fields.waveShiftMetric.textContent,shift);
+            assert.equal(fields.waveEnergyMetric.textContent,energy);
           }
           function element() {
             return {children:[], appendChild(x){this.children.push(x)},
@@ -138,40 +263,42 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: notes
         with:
           repository: TheCosmicPattern/notes
           path: siblings/notes
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: dossiers
         with:
           repository: TheCosmicPattern/dossiers
           path: siblings/dossiers
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: collatz
+        if: ${{ !cancelled() }}
         with:
           repository: TheCosmicPattern/collatz
           path: siblings/collatz
           persist-credentials: false
-      - name: Compare shared letters, briefs and examples
-        run: |
-          status=0
-          cmp siblings/notes/notes/E2_BOSE_FERMI_LETTER_BRIEF.md siblings/dossiers/shipping_pack/E2_BOSE_FERMI_LETTER_BRIEF.md || status=1
-          cmp siblings/notes/tex/E2_Bose_Fermi_QEC_Letter.tex siblings/dossiers/shipping_pack/E2_Bose_Fermi_QEC_Letter.tex || status=1
-          cmp siblings/notes/tex/E3_Cographic_Holonomy_SLAM_Letter.tex siblings/dossiers/shipping_pack/E3_Cographic_Holonomy_SLAM_Letter.tex || status=1
-          cmp siblings/notes/notes/E3_SLAM_HOLONOMY_BRIEF.md siblings/dossiers/shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md || status=1
-          cmp siblings/notes/verify/boson_fermion_stabilizer_and_symplectic_pauli.py siblings/dossiers/demonstrators/boson_fermion_stabilizer_and_symplectic_pauli.py || status=1
-          cmp siblings/notes/verify/nonabelian_gauge_holonomy_and_cographic_faults.py siblings/dossiers/demonstrators/nonabelian_gauge_holonomy_and_cographic_faults.py || status=1
-          cmp siblings/notes/verify/coalescing_nodes_divided_differences.py siblings/dossiers/demonstrators/coalescing_nodes_divided_differences.py || status=1
-          cmp siblings/notes/notes/nordic_rectangular_bbp_shrink.m siblings/dossiers/shipping_pack/nordic_rectangular_bbp_shrink.m || status=1
-          cmp siblings/notes/notes/test_nordic_rectangular_bbp_shrink.m siblings/dossiers/shipping_pack/test_nordic_rectangular_bbp_shrink.m || status=1
-          cmp siblings/notes/tex/D2_Carrier_Bias_Order_Note.tex siblings/collatz/shipping_pack/D2_Carrier_Bias_Order_Note.tex || status=1
-          cmp siblings/notes/verify/verify_two_sided_ladder.py siblings/collatz/explore/verification/verify_two_sided_ladder.py || status=1
-          exit "$status"
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: ${{ !cancelled() }}
         with:
-          python-version: "3.12"
+          path: workshop
+          persist-credentials: false
+      - name: Compare the received editions
+        if: ${{ !cancelled() }}
+        run: |
+          echo 'Notes ${{ steps.notes.outputs.commit }} Dossiers ${{ steps.dossiers.outputs.commit }} Collatz ${{ steps.collatz.outputs.commit }}'
+          python3 -B workshop/tools/sync_census.py --compare siblings
+      # A mismatch once hid whether the delivered verifier worked at all.
+      # Run it on exactly the checkout that took part in the comparison.
       - name: Recheck the independently executable Notes evidence
+        if: ${{ !cancelled() && steps.notes.outcome == 'success' }}
         working-directory: siblings/notes
         run: make check
 
