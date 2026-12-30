@@ -1644,7 +1644,44 @@ def dispatch():
     edges = [(0,1), (1,2), (2,0)]
     check(all(any(m[i] == j for m in moves) for i,j in edges))
     check(not any(all(m[i] == j for i,j in edges) for m in moves))
-    print("Both schedules, split shifts, 576 dispatch sheets and shared routes checked")
+    # Read the dispatcher's choices from the guide. Testing a second copy
+    # of the instructions would miss a wrong address on the page.
+    rows = [line.split("|")[1:3] for line in guide.splitlines()
+            if line.startswith(("| Same as ", "| Neither |", "| Matching positions |",
+                                "| Opposite positions |"))]
+    routes = {label.strip(): batch.split() for label, batch in rows}
+    check(len(rows) == len(routes) == 5)
+    six, seven = {}, set()
+    for sheet in books:
+        signed = {kind + str(locker): courier for courier, row in enumerate(sheet)
+                  for locker, kind in enumerate(row, 1)}
+        target = signed["A2"]
+        available = {key: signer for key, signer in signed.items()
+                     if key[0] != "A" and key[1] != "2"}
+        check(Counter(available.values()) == {i: 2 + (i == target) for i in range(4)})
+
+        def replies(first, choice):
+            addresses = first + routes[choice]
+            check(len(routes[choice]) == 3 and len(set(addresses)) == len(addresses))
+            return tuple(available[key] for key in addresses)
+
+        a, b, c = (available[key] for key in ("B1", "B3", "C4"))
+        label = "Same as B1" if a == c else "Same as B3" if b == c else "Neither"
+        record = replies(["B1", "B3", "C4"], label)
+        six.setdefault(record, []).append(target)
+        left, right = ("B3", "B4"), ("C1", "D1")
+        matches = {i == j for i, x in enumerate(left) for j, y in enumerate(right)
+                   if available[x] == available[y]}
+        check(len(matches) == 1)
+        label = "Matching positions" if True in matches else "Opposite positions"
+        seven.add(replies(list(left + right), label))
+
+    # The shorter transcript has to name the courier even in a tied pair
+    # of sheets. The longer one has to identify every delivery.
+    check(Counter(map(len, six.values())) == {1: 288, 2: 144})
+    check(all(len(set(couriers)) == 1 for couriers in six.values()))
+    check(len(seven) == len(books))
+    print("Both schedules, split shifts, 576 sheets and both printed receipt rules checked")
 
 
 def coverage():
