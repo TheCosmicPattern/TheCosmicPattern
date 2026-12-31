@@ -90,8 +90,16 @@ if __name__ == "__main__":
     print("Shared-word passage verified at 594–595; 922 other lines unchanged")
     # Revisit the changed passages, then run the entire earlier audit intact.
     current_blob = hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
-    require(current_blob == "f8c0de371201904a2845c7f9dfec533911cfc711", "STALE: reassess the current Atlas")
+    require(current_blob == "fc10ed940aefaffcd7696eb4353222f8232dadd4", "STALE: reassess the current Atlas")
     require(current_blob in ledger, "missing current Atlas assessment")
+    # Keep all earlier byte comparisons intact. Only the Dossiers revision
+    # addresses moved. A change of destination path or fragment is substantive.
+    previous_atlas = subprocess.check_output(
+        ["git", "show", "126ead45f2893ba131409ada4e0e6d2b125d56f6:ATLAS.md"], cwd=ROOT)
+    pin = re.compile(rb"(github\.com/TheCosmicPattern/dossiers/(?:blob|tree)/)[0-9a-f]{7,40}\b")
+    require(pin.sub(rb"\1", updated) == pin.sub(rb"\1", previous_atlas),
+            "unexpected change alongside Dossiers revision addresses")
+    updated = previous_atlas
     current_lines = updated.splitlines(keepends=True)
     updated = subprocess.check_output(["git", "show", "c9c564da854efba12b7b2c2bf4163e0b988c6c89:ATLAS.md"], cwd=ROOT)
     nav_lines = updated.splitlines(keepends=True)
@@ -117,7 +125,7 @@ if __name__ == "__main__":
     signal_lines = updated.splitlines(keepends=True)
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
             == "7ed5b5ff2fc24f04f60eda9100417db4098e2c1a", "STALE: reassess the current Atlas")
-    require("151a352/benchmarks/README.md#L72-L77" in ledger, "missing patch experiment in audit")
+    require("46004c8/benchmarks/README.md#L72-L77" in ledger, "missing patch experiment in audit")
     updated = b"".join(signal_lines[:859] + signal_lines[861:])
     current_parts = updated.splitlines(keepends=True)
     prior = subprocess.check_output(["git", "show", "1891910:ATLAS.md"], cwd=ROOT)
@@ -128,7 +136,7 @@ if __name__ == "__main__":
             and current_parts[805:858] == prior_parts[803:856]
             and current_parts[860:] == prior_parts[856:], "change outside the two reviewed comparisons")
     for reference in ("2b176ee/docs/PROOFS_AND_PLAYBOOKS.md#L410-L419",
-                      "ed15488/benchmarks/README.md#L60"):
+                      "c4032a4/benchmarks/README.md#L60"):
         require(reference in ledger, "missing comparison source: " + reference)
     updated = prior
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
@@ -140,7 +148,7 @@ if __name__ == "__main__":
     require(hashlib.sha1(b"blob " + str(len(updated)).encode() + b"\0" + updated).hexdigest()
             == "39a0ae6aad67d62a698a429957bcb6de314b82b9",
             "STALE: current Atlas differs from the assessed support-speed example.")
-    require("84d0d54" in ledger and "can-the-returning-waves-fix-a-moving-reference" in ledger,
+    require("fc21007" in ledger and "can-the-returning-waves-fix-a-moving-reference" in ledger,
             "missing support-speed derivation in the Atlas audit")
     lines = updated.splitlines(keepends=True)
     updated = b"".join(lines[:887] + lines[889:])
