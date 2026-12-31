@@ -52,7 +52,7 @@
     },
     "dossiers": {
       "role": "demonstrators-and-benchmarks",
-      "main_sha": "44bc43df398a3e9ccddae06b1da7602c3bc85257",
+      "main_sha": "9bc6684ad93a1880322047d823407cba874bf07c",
       "lean_kernel": false,
       "primary_entry": "demonstrators/README.md"
     },
@@ -70,7 +70,7 @@
     },
     "collatz": {
       "role": "frontier",
-      "main_sha": "4a13e1fb5b3b22749e32dfdcb684bec5d55904c4",
+      "main_sha": "2ef5224c6e6331bf5751789cce81a54a70b64db7",
       "lean_kernel": false,
       "primary_entry": "COLLATZ_COMBINED_CLOSURE.md"
     },
