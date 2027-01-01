@@ -15,8 +15,7 @@ on:
       - tools/submit_dependency_graph.py
       - .github/workflows/dependency-graph.yml
   workflow_dispatch:
-  schedule:
-    - cron: '15 7 * * 1'
+  # No timed runs: the census is checked when it or its tools change.
 
 permissions:
   contents: write
