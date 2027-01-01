@@ -5,15 +5,14 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  schedule:
-    - cron: '35 6 * * *'
+  # No timed runs. The comparison with the sibling repositories runs when this
+  # repository changes or when it is started by hand after a sibling changes.
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -303,7 +302,6 @@ jobs:
         run: make check
 
   lean-kernel:
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
